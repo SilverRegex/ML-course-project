@@ -1,5 +1,5 @@
 {
-  "purpose": "Short remote CUDA compatibility/VRAM profile only; no accuracy selection",
+  "purpose": "Short CUDA compatibility/VRAM checks; all path representations and probability/generative families are explicit; no accuracy selection",
   "jobs": [
     {
       "name": "preflight_champion_huber_remote_control",
@@ -323,6 +323,61 @@
       "limit_train_plays": 128,
       "limit_val_plays": 32,
       "ema_start": 0
+    },
+    {
+      "name": "preflight_path_spline10",
+      "model": "path",
+      "loss": "physical_mse",
+      "controls": {
+        "representation": "bspline",
+        "num_controls": 10
+      },
+      "hidden_dim": 128,
+      "epochs": 2,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 2048,
+      "limit_train_plays": 128,
+      "limit_val_plays": 32,
+      "ema_start": 0,
+      "ema_decay": 0.9
+    },
+    {
+      "name": "preflight_path_spline10_arrival",
+      "model": "path",
+      "loss": "physical_mse",
+      "controls": {
+        "representation": "bspline",
+        "num_controls": 10,
+        "phase": "arrival_progress",
+        "known_forecast_horizon": true
+      },
+      "hidden_dim": 128,
+      "epochs": 2,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 2048,
+      "limit_train_plays": 128,
+      "limit_val_plays": 32,
+      "ema_start": 0,
+      "ema_decay": 0.9
+    },
+    {
+      "name": "preflight_path_switching",
+      "model": "path",
+      "loss": "physical_mse",
+      "controls": {
+        "representation": "switching"
+      },
+      "hidden_dim": 128,
+      "epochs": 2,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 2048,
+      "limit_train_plays": 128,
+      "limit_val_plays": 32,
+      "ema_start": 0,
+      "ema_decay": 0.9
     }
   ]
 }

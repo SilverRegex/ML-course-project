@@ -1,5 +1,18 @@
 # Workspace checkpoint
 
+Remote GPU authorization now supersedes the CPU-only pause for SSH host
+`t_a800`: all remote cards with enough remaining VRAM may be used. Local GPUs
+remain unused. Remote storage is `/AIRvePFS/dair/zcy-data/nfl-trajectory`, with
+the replicated Git checkout under `releases/research-9ac4b83`. Sources contain
+CUDA-capable flow/diffusion and per-job precision/Muon/VRAM admission. The plan
+is `research/remote_a800/training_plan.json`: six restarted interrupted runs,
+six deferred selective runs and24 current controls,120passes/batch64. Completed
+old results remain intact; best-only interruptions cannot exactly resume.
+`research/remote_a800/preflight_plan.json` covers bounded remote GPU execution
+before full launch. Deployment/authorization/transfer checksums live in the same
+directory. New local CUDA-related regression:1571passed/45opt-in-skipped,
+30.50seconds, CPU-only. Actual remote preflight/launch receipts remain required.
+
 Latest execution state: all six requested visible Codex independent tasks were
 created successfully after the thread-tool retry. Task IDs and bounded write
 scopes are in `research/implementation_phase/visible_threads.json`; the earlier

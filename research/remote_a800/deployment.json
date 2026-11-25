@@ -1,0 +1,13 @@
+{
+  "ssh_alias": "t_a800",
+  "remote_base": "/AIRvePFS/dair/zcy-data/nfl-trajectory",
+  "remote_repository": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83",
+  "source_commit": "ee53473",
+  "environment": "/AIRvePFS/dair/zcy-data/nfl-trajectory/envs/neural",
+  "base_python": "/AIRvePFS/dair/zcy-data/zcy-home/miniconda3/bin/python",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "environment_prepare_pid": 98127,
+  "logs": "/AIRvePFS/dair/zcy-data/nfl-trajectory/logs",
+  "phase": "Environment archive transferred; checksum verification/unpack then CUDA preflight",
+  "all_local_files_preserved": true
+}
