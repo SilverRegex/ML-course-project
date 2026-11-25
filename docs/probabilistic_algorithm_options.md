@@ -1,5 +1,9 @@
 # Core algorithm options for NFL trajectory forecasting
 
+This is one part of the broader portfolio in `research_priorities.md`. Original
+interaction/uncertainty designs and engineering integration remain equally valid
+research routes; replacing a base algorithm is optional.
+
 This research roadmap separates disclosed champion mechanics, mathematical
 claims and untested alternatives. No generated-model NFL score is available.
 

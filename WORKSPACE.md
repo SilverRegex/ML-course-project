@@ -1,5 +1,11 @@
 # Workspace checkpoint
 
+Read `docs/research_priorities.md` before assigning new research work. The user
+explicitly gives equal standing to the original dynamic-correspondence,
+geometrically consistent interaction and RMSE-aligned uncertainty designs,
+alternative modeling algorithms, and engineering integration. Questions about
+basic assumptions expand the portfolio; they do not replace those designs.
+
 The current branch is `codex/leading-methods-study`. The earlier correction
 commits are included. Work files remain under the course-project workspace;
 raw data, caches, checkpoints, wheels and staged Kaggle packages are ignored by

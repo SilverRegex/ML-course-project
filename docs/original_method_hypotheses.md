@@ -1,5 +1,11 @@
 # Compact trajectory architectures: hypotheses before implementation
 
+Current priority ledger: `research_priorities.md`. These original mechanisms
+remain active alongside newer algorithm proposals and engineering integration.
+The below pre-implementation freeze refers to the earlier comparison stage;
+the selective CNN/late-pool implementation is now preserved and awaits full
+training when GPU work is authorized.
+
 Research sidecar, 2026-11-25, on `codex/leading-methods-study`. The objective is
 stronger forecasting with fewer mechanisms that are easier to understand and
 verify. **Elegance** means shared small encoders, explicit masking, appropriate

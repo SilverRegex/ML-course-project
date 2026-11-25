@@ -1,5 +1,9 @@
 # Additional modeling hypotheses and controlled priorities
 
+These alternatives complement the original architecture and engineering agenda.
+See `research_priorities.md`: dynamic player correspondence, geometric interaction,
+RMSE-aligned uncertainty and engineering combinations retain equal standing.
+
 These are untrained hypotheses for the next algorithm study. Current GPU work
 is unavailable. Novelty is not established by listing existing method families.
 The completed CPU audits and raw-key score evidence provide the starting point.

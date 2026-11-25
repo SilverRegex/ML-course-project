@@ -1,0 +1,35 @@
+# Integrated research priorities
+
+User clarification, 2026-11-25: original architecture proposals, core modeling
+alternatives and engineering integration have equal standing. Questions about
+basic assumptions broaden the exploration; they do not replace the original
+design agenda. The objective is a stronger, elegant, reproducible forecasting
+solution. Evidence determines which changes are retained; no particular level
+of algorithmic novelty is a prerequisite for a useful contribution.
+
+| Research area | Candidates and rationale | Current evidence / next decision |
+|---|---|---|
+| Dynamic player correspondence | Learn time-varying target-to-player/ball relations and interaction changes | Highest-priority original design hypothesis; model complementarity supports investigating target-specific context, but does not establish that relation transitions explain it |
+| Geometrically consistent interaction dynamics | Scalar relation weights act on relative position/velocity vectors; preserve appropriate transformation laws with explicit field context | Original design hypothesis, potentially complementary to dynamic correspondence; accuracy and legitimate turning behavior require controlled tests |
+| Uncertainty aligned with pooled RMSE | Separate observation noise from behavior uncertainty and return a conditional-mean trajectory | Original design hypothesis; likelihood, mixture or generative learning are alternative implementations with no guaranteed point-score benefit |
+| Core representation/model alternatives | Trajectory functions, switching state-space models, correlated/heavy-tailed/mixture outputs, conditional flow/diffusion, Bayesian or planning methods | Parallel research candidates; prioritize the specific information/learning mechanism they address and preserve matched regression controls |
+| Engineering integration | Temporal CNN, recurrent/spatial blocks, ball node, target pooling/gates, null context, auxiliary learning, boundary augmentation, EMA, optimizer, reflection inference, historical data, blending/distillation | Valid independent route to stronger solutions; retain source fidelity, compute costs, meaningful controls and negative results |
+
+The existing `SelectiveTrajectoryModel` (temporal CNN plus one late target
+pool, ball/null context and gate) remains an active candidate in this portfolio.
+Its implementation/smoke evidence is preserved; full training is pending. The
+withdrawn report-writing task is not resumed by this priority clarification.
+
+Evaluate individual mechanisms first where practical, then test justified
+combinations. A combination may be valuable even when its components are
+established. Measure whether gains survive seed/game variation, whether they
+address observed failures, and whether inference/training costs are reasonable.
+Do not insist that every change replace a model family, and do not discard an
+effective engineering combination merely because it is not a new base algorithm.
+Likewise, do not adopt a new model class solely for novelty. Clear technical
+explanation, integration quality and reproducibility are part of the outcome.
+
+Current execution constraint: CPU work only; old GPU jobs remain terminated.
+If GPU work becomes authorized again, assignments remain limited to cards0/1.
+Future independent threads must receive this priority ledger alongside their
+bounded tasks so that new modeling proposals do not displace the original ones.
