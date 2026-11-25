@@ -1,0 +1,71 @@
+{
+  "archive_bytes": 3413804073,
+  "archive_sha256": "1eb131d742d2699ae61c1b74c9a3955ee4232e6017e22a5e970c0d4fb2532b53",
+  "parts": [
+    {
+      "name": "neural-env.part000",
+      "bytes": 268435456,
+      "sha256": "df495424be397100142e6098e60e5d13bda3cca3d1ff5194f8ceb99b8e556858"
+    },
+    {
+      "name": "neural-env.part001",
+      "bytes": 268435456,
+      "sha256": "3f63082c39c8835aacb4be1e86de296b62e68f47936ef1b1b385bedbd39948da"
+    },
+    {
+      "name": "neural-env.part002",
+      "bytes": 268435456,
+      "sha256": "a86429e262366cb3f6dc31083fdf1537f047746f00f87b851c7dd7cb3bac418d"
+    },
+    {
+      "name": "neural-env.part003",
+      "bytes": 268435456,
+      "sha256": "2ee5e263fdb6f044b5473d4697d09696407abd8c9fc2c5ed1d47f525c080b504"
+    },
+    {
+      "name": "neural-env.part004",
+      "bytes": 268435456,
+      "sha256": "0b138832f4c8bea50b36e22db0ffc12a462d0be87d6e8a915b950fdb4fb0219d"
+    },
+    {
+      "name": "neural-env.part005",
+      "bytes": 268435456,
+      "sha256": "b3673295912d35d789102235095d7c79b604d60554cc2f32f8b136f7d85a362e"
+    },
+    {
+      "name": "neural-env.part006",
+      "bytes": 268435456,
+      "sha256": "0dc8e1909c0788395b407ff79132af15602041fcf96ec47f7f47c8a450f4173d"
+    },
+    {
+      "name": "neural-env.part007",
+      "bytes": 268435456,
+      "sha256": "672adf95b50eff470addb27102446aa1055a58c65472fd95fd5dd1c260e418d2"
+    },
+    {
+      "name": "neural-env.part008",
+      "bytes": 268435456,
+      "sha256": "a1d4f5604171c467574c6909356c58d242465dd2ce87f629853f062d5e9b0499"
+    },
+    {
+      "name": "neural-env.part009",
+      "bytes": 268435456,
+      "sha256": "d54e169c1376b7f053fc123c5205e99e7d1e783a9581ff8d2a22f73df3bf922a"
+    },
+    {
+      "name": "neural-env.part010",
+      "bytes": 268435456,
+      "sha256": "658c6d48ee0647aba9b629d585b7606db1abfa6589cfdd16002de1156f056023"
+    },
+    {
+      "name": "neural-env.part011",
+      "bytes": 268435456,
+      "sha256": "2931c26a8bff31a3fc4d10bcc355313d809491ee672fc8fbabae814bc35da3bf"
+    },
+    {
+      "name": "neural-env.part012",
+      "bytes": 192578601,
+      "sha256": "693763633328570e5546a74a11678a0aa56a7b3a462269e2e9a933eece136df0"
+    }
+  ]
+}

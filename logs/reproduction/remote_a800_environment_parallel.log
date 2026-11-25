@@ -1,0 +1,1 @@
+Replaced 12 independent SSH handshakes with one multiplexed connection and eight parallel streams after SSH handshake limit; uncompressed file sizes preserved.
