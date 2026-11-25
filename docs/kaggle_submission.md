@@ -29,7 +29,9 @@ Stage the completed all-week model with the actual account username:
 ```
 
 The generated model dataset contains its pinned champion source, required
-project modules in a top-level `code.zip`, checkpoint, training conditions and checksums. The notebook
+project modules in a top-level `code.zip`, checkpoint, training conditions and checksums. Kaggle
+expands that archive into `code/src/`; the entry point supports both layouts,
+reconstructing the deterministic archive to verify its original digest. The notebook
 metadata requests a private GPU kernel with Internet disabled. Dataset creation
 is private by default. Preserve attribution to the archived author and verify
 the dataset metadata's license selection before any public redistribution.
@@ -74,3 +76,63 @@ zero score.
 References: [official competitions commands](https://github.com/Kaggle/kaggle-cli/blob/main/docs/competitions.md),
 [notebook submission tutorial](https://github.com/Kaggle/kaggle-cli/blob/main/docs/tutorials.md),
 [authentication documentation](https://github.com/Kaggle/kaggle-cli/blob/main/docs/README.md).
+
+## Recorded delivery and resumable commands
+
+On November 25, 2026 the account `gladiabotz` authenticated successfully. The
+user explicitly authorized storing their token in `~/.kaggle/access_token`
+with owner-only permissions. No token is stored in this repository. The account
+had already joined the competition. The competition metadata returned a daily
+limit of 5; the account submission-limits endpoint returned 100 currently
+allowed submissions. Actual late-submission acceptance is determined by the
+submission receipt, rather than either limit alone.
+
+The private dataset `gladiabotz/nfl-course-trajectory-model`, version 1,
+contains the completed 97-pass all-label model. Delivery records are under
+`research/kaggle_submission/20261125_final_seed0/`. The model checksum is
+`aa5c48bbba9507ca56192c709e356dfe770db1c91b3306f59cfe540a376d34a7`.
+
+The ordinary CLI upload stalled after its local progress bar reached 100%.
+The storage server had actually accepted only 17,301,504 of 20,137,858 bytes.
+`scripts/upload_kaggle_dataset.py` retains the official resumable protocol,
+adds request timeouts, and stores temporary state inside the workspace. It
+successfully resumed the remaining bytes and created the private dataset:
+
+```bash
+.venv-neural/bin/python -u scripts/upload_kaggle_dataset.py \
+  --dataset runtime/kaggle/gladiabotz_final_seed0/dataset \
+  --receipt research/kaggle_submission/20261125_final_seed0/dataset_create.json
+```
+
+Do not rerun dataset creation after a successful receipt. The following command
+resumes the Notebook/competition stages using their saved receipts, so a restart
+does not create another Notebook version or competition submission:
+
+```bash
+.venv-neural/bin/python -u scripts/submit_kaggle.py \
+  --bundle runtime/kaggle/gladiabotz_final_seed0 \
+  --records research/kaggle_submission/20261125_final_seed0 \
+  --output runtime/kaggle/gladiabotz_final_seed0/kernel_output \
+  --local-submission out/neural/gateway_final_all/submission.parquet \
+  >> logs/reproduction/kaggle_final_submit.log 2>&1
+```
+
+The script requests a fixed dataset version, waits for the exact Notebook version,
+downloads its public mock predictions, checks every request ID and requires
+coordinates to agree with verified local serving within 0.001 yards. Only then
+does it create the official code submission and poll its public/private score
+fields. Public mock verification remains distinct from hidden-data scoring.
+The saved original receipts retain the API's `/code/owner/slug` reference form;
+the CLI uses `owner/slug`. Eleven focused checks cover staging, resumable
+uploads, prediction agreement, fixed versions and duplicate-submission
+prevention. A twelfth check covers Kaggle's automatic ZIP expansion. The server
+metadata displays the dataset slug without its version even after a versioned
+push; the bundle's immutable model/code digests remain the enforced guarantee.
+
+Notebook version 1 was superseded before competition submission because the
+dataset file listing exposed automatic ZIP extraction. Version 2 uses the
+compatible entry point and its remotely downloaded source matches the repository
+exactly. The full public gateway also passed locally with that extracted layout:
+5,837 requested IDs in exact order, finite predictions, and a maximum coordinate
+difference of 0.0000057103 yards against the previously verified GPU output.
+These are interface and numerical checks, not an official score.

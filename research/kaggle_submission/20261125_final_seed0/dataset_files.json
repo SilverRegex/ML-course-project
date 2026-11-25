@@ -1,0 +1,49 @@
+{
+  "datasetFiles": [
+    {
+      "name": "bundle_manifest.json",
+      "creationDate": "2026-11-25T06:55:53.350Z",
+      "totalBytes": 34178
+    },
+    {
+      "name": "champion_source.py",
+      "creationDate": "2026-11-25T06:55:53.274Z",
+      "totalBytes": 59731
+    },
+    {
+      "name": "code/src/nfl_data.py",
+      "creationDate": "2026-11-25T06:55:53.318Z",
+      "totalBytes": 5596
+    },
+    {
+      "name": "code/src/nfl_feats.py",
+      "creationDate": "2026-11-25T06:55:53.337Z",
+      "totalBytes": 9219
+    },
+    {
+      "name": "code/src/nfl_neural_predict.py",
+      "creationDate": "2026-11-25T06:55:53.329Z",
+      "totalBytes": 12067
+    },
+    {
+      "name": "code/src/nfl_reference_predict.py",
+      "creationDate": "2026-11-25T06:55:53.338Z",
+      "totalBytes": 17537
+    },
+    {
+      "name": "code/src/nfl_sequence.py",
+      "creationDate": "2026-11-25T06:55:53.337Z",
+      "totalBytes": 13088
+    },
+    {
+      "name": "model.pt",
+      "creationDate": "2026-11-25T06:55:53.664Z",
+      "totalBytes": 20137858
+    },
+    {
+      "name": "training_conditions.json",
+      "creationDate": "2026-11-25T06:55:53.329Z",
+      "totalBytes": 31573
+    }
+  ]
+}

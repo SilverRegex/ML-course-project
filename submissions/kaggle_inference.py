@@ -1,6 +1,7 @@
 """Competition inference entry point for a checksum-verified model bundle."""
 import hashlib
 import importlib.metadata
+import io
 import json
 import os
 from pathlib import Path
@@ -14,6 +15,28 @@ import polars as pl
 import torch
 
 
+def read_bundle_file(root, name):
+    path = root / name
+    if path.is_file():
+        return path.read_bytes()
+    # Kaggle automatically expands ZIP uploads into a directory named after
+    # the archive. Reconstruct the deterministic archive before checking its
+    # original digest; an altered or extra module must still fail verification.
+    expanded = root / 'code'
+    if name != 'code.zip' or not expanded.is_dir():
+        raise FileNotFoundError(path)
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+        for member in sorted(item for item in expanded.rglob('*') if item.is_file()):
+            relative = member.relative_to(expanded).as_posix()
+            if not relative.startswith('src/'):
+                raise ValueError(f'Unexpected expanded archive member: {relative}')
+            info = zipfile.ZipInfo(relative, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(info, member.read_bytes())
+    return buffer.getvalue()
+
+
 def locate_bundle():
     configured = os.environ.get('NFL_MODEL_BUNDLE')
     if configured:
@@ -25,7 +48,7 @@ def locate_bundle():
         root = matches[0].parent
     manifest = json.loads((root / 'bundle_manifest.json').read_text())
     for name, expected in manifest['files_sha256'].items():
-        digest = hashlib.sha256((root / name).read_bytes()).hexdigest()
+        digest = hashlib.sha256(read_bundle_file(root, name)).hexdigest()
         if digest != expected:
             raise ValueError(f'Model bundle checksum mismatch: {name}')
     return root, manifest
@@ -34,7 +57,7 @@ def locate_bundle():
 BUNDLE, MANIFEST = locate_bundle()
 runtime_code = Path.cwd() / 'nfl_runtime_code'
 runtime_code.mkdir(exist_ok=True)
-with zipfile.ZipFile(BUNDLE / 'code.zip') as archive:
+with zipfile.ZipFile(io.BytesIO(read_bundle_file(BUNDLE, 'code.zip'))) as archive:
     for name in archive.namelist():
         member = Path(name)
         if member.is_absolute() or '..' in member.parts or member.parts[0] != 'src':

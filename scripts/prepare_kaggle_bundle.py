@@ -88,7 +88,9 @@ def main():
             'title': 'NFL Course Trajectory Model', 'id': dataset_id,
             'licenses': [{'name': 'other'}]}, indent=2) + '\n')
         (notebook / 'kernel-metadata.json').write_text(json.dumps({
-            'id': f'{args.owner}/{args.slug}-inference', 'title': 'NFL Course Trajectory Inference',
+            'id': f'{args.owner}/{args.slug}-inference',
+            'title': ' '.join(word.capitalize() if word != 'nfl' else 'NFL'
+                              for word in f'{args.slug}-inference'.split('-')),
             'code_file': 'inference.py', 'language': 'python', 'kernel_type': 'script',
             'is_private': True, 'enable_gpu': True, 'enable_internet': False,
             'dataset_sources': [dataset_id],

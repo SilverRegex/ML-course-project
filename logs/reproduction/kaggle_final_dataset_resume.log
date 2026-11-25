@@ -1,0 +1,36 @@
+Starting upload for file model.pt
+{"event": "upload", "file": "model.pt", "start_byte": 17301504, "total_bytes": 20137858}
+
+ 86%|████████▌ | 17.3M/20.1M [00:00<?, ?B/s]
+ 86%|████████▌ | 17.3M/20.1M [00:01<03:18, 14.2kB/s]
+100%|██████████| 20.1M/20.1M [00:06<00:00, 454kB/s]
+Upload successful: model.pt (19MB)
+Starting upload for file training_conditions.json
+{"event": "upload", "file": "training_conditions.json", "start_byte": 0, "total_bytes": 31573}
+
+  0%|          | 0.00/31.6k [00:00<?, ?B/s]
+ 52%|█████▏    | 16.4k/31.6k [00:01<00:01, 14.2kB/s]
+100%|██████████| 31.6k/31.6k [00:02<00:00, 14.7kB/s]
+Upload successful: training_conditions.json (31KB)
+Starting upload for file code.zip
+{"event": "upload", "file": "code.zip", "start_byte": 0, "total_bytes": 19149}
+
+  0%|          | 0.00/19.1k [00:00<?, ?B/s]
+ 86%|████████▌ | 16.4k/19.1k [00:01<00:00, 15.8kB/s]
+100%|██████████| 19.1k/19.1k [00:01<00:00, 9.84kB/s]
+Upload successful: code.zip (19KB)
+Starting upload for file champion_source.py
+{"event": "upload", "file": "champion_source.py", "start_byte": 0, "total_bytes": 59731}
+
+  0%|          | 0.00/59.7k [00:00<?, ?B/s]
+ 27%|██▋       | 16.4k/59.7k [00:01<00:03, 12.5kB/s]
+100%|██████████| 59.7k/59.7k [00:02<00:00, 26.6kB/s]
+Upload successful: champion_source.py (58KB)
+Starting upload for file bundle_manifest.json
+{"event": "upload", "file": "bundle_manifest.json", "start_byte": 0, "total_bytes": 34178}
+
+  0%|          | 0.00/34.2k [00:00<?, ?B/s]
+ 48%|████▊     | 16.4k/34.2k [00:00<00:00, 22.6kB/s]
+100%|██████████| 34.2k/34.2k [00:01<00:00, 23.0kB/s]
+Upload successful: bundle_manifest.json (33KB)
+{"ref": "/datasets/gladiabotz/nfl-course-trajectory-model", "url": "https://www.kaggle.com/datasets/gladiabotz/nfl-course-trajectory-model", "status": "Ok"}

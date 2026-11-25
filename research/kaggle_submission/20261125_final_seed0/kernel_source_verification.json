@@ -1,0 +1,9 @@
+{
+  "kernel_version": 2,
+  "source_sha256": "a11bbfb6029f2ea5b07ad5f91e6c185f12f978ceaf27399de4a8d068406f1385",
+  "remote_source_matches_repository": true,
+  "remote_machine_shape": "NvidiaTeslaT4",
+  "private": true,
+  "internet_enabled": false,
+  "dataset_version_from_push_request": 1
+}

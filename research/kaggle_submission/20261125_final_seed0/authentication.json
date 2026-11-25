@@ -1,0 +1,7 @@
+{
+  "authenticated": true,
+  "username": "gladiabotz",
+  "credential_store": "~/.kaggle/access_token",
+  "credential_file_permissions": "0600",
+  "credential_in_repository": false
+}

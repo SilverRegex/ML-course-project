@@ -1,0 +1,23 @@
+{
+  "id": "gladiabotz/nfl-course-trajectory-model-inference",
+  "id_no": 147304083,
+  "title": "NFL Course Trajectory Model Inference",
+  "code_file": "nfl-course-trajectory-model-inference.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "gladiabotz/nfl-course-trajectory-model"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nfl-big-data-bowl-2026-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "NvidiaTeslaT4"
+}

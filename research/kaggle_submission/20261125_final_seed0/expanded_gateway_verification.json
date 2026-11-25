@@ -1,0 +1,8 @@
+{
+  "rows": 5837,
+  "finite": true,
+  "request_ids_exact_order": true,
+  "max_coordinate_difference_yards": 5.710277520165619e-06,
+  "device": "cpu",
+  "purpose": "Local full official mock gateway with Kaggle autoexpanded ZIP layout"
+}

@@ -42,13 +42,16 @@ Keep commits local until that notification, then push this branch normally.
 `runtime/delivery/public-solution-study.bundle` is an offline alternative and
 must be regenerated after subsequent commits.
 
-Kaggle CLI is installed, but no API/OAuth credentials were configured when
-checked. The actual account must accept competition rules. Once authenticated,
-stage owner-specific metadata, upload the private dataset/notebook, wait for a
-successful exact notebook version, submit it, and retain the official receipt.
-The late-submission availability and public/private score fields must be
-verified against Kaggle, not inferred from older writeups. No official hidden
-score exists in the current artifacts.
+Kaggle authentication succeeded for `gladiabotz` on November 25, 2026 using the
+user-authorized credential file outside the repository. The account had already
+joined the competition. Private model dataset version 1 is ready. Inference
+Notebook version 2 is queued; version 1 was superseded to support Kaggle's
+automatic ZIP extraction. Local verification of the extracted layout passed all
+5,837 mock requests. The saved submission runner will verify the exact remote
+Notebook's mock output, submit once, and retain the official receipt and scores.
+Live log: `logs/reproduction/kaggle_final_submit.log`. Records:
+`research/kaggle_submission/20261125_final_seed0/`. The official hidden score is
+still unknown at this checkpoint; see those live records for newer state.
 
 ## Process state
 

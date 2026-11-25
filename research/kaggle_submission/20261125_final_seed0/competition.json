@@ -1,0 +1,51 @@
+{
+  "id": 114239,
+  "ref": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-prediction",
+  "title": "NFL Big Data Bowl 2026 - Prediction",
+  "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-prediction",
+  "description": "Predict player movement while the ball is in the air",
+  "organizationName": "The National Football League",
+  "category": "Featured",
+  "reward": "50,000 Usd",
+  "tags": [
+    {
+      "ref": "football",
+      "name": "football",
+      "description": "Some call it association football, some call it soccer, most call it sport ball. Come analyze the teams and players of the beautiful game.",
+      "fullPath": "subject > health and fitness > exercise > sports > football",
+      "competitionCount": 26,
+      "datasetCount": 5791,
+      "scriptCount": 1188,
+      "totalCount": 7005
+    },
+    {
+      "ref": "sports",
+      "name": "sports",
+      "description": "The sports tag covers the whole spectrum of sports around the world. We've got tennis, we've got football, and we've even got kitefoil racing.",
+      "fullPath": "subject > health and fitness > exercise > sports",
+      "competitionCount": 47,
+      "datasetCount": 12272,
+      "scriptCount": 4008,
+      "totalCount": 16327
+    },
+    {
+      "ref": "custom metric",
+      "name": "custom metric",
+      "description": "This competition's metric is defined under the 'Evaluation' tab",
+      "fullPath": ""
+    }
+  ],
+  "deadline": "2026-01-06T23:59:00.000Z",
+  "teamCount": 1899,
+  "userHasEntered": true,
+  "newEntrantDeadline": "2025-11-26T23:59:00.000Z",
+  "enabledDate": "2025-09-25T14:41:10.920Z",
+  "maxDailySubmissions": 5,
+  "maxTeamSize": 4,
+  "evaluationMetric": "NFL_2025",
+  "awardsPoints": true,
+  "isKernelsSubmissionsOnly": true,
+  "hostName": "The National Football League",
+  "dateCreated": "2025-09-04T19:10:54.453Z",
+  "licenseName": "Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)"
+}
