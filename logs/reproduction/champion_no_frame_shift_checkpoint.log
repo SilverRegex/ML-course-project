@@ -1,0 +1,1 @@
+{"status": "passed", "output": "research/neural_results/checkpoints/champion_no_frame_shift.json", "rows": 62758, "rmse_yards": 0.5166870763532749, "error": null}

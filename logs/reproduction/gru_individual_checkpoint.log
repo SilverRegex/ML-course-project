@@ -1,0 +1,1 @@
+{"status": "passed", "output": "research/neural_results/checkpoints/gru_individual.json", "rows": 62758, "rmse_yards": 0.583164621472828, "error": null}
