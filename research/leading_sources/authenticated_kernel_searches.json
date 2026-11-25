@@ -1,0 +1,115 @@
+{
+  "recorded_at_utc": "2026-11-25T08:06:05.071638+00:00",
+  "execution": ".venv-neural/bin/python; import kaggle; kaggle.api.kernels_list",
+  "kaggle_package_version": "2.2.5",
+  "authentication": "Configured Kaggle API authentication used by the SDK; token file and configuration values were not inspected.",
+  "records": [
+    {
+      "user": "yuanzhezhou",
+      "operation": "kernels_list",
+      "arguments": {
+        "user": "yuanzhezhou",
+        "search": "nfl",
+        "page": 1,
+        "page_size": 100
+      },
+      "request_succeeded": true,
+      "returned_kernel_count": 0,
+      "returned_kernels": [],
+      "canonical_results_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "interpretation": "No matches in this authenticated query; not proof of no public code."
+    },
+    {
+      "user": "hengzheng",
+      "operation": "kernels_list",
+      "arguments": {
+        "user": "hengzheng",
+        "search": "nfl",
+        "page": 1,
+        "page_size": 100
+      },
+      "request_succeeded": true,
+      "returned_kernel_count": 0,
+      "returned_kernels": [],
+      "canonical_results_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "interpretation": "No matches in this authenticated query; not proof of no public code."
+    },
+    {
+      "user": "quincyqiang",
+      "operation": "kernels_list",
+      "arguments": {
+        "user": "quincyqiang",
+        "search": "nfl",
+        "page": 1,
+        "page_size": 100
+      },
+      "request_succeeded": true,
+      "returned_kernel_count": 0,
+      "returned_kernels": [],
+      "canonical_results_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "interpretation": "No matches in this authenticated query; not proof of no public code."
+    },
+    {
+      "user": "wisley1024",
+      "operation": "kernels_list",
+      "arguments": {
+        "user": "wisley1024",
+        "search": "nfl",
+        "page": 1,
+        "page_size": 100
+      },
+      "request_succeeded": true,
+      "returned_kernel_count": 0,
+      "returned_kernels": [],
+      "canonical_results_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "interpretation": "No matches in this authenticated query; not proof of no public code."
+    },
+    {
+      "user": "sayoulala",
+      "operation": "kernels_list",
+      "arguments": {
+        "user": "sayoulala",
+        "search": "nfl",
+        "page": 1,
+        "page_size": 100
+      },
+      "request_succeeded": true,
+      "returned_kernel_count": 0,
+      "returned_kernels": [],
+      "canonical_results_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "interpretation": "No matches in this authenticated query; not proof of no public code."
+    },
+    {
+      "user": "takoihiraokazu",
+      "operation": "kernels_list",
+      "arguments": {
+        "user": "takoihiraokazu",
+        "search": "nfl",
+        "page": 1,
+        "page_size": 100
+      },
+      "request_succeeded": true,
+      "returned_kernel_count": 0,
+      "returned_kernels": [],
+      "canonical_results_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "interpretation": "No matches in this authenticated query; not proof of no public code."
+    },
+    {
+      "user": "tomyanabe",
+      "operation": "kernels_list",
+      "arguments": {
+        "user": "tomyanabe",
+        "search": "nfl",
+        "page": 1,
+        "page_size": 100
+      },
+      "request_succeeded": true,
+      "returned_kernel_count": 0,
+      "returned_kernels": [],
+      "canonical_results_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "interpretation": "No matches in this authenticated query; not proof of no public code."
+    }
+  ],
+  "pulls_performed": 0,
+  "reason_no_pull": "No author-attributed candidate notebook reference was returned or otherwise identified."
+}

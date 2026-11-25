@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-11-25T08:06:05.071638+00:00",
+  "status": "bounded_investigation_complete; no complete original author pipeline obtained",
+  "scope": "Read-only Kaggle/GitHub source discovery, including explicitly authorized authenticated Kaggle listing. No token reads, configuration disclosure, weights/data downloads, training, or shared source edits.",
+  "existing_archive": "research/public_solutions/manifest.json",
+  "teams": [
+    {
+      "final_place": 2,
+      "authors": [
+        "yuanzhezhou"
+      ],
+      "writeup_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-prediction/writeups/2nd-place-solution",
+      "complete_original_pipeline_obtained": false,
+      "implementation_classification": "reconstruction_from_writeup; exact reproduction not established",
+      "executable_url": null,
+      "source_version": null,
+      "source_sha256": null,
+      "source_license": null,
+      "source_license_status": "Not applicable: no matching author executable obtained; no license inferred from writeup accessibility.",
+      "source_completeness": "No complete original training/inference pipeline inspected.",
+      "writeup_completeness": "Technical summary; not an executable recipe. Existing findings used; full writeup body not fetched in this search.",
+      "authenticated_search_matches": 0
+    },
+    {
+      "final_place": 3,
+      "authors": [
+        "hengzheng",
+        "quincyqiang",
+        "wisley1024",
+        "sayoulala"
+      ],
+      "team": "NoFreeLunch",
+      "writeup_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-prediction/writeups/3rd-place-solution",
+      "complete_original_pipeline_obtained": false,
+      "implementation_classification": "reconstruction_from_writeup; exact reproduction not established",
+      "executable_url": null,
+      "source_version": null,
+      "source_sha256": null,
+      "source_license": null,
+      "source_license_status": "Not applicable: no matching author executable obtained; no license inferred from writeup accessibility.",
+      "source_completeness": "No complete original training/inference pipeline inspected.",
+      "writeup_completeness": "Technical summary; not an executable recipe. Existing findings used; full writeup body not fetched in this search.",
+      "authenticated_search_matches": 0
+    },
+    {
+      "final_place": 4,
+      "authors": [
+        "takoihiraokazu"
+      ],
+      "display_name": "Takoi",
+      "writeup_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-prediction/discussion/651814",
+      "complete_original_pipeline_obtained": false,
+      "implementation_classification": "reconstruction_from_writeup; exact reproduction not established",
+      "executable_url": null,
+      "source_version": null,
+      "source_sha256": null,
+      "source_license": null,
+      "source_license_status": "Not applicable: no matching author executable obtained; no license inferred from writeup accessibility.",
+      "source_completeness": "No complete original training/inference pipeline inspected.",
+      "writeup_completeness": "Technical summary; not an executable recipe. Existing findings used; full writeup body not fetched in this search.",
+      "authenticated_search_matches": 0
+    },
+    {
+      "final_place": 5,
+      "authors": [
+        "tomyanabe"
+      ],
+      "display_name": "T0m",
+      "writeup_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-prediction/writeups/5th-place-solution",
+      "complete_original_pipeline_obtained": false,
+      "implementation_classification": "reconstruction_from_writeup; exact reproduction not established",
+      "executable_url": null,
+      "source_version": null,
+      "source_sha256": null,
+      "source_license": null,
+      "source_license_status": "Not applicable: no matching author executable obtained; no license inferred from writeup accessibility.",
+      "source_completeness": "No complete original training/inference pipeline inspected.",
+      "writeup_completeness": "Technical summary; not an executable recipe. Existing findings used; full writeup body not fetched in this search.",
+      "authenticated_search_matches": 0
+    }
+  ],
+  "downloaded_sources": [],
+  "access_limits": [
+    {
+      "url": "https://www.kaggle.com/api/v1/kernels/list?user=yuanzhezhou&pageSize=100",
+      "status": 401,
+      "meaning": "Legacy kernel list requires authentication; not evidence that author code is private or absent.",
+      "subsequent_resolution": "Configured authenticated Kaggle SDK listing succeeded for all seven handles; each nfl query returned zero matches."
+    },
+    {
+      "service": "Brave via open_websearch",
+      "status": 429,
+      "meaning": "Search-engine rate limit; other public search service and GitHub API remain accessible."
+    },
+    {
+      "service": "Kaggle public HTML",
+      "status": 200,
+      "meaning": "React shell only; no full writeup body in direct HTML."
+    }
+  ],
+  "authenticated_kaggle_listing_performed": true,
+  "authenticated_listing_evidence": "authenticated_kernel_searches.json",
+  "github_search_evidence": "github/author_searches.json",
+  "source_search_stopped": true,
+  "public_absence_proven": false,
+  "artifacts": [
+    {
+      "path": "authenticated_kernel_searches.json",
+      "bytes": 3965,
+      "sha256": "fbe452be822b756bf4498a0facd6a287ddc26fbde73079d13292fd15d37fbc6d"
+    },
+    {
+      "path": "github/author_searches.json",
+      "bytes": 1827,
+      "sha256": "8459458cd0328a9ef8abde6741da9dae30dd7264d6477edc4c24a0352ba23d9f"
+    }
+  ]
+}

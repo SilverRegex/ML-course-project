@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://api.github.com/search/repositories?q=user%3Aquincyqiang+nfl&per_page=100",
+    "query": "user:quincyqiang nfl",
+    "retrieved_at_utc": "2026-11-25T07:59:59.022768+00:00",
+    "http_status": 422
+  },
+  {
+    "url": "https://api.github.com/search/repositories?q=user%3Ahengzheng+nfl&per_page=100",
+    "query": "user:hengzheng nfl",
+    "retrieved_at_utc": "2026-11-25T07:59:59.023411+00:00",
+    "http_status": 200,
+    "response_sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "total_count": 0,
+    "results": []
+  },
+  {
+    "url": "https://api.github.com/search/repositories?q=user%3Awisley1024+nfl&per_page=100",
+    "query": "user:wisley1024 nfl",
+    "retrieved_at_utc": "2026-11-25T07:59:59.025876+00:00",
+    "http_status": 422
+  },
+  {
+    "url": "https://api.github.com/search/repositories?q=user%3Asayoulala+nfl&per_page=100",
+    "query": "user:sayoulala nfl",
+    "retrieved_at_utc": "2026-11-25T07:59:59.026385+00:00",
+    "http_status": 422
+  },
+  {
+    "url": "https://api.github.com/search/repositories?q=user%3Ayuanzhezhou+nfl&per_page=100",
+    "query": "user:yuanzhezhou nfl",
+    "retrieved_at_utc": "2026-11-25T08:00:00.000491+00:00",
+    "http_status": 422
+  },
+  {
+    "url": "https://api.github.com/search/repositories?q=user%3Atomyanabe+nfl&per_page=100",
+    "query": "user:tomyanabe nfl",
+    "retrieved_at_utc": "2026-11-25T08:00:00.010602+00:00",
+    "http_status": 200,
+    "response_sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "total_count": 0,
+    "results": []
+  },
+  {
+    "url": "https://api.github.com/search/repositories?q=user%3Atakoihiraokazu+nfl&per_page=100",
+    "query": "user:takoihiraokazu nfl",
+    "retrieved_at_utc": "2026-11-25T08:00:00.031841+00:00",
+    "http_status": 422
+  }
+]
