@@ -156,6 +156,7 @@ def main():
             model.train()
             loss_sum, batches = 0.0, 0
             epoch_started = time.monotonic()
+            last_progress = epoch_started
             for batch in loader:
                 data = {key:value.to(device, non_blocking=True) for key,value in batch.items()}
                 optimizer.zero_grad(set_to_none=True)
@@ -180,6 +181,11 @@ def main():
                         ema_updates += 1
                 loss_sum += float(loss.detach())
                 batches += 1
+                if time.monotonic() - last_progress >= 30:
+                    print(json.dumps({'event':'training_progress','epoch':epoch,
+                                      'batch':batches,'batches':len(loader),
+                                      'epoch_elapsed_seconds':time.monotonic()-epoch_started}), flush=True)
+                    last_progress = time.monotonic()
             # Evaluate the SAME EMA policy for every configuration and epoch.
             score, predictions = evaluate(ema, val_loader, device)
             if score < best:
