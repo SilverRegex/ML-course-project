@@ -39,7 +39,8 @@ def _observations(batch, horizon):
     """Whitelist, then sanitize only consumed physical/scalar observations.
 
     Unlike the shared encoder, this does not project absolute source features.
-    forecast_shift is optional explicit request metadata, in nonnegative frames.
+    forecast_shift is the known source boundary shift before the pass, in
+    nonnegative frames. Displacements start at the supplied latest observation.
     Empty plays accept an empty requested_player_mask and yield zero outputs.
     """
     data = observation_inputs(batch)
@@ -200,9 +201,10 @@ class GeometricTrajectoryModel(nn.Module):
     """Invariant-history encoder and physical equivariant trajectory decoder.
 
     Default 20-frame history and 48-frame capacity, dt=0.1 seconds. Mean is
-    normalized exactly once after physical decoding. The optional forecast_shift
-    is an explicit nonnegative frame offset from the latest observation; gap
-    initialization uses constant velocity. Roles static[...,0:6] are scalars.
+    normalized exactly once after physical decoding. Optional forecast_shift
+    is the source boundary shift: the supplied latest observation is that many
+    frames before the original pass boundary. It enters scalar timing context,
+    never added displacement time. Roles static[...,0:6] are scalars.
     Temporal invariants use raw speed/actual scalar acceleration, vector norms
     and dot products, role codes, request horizon/shift/requested-player flag.
 
@@ -269,7 +271,7 @@ class GeometricTrajectoryModel(nn.Module):
 
     def _clock(self, clean, step):
         dtype = clean['positions'].dtype
-        clock = torch.stack(((clean['shift'].to(dtype) + step + 1) * self.dt / 10.,
+        clock = torch.stack(((step + 1 - clean['shift'].to(dtype)) * self.dt / 10.,
                               clean['lengths'].to(dtype) * self.dt / 10.,
                               clean['shift'].to(dtype) * self.dt / 10.), -1)
         return clock[:, None].expand(-1, clean['active'].shape[1], -1)
@@ -279,17 +281,20 @@ class GeometricTrajectoryModel(nn.Module):
         context = self._context(clean)
         latest = clean['latest']
         positions, velocity, orientation = (latest[name] for name in ('positions', 'velocities', 'orientation'))
-        current = positions + velocity * clean['shift'][:, None, None] * self.dt
+        current = positions
         paths, weights, coefficients, gates = [], [], [], []
         for step in range(self.horizon):
+            # Stop unused geometry before it can overflow and reject a short
+            # valid request or contaminate its backward computation.
+            step_active = clean['active'] & (step < clean['lengths'])[:, None]
             update = self.interaction(context, current, velocity, orientation, clean['ball'],
-                                      clean['active'], self._clock(clean, step))
+                                      step_active, self._clock(clean, step))
             if self.decoder == 'increments':
                 current = current + (velocity + update['correction']) * self.dt
             else:
-                time = (clean['shift'] + step + 1).to(positions.dtype)[:, None, None] * self.dt
+                time = (step + 1) * self.dt
                 current = positions + (velocity + update['correction']) * time
-            current = current.masked_fill(~clean['active'][..., None], 0.)
+            current = current.masked_fill(~step_active[..., None], 0.)
             paths.append(current - positions)
             weights.append(update['scalar_weights'])
             coefficients.append(update['self_coefficients'])
@@ -314,7 +319,8 @@ class GeometricTrajectoryModel(nn.Module):
         players and frames beyond forecast_horizon may be poisoned padding.
         Inputs and output are physical, never normalized. Increment residuals
         integrate the velocity corrections; direct residuals scale by elapsed
-        time. This conditional operation is distinct from recursive forward.
+        time from the supplied latest observation, without adding forecast_shift.
+        This conditional operation is distinct from recursive forward.
         """
         clean = _observations(batch, self.horizon)
         valid = clean['active'][..., None] & (
@@ -324,11 +330,11 @@ class GeometricTrajectoryModel(nn.Module):
         context, latest = self._context(clean), clean['latest']
         residuals, weights = [], []
         for step in range(self.horizon):
+            step_active = clean['active'] & (step < clean['lengths'])[:, None]
             update = self.interaction(context, latest['positions'] + paths[:, :, step],
                                       latest['velocities'], latest['orientation'], clean['ball'],
-                                      clean['active'], self._clock(clean, step))
-            factor = self.dt if self.decoder == 'increments' else (
-                (clean['shift'] + step + 1).to(paths.dtype)[:, None, None] * self.dt)
+                                      step_active, self._clock(clean, step))
+            factor = self.dt if self.decoder == 'increments' else (step + 1) * self.dt
             residuals.append(update['correction'] * factor)
             weights.append(update['scalar_weights'])
         residual = torch.stack(residuals, 2)

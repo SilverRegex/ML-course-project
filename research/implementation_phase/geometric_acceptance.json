@@ -145,6 +145,452 @@
   ],
   "status": "accepted_cpu_implementation_only",
   "summary": {
+    "current_test_cases": 57,
+    "distinct_tests_with_passing_coverage": 57,
+    "final_run_passed": 57,
+    "final_run_failures": 0,
+    "final_run_errors": 0,
+    "final_run_deselected": 0,
+    "passing_coverage": "All 57 tests passed on final hashes in one full CPU run with explicit existing-cache opt-in.",
+    "synthetic_optimizer_steps_in_continuation": 1,
+    "cached_optimizer_steps_in_continuation": 4,
+    "synthetic_optimizer_steps_executed_total": 3,
+    "cached_optimizer_steps_executed_total": 8,
+    "default_parameter_count": 154897,
+    "final_source_sha256": {
+      "src/nfl_geometric.py": "a83c19a8f3e620d433794064c38972fdfa2872a20179cf4cdb0261c7caada6d1",
+      "tests/test_geometric.py": "f42e02c6926aae6676021f1f69464cf250afb4833dbec85bbadf3fc213a7a9eb",
+      "docs/geometric_interaction.md": "8145c0901dcd214c922754cfa11ca9529109f7e80688408b94e7fc7644cf1c06"
+    },
+    "numerical_conditions": {
+      "analytic_geometry_dtype": "float64",
+      "analytic_output_atol": 2e-10,
+      "analytic_output_rtol": 2e-10,
+      "gradient_atol": 3e-09,
+      "gradient_rtol": 3e-09,
+      "default_capacity_reflection_dtype": "float32",
+      "default_capacity_reflection_atol": 0.0001,
+      "default_capacity_reflection_rtol": 0.0001,
+      "source_target_mean": [
+        0.37,
+        -0.81
+      ],
+      "source_target_std": [
+        1.7,
+        4.3
+      ],
+      "analytic_batch_size": 2,
+      "analytic_player_slots": 4,
+      "history_frames": 20,
+      "analytic_forecast_capacity": 5,
+      "default_forecast_capacity": 48,
+      "torch_threads": 1,
+      "cached_post_update_physical_atol": 0.0002,
+      "cached_post_update_physical_rtol": 0.0002,
+      "cached_post_update_scalar_weight_atol": 2e-05,
+      "cached_post_update_scalar_weight_rtol": 2e-05
+    },
+    "implemented_change": "Retain per-play horizon stop; correct source shift S as pass timing only. Initialize at latest position, physical decoder/residual time=k*dt, pass-relative clock=(k-S)*dt. No added displacement gap.",
+    "exact_claim": "Mean physical displacement O(2) equivariance and translation invariance for jointly transformed observed geometry, invariant roles and request metadata; field/attacking direction excluded; no distribution symmetry claim.",
+    "control_semantics": "Both direct and increment decoders recompute interaction geometry on previous predicted positions; direct scales correction by elapsed physical time, increments integrate velocity updates. Interaction=False removes player edges while retaining self, ball and null.",
+    "static_review": "Owned source/tests parse and have no trailing whitespace; owned git diff --check passes.",
+    "shared_file_write_count": 0,
+    "gpu_use": false,
+    "gpu_queries_or_initialization": false,
+    "packages_installed": false,
+    "git_mutations": false,
+    "full_training": false,
+    "training_epochs": 0,
+    "validation_plays_used": 0,
+    "score_evidence": null,
+    "novelty_claim": null,
+    "bounded_existing_cache_checks": "First two pinned training plays; source train=True seed=731 epoch=0, exact nonzero boundary shift metadata; CPU float32 hidden_dim=12, capacity=48, one thread; all four fresh controls take one SGD step at 0.0001.",
+    "coordinator_updates": "Shared trainer now checks request/supervision equality, dispatches explicit objectives and rejects unsupported/placeholder losses; EMA extra_state fixed. End-to-end CLI acceptance belongs to coordinator.",
+    "parent_interface_needs": [
+      "Common whitelist and source adapter now preserve exact source boundary shift; default and shifted forward need no additional shared change.",
+      "forecast_shift is known pass timing only; request frame k is k*dt from the supplied latest observation, pass-relative=(k-S)*dt.",
+      "geometric_residual requires physical displacement paths for every observed player including unrequested context; add in yards and normalize once.",
+      "Variance/auxiliary outputs remain placeholders; use standalone geometric_objective or validated shared physical point objective."
+    ],
+    "log_path": "logs/reproduction/implementation_geometric_tests.log",
+    "temporary_artifact_directory": "tests/.tmp/implementation_geometric",
+    "final_run_elapsed_seconds": 9.191682022064924,
+    "synthetic_optimizer_steps_in_shift_correction": 1,
+    "cached_optimizer_steps_in_shift_correction": 4,
+    "tested_shared_source_sha256": {
+      "src/nfl_exploration_common.py": "a266a6eb1993171a5b6903952797050abab1159374ec01bc99a09f648a72a2ef",
+      "src/nfl_leading_dataset.py": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe"
+    }
+  },
+  "continuation_runs": [
+    {
+      "command": [
+        ".venv-neural/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_geometric.py",
+        "-x",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=tests/.tmp/implementation_geometric/unit_20261125T111959/pytest",
+        "--junitxml=tests/.tmp/implementation_geometric/unit_20261125T111959/results.xml"
+      ],
+      "command_shell": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric/unit_20261125T111959/pytest --junitxml=tests/.tmp/implementation_geometric/unit_20261125T111959/results.xml",
+      "started_utc": "2026-11-25T11:19:59.769585+00:00",
+      "source_sha256": {
+        "src/nfl_geometric.py": "3d30debe43340bf7b91fae20c88f6fbaffcf68c693a64ab2cff3887dfd092727",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "tests/test_geometric.py": "63267906f2aab5393f5e48c4942e09cab83a049b5fcb99caa1f66238b915c5f2"
+      },
+      "cpu_environment": {
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TMPDIR": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric"
+        },
+        "device": "cpu",
+        "torch_threads": 1,
+        "cuda_queried_or_initialized": false
+      },
+      "elapsed_seconds": 3.943019114434719,
+      "exit_code": 0,
+      "counts": {
+        "tests": 53,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 4
+      },
+      "failure_nodes": []
+    },
+    {
+      "command": [
+        ".venv-neural/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_geometric.py",
+        "-k",
+        "existing_cache_bounded_optimizer_controls",
+        "-x",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=tests/.tmp/implementation_geometric/cache_20261125T112027/pytest",
+        "--junitxml=tests/.tmp/implementation_geometric/cache_20261125T112027/results.xml"
+      ],
+      "command_shell": "CUDA_VISIBLE_DEVICES= NFL_GEOMETRIC_EXISTING_CACHE=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -k existing_cache_bounded_optimizer_controls -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric/cache_20261125T112027/pytest --junitxml=tests/.tmp/implementation_geometric/cache_20261125T112027/results.xml",
+      "started_utc": "2026-11-25T11:20:27.591346+00:00",
+      "source_sha256": {
+        "src/nfl_geometric.py": "3d30debe43340bf7b91fae20c88f6fbaffcf68c693a64ab2cff3887dfd092727",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "tests/test_geometric.py": "63267906f2aab5393f5e48c4942e09cab83a049b5fcb99caa1f66238b915c5f2",
+        "src/nfl_leading_dataset.py": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05"
+      },
+      "cpu_environment": {
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "NFL_GEOMETRIC_EXISTING_CACHE": "1",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TMPDIR": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric"
+        },
+        "device": "cpu",
+        "torch_threads": 1,
+        "cuda_queried_or_initialized": false
+      },
+      "scope": "Four existing-cache acceptance optimizer steps; no epochs or validation scoring",
+      "elapsed_seconds": 8.344197873026133,
+      "exit_code": 0,
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failure_nodes": [],
+      "cache_optimizer_reports": [
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "reference_source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "adapter_sha256": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+          "training_play_selection": "First two rows of existing cache training split",
+          "game_play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "validation_plays_used": 0,
+          "augmentation": "Original source; train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_frames": 20,
+          "forecast_capacity": 48,
+          "forecast_horizons": [
+            24,
+            29
+          ],
+          "observed_player_counts": [
+            13,
+            9
+          ],
+          "requested_player_counts": [
+            5,
+            3
+          ],
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "device": "cpu",
+          "dtype": "float32",
+          "torch_threads": 1,
+          "decoder": "direct",
+          "interaction": false,
+          "hidden_dim": 12,
+          "optimizer": "SGD",
+          "learning_rate": 0.0001,
+          "optimizer_steps": 1,
+          "physical_mse_before": 6.773301124572754,
+          "physical_mse_after": 6.741893768310547,
+          "gradient_l2_norm": 17.77082061767578,
+          "elapsed_seconds": 0.3114783801138401,
+          "scope": "Finite CPU optimizer/mask/reflection acceptance; no validation score"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "reference_source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "adapter_sha256": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+          "training_play_selection": "First two rows of existing cache training split",
+          "game_play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "validation_plays_used": 0,
+          "augmentation": "Original source; train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_frames": 20,
+          "forecast_capacity": 48,
+          "forecast_horizons": [
+            24,
+            29
+          ],
+          "observed_player_counts": [
+            13,
+            9
+          ],
+          "requested_player_counts": [
+            5,
+            3
+          ],
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "device": "cpu",
+          "dtype": "float32",
+          "torch_threads": 1,
+          "decoder": "direct",
+          "interaction": true,
+          "hidden_dim": 12,
+          "optimizer": "SGD",
+          "learning_rate": 0.0001,
+          "optimizer_steps": 1,
+          "physical_mse_before": 7.724940776824951,
+          "physical_mse_after": 7.676991939544678,
+          "gradient_l2_norm": 21.976072311401367,
+          "elapsed_seconds": 0.3157190568745136,
+          "scope": "Finite CPU optimizer/mask/reflection acceptance; no validation score"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "reference_source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "adapter_sha256": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+          "training_play_selection": "First two rows of existing cache training split",
+          "game_play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "validation_plays_used": 0,
+          "augmentation": "Original source; train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_frames": 20,
+          "forecast_capacity": 48,
+          "forecast_horizons": [
+            24,
+            29
+          ],
+          "observed_player_counts": [
+            13,
+            9
+          ],
+          "requested_player_counts": [
+            5,
+            3
+          ],
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "device": "cpu",
+          "dtype": "float32",
+          "torch_threads": 1,
+          "decoder": "increments",
+          "interaction": false,
+          "hidden_dim": 12,
+          "optimizer": "SGD",
+          "learning_rate": 0.0001,
+          "optimizer_steps": 1,
+          "physical_mse_before": 7.987812042236328,
+          "physical_mse_after": 7.945189476013184,
+          "gradient_l2_norm": 20.698518753051758,
+          "elapsed_seconds": 0.3120153620839119,
+          "scope": "Finite CPU optimizer/mask/reflection acceptance; no validation score"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "reference_source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "adapter_sha256": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+          "training_play_selection": "First two rows of existing cache training split",
+          "game_play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "validation_plays_used": 0,
+          "augmentation": "Original source; train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_frames": 20,
+          "forecast_capacity": 48,
+          "forecast_horizons": [
+            24,
+            29
+          ],
+          "observed_player_counts": [
+            13,
+            9
+          ],
+          "requested_player_counts": [
+            5,
+            3
+          ],
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "device": "cpu",
+          "dtype": "float32",
+          "torch_threads": 1,
+          "decoder": "increments",
+          "interaction": true,
+          "hidden_dim": 12,
+          "optimizer": "SGD",
+          "learning_rate": 0.0001,
+          "optimizer_steps": 1,
+          "physical_mse_before": 8.735713958740234,
+          "physical_mse_after": 8.68093204498291,
+          "gradient_l2_norm": 23.48073387145996,
+          "elapsed_seconds": 1.0670139454305172,
+          "scope": "Finite CPU optimizer/mask/reflection acceptance; no validation score"
+        }
+      ],
+      "cache_report_metadata_correction": "The module-scoped cache fixture captured four threads before the function autouse fixture set one. All optimizer model execution used one Torch thread; corrected per-control reports from that verified fixture order. No optimizer rerun required."
+    },
+    {
+      "command": [
+        ".venv-neural/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_geometric.py",
+        "-k",
+        "not tiny_cpu_optimizer_step and not existing_cache_bounded_optimizer_controls",
+        "-x",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=tests/.tmp/implementation_geometric/final_20261125T112428/pytest",
+        "--junitxml=tests/.tmp/implementation_geometric/final_20261125T112428/results.xml"
+      ],
+      "command_shell": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -k 'not tiny_cpu_optimizer_step and not existing_cache_bounded_optimizer_controls' -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric/final_20261125T112428/pytest --junitxml=tests/.tmp/implementation_geometric/final_20261125T112428/results.xml",
+      "started_utc": "2026-11-25T11:24:28.529041+00:00",
+      "source_sha256": {
+        "src/nfl_geometric.py": "9baf1dac94694c8d7087f7f6d828c0603f4bc6072b17ccb021386e4a8f320fd9",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "tests/test_geometric.py": "61c05759959dfe909118f45d5bca94124bfd044eaeb54671b0928aec0f499b9c",
+        "docs/geometric_interaction.md": "47abf62e68b86c5369c60c9dde18141a8c087047ed650d7807ca0e228d955fc8"
+      },
+      "cpu_environment": {
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TMPDIR": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric"
+        },
+        "torch_version": "2.6.0+cu124",
+        "python_version": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "device": "cpu",
+        "torch_threads": 1,
+        "cuda_queried_or_initialized": false
+      },
+      "scope": "Final-source analytic checks; completed synthetic/cache optimizer steps deselected",
+      "elapsed_seconds": 2.9562324918806553,
+      "exit_code": 0,
+      "counts": {
+        "tests": 48,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failure_nodes": []
+    }
+  ],
+  "continuation_status": "accepted_cpu_implementation_only",
+  "horizon_padding_regression": {
+    "condition": "CPU float32, one Torch thread, hidden_dim=12, capacity=48, requested horizons=[2,1], geometry_scale=.001, velocity_scale=1, only ball self coefficient=.5 with gate=.5",
+    "results": [
+      {
+        "source": "baseline_1f9de80",
+        "forward_error": "Nonfinite valid positions",
+        "optimizer_steps": 0
+      },
+      {
+        "source": "current",
+        "loss_finite": true,
+        "nonfinite_parameter_gradient_count": 0,
+        "optimizer_steps": 0
+      }
+    ],
+    "initial_comparison_attempt": "Expected nonfinite baseline gradients, but fail-fast validation instead raised Nonfinite valid positions; repeated with expected exception handling, no optimizer steps."
+  },
+  "baseline_summary_before_continuation": {
     "current_test_cases": 46,
     "final_run_passed": 45,
     "final_run_failures": 0,
@@ -211,5 +657,417 @@
       "For geometric_residual, provide physical displacement paths for every observed context player, including unrequested players.",
       "Use geometric_objective for the mean-only model; variance and auxiliary outputs are dummy compatibility fields."
     ]
+  },
+  "shift_correction_runs": [
+    {
+      "command": [
+        ".venv-neural/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_geometric.py",
+        "-k",
+        "not tiny_cpu_optimizer_step and not existing_cache_bounded_optimizer_controls",
+        "-x",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=tests/.tmp/implementation_geometric/shift_20261125T113235/pytest",
+        "--junitxml=tests/.tmp/implementation_geometric/shift_20261125T113235/results.xml"
+      ],
+      "command_shell": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -k 'not tiny_cpu_optimizer_step and not existing_cache_bounded_optimizer_controls' -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric/shift_20261125T113235/pytest --junitxml=tests/.tmp/implementation_geometric/shift_20261125T113235/results.xml",
+      "started_utc": "2026-11-25T11:32:35.055590+00:00",
+      "source_sha256": {
+        "src/nfl_geometric.py": "a83c19a8f3e620d433794064c38972fdfa2872a20179cf4cdb0261c7caada6d1",
+        "tests/test_geometric.py": "0bc4b1ee9e35a311d181eacfab2d8c428fc287869204f600dabf2961130cc998",
+        "src/nfl_exploration_common.py": "a266a6eb1993171a5b6903952797050abab1159374ec01bc99a09f648a72a2ef",
+        "src/nfl_leading_dataset.py": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe",
+        "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2"
+      },
+      "cpu_environment": {
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TMPDIR": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric"
+        },
+        "device": "cpu",
+        "torch_threads": 1,
+        "cuda_queried_or_initialized": false
+      },
+      "scope": "Source frame-shift correction; analytic/synthetic checks without optimizer steps",
+      "elapsed_seconds": 3.5234586372971535,
+      "exit_code": 0,
+      "counts": {
+        "tests": 52,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failure_nodes": []
+    },
+    {
+      "command": [
+        ".venv-neural/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_geometric.py",
+        "-x",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=tests/.tmp/implementation_geometric/shift_full_20261125T113344/pytest",
+        "--junitxml=tests/.tmp/implementation_geometric/shift_full_20261125T113344/results.xml"
+      ],
+      "command_shell": "CUDA_VISIBLE_DEVICES= NFL_GEOMETRIC_EXISTING_CACHE=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric/shift_full_20261125T113344/pytest --junitxml=tests/.tmp/implementation_geometric/shift_full_20261125T113344/results.xml",
+      "started_utc": "2026-11-25T11:33:44.415918+00:00",
+      "source_sha256": {
+        "src/nfl_geometric.py": "a83c19a8f3e620d433794064c38972fdfa2872a20179cf4cdb0261c7caada6d1",
+        "tests/test_geometric.py": "f42e02c6926aae6676021f1f69464cf250afb4833dbec85bbadf3fc213a7a9eb",
+        "docs/geometric_interaction.md": "8145c0901dcd214c922754cfa11ca9529109f7e80688408b94e7fc7644cf1c06",
+        "src/nfl_exploration_common.py": "a266a6eb1993171a5b6903952797050abab1159374ec01bc99a09f648a72a2ef",
+        "src/nfl_leading_dataset.py": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe",
+        "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2"
+      },
+      "cpu_environment": {
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "NFL_GEOMETRIC_EXISTING_CACHE": "1",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TMPDIR": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric"
+        },
+        "device": "cpu",
+        "torch_threads": 1,
+        "torch_version": "2.6.0+cu124",
+        "python_version": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "cuda_queried_or_initialized": false
+      },
+      "scope": "Full final-source acceptance after correcting source shift timing, including one synthetic and four cached SGD steps; no training epochs or validation scoring",
+      "elapsed_seconds": 9.191682022064924,
+      "exit_code": 0,
+      "counts": {
+        "tests": 57,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failure_nodes": [],
+      "cache_optimizer_reports": [
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "reference_source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "adapter_sha256": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe",
+          "training_play_selection": "First two rows of existing cache training split",
+          "game_play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "validation_plays_used": 0,
+          "augmentation": "Original source; train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_frames": 20,
+          "forecast_capacity": 48,
+          "forecast_horizons": [
+            24,
+            29
+          ],
+          "forecast_shifts": [
+            12,
+            8
+          ],
+          "clock_semantics": "Physical elapsed=frame*dt; pass-relative=(frame-S)*dt; S does not extend displacement time",
+          "observed_player_counts": [
+            13,
+            9
+          ],
+          "requested_player_counts": [
+            5,
+            3
+          ],
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "device": "cpu",
+          "dtype": "float32",
+          "torch_threads": 1,
+          "decoder": "direct",
+          "interaction": false,
+          "hidden_dim": 12,
+          "optimizer": "SGD",
+          "learning_rate": 0.0001,
+          "optimizer_steps": 1,
+          "physical_mse_before": 6.816605091094971,
+          "physical_mse_after": 6.78449821472168,
+          "gradient_l2_norm": 17.96739959716797,
+          "elapsed_seconds": 0.30779894441366196,
+          "scope": "Finite CPU optimizer/mask/reflection acceptance; no validation score"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "reference_source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "adapter_sha256": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe",
+          "training_play_selection": "First two rows of existing cache training split",
+          "game_play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "validation_plays_used": 0,
+          "augmentation": "Original source; train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_frames": 20,
+          "forecast_capacity": 48,
+          "forecast_horizons": [
+            24,
+            29
+          ],
+          "forecast_shifts": [
+            12,
+            8
+          ],
+          "clock_semantics": "Physical elapsed=frame*dt; pass-relative=(frame-S)*dt; S does not extend displacement time",
+          "observed_player_counts": [
+            13,
+            9
+          ],
+          "requested_player_counts": [
+            5,
+            3
+          ],
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "device": "cpu",
+          "dtype": "float32",
+          "torch_threads": 1,
+          "decoder": "direct",
+          "interaction": true,
+          "hidden_dim": 12,
+          "optimizer": "SGD",
+          "learning_rate": 0.0001,
+          "optimizer_steps": 1,
+          "physical_mse_before": 7.759897708892822,
+          "physical_mse_after": 7.711521148681641,
+          "gradient_l2_norm": 22.073575973510742,
+          "elapsed_seconds": 0.3123374469578266,
+          "scope": "Finite CPU optimizer/mask/reflection acceptance; no validation score"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "reference_source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "adapter_sha256": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe",
+          "training_play_selection": "First two rows of existing cache training split",
+          "game_play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "validation_plays_used": 0,
+          "augmentation": "Original source; train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_frames": 20,
+          "forecast_capacity": 48,
+          "forecast_horizons": [
+            24,
+            29
+          ],
+          "forecast_shifts": [
+            12,
+            8
+          ],
+          "clock_semantics": "Physical elapsed=frame*dt; pass-relative=(frame-S)*dt; S does not extend displacement time",
+          "observed_player_counts": [
+            13,
+            9
+          ],
+          "requested_player_counts": [
+            5,
+            3
+          ],
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "device": "cpu",
+          "dtype": "float32",
+          "torch_threads": 1,
+          "decoder": "increments",
+          "interaction": false,
+          "hidden_dim": 12,
+          "optimizer": "SGD",
+          "learning_rate": 0.0001,
+          "optimizer_steps": 1,
+          "physical_mse_before": 8.038007736206055,
+          "physical_mse_after": 7.994627952575684,
+          "gradient_l2_norm": 20.883424758911133,
+          "elapsed_seconds": 0.30869700387120247,
+          "scope": "Finite CPU optimizer/mask/reflection acceptance; no validation score"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "reference_source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "adapter_sha256": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe",
+          "training_play_selection": "First two rows of existing cache training split",
+          "game_play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "validation_plays_used": 0,
+          "augmentation": "Original source; train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_frames": 20,
+          "forecast_capacity": 48,
+          "forecast_horizons": [
+            24,
+            29
+          ],
+          "forecast_shifts": [
+            12,
+            8
+          ],
+          "clock_semantics": "Physical elapsed=frame*dt; pass-relative=(frame-S)*dt; S does not extend displacement time",
+          "observed_player_counts": [
+            13,
+            9
+          ],
+          "requested_player_counts": [
+            5,
+            3
+          ],
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "device": "cpu",
+          "dtype": "float32",
+          "torch_threads": 1,
+          "decoder": "increments",
+          "interaction": true,
+          "hidden_dim": 12,
+          "optimizer": "SGD",
+          "learning_rate": 0.0001,
+          "optimizer_steps": 1,
+          "physical_mse_before": 8.781158447265625,
+          "physical_mse_after": 8.725900650024414,
+          "gradient_l2_norm": 23.580896377563477,
+          "elapsed_seconds": 0.3066440261900425,
+          "scope": "Finite CPU optimizer/mask/reflection acceptance; no validation score"
+        }
+      ]
+    }
+  ],
+  "summary_before_source_shift_correction": {
+    "current_test_cases": 53,
+    "distinct_tests_with_passing_coverage": 53,
+    "final_run_passed": 48,
+    "final_run_failures": 0,
+    "final_run_errors": 0,
+    "final_run_deselected": 5,
+    "passing_coverage": "48 final analytic cases; synthetic optimizer passed in continuation run 0; four cached optimizer controls passed in continuation run 1. Later model change is comment-only; test change corrects reported thread metadata and import order.",
+    "synthetic_optimizer_steps_in_continuation": 1,
+    "cached_optimizer_steps_in_continuation": 4,
+    "synthetic_optimizer_steps_executed_total": 2,
+    "cached_optimizer_steps_executed_total": 4,
+    "default_parameter_count": 154897,
+    "final_source_sha256": {
+      "src/nfl_geometric.py": "9baf1dac94694c8d7087f7f6d828c0603f4bc6072b17ccb021386e4a8f320fd9",
+      "tests/test_geometric.py": "61c05759959dfe909118f45d5bca94124bfd044eaeb54671b0928aec0f499b9c",
+      "docs/geometric_interaction.md": "47abf62e68b86c5369c60c9dde18141a8c087047ed650d7807ca0e228d955fc8"
+    },
+    "numerical_conditions": {
+      "analytic_geometry_dtype": "float64",
+      "analytic_output_atol": 2e-10,
+      "analytic_output_rtol": 2e-10,
+      "gradient_atol": 3e-09,
+      "gradient_rtol": 3e-09,
+      "default_capacity_reflection_dtype": "float32",
+      "default_capacity_reflection_atol": 0.0001,
+      "default_capacity_reflection_rtol": 0.0001,
+      "source_target_mean": [
+        0.37,
+        -0.81
+      ],
+      "source_target_std": [
+        1.7,
+        4.3
+      ],
+      "analytic_batch_size": 2,
+      "analytic_player_slots": 4,
+      "history_frames": 20,
+      "analytic_forecast_capacity": 5,
+      "default_forecast_capacity": 48,
+      "torch_threads": 1,
+      "cached_post_update_physical_atol": 0.0002,
+      "cached_post_update_physical_rtol": 0.0002,
+      "cached_post_update_scalar_weight_atol": 2e-05,
+      "cached_post_update_scalar_weight_rtol": 2e-05
+    },
+    "implemented_change": "Disable each play after its requested horizon in forward and conditional residual; prevents unused unstable recursive geometry from rejecting valid short requests.",
+    "exact_claim": "Mean physical displacement O(2) equivariance and translation invariance for jointly transformed observed geometry, invariant roles and request metadata; field/attacking direction excluded; no distribution symmetry claim.",
+    "control_semantics": "Both direct and increment decoders recompute interaction geometry on previous predicted positions; direct scales correction by elapsed physical time, increments integrate velocity updates. Interaction=False removes player edges while retaining self, ball and null.",
+    "static_review": "Owned source/tests parse and have no trailing whitespace; owned git diff --check passes.",
+    "shared_file_write_count": 0,
+    "gpu_use": false,
+    "gpu_queries_or_initialization": false,
+    "packages_installed": false,
+    "git_mutations": false,
+    "full_training": false,
+    "training_epochs": 0,
+    "validation_plays_used": 0,
+    "score_evidence": null,
+    "novelty_claim": null,
+    "bounded_existing_cache_checks": "Two original training plays, augmented source adapter seed=731 epoch=0, CPU float32 hidden_dim=12 capacity=48; four fresh control models each one SGD step at 0.0001; exact source/cache hashes and losses in continuation run 1.",
+    "coordinator_updates": "Shared trainer now checks request/supervision equality, dispatches explicit objectives and rejects unsupported/placeholder losses; EMA extra_state fixed. End-to-end CLI acceptance belongs to coordinator.",
+    "parent_interface_needs": [
+      "Default forward needs no additional shared change; physical objective must retain validated request/supervision equality.",
+      "Preserve optional forecast_shift[B] explicitly for nonzero offset requests; current observation whitelist omits it.",
+      "geometric_residual requires physical displacement paths for every observed player including unrequested context, addition in yards and one final normalization.",
+      "Variance/auxiliary outputs are zero compatibility placeholders; use geometric_objective standalone or the validated shared physical point objective."
+    ],
+    "log_path": "logs/reproduction/implementation_geometric_tests.log",
+    "temporary_artifact_directory": "tests/.tmp/implementation_geometric"
+  },
+  "source_shift_semantic_correction": {
+    "confirmed_source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+    "source_evidence": [
+      "source.py:515-537 __frame_shift__ removes final S input frames and prepends them to o_data",
+      "source.py:630-632 target_xy=o_data-new_last_xy",
+      "source.py:676 static shift scalar=(S-3)/3"
+    ],
+    "correct_semantics": "q0=x_latest; baseline=v*k*dt; direct residual multiplier=k*dt; pass-relative clock=(k-S)*dt. S stays in invariant scalar context.",
+    "superseded_evidence": "Prior runs retain provenance but used erroneous S+k displacement semantics when explicit S>0. They establish neither corrected shifted-origin correctness nor current optimizer acceptance; the full shift_correction_run supersedes them.",
+    "source_fixture": "Actual checksum-pinned TrainDataset.__getitem__ with forced S=3, constant velocity [2,-1] yd/s, 10 input frames, 3 original outputs; new 7-frame input and 6-frame forecast compared at float64 physical atol=1e-12 and source-target rounding atol=3e-6.",
+    "gpu_use": false,
+    "shared_files_edited_by_this_thread": false
   }
 }

@@ -68,3 +68,25 @@ CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_T
 45 passed, 1 deselected in 2.35s
 FINAL ACCEPTANCE: 45 final-source checks passed; one prior optimizer acceptance passed; 154897 default parameters; exactly one synthetic CPU optimizer step total.
 Python AST/trailing whitespace checks passed; final source/document hashes match final passing run.
+
+CONTINUATION CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric/unit_20261125T111959/pytest --junitxml=tests/.tmp/implementation_geometric/unit_20261125T111959/results.xml
+.................................................ssss                    [100%]
+49 passed, 4 skipped in 3.29s
+
+CONTINUATION CUDA_VISIBLE_DEVICES= NFL_GEOMETRIC_EXISTING_CACHE=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -k existing_cache_bounded_optimizer_controls -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric/cache_20261125T112027/pytest --junitxml=tests/.tmp/implementation_geometric/cache_20261125T112027/results.xml
+....                                                                     [100%]
+4 passed, 49 deselected in 7.40s
+
+HORIZON REGRESSION {"condition": "CPU float32, one Torch thread, hidden_dim=12, capacity=48, requested horizons=[2,1], geometry_scale=.001, velocity_scale=1, only ball self coefficient=.5 with gate=.5", "results": [{"source": "baseline_1f9de80", "forward_error": "Nonfinite valid positions", "optimizer_steps": 0}, {"source": "current", "loss_finite": true, "nonfinite_parameter_gradient_count": 0, "optimizer_steps": 0}], "initial_comparison_attempt": "Expected nonfinite baseline gradients, but fail-fast validation instead raised Nonfinite valid positions; repeated with expected exception handling, no optimizer steps."}
+
+CONTINUATION CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -k 'not tiny_cpu_optimizer_step and not existing_cache_bounded_optimizer_controls' -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric/final_20261125T112428/pytest --junitxml=tests/.tmp/implementation_geometric/final_20261125T112428/results.xml
+................................................                         [100%]
+48 passed, 5 deselected in 2.51s
+
+SHIFT CORRECTION CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -k 'not tiny_cpu_optimizer_step and not existing_cache_bounded_optimizer_controls' -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric/shift_20261125T113235/pytest --junitxml=tests/.tmp/implementation_geometric/shift_20261125T113235/results.xml
+....................................................                     [100%]
+52 passed, 5 deselected in 2.93s
+
+SHIFT CORRECTION CUDA_VISIBLE_DEVICES= NFL_GEOMETRIC_EXISTING_CACHE=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric/shift_full_20261125T113344/pytest --junitxml=tests/.tmp/implementation_geometric/shift_full_20261125T113344/results.xml
+.........................................................                [100%]
+57 passed in 8.50s

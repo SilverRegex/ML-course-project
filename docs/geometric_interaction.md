@@ -6,8 +6,9 @@ The untested hypothesis is that scalar invariant relation gates acting on
 physical relative vectors provide a useful player-interaction correction to
 trajectory forecasting. This implementation preserves an explicit geometric
 transformation law. It establishes neither a validation-score improvement nor
-an algorithmic novelty claim. No real-data training, full training, GPU work,
-or submission was performed by this thread.
+an algorithmic novelty claim. Bounded optimizer checks use two existing cached
+training plays; no training epochs, validation scoring, GPU work, or submission
+were performed by this thread.
 
 The guarantee concerns transformed observed motion geometry with fixed player
 roles and forecast requests. Rotation compliance is not a claim that an NFL
@@ -43,14 +44,16 @@ Only these values enter learned scalar computations:
   an assumed facing direction. Canonical velocities come from the adapter's
   motion direction, and orientation comes from its separate facing angle.
 - Norm-squared values and dot products of scaled velocities, orientation, and
-  ball-relative positions; six role scalar columns `static[...,0:6]`.
+  ball-relative positions; six invariant source columns `static[...,0:6]`
+  (four role indicators plus source horizon and boundary-shift scalars).
 - `forecast_horizon`, `requested_player_mask`, and optional `forecast_shift[B]`.
-  The latter is an explicit nonnegative integer frame offset from the latest
-  observation, defaulting to zero. The initial unobserved gap is extrapolated
-  using constant velocity; it is not learned or supervised from hidden labels.
+  The latter is the source augmentation's known nonnegative boundary shift S,
+  defaulting to zero. The supplied latest observation is S frames before the
+  original last input/pass boundary. S is timing context, never additional
+  displacement time or a gap to extrapolate before the first requested frame.
 
 The 17-scalar history projection consists of eight motion/geometric invariants,
-six roles, and three request scalars. Its optional GRU compacts observed history
+six invariant source scalars, and three request scalars. Its optional GRU compacts observed history
 slots in their original chronological order; it does not infer the durations of
 missing internal history gaps. `temporal=False` uses masked mean pooling.
 
@@ -117,16 +120,32 @@ can change ball/null mass when player edges are removed.
 
 Let `c(q)` denote that correction using evolving predicted positions `q`, but
 the latest observed velocity/orientation. With latest position `x`, velocity
-`v`, frame shift `s`, and physical frame duration `dt`, initialize
-`q_0 = x + s*dt*v`. For requested frame index `k` starting at one:
+`v`, source boundary shift `s`, and physical frame duration `dt`, initialize
+`q_0 = x`. For requested frame index `k` starting at one:
 
 - Increment decoder: `q_k = q_(k-1) + dt*(v + c(q_(k-1)))`.
-- Direct decoder: `q_k = x + (s+k)*dt*(v + c(q_(k-1)))`.
+- Direct decoder: `q_k = x + k*dt*(v + c(q_(k-1)))`.
+
+The three invariant clock channels are `((k-s)*dt/10, horizon*dt/10,
+s*dt/10)`: pass-relative time, requested duration, and boundary shift, each
+scaled by ten seconds. The original source `__frame_shift__` removes the last
+`s` input frames and prepends them to the output. Its `target_xy = o_data -
+last_xy` then subtracts the **new** last input position. Consequently frame one
+is one `dt` after `x`, frame `s` reaches the original last input boundary, and
+frame `s+1` is the first original output. Adding `s` to displacement time would
+double-count the shifted frames. S may affect learned scalar context while the
+constant-velocity baseline always equals `k*dt*v`.
 
 Weights therefore evolve on previous predictions in both modes. These updates
 are research parameterizations, not a fitted physical simulator: velocities and
 orientations are held fixed, no physical collision constraints are imposed, and
 recursive/direct feedback stability has not been established on real plays.
+Once an individual play reaches its requested horizon, its physical state and
+interaction diagnostics are disabled before further updates. Unrequested
+observed players remain context until that horizon. This prevents unused
+recursive geometry from overflowing, rejecting an otherwise valid short
+request, or contaminating valid-frame gradients;
+it does not impose stability on the requested physical trajectory.
 The physical displacement is `q_k-x`, then `mean=(displacement-target_mean)/
 target_std`. Masked entries are zeroed after normalization. Never cumulatively
 sum centered normalized displacement increments.
@@ -135,7 +154,7 @@ sum centered normalized displacement increments.
 physical yard displacements `[B,P,H,2]` from the latest observation, for every
 observed player including unrequested context players. It evaluates interaction
 geometry at each supplied path position. It returns an additive physical residual
-on the requested layout: cumulative `dt*c` for increments, or `(s+k)*dt*c` for
+on the requested layout: cumulative `dt*c` for increments, or `k*dt*c` for
 direct decoding. With diagnostics it returns `physical_residual` and
 `scalar_weights`. It preserves gradients to valid supplied paths, sanitizes
 padded players and beyond-horizon path frames, and never mutates inputs. It is a
@@ -144,12 +163,12 @@ Parent integration must decode any normalized base forecast into physical
 displacements first, supply context-player paths, add this residual in yards,
 and normalize the combined displacement once.
 
-The shared observation helper currently omits optional `forecast_shift` and
-requires a requested observed player even for an empty play. Local validation
-implements the explicit semantics above without modifying shared files. Default
-use needs no shared API change. If the parent wants offset requests, its adapter
-must explicitly preserve `forecast_shift`; if it wants reusable residuals, it
-must provide physical paths for unrequested observed context as well.
+The coordinator's shared observation helper preserves optional `forecast_shift`
+and the source adapter records the exact source augmentation shift while
+preserving RNG behavior. Original unshifted inference has S=0. The shared request
+helper requires a requested observed player even for an empty play; local
+validation permits empty plays without modifying shared files. Reusable
+residuals require physical paths for unrequested observed context as well.
 
 ## Transformation argument and checks
 
@@ -177,10 +196,39 @@ zero masked gradients, null-vector cancellation, unrequested context, empty
 plays, raw acceleration/facing counterexamples, constant-velocity physical
 decoding, RNG isolation, and fail-fast invalid observations/request metadata.
 They include one small synthetic SGD step per full test-suite run; later targeted
-checks need not repeat it. Float64 geometric checks use tight numerical
+checks need not repeat it. A nonzero analytic ball pull distinguishes direct
+feedback from accumulated increments, and a deliberately unstable short request
+checks finite backward gradients when unused capacity is disabled.
+Pinned-source analytic fixtures execute actual frame shifting and target
+construction on a constant-velocity trajectory with S=3. They verify both
+decoders against the newly shifted origin, pass-relative time on either side of
+the original boundary, and shift-independent physical residual scaling when
+scalar corrections are held constant.
+Float64 geometric checks use tight numerical
 tolerances; the default-capacity float32 check permits ordinary rounding error.
 The exact final counts and timings are in the acceptance JSON and log, rather
 than treated as evidence of NFL forecasting quality.
+
+Existing-cache acceptance is opt-in using `NFL_GEOMETRIC_EXISTING_CACHE=1` and
+`-k existing_cache_bounded_optimizer_controls`. It verifies the pinned cache and
+original source hashes, then uses the first two training-split plays with the
+original augmented adapter (`train=True`, seed 731, epoch 0). A fresh float32
+model with 12 hidden units and 48-frame capacity takes one SGD step at learning
+rate 0.0001 for each direct/increment and interaction enabled/disabled control.
+Each control checks matching request/supervision masks, finite nonzero gradients,
+parameter updates, post-update reflection plus translation, and exact padded
+zeros. The numerical before/after loss is an optimizer smoke diagnostic, not a
+comparison of forecasting quality. No validation plays or additional data are
+used. The acceptance JSON retains exact commands, conditions, and reports.
+
+The coordinator's shared trainer now checks request/supervision mask equality
+before the common physical point objective and rejects placeholder Gaussian
+losses for this model. The common physical MSE equals `geometric_objective` on
+that validated layout. Standalone callers should use `geometric_objective`,
+which also handles empty supervision. Shared metadata now preserves
+`forecast_shift` as pass timing only. Context-player residual paths remain a
+coordinator-owned integration need. This thread does not edit the shared
+runner or contracts; end-to-end CLI acceptance belongs to the coordinator.
 
 Next scientific work, when separately authorized, is matched real-data
 regression evaluation against the same-ball/self `interaction=False` control,
