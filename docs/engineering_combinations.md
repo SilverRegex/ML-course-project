@@ -14,9 +14,11 @@ The hypothesis is that an additional compact target pool can use complementary
 player/ball context while retaining the champion's full source information and
 three player Transformer layers. Engineering integration has equal standing
 with the other directions in [research_priorities.md](research_priorities.md).
-Only implementation properties have been checked on synthetic CPU tensors.
+Only implementation properties have been checked on synthetic CPU tensors
+and a bounded two-play existing-cache batch.
 Existing real data, reference sources, checkpoints and completed studies were
-not changed or loaded for training; no GPU operations were performed.
+not changed. The cached training plays were used for the explicit one-step
+optimizer checks below; no checkpoint, full training or GPU operation was used.
 
 ## API and source fidelity
 
@@ -216,7 +218,8 @@ Disabled extras remain registered in the engineered no-context baseline.
 The parent runner's generic `hidden_dim=128` is an explicit capacity adaptation;
 it is not the original 256-width champion. Record actual dimensions, parameter
 count, masks and source hashes for every later run. The module does not override
-parent CLI behavior or add runner registration.
+parent CLI behavior. The shared runner already registers `engineered`; its
+factory forwards the generic width and control dictionary to this model.
 
 | Property | Existing selective default | Engineered default |
 |---|---|---|
@@ -244,6 +247,9 @@ moments and two synthetic paired passes; one encode/one pool; actual prediction
 changes under identical weights; label filtering and explicit requests; physical
 increment normalization; analytic Gaussian weights/independent masks; and one
 tiny synthetic CPU optimizer step through all four heads and context modules.
+Additional fixtures prove the closed-form two-key Entmax probabilities and
+Jacobian, exact sparse support, masked poisoned-key behavior and shift
+invariance, plus a known sigmoid gate attenuation and its saturated limits.
 
 The exact command, result counts, failures, CPU environment and source hashes
 are recorded in `research/implementation_phase/engineering_acceptance.json`.
@@ -259,9 +265,68 @@ PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 \
   --basetemp=tests/.tmp/implementation_engineering/pytest tests/test_engineered.py
 ```
 
-No full training or GPU smoke is authorized. The parent must register the model
-and its controls, preserve explicit request metadata, use the unchanged masked
-Gaussian recipe, and record actual capacity/initialization. Later authorized
+The visible continuation passed **81 tests, zero failures, one deselected in
+9.09 seconds** with Python 3.13.11, PyTorch 2.6.0+cu124, CPU FP32 and one
+PyTorch thread. The deselected synthetic optimizer test had already passed in
+the preserved 70-test run; it was not executed again. This continuation adds
+two analytic fixtures and ten opt-in cache checks (one parity, nine controls).
+The ordinary synthetic-only command above skips those ten cache checks.
+
+The cache is the existing checksum-pinned
+`data/cache/leading_reference/data.pkl`, SHA-256
+`755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd`.
+Before loading it, the tests verify its digest and the pinned reference source;
+after the checks, they recheck both cache and manifest digests. Selection uses
+the first two numeric `(game_id, play_id)` identities in the training split:
+`2023090700_101` and `2023090700_194`. Source augmentation uses seed 20261125,
+epoch zero and index-based frame shift, rotation, reflection and translation.
+The resulting batch has 22 slots, 9/13 observed players, 16/20 history frames,
+3/5 requested players, requested horizons 31/13, capacity 48 and 158 supervised
+player frames. Its retained source displacement center is
+`[2.4863889217, -0.00033380347]`, scale `[3.9917733669, 3.7283887863]`.
+
+Default width 256, feature multiplier 64, decoder width 32, three Transformer
+layers and eight heads give bitwise champion parity on all four **full**
+cached output tensors, including padded slots, after copying 154 state tensors
+and using nontrivial BatchNorm buffers. No trained checkpoint is loaded.
+
+Each of the nine documented control configurations receives exactly one
+independent RAdam step on this same batch, with identical seeded initial
+states, width 16, feature multiplier 2, decoder width 4, three Transformer
+layers, four heads, dropout zero and 21,350 registered parameters. Learning
+rate is 0.0005, weight decay 0.0001, gradient clip 200, and the objective is the
+unchanged 0.2/0.8 masked Gaussian recipe with variance floor 0.001. Labels
+outside supervision are poisoned with NaNs. All steps have finite outputs,
+losses, gradients and updated stem/four-head weights; enabled context routes
+receive gradients and bypassed modules receive none. A single after-update
+training-mode forward also checks finiteness. Loss values in the acceptance
+record are numerical diagnostics; they are not validation scores or control
+rankings. No validation evaluation, epoch loop or checkpoint write occurs.
+
+Reproduce the continuation with the cache checks explicitly enabled:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 \
+  OPENBLAS_NUM_THREADS=1 NFL_ENGINEERING_EXISTING_CACHE=1 \
+  TMPDIR="$PWD/tests/.tmp/implementation_engineering/runtime" \
+  .venv-neural/bin/python -m pytest -q -p no:cacheprovider -o addopts= \
+  --basetemp=tests/.tmp/implementation_engineering/final \
+  --junitxml=tests/.tmp/implementation_engineering/final.xml \
+  tests/test_engineered.py -k 'not exactly_one_tiny_cpu_optimizer_step'
+```
+
+No shared-interface change is required. The existing shared adapter supplies
+the observations and explicit request metadata, and its absent
+`auxiliary_mask` intentionally falls back to `target_mask` in the shared loss.
+The coordinator must retain that Gaussian recipe, preserve request metadata,
+exclude padded outputs from loss, and record actual capacity/initialization.
+The coordinator reports that the shared trainer now validates the derived
+request mask against `target_mask` before optimization; the bounded cache
+fixture independently checks that equality on both selected plays.
+The existing generic width 128 must be overridden explicitly to 256 for the
+source-capacity comparison; the champion factory uses 256 regardless of its
+generic width argument. No full training or GPU smoke is authorized. Later
+authorized
 paired training should compare champion/no-context first, then isolate pool,
 Transformer, ball-node, null, gate and decoder choices under matched splits,
 seeds, optimization, augmentation, exposure and checkpoint selection. Accuracy,

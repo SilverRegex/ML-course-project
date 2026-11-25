@@ -3,12 +3,18 @@
 Analytic Gaussian/normalization and empty-support fixtures accompany source
 parity, independent controls, input gradients and one tiny optimizer update.
 Two BatchNorm passes use synthetic data without optimizer updates or datasets.
+Explicitly opt-in existing-cache checks take one two-play training batch and
+one optimizer step per control, without validation, selection or checkpoints.
 """
 
 import ast
 import copy
+import hashlib
+import json
 import math
+import os
 from pathlib import Path
+import pickle
 from types import SimpleNamespace
 
 import pytest
@@ -20,6 +26,7 @@ from nfl_champion import ChampionModel
 from nfl_engineered import EngineeredTrajectoryModel, OUTPUT_NAMES, copy_champion_state
 from nfl_exploration_common import request_mask
 from nfl_leading_objectives import leading_objective
+from nfl_target_interaction import entmax15
 
 
 HISTORY_FIELDS = ('dynamic', 'positions', 'velocities', 'orientation')
@@ -308,6 +315,52 @@ def test_pool_normalization_and_masked_gradient_analytic_fixture(context):
     pooled.square().sum().backward()
     assert torch.count_nonzero(target.grad[:, 2]) == 0
     assert torch.isfinite(target.grad).all()
+
+
+def test_entmax_closed_form_probability_jacobian_and_poisoned_mask():
+    # For two eligible logits separated by one, alpha=1.5 Entmax has
+    # p=(1/2+sqrt(7)/8, 1/2-sqrt(7)/8). This differs from softmax.
+    logits = torch.tensor([[1., 0., float('nan')], [7., -3., 100.]],
+                          dtype=torch.float64, requires_grad=True)
+    mask = torch.tensor([[True, True, False], [False, False, False]])
+    probability = entmax15(logits, mask)
+    expected = torch.tensor([[0.5 + math.sqrt(7) / 8,
+                              0.5 - math.sqrt(7) / 8, 0.], [0., 0., 0.]],
+                            dtype=torch.float64)
+    torch.testing.assert_close(probability, expected, rtol=0, atol=2e-15)
+    shifted = logits.detach() + 31.
+    torch.testing.assert_close(entmax15(shifted, mask), expected, rtol=0, atol=2e-15)
+    # dp_first/d(logit_gap)=3/(4*sqrt(7)); row sums and masked derivatives vanish.
+    probability[0, 0].backward()
+    derivative = 3 / (4 * math.sqrt(7))
+    expected_gradient = torch.tensor([[derivative, -derivative, 0.], [0., 0., 0.]],
+                                     dtype=torch.float64)
+    torch.testing.assert_close(logits.grad, expected_gradient, rtol=0, atol=2e-15)
+    assert torch.autograd.gradcheck(
+        lambda value: entmax15(value, mask),
+        (logits.detach().masked_fill(~mask, 19.).requires_grad_(),),
+        eps=1e-6, atol=1e-6, rtol=1e-5,
+    )
+    sparse = entmax15(torch.tensor([[4., 0., -8.]], dtype=torch.float64))
+    assert torch.equal(sparse, torch.tensor([[1., 0., 0.]], dtype=torch.float64))
+
+
+def test_gate_known_attenuation_and_saturated_residual_limits():
+    model = small_model().double()
+    target = torch.full((1, 2, 16), 3., dtype=torch.float64)
+    pooled = torch.full_like(target, 2.)
+    with torch.no_grad():
+        model.context_projection.weight.copy_(torch.eye(16, dtype=torch.float64))
+        model.context_gate.weight.zero_()
+        model.context_gate.bias.fill_(math.log(3.))
+        torch.testing.assert_close(model._fuse_context(target, pooled),
+                                   torch.full_like(target, 4.5), rtol=0, atol=1e-15)
+        model.context_gate.bias.fill_(-1000.)
+        assert torch.equal(model._fuse_context(target, pooled), target)
+        model.context_gate.bias.fill_(1000.)
+        assert torch.equal(model._fuse_context(target, pooled), target + pooled)
+        model.gate = False
+        assert torch.equal(model._fuse_context(target, pooled), target + pooled)
 
 
 @pytest.mark.parametrize('control', [{}, {'context': 'softmax'}, {'context': 'none'},
@@ -602,3 +655,153 @@ def test_missing_or_empty_inference_requests_fail_explicitly(batch):
     batch['history_mask'][0] = False
     with pytest.raises(ValueError, match='observed real players'):
         model(batch)
+
+
+@pytest.fixture(scope='module')
+def existing_cache_batch():
+    """Two numerically sorted training plays; cache is verified and read-only."""
+    if os.environ.get('NFL_ENGINEERING_EXISTING_CACHE') != '1':
+        pytest.skip('Existing-cache optimizer checks require explicit opt-in')
+    from nfl_leading_dataset import LeadingPlayDataset, leading_collate
+    from nfl_reference_predict import SOURCE, SOURCE_SHA256, _load_reference
+
+    root = Path(__file__).resolve().parents[1]
+    path = root / 'data/cache/leading_reference/data.pkl'
+    manifest_path = path.with_name('manifest.json')
+    manifest = json.loads(manifest_path.read_text())
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(block)
+    assert digest.hexdigest() == manifest['cache_sha256']
+    assert path.stat().st_size == manifest['cache_bytes']
+    with path.open('rb') as stream:
+        cache = pickle.load(stream)  # Workspace cache, verified before unpickling.
+    reference, configuration = _load_reference(SOURCE)
+    assert cache['source_sha256'] == manifest['source_sha256'] == SOURCE_SHA256
+    assert cache['source_version'] == 13
+    assert cache['source_configuration'] == json.loads(json.dumps(dict(configuration)))
+    frame = cache['training']
+    identities = sorted(frame.game_play_id, key=lambda name: tuple(map(int, name.split('_'))))[:2]
+    assert len(identities) == 2
+    selected = frame.set_index('game_play_id', drop=False).loc[identities].reset_index(drop=True)
+    data = {identity: cache['data'][identity] for identity in identities}
+    # Keep only the bounded subset in memory after the unavoidable pickle load.
+    del cache
+    dataset = LeadingPlayDataset(reference, configuration, selected, data,
+                                 train=True, seed=20261125)
+    batch = leading_collate([dataset[index] for index in range(2)])
+    assert torch.equal(request_mask(batch, 48), batch['target_mask'])
+    assert batch['target_mask'].any() and (~batch['target_mask']).any()
+    observed = batch['player_mask'][:, :, None] & batch['history_mask'][:, None]
+    metadata = {
+        'cache_path': str(path.relative_to(root)), 'cache_sha256': digest.hexdigest(),
+        'cache_bytes': path.stat().st_size, 'source_sha256': SOURCE_SHA256,
+        'manifest_sha256': hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+        'split': 'training', 'selection': 'First two numeric game/play identities',
+        'play_ids': identities, 'seed': 20261125, 'augmentation_epoch': 0,
+        'augmentation': 'Pinned source, index-seeded frame shift/rotation/reflection/translation',
+        'batch_size': 2, 'player_slots': 22, 'history_capacity': 20,
+        'forecast_capacity': 48, 'player_counts': batch['player_mask'].sum(1).tolist(),
+        'history_lengths': batch['history_mask'].sum(1).tolist(),
+        'requested_player_counts': batch['requested_player_mask'].sum(1).tolist(),
+        'requested_horizons': batch['forecast_horizon'].tolist(),
+        'valid_primary_frames': int(batch['target_mask'].sum()),
+        'target_mean': batch['target_mean'].tolist(), 'target_std': batch['target_std'].tolist(),
+        'observed_history_slots': int(observed.sum()),
+        'labels_used_only_by_loss': True, 'cache_unchanged': True,
+    }
+    yield batch, metadata
+    # Cache/manifest read-only integrity is rechecked after all optimizer cases.
+    final_digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            final_digest.update(block)
+    assert final_digest.hexdigest() == metadata['cache_sha256']
+    assert hashlib.sha256(manifest_path.read_bytes()).hexdigest() == metadata['manifest_sha256']
+
+
+def test_existing_cache_default_capacity_champion_bitwise_parity(existing_cache_batch, tmp_path):
+    batch, metadata = existing_cache_batch
+    champion = ChampionModel().eval()
+    nontrivial_batchnorm(champion)
+    model = EngineeredTrajectoryModel(context='none').eval()
+    report = copy_champion_state(model, champion)
+    with torch.no_grad():
+        expected, actual = champion(batch), model(batch)
+    assert_outputs(actual, expected, exact=True)
+    (tmp_path / 'cache_parity.json').write_text(json.dumps({
+        **metadata, 'hidden_dim': 256, 'feature_multiplier': 64, 'decoder_dim': 32,
+        'layers': 3, 'heads': 8, 'comparison': 'Four full outputs, including padded slots',
+        'maximum_absolute_difference': 0., 'checkpoint_loaded': False,
+        'copied_tensors': report['copied_tensors'],
+        'engineered_parameter_count': sum(parameter.numel() for parameter in model.parameters()),
+    }, indent=2) + '\n')
+
+
+@pytest.mark.parametrize('control', CONTROLS)
+def test_existing_cache_one_optimizer_step_per_control(existing_cache_batch, control, tmp_path):
+    batch, metadata = existing_cache_batch
+    model = EngineeredTrajectoryModel(**{**SMALL, 'horizon': 48}, **control).train()
+    supervised = dict(batch)
+    mask = batch['target_mask']
+    for field in ('target', 'auxiliary_target'):
+        supervised[field] = batch[field].masked_fill(~mask[..., None], float('nan'))
+    # Source Gaussian uses target_mask for all four learned heads when an
+    # independent auxiliary_mask is absent; that adapter fallback is intentional.
+    optimizer = torch.optim.RAdam(model.parameters(), lr=5e-4, weight_decay=1e-4)
+    tracked = ('backbone.sequence_stem.stem.weight', 'backbone.feature_stem.0.weight',
+               'backbone.head.head_mu.0.weight', 'backbone.head.head_var.0.weight',
+               'backbone.head.head_aux_mu.0.weight', 'backbone.head.head_aux_var.0.weight')
+    parameters = dict(model.named_parameters())
+    before = {name: parameters[name].detach().clone() for name in tracked}
+    output = model(supervised)
+    assert all(value.shape[:3] == (2, 22, 48) and torch.isfinite(value).all()
+               for value in output.values())
+    loss = leading_objective(output, supervised, kind='gaussian')['loss']
+    assert torch.isfinite(loss)
+    loss.backward()
+    gradient_norms = {name: float(parameter.grad.detach().norm())
+                      for name, parameter in parameters.items() if parameter.grad is not None}
+    assert all(torch.isfinite(parameter.grad).all()
+               for parameter in model.parameters() if parameter.grad is not None)
+    for name in tracked:
+        assert gradient_norms[name] > 0, name
+    for prefix, enabled in (
+        ('backbone.encoder.', model.player_attention),
+        ('context_pool.', model.context != 'none'),
+        ('context_projection.', model.context != 'none'),
+        ('ball_encoder.', model.context != 'none' and model.ball_node),
+        ('context_gate.', model.context != 'none' and model.gate),
+    ):
+        norms = [norm for name, norm in gradient_norms.items() if name.startswith(prefix)]
+        if enabled:
+            assert norms and sum(norms) > 0, prefix
+        else:
+            assert not norms, prefix
+    if model.context != 'none' and not model.null:
+        assert all(norm == 0 for name, norm in gradient_norms.items()
+                   if name.startswith('context_pool.null_score.'))
+    norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 200., error_if_nonfinite=True)
+    optimizer.step()
+    assert all(parameter.device.type == 'cpu' and torch.isfinite(parameter).all()
+               for parameter in model.parameters())
+    assert all(not torch.equal(parameters[name], before[name]) for name in tracked)
+    # Use source-compatible training BatchNorm for one bounded after-update
+    # forward. A falling tiny-batch loss is neither required nor score evidence.
+    with torch.no_grad():
+        after_loss = leading_objective(model(supervised), supervised, kind='gaussian')['loss']
+    assert torch.isfinite(after_loss)
+    (tmp_path / 'cache_optimizer.json').write_text(json.dumps({
+        **metadata, 'controls': {name: getattr(model, name) for name in
+                                 ('player_attention', 'context', 'ball_node', 'null', 'gate', 'decoder')},
+        'hidden_dim': 16, 'feature_multiplier': 2, 'decoder_dim': 4, 'layers': 3, 'heads': 4,
+        'dropout': 0., 'optimizer': 'RAdam', 'learning_rate': 5e-4, 'weight_decay': 1e-4,
+        'clip_norm': 200., 'optimizer_steps': 1, 'dtype': 'float32',
+        'loss_recipe': '0.2 primary + 0.8 auxiliary masked Gaussian NLL, variance floor 0.001',
+        'loss_before': float(loss.detach()), 'loss_after': float(after_loss),
+        'gradient_norm_before_clip': float(norm), 'gradient_norms': gradient_norms,
+        'updated_tracked_parameters': list(tracked),
+        'parameter_count': sum(parameter.numel() for parameter in model.parameters()),
+        'validation_evaluated': False, 'checkpoint_written': False, 'score_evidence': None,
+    }, indent=2) + '\n')

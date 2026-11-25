@@ -1,0 +1,1596 @@
+{
+  "task": "engineering",
+  "continued_from_commit": "1f9de8014f8b8ce229e8745523e865f5139d7f1f",
+  "handoff": "research/implementation_phase/ui_handoff/engineering.json",
+  "original_prompt": "research/implementation_phase/thread_prompts/engineering.md",
+  "status": "accepted_cpu_implementation_only",
+  "scope": "Champion integration correctness, analytic Entmax/gate, masks, and nine bounded existing-cache RAdam steps",
+  "historical_evidence": [
+    {
+      "source": "logs/reproduction/implementation_engineering_tests.log",
+      "provenance": "Preserved old CLI stdout; exact command/time/source hashes were not saved before handoff",
+      "exit_code": null,
+      "counts": {
+        "passed": 67,
+        "failed": 1
+      },
+      "pytest_seconds": 4.23,
+      "failure_node": "test_increment_decoder_analytic_physical_center_once_with_cpu_autocast",
+      "failure": "FP32 center/divide/multiply/restore reconstruction differed by 3.814697265625e-06 yards under absolute-only 1e-6 tolerance",
+      "resolution": "Test now bounds reconstruction by two float32 eps relative/absolute units and retains independent normalized/cumulative counterexample assertions"
+    },
+    {
+      "source": "logs/reproduction/implementation_engineering_tests.log and ui_handoff/engineering.json",
+      "provenance": "Preserved old CLI stdout and saved progress; run-specific environment/hashes were not recorded",
+      "counts": {
+        "passed": 70,
+        "failed": 0
+      },
+      "pytest_seconds": 4.43,
+      "includes_synthetic_optimizer_test": true,
+      "synthetic_optimizer_conditions": {
+        "optimizer": "SGD",
+        "learning_rate": 0.001,
+        "steps_per_test": 1,
+        "batch_size": 2,
+        "player_slots": 4,
+        "history_frames": 20,
+        "forecast_capacity": 7,
+        "hidden_dim": 16,
+        "feature_multiplier": 2,
+        "decoder_dim": 4,
+        "layers": 3,
+        "heads": 4,
+        "dtype": "float32",
+        "data": "synthetic",
+        "context": "softmax"
+      },
+      "historical_optimizer_executions_total": null,
+      "historical_optimizer_execution_limit": "Full prior run histories/source snapshots were not saved; do not infer a total of one across both old runs"
+    }
+  ],
+  "baseline_recheck": {
+    "command_shell": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=\"$PWD/tests/.tmp/implementation_engineering/runtime\" .venv-neural/bin/python -m pytest -q -p no:cacheprovider -o addopts= --basetemp=tests/.tmp/implementation_engineering/baseline --junitxml=tests/.tmp/implementation_engineering/baseline.xml tests/test_engineered.py -k 'not exactly_one_tiny_cpu_optimizer_step'",
+    "counts": {
+      "passed": 69,
+      "failed": 0,
+      "deselected": 1
+    },
+    "pytest_seconds": 3.87,
+    "source": "tests/.tmp/implementation_engineering/baseline.log",
+    "conditions": "Initial unchanged handoff model/tests; CPU, one PyTorch thread, synthetic only; no optimizer update",
+    "run_specific_source_hashes_saved": false
+  },
+  "runs": [
+    {
+      "command": [
+        ".venv-neural/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "addopts=",
+        "--basetemp=tests/.tmp/implementation_engineering/final",
+        "--junitxml=tests/.tmp/implementation_engineering/final.xml",
+        "tests/test_engineered.py",
+        "-k",
+        "not exactly_one_tiny_cpu_optimizer_step"
+      ],
+      "command_shell": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_engineering/runtime NFL_ENGINEERING_EXISTING_CACHE=1 .venv-neural/bin/python -m pytest -q -p no:cacheprovider -o addopts= --basetemp=tests/.tmp/implementation_engineering/final --junitxml=tests/.tmp/implementation_engineering/final.xml tests/test_engineered.py -k 'not exactly_one_tiny_cpu_optimizer_step'",
+      "started_utc": "2026-11-25T11:20:43.661732+00:00",
+      "source_sha256": {
+        "src/nfl_engineered.py": "6795ff8945c23a7ec4b408745cc6e07716001b1455d9702cacefa7826008b8b8",
+        "tests/test_engineered.py": "9be25d1fe0d1c021ccd48c8e7b5399618d7380c0d49d3f155f34195ec02d297b",
+        "docs/engineering_combinations.md": "d671d69512c88b0775b015478ff53851934721d35aadad9ae8d902ded9384c69",
+        "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+        "src/nfl_target_interaction.py": "3b879c3b22ba350312b78348aefb2ffeae973f320dc43d09fe0218436b67df16",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "src/nfl_leading_dataset.py": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+        "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+        "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+        "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+        "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2"
+      },
+      "cpu_environment": {
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TMPDIR": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_engineering/runtime",
+          "NFL_ENGINEERING_EXISTING_CACHE": "1"
+        },
+        "torch_version": "2.6.0+cu124",
+        "python_version": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "torch_threads": 1,
+        "device": "cpu",
+        "cuda_queried_or_initialized": false
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 10.02882730960846,
+      "counts": {
+        "tests": 81,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failure_nodes": [],
+      "source_unchanged_during_run": true,
+      "cache_evidence_temp_paths": [
+        "tests/.tmp/implementation_engineering/final/test_existing_cache_default_ca0/cache_parity.json",
+        "tests/.tmp/implementation_engineering/final/test_existing_cache_one_optimi0/cache_optimizer.json",
+        "tests/.tmp/implementation_engineering/final/test_existing_cache_one_optimi1/cache_optimizer.json",
+        "tests/.tmp/implementation_engineering/final/test_existing_cache_one_optimi2/cache_optimizer.json",
+        "tests/.tmp/implementation_engineering/final/test_existing_cache_one_optimi3/cache_optimizer.json",
+        "tests/.tmp/implementation_engineering/final/test_existing_cache_one_optimi4/cache_optimizer.json",
+        "tests/.tmp/implementation_engineering/final/test_existing_cache_one_optimi5/cache_optimizer.json",
+        "tests/.tmp/implementation_engineering/final/test_existing_cache_one_optimi6/cache_optimizer.json",
+        "tests/.tmp/implementation_engineering/final/test_existing_cache_one_optimi7/cache_optimizer.json",
+        "tests/.tmp/implementation_engineering/final/test_existing_cache_one_optimi8/cache_optimizer.json"
+      ],
+      "cache_parity": {
+        "cache_path": "data/cache/leading_reference/data.pkl",
+        "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+        "cache_bytes": 199476094,
+        "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+        "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+        "split": "training",
+        "selection": "First two numeric game/play identities",
+        "play_ids": [
+          "2023090700_101",
+          "2023090700_194"
+        ],
+        "seed": 20261125,
+        "augmentation_epoch": 0,
+        "augmentation": "Pinned source, index-seeded frame shift/rotation/reflection/translation",
+        "batch_size": 2,
+        "player_slots": 22,
+        "history_capacity": 20,
+        "forecast_capacity": 48,
+        "player_counts": [
+          9,
+          13
+        ],
+        "history_lengths": [
+          16,
+          20
+        ],
+        "requested_player_counts": [
+          3,
+          5
+        ],
+        "requested_horizons": [
+          31,
+          13
+        ],
+        "valid_primary_frames": 158,
+        "target_mean": [
+          2.486388921737671,
+          -0.00033380347304046154
+        ],
+        "target_std": [
+          3.9917733669281006,
+          3.728388786315918
+        ],
+        "observed_history_slots": 404,
+        "labels_used_only_by_loss": true,
+        "cache_unchanged": true,
+        "hidden_dim": 256,
+        "feature_multiplier": 64,
+        "decoder_dim": 32,
+        "layers": 3,
+        "heads": 8,
+        "comparison": "Four full outputs, including padded slots",
+        "maximum_absolute_difference": 0.0,
+        "checkpoint_loaded": false,
+        "copied_tensors": 154,
+        "engineered_parameter_count": 5401134
+      },
+      "cache_optimizer_checks": [
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "split": "training",
+          "selection": "First two numeric game/play identities",
+          "play_ids": [
+            "2023090700_101",
+            "2023090700_194"
+          ],
+          "seed": 20261125,
+          "augmentation_epoch": 0,
+          "augmentation": "Pinned source, index-seeded frame shift/rotation/reflection/translation",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_capacity": 20,
+          "forecast_capacity": 48,
+          "player_counts": [
+            9,
+            13
+          ],
+          "history_lengths": [
+            16,
+            20
+          ],
+          "requested_player_counts": [
+            3,
+            5
+          ],
+          "requested_horizons": [
+            31,
+            13
+          ],
+          "valid_primary_frames": 158,
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "observed_history_slots": 404,
+          "labels_used_only_by_loss": true,
+          "cache_unchanged": true,
+          "controls": {
+            "player_attention": true,
+            "context": "entmax",
+            "ball_node": true,
+            "null": true,
+            "gate": true,
+            "decoder": "direct"
+          },
+          "hidden_dim": 16,
+          "feature_multiplier": 2,
+          "decoder_dim": 4,
+          "layers": 3,
+          "heads": 4,
+          "dropout": 0.0,
+          "optimizer": "RAdam",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "clip_norm": 200.0,
+          "optimizer_steps": 1,
+          "dtype": "float32",
+          "loss_recipe": "0.2 primary + 0.8 auxiliary masked Gaussian NLL, variance floor 0.001",
+          "loss_before": 1.8355636596679688,
+          "loss_after": 1.7942670583724976,
+          "gradient_norm_before_clip": 9.1744966506958,
+          "gradient_norms": {
+            "backbone.sequence_stem.stem.weight": 3.8609819412231445,
+            "backbone.feature_stem.0.weight": 0.6964291334152222,
+            "backbone.head.head_mu.0.weight": 0.7391824722290039,
+            "backbone.head.head_var.0.weight": 1.112451195716858,
+            "backbone.head.head_aux_mu.0.weight": 1.0390421152114868,
+            "backbone.head.head_aux_var.0.weight": 0.9691841006278992,
+            "context_projection.weight": 0.05377930775284767,
+            "context_gate.weight": 0.035522036254405975,
+            "ball_encoder.0.weight": 0.009731709025800228,
+            "context_pool.query.weight": 0.015666890889406204,
+            "context_pool.value.weight": 0.046640634536743164,
+            "context_pool.null_score.weight": 0.01768409088253975,
+            "context_pool.null_score.bias": 0.004646629560738802,
+            "backbone.encoder.layers.0.self_attn.in_proj_weight": 0.4011257290840149
+          },
+          "updated_tracked_parameters": [
+            "backbone.sequence_stem.stem.weight",
+            "backbone.feature_stem.0.weight",
+            "backbone.head.head_mu.0.weight",
+            "backbone.head.head_var.0.weight",
+            "backbone.head.head_aux_mu.0.weight",
+            "backbone.head.head_aux_var.0.weight"
+          ],
+          "parameter_count": 21350,
+          "validation_evaluated": false,
+          "checkpoint_written": false,
+          "score_evidence": null,
+          "module_gradient_summary": {
+            "backbone.sequence_stem.": {
+              "tensors_with_gradient": 19,
+              "sum_tensor_l2_norms": 19.481714516878128,
+              "all_finite": true
+            },
+            "backbone.feature_stem.": {
+              "tensors_with_gradient": 3,
+              "sum_tensor_l2_norms": 0.7314413564745337,
+              "all_finite": true
+            },
+            "backbone.encoder.": {
+              "tensors_with_gradient": 42,
+              "sum_tensor_l2_norms": 7.985461121425033,
+              "all_finite": true
+            },
+            "backbone.head.": {
+              "tensors_with_gradient": 20,
+              "sum_tensor_l2_norms": 11.860884092748165,
+              "all_finite": true
+            },
+            "context_pool.": {
+              "tensors_with_gradient": 11,
+              "sum_tensor_l2_norms": 0.1472400656202808,
+              "all_finite": true
+            },
+            "context_projection.": {
+              "tensors_with_gradient": 1,
+              "sum_tensor_l2_norms": 0.05377930775284767,
+              "all_finite": true
+            },
+            "ball_encoder.": {
+              "tensors_with_gradient": 4,
+              "sum_tensor_l2_norms": 0.02787996083498001,
+              "all_finite": true
+            },
+            "context_gate.": {
+              "tensors_with_gradient": 2,
+              "sum_tensor_l2_norms": 0.04076416417956352,
+              "all_finite": true
+            }
+          },
+          "full_gradient_evidence": "Unabridged per-parameter norms retained in corresponding cache_optimizer.json under tests/.tmp/implementation_engineering/final"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "split": "training",
+          "selection": "First two numeric game/play identities",
+          "play_ids": [
+            "2023090700_101",
+            "2023090700_194"
+          ],
+          "seed": 20261125,
+          "augmentation_epoch": 0,
+          "augmentation": "Pinned source, index-seeded frame shift/rotation/reflection/translation",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_capacity": 20,
+          "forecast_capacity": 48,
+          "player_counts": [
+            9,
+            13
+          ],
+          "history_lengths": [
+            16,
+            20
+          ],
+          "requested_player_counts": [
+            3,
+            5
+          ],
+          "requested_horizons": [
+            31,
+            13
+          ],
+          "valid_primary_frames": 158,
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "observed_history_slots": 404,
+          "labels_used_only_by_loss": true,
+          "cache_unchanged": true,
+          "controls": {
+            "player_attention": false,
+            "context": "entmax",
+            "ball_node": true,
+            "null": true,
+            "gate": true,
+            "decoder": "direct"
+          },
+          "hidden_dim": 16,
+          "feature_multiplier": 2,
+          "decoder_dim": 4,
+          "layers": 3,
+          "heads": 4,
+          "dropout": 0.0,
+          "optimizer": "RAdam",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "clip_norm": 200.0,
+          "optimizer_steps": 1,
+          "dtype": "float32",
+          "loss_recipe": "0.2 primary + 0.8 auxiliary masked Gaussian NLL, variance floor 0.001",
+          "loss_before": 1.5554150342941284,
+          "loss_after": 1.535202980041504,
+          "gradient_norm_before_clip": 6.406790733337402,
+          "gradient_norms": {
+            "backbone.sequence_stem.stem.weight": 2.00982666015625,
+            "backbone.feature_stem.0.weight": 0.23674917221069336,
+            "backbone.head.head_mu.0.weight": 0.4581311047077179,
+            "backbone.head.head_var.0.weight": 0.5424847602844238,
+            "backbone.head.head_aux_mu.0.weight": 0.8305053114891052,
+            "backbone.head.head_aux_var.0.weight": 0.7213000655174255,
+            "context_projection.weight": 0.01916864514350891,
+            "context_gate.weight": 0.017568830400705338,
+            "ball_encoder.0.weight": 0.0034555657766759396,
+            "context_pool.query.weight": 0.010303965769708157,
+            "context_pool.value.weight": 0.018275346606969833,
+            "context_pool.null_score.weight": 0.002140037016943097,
+            "context_pool.null_score.bias": 0.0008121071150526404
+          },
+          "updated_tracked_parameters": [
+            "backbone.sequence_stem.stem.weight",
+            "backbone.feature_stem.0.weight",
+            "backbone.head.head_mu.0.weight",
+            "backbone.head.head_var.0.weight",
+            "backbone.head.head_aux_mu.0.weight",
+            "backbone.head.head_aux_var.0.weight"
+          ],
+          "parameter_count": 21350,
+          "validation_evaluated": false,
+          "checkpoint_written": false,
+          "score_evidence": null,
+          "module_gradient_summary": {
+            "backbone.sequence_stem.": {
+              "tensors_with_gradient": 19,
+              "sum_tensor_l2_norms": 14.010433241724968,
+              "all_finite": true
+            },
+            "backbone.feature_stem.": {
+              "tensors_with_gradient": 3,
+              "sum_tensor_l2_norms": 0.2834976650774479,
+              "all_finite": true
+            },
+            "backbone.encoder.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            },
+            "backbone.head.": {
+              "tensors_with_gradient": 20,
+              "sum_tensor_l2_norms": 8.858742773532867,
+              "all_finite": true
+            },
+            "context_pool.": {
+              "tensors_with_gradient": 11,
+              "sum_tensor_l2_norms": 0.06390871785697527,
+              "all_finite": true
+            },
+            "context_projection.": {
+              "tensors_with_gradient": 1,
+              "sum_tensor_l2_norms": 0.01916864514350891,
+              "all_finite": true
+            },
+            "ball_encoder.": {
+              "tensors_with_gradient": 4,
+              "sum_tensor_l2_norms": 0.010219615884125233,
+              "all_finite": true
+            },
+            "context_gate.": {
+              "tensors_with_gradient": 2,
+              "sum_tensor_l2_norms": 0.020138119580224156,
+              "all_finite": true
+            }
+          },
+          "full_gradient_evidence": "Unabridged per-parameter norms retained in corresponding cache_optimizer.json under tests/.tmp/implementation_engineering/final"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "split": "training",
+          "selection": "First two numeric game/play identities",
+          "play_ids": [
+            "2023090700_101",
+            "2023090700_194"
+          ],
+          "seed": 20261125,
+          "augmentation_epoch": 0,
+          "augmentation": "Pinned source, index-seeded frame shift/rotation/reflection/translation",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_capacity": 20,
+          "forecast_capacity": 48,
+          "player_counts": [
+            9,
+            13
+          ],
+          "history_lengths": [
+            16,
+            20
+          ],
+          "requested_player_counts": [
+            3,
+            5
+          ],
+          "requested_horizons": [
+            31,
+            13
+          ],
+          "valid_primary_frames": 158,
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "observed_history_slots": 404,
+          "labels_used_only_by_loss": true,
+          "cache_unchanged": true,
+          "controls": {
+            "player_attention": true,
+            "context": "none",
+            "ball_node": true,
+            "null": true,
+            "gate": true,
+            "decoder": "direct"
+          },
+          "hidden_dim": 16,
+          "feature_multiplier": 2,
+          "decoder_dim": 4,
+          "layers": 3,
+          "heads": 4,
+          "dropout": 0.0,
+          "optimizer": "RAdam",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "clip_norm": 200.0,
+          "optimizer_steps": 1,
+          "dtype": "float32",
+          "loss_recipe": "0.2 primary + 0.8 auxiliary masked Gaussian NLL, variance floor 0.001",
+          "loss_before": 1.688442587852478,
+          "loss_after": 1.6628036499023438,
+          "gradient_norm_before_clip": 7.210400581359863,
+          "gradient_norms": {
+            "backbone.sequence_stem.stem.weight": 3.0218403339385986,
+            "backbone.feature_stem.0.weight": 0.5466541051864624,
+            "backbone.head.head_mu.0.weight": 0.5866677165031433,
+            "backbone.head.head_var.0.weight": 0.8117661476135254,
+            "backbone.head.head_aux_mu.0.weight": 0.8462652564048767,
+            "backbone.head.head_aux_var.0.weight": 0.6963857412338257,
+            "backbone.encoder.layers.0.self_attn.in_proj_weight": 0.3042777478694916
+          },
+          "updated_tracked_parameters": [
+            "backbone.sequence_stem.stem.weight",
+            "backbone.feature_stem.0.weight",
+            "backbone.head.head_mu.0.weight",
+            "backbone.head.head_var.0.weight",
+            "backbone.head.head_aux_mu.0.weight",
+            "backbone.head.head_aux_var.0.weight"
+          ],
+          "parameter_count": 21350,
+          "validation_evaluated": false,
+          "checkpoint_written": false,
+          "score_evidence": null,
+          "module_gradient_summary": {
+            "backbone.sequence_stem.": {
+              "tensors_with_gradient": 19,
+              "sum_tensor_l2_norms": 15.898909710347652,
+              "all_finite": true
+            },
+            "backbone.feature_stem.": {
+              "tensors_with_gradient": 3,
+              "sum_tensor_l2_norms": 0.5952005246654153,
+              "all_finite": true
+            },
+            "backbone.encoder.": {
+              "tensors_with_gradient": 42,
+              "sum_tensor_l2_norms": 6.060053972527385,
+              "all_finite": true
+            },
+            "backbone.head.": {
+              "tensors_with_gradient": 20,
+              "sum_tensor_l2_norms": 8.834560826420784,
+              "all_finite": true
+            },
+            "context_pool.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            },
+            "context_projection.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            },
+            "ball_encoder.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            },
+            "context_gate.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            }
+          },
+          "full_gradient_evidence": "Unabridged per-parameter norms retained in corresponding cache_optimizer.json under tests/.tmp/implementation_engineering/final"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "split": "training",
+          "selection": "First two numeric game/play identities",
+          "play_ids": [
+            "2023090700_101",
+            "2023090700_194"
+          ],
+          "seed": 20261125,
+          "augmentation_epoch": 0,
+          "augmentation": "Pinned source, index-seeded frame shift/rotation/reflection/translation",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_capacity": 20,
+          "forecast_capacity": 48,
+          "player_counts": [
+            9,
+            13
+          ],
+          "history_lengths": [
+            16,
+            20
+          ],
+          "requested_player_counts": [
+            3,
+            5
+          ],
+          "requested_horizons": [
+            31,
+            13
+          ],
+          "valid_primary_frames": 158,
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "observed_history_slots": 404,
+          "labels_used_only_by_loss": true,
+          "cache_unchanged": true,
+          "controls": {
+            "player_attention": true,
+            "context": "softmax",
+            "ball_node": true,
+            "null": true,
+            "gate": true,
+            "decoder": "direct"
+          },
+          "hidden_dim": 16,
+          "feature_multiplier": 2,
+          "decoder_dim": 4,
+          "layers": 3,
+          "heads": 4,
+          "dropout": 0.0,
+          "optimizer": "RAdam",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "clip_norm": 200.0,
+          "optimizer_steps": 1,
+          "dtype": "float32",
+          "loss_recipe": "0.2 primary + 0.8 auxiliary masked Gaussian NLL, variance floor 0.001",
+          "loss_before": 1.833573579788208,
+          "loss_after": 1.7925846576690674,
+          "gradient_norm_before_clip": 9.140084266662598,
+          "gradient_norms": {
+            "backbone.sequence_stem.stem.weight": 3.843796491622925,
+            "backbone.feature_stem.0.weight": 0.6894338726997375,
+            "backbone.head.head_mu.0.weight": 0.7362532615661621,
+            "backbone.head.head_var.0.weight": 1.1046748161315918,
+            "backbone.head.head_aux_mu.0.weight": 1.037365198135376,
+            "backbone.head.head_aux_var.0.weight": 0.9659489393234253,
+            "context_projection.weight": 0.056738849729299545,
+            "context_gate.weight": 0.03506936505436897,
+            "ball_encoder.0.weight": 0.005830057896673679,
+            "context_pool.query.weight": 0.005337975919246674,
+            "context_pool.value.weight": 0.047943439334630966,
+            "context_pool.null_score.weight": 0.006418485660105944,
+            "context_pool.null_score.bias": 0.0016879277536645532,
+            "backbone.encoder.layers.0.self_attn.in_proj_weight": 0.4003913104534149
+          },
+          "updated_tracked_parameters": [
+            "backbone.sequence_stem.stem.weight",
+            "backbone.feature_stem.0.weight",
+            "backbone.head.head_mu.0.weight",
+            "backbone.head.head_var.0.weight",
+            "backbone.head.head_aux_mu.0.weight",
+            "backbone.head.head_aux_var.0.weight"
+          ],
+          "parameter_count": 21350,
+          "validation_evaluated": false,
+          "checkpoint_written": false,
+          "score_evidence": null,
+          "module_gradient_summary": {
+            "backbone.sequence_stem.": {
+              "tensors_with_gradient": 19,
+              "sum_tensor_l2_norms": 19.41174826025963,
+              "all_finite": true
+            },
+            "backbone.feature_stem.": {
+              "tensors_with_gradient": 3,
+              "sum_tensor_l2_norms": 0.7235168123152107,
+              "all_finite": true
+            },
+            "backbone.encoder.": {
+              "tensors_with_gradient": 42,
+              "sum_tensor_l2_norms": 7.962304281070828,
+              "all_finite": true
+            },
+            "backbone.head.": {
+              "tensors_with_gradient": 20,
+              "sum_tensor_l2_norms": 11.822494961321354,
+              "all_finite": true
+            },
+            "context_pool.": {
+              "tensors_with_gradient": 11,
+              "sum_tensor_l2_norms": 0.0996308806934394,
+              "all_finite": true
+            },
+            "context_projection.": {
+              "tensors_with_gradient": 1,
+              "sum_tensor_l2_norms": 0.056738849729299545,
+              "all_finite": true
+            },
+            "ball_encoder.": {
+              "tensors_with_gradient": 4,
+              "sum_tensor_l2_norms": 0.016612287145107985,
+              "all_finite": true
+            },
+            "context_gate.": {
+              "tensors_with_gradient": 2,
+              "sum_tensor_l2_norms": 0.04013536358252168,
+              "all_finite": true
+            }
+          },
+          "full_gradient_evidence": "Unabridged per-parameter norms retained in corresponding cache_optimizer.json under tests/.tmp/implementation_engineering/final"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "split": "training",
+          "selection": "First two numeric game/play identities",
+          "play_ids": [
+            "2023090700_101",
+            "2023090700_194"
+          ],
+          "seed": 20261125,
+          "augmentation_epoch": 0,
+          "augmentation": "Pinned source, index-seeded frame shift/rotation/reflection/translation",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_capacity": 20,
+          "forecast_capacity": 48,
+          "player_counts": [
+            9,
+            13
+          ],
+          "history_lengths": [
+            16,
+            20
+          ],
+          "requested_player_counts": [
+            3,
+            5
+          ],
+          "requested_horizons": [
+            31,
+            13
+          ],
+          "valid_primary_frames": 158,
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "observed_history_slots": 404,
+          "labels_used_only_by_loss": true,
+          "cache_unchanged": true,
+          "controls": {
+            "player_attention": true,
+            "context": "entmax",
+            "ball_node": false,
+            "null": true,
+            "gate": true,
+            "decoder": "direct"
+          },
+          "hidden_dim": 16,
+          "feature_multiplier": 2,
+          "decoder_dim": 4,
+          "layers": 3,
+          "heads": 4,
+          "dropout": 0.0,
+          "optimizer": "RAdam",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "clip_norm": 200.0,
+          "optimizer_steps": 1,
+          "dtype": "float32",
+          "loss_recipe": "0.2 primary + 0.8 auxiliary masked Gaussian NLL, variance floor 0.001",
+          "loss_before": 1.8330875635147095,
+          "loss_after": 1.7920273542404175,
+          "gradient_norm_before_clip": 9.14804458618164,
+          "gradient_norms": {
+            "backbone.sequence_stem.stem.weight": 3.8462133407592773,
+            "backbone.feature_stem.0.weight": 0.6900619268417358,
+            "backbone.head.head_mu.0.weight": 0.7361027598381042,
+            "backbone.head.head_var.0.weight": 1.1053749322891235,
+            "backbone.head.head_aux_mu.0.weight": 1.0364750623703003,
+            "backbone.head.head_aux_var.0.weight": 0.9646058678627014,
+            "context_projection.weight": 0.057613227516412735,
+            "context_gate.weight": 0.03420041874051094,
+            "context_pool.query.weight": 0.012816528789699078,
+            "context_pool.value.weight": 0.050800733268260956,
+            "context_pool.null_score.weight": 0.025275664404034615,
+            "context_pool.null_score.bias": 0.006590123753994703,
+            "backbone.encoder.layers.0.self_attn.in_proj_weight": 0.3990213871002197
+          },
+          "updated_tracked_parameters": [
+            "backbone.sequence_stem.stem.weight",
+            "backbone.feature_stem.0.weight",
+            "backbone.head.head_mu.0.weight",
+            "backbone.head.head_var.0.weight",
+            "backbone.head.head_aux_mu.0.weight",
+            "backbone.head.head_aux_var.0.weight"
+          ],
+          "parameter_count": 21350,
+          "validation_evaluated": false,
+          "checkpoint_written": false,
+          "score_evidence": null,
+          "module_gradient_summary": {
+            "backbone.sequence_stem.": {
+              "tensors_with_gradient": 19,
+              "sum_tensor_l2_norms": 19.43885737657547,
+              "all_finite": true
+            },
+            "backbone.feature_stem.": {
+              "tensors_with_gradient": 3,
+              "sum_tensor_l2_norms": 0.7247207252075896,
+              "all_finite": true
+            },
+            "backbone.encoder.": {
+              "tensors_with_gradient": 42,
+              "sum_tensor_l2_norms": 7.9416441433131695,
+              "all_finite": true
+            },
+            "backbone.head.": {
+              "tensors_with_gradient": 20,
+              "sum_tensor_l2_norms": 11.819735169410706,
+              "all_finite": true
+            },
+            "context_pool.": {
+              "tensors_with_gradient": 11,
+              "sum_tensor_l2_norms": 0.1511388081125915,
+              "all_finite": true
+            },
+            "context_projection.": {
+              "tensors_with_gradient": 1,
+              "sum_tensor_l2_norms": 0.057613227516412735,
+              "all_finite": true
+            },
+            "ball_encoder.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            },
+            "context_gate.": {
+              "tensors_with_gradient": 2,
+              "sum_tensor_l2_norms": 0.038884727749973536,
+              "all_finite": true
+            }
+          },
+          "full_gradient_evidence": "Unabridged per-parameter norms retained in corresponding cache_optimizer.json under tests/.tmp/implementation_engineering/final"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "split": "training",
+          "selection": "First two numeric game/play identities",
+          "play_ids": [
+            "2023090700_101",
+            "2023090700_194"
+          ],
+          "seed": 20261125,
+          "augmentation_epoch": 0,
+          "augmentation": "Pinned source, index-seeded frame shift/rotation/reflection/translation",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_capacity": 20,
+          "forecast_capacity": 48,
+          "player_counts": [
+            9,
+            13
+          ],
+          "history_lengths": [
+            16,
+            20
+          ],
+          "requested_player_counts": [
+            3,
+            5
+          ],
+          "requested_horizons": [
+            31,
+            13
+          ],
+          "valid_primary_frames": 158,
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "observed_history_slots": 404,
+          "labels_used_only_by_loss": true,
+          "cache_unchanged": true,
+          "controls": {
+            "player_attention": true,
+            "context": "entmax",
+            "ball_node": true,
+            "null": false,
+            "gate": true,
+            "decoder": "direct"
+          },
+          "hidden_dim": 16,
+          "feature_multiplier": 2,
+          "decoder_dim": 4,
+          "layers": 3,
+          "heads": 4,
+          "dropout": 0.0,
+          "optimizer": "RAdam",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "clip_norm": 200.0,
+          "optimizer_steps": 1,
+          "dtype": "float32",
+          "loss_recipe": "0.2 primary + 0.8 auxiliary masked Gaussian NLL, variance floor 0.001",
+          "loss_before": 1.832823395729065,
+          "loss_after": 1.7919800281524658,
+          "gradient_norm_before_clip": 9.123077392578125,
+          "gradient_norms": {
+            "backbone.sequence_stem.stem.weight": 3.8294708728790283,
+            "backbone.feature_stem.0.weight": 0.6913183331489563,
+            "backbone.head.head_mu.0.weight": 0.7350708842277527,
+            "backbone.head.head_var.0.weight": 1.1032477617263794,
+            "backbone.head.head_aux_mu.0.weight": 1.0363041162490845,
+            "backbone.head.head_aux_var.0.weight": 0.9650903940200806,
+            "context_projection.weight": 0.06780000030994415,
+            "context_gate.weight": 0.04581258073449135,
+            "ball_encoder.0.weight": 0.012875833548605442,
+            "context_pool.query.weight": 0.0156238479539752,
+            "context_pool.value.weight": 0.058224648237228394,
+            "context_pool.null_score.weight": 0.0,
+            "context_pool.null_score.bias": 0.0,
+            "backbone.encoder.layers.0.self_attn.in_proj_weight": 0.3986596465110779
+          },
+          "updated_tracked_parameters": [
+            "backbone.sequence_stem.stem.weight",
+            "backbone.feature_stem.0.weight",
+            "backbone.head.head_mu.0.weight",
+            "backbone.head.head_var.0.weight",
+            "backbone.head.head_aux_mu.0.weight",
+            "backbone.head.head_aux_var.0.weight"
+          ],
+          "parameter_count": 21350,
+          "validation_evaluated": false,
+          "checkpoint_written": false,
+          "score_evidence": null,
+          "module_gradient_summary": {
+            "backbone.sequence_stem.": {
+              "tensors_with_gradient": 19,
+              "sum_tensor_l2_norms": 19.3835494145751,
+              "all_finite": true
+            },
+            "backbone.feature_stem.": {
+              "tensors_with_gradient": 3,
+              "sum_tensor_l2_norms": 0.7258328365860507,
+              "all_finite": true
+            },
+            "backbone.encoder.": {
+              "tensors_with_gradient": 42,
+              "sum_tensor_l2_norms": 7.9494567438960075,
+              "all_finite": true
+            },
+            "backbone.head.": {
+              "tensors_with_gradient": 20,
+              "sum_tensor_l2_norms": 11.80806740373373,
+              "all_finite": true
+            },
+            "context_pool.": {
+              "tensors_with_gradient": 11,
+              "sum_tensor_l2_norms": 0.14014634874183685,
+              "all_finite": true
+            },
+            "context_projection.": {
+              "tensors_with_gradient": 1,
+              "sum_tensor_l2_norms": 0.06780000030994415,
+              "all_finite": true
+            },
+            "ball_encoder.": {
+              "tensors_with_gradient": 4,
+              "sum_tensor_l2_norms": 0.03686949331313372,
+              "all_finite": true
+            },
+            "context_gate.": {
+              "tensors_with_gradient": 2,
+              "sum_tensor_l2_norms": 0.05228266539052129,
+              "all_finite": true
+            }
+          },
+          "full_gradient_evidence": "Unabridged per-parameter norms retained in corresponding cache_optimizer.json under tests/.tmp/implementation_engineering/final"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "split": "training",
+          "selection": "First two numeric game/play identities",
+          "play_ids": [
+            "2023090700_101",
+            "2023090700_194"
+          ],
+          "seed": 20261125,
+          "augmentation_epoch": 0,
+          "augmentation": "Pinned source, index-seeded frame shift/rotation/reflection/translation",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_capacity": 20,
+          "forecast_capacity": 48,
+          "player_counts": [
+            9,
+            13
+          ],
+          "history_lengths": [
+            16,
+            20
+          ],
+          "requested_player_counts": [
+            3,
+            5
+          ],
+          "requested_horizons": [
+            31,
+            13
+          ],
+          "valid_primary_frames": 158,
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "observed_history_slots": 404,
+          "labels_used_only_by_loss": true,
+          "cache_unchanged": true,
+          "controls": {
+            "player_attention": true,
+            "context": "entmax",
+            "ball_node": true,
+            "null": true,
+            "gate": false,
+            "decoder": "direct"
+          },
+          "hidden_dim": 16,
+          "feature_multiplier": 2,
+          "decoder_dim": 4,
+          "layers": 3,
+          "heads": 4,
+          "dropout": 0.0,
+          "optimizer": "RAdam",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "clip_norm": 200.0,
+          "optimizer_steps": 1,
+          "dtype": "float32",
+          "loss_recipe": "0.2 primary + 0.8 auxiliary masked Gaussian NLL, variance floor 0.001",
+          "loss_before": 1.7815576791763306,
+          "loss_after": 1.7447723150253296,
+          "gradient_norm_before_clip": 8.651079177856445,
+          "gradient_norms": {
+            "backbone.sequence_stem.stem.weight": 3.4573583602905273,
+            "backbone.feature_stem.0.weight": 0.680456817150116,
+            "backbone.head.head_mu.0.weight": 0.6669212579727173,
+            "backbone.head.head_var.0.weight": 0.9566228985786438,
+            "backbone.head.head_aux_mu.0.weight": 1.0045509338378906,
+            "backbone.head.head_aux_var.0.weight": 0.9210148453712463,
+            "context_projection.weight": 0.2721635401248932,
+            "ball_encoder.0.weight": 0.047033414244651794,
+            "context_pool.query.weight": 0.09040559828281403,
+            "context_pool.value.weight": 0.2998027205467224,
+            "context_pool.null_score.weight": 0.08267595618963242,
+            "context_pool.null_score.bias": 0.024592343717813492,
+            "backbone.encoder.layers.0.self_attn.in_proj_weight": 0.35430246591567993
+          },
+          "updated_tracked_parameters": [
+            "backbone.sequence_stem.stem.weight",
+            "backbone.feature_stem.0.weight",
+            "backbone.head.head_mu.0.weight",
+            "backbone.head.head_var.0.weight",
+            "backbone.head.head_aux_mu.0.weight",
+            "backbone.head.head_aux_var.0.weight"
+          ],
+          "parameter_count": 21350,
+          "validation_evaluated": false,
+          "checkpoint_written": false,
+          "score_evidence": null,
+          "module_gradient_summary": {
+            "backbone.sequence_stem.": {
+              "tensors_with_gradient": 19,
+              "sum_tensor_l2_norms": 18.464594058692455,
+              "all_finite": true
+            },
+            "backbone.feature_stem.": {
+              "tensors_with_gradient": 3,
+              "sum_tensor_l2_norms": 0.7105309250764549,
+              "all_finite": true
+            },
+            "backbone.encoder.": {
+              "tensors_with_gradient": 42,
+              "sum_tensor_l2_norms": 7.168295346200466,
+              "all_finite": true
+            },
+            "backbone.head.": {
+              "tensors_with_gradient": 20,
+              "sum_tensor_l2_norms": 11.145203832536936,
+              "all_finite": true
+            },
+            "context_pool.": {
+              "tensors_with_gradient": 11,
+              "sum_tensor_l2_norms": 0.856957602314651,
+              "all_finite": true
+            },
+            "context_projection.": {
+              "tensors_with_gradient": 1,
+              "sum_tensor_l2_norms": 0.2721635401248932,
+              "all_finite": true
+            },
+            "ball_encoder.": {
+              "tensors_with_gradient": 4,
+              "sum_tensor_l2_norms": 0.13659058511257172,
+              "all_finite": true
+            },
+            "context_gate.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            }
+          },
+          "full_gradient_evidence": "Unabridged per-parameter norms retained in corresponding cache_optimizer.json under tests/.tmp/implementation_engineering/final"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "split": "training",
+          "selection": "First two numeric game/play identities",
+          "play_ids": [
+            "2023090700_101",
+            "2023090700_194"
+          ],
+          "seed": 20261125,
+          "augmentation_epoch": 0,
+          "augmentation": "Pinned source, index-seeded frame shift/rotation/reflection/translation",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_capacity": 20,
+          "forecast_capacity": 48,
+          "player_counts": [
+            9,
+            13
+          ],
+          "history_lengths": [
+            16,
+            20
+          ],
+          "requested_player_counts": [
+            3,
+            5
+          ],
+          "requested_horizons": [
+            31,
+            13
+          ],
+          "valid_primary_frames": 158,
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "observed_history_slots": 404,
+          "labels_used_only_by_loss": true,
+          "cache_unchanged": true,
+          "controls": {
+            "player_attention": true,
+            "context": "entmax",
+            "ball_node": true,
+            "null": true,
+            "gate": true,
+            "decoder": "increments"
+          },
+          "hidden_dim": 16,
+          "feature_multiplier": 2,
+          "decoder_dim": 4,
+          "layers": 3,
+          "heads": 4,
+          "dropout": 0.0,
+          "optimizer": "RAdam",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "clip_norm": 200.0,
+          "optimizer_steps": 1,
+          "dtype": "float32",
+          "loss_recipe": "0.2 primary + 0.8 auxiliary masked Gaussian NLL, variance floor 0.001",
+          "loss_before": 12.714362144470215,
+          "loss_after": 5.321872234344482,
+          "gradient_norm_before_clip": 169.83518981933594,
+          "gradient_norms": {
+            "backbone.sequence_stem.stem.weight": 56.73818588256836,
+            "backbone.feature_stem.0.weight": 17.075260162353516,
+            "backbone.head.head_mu.0.weight": 24.149885177612305,
+            "backbone.head.head_var.0.weight": 19.60149383544922,
+            "backbone.head.head_aux_mu.0.weight": 1.0390421152114868,
+            "backbone.head.head_aux_var.0.weight": 0.9691841006278992,
+            "context_projection.weight": 0.9702279567718506,
+            "context_gate.weight": 0.5792574286460876,
+            "ball_encoder.0.weight": 0.14764511585235596,
+            "context_pool.query.weight": 0.25578784942626953,
+            "context_pool.value.weight": 0.8684936761856079,
+            "context_pool.null_score.weight": 0.385730504989624,
+            "context_pool.null_score.bias": 0.09937594830989838,
+            "backbone.encoder.layers.0.self_attn.in_proj_weight": 6.194309711456299
+          },
+          "updated_tracked_parameters": [
+            "backbone.sequence_stem.stem.weight",
+            "backbone.feature_stem.0.weight",
+            "backbone.head.head_mu.0.weight",
+            "backbone.head.head_var.0.weight",
+            "backbone.head.head_aux_mu.0.weight",
+            "backbone.head.head_aux_var.0.weight"
+          ],
+          "parameter_count": 21350,
+          "validation_evaluated": false,
+          "checkpoint_written": false,
+          "score_evidence": null,
+          "module_gradient_summary": {
+            "backbone.sequence_stem.": {
+              "tensors_with_gradient": 19,
+              "sum_tensor_l2_norms": 312.69492280483246,
+              "all_finite": true
+            },
+            "backbone.feature_stem.": {
+              "tensors_with_gradient": 3,
+              "sum_tensor_l2_norms": 20.530428171157837,
+              "all_finite": true
+            },
+            "backbone.encoder.": {
+              "tensors_with_gradient": 42,
+              "sum_tensor_l2_norms": 123.00538283586502,
+              "all_finite": true
+            },
+            "backbone.head.": {
+              "tensors_with_gradient": 20,
+              "sum_tensor_l2_norms": 275.7979104220867,
+              "all_finite": true
+            },
+            "context_pool.": {
+              "tensors_with_gradient": 11,
+              "sum_tensor_l2_norms": 2.6691992171108723,
+              "all_finite": true
+            },
+            "context_projection.": {
+              "tensors_with_gradient": 1,
+              "sum_tensor_l2_norms": 0.9702279567718506,
+              "all_finite": true
+            },
+            "ball_encoder.": {
+              "tensors_with_gradient": 4,
+              "sum_tensor_l2_norms": 0.4181858226656914,
+              "all_finite": true
+            },
+            "context_gate.": {
+              "tensors_with_gradient": 2,
+              "sum_tensor_l2_norms": 0.6687528491020203,
+              "all_finite": true
+            }
+          },
+          "full_gradient_evidence": "Unabridged per-parameter norms retained in corresponding cache_optimizer.json under tests/.tmp/implementation_engineering/final"
+        },
+        {
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "cache_bytes": 199476094,
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "split": "training",
+          "selection": "First two numeric game/play identities",
+          "play_ids": [
+            "2023090700_101",
+            "2023090700_194"
+          ],
+          "seed": 20261125,
+          "augmentation_epoch": 0,
+          "augmentation": "Pinned source, index-seeded frame shift/rotation/reflection/translation",
+          "batch_size": 2,
+          "player_slots": 22,
+          "history_capacity": 20,
+          "forecast_capacity": 48,
+          "player_counts": [
+            9,
+            13
+          ],
+          "history_lengths": [
+            16,
+            20
+          ],
+          "requested_player_counts": [
+            3,
+            5
+          ],
+          "requested_horizons": [
+            31,
+            13
+          ],
+          "valid_primary_frames": 158,
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "observed_history_slots": 404,
+          "labels_used_only_by_loss": true,
+          "cache_unchanged": true,
+          "controls": {
+            "player_attention": false,
+            "context": "none",
+            "ball_node": false,
+            "null": false,
+            "gate": false,
+            "decoder": "direct"
+          },
+          "hidden_dim": 16,
+          "feature_multiplier": 2,
+          "decoder_dim": 4,
+          "layers": 3,
+          "heads": 4,
+          "dropout": 0.0,
+          "optimizer": "RAdam",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "clip_norm": 200.0,
+          "optimizer_steps": 1,
+          "dtype": "float32",
+          "loss_recipe": "0.2 primary + 0.8 auxiliary masked Gaussian NLL, variance floor 0.001",
+          "loss_before": 1.5571726560592651,
+          "loss_after": 1.5367525815963745,
+          "gradient_norm_before_clip": 6.440394878387451,
+          "gradient_norms": {
+            "backbone.sequence_stem.stem.weight": 2.0183722972869873,
+            "backbone.feature_stem.0.weight": 0.2359291911125183,
+            "backbone.head.head_mu.0.weight": 0.46128037571907043,
+            "backbone.head.head_var.0.weight": 0.545856773853302,
+            "backbone.head.head_aux_mu.0.weight": 0.8317130208015442,
+            "backbone.head.head_aux_var.0.weight": 0.7212057709693909
+          },
+          "updated_tracked_parameters": [
+            "backbone.sequence_stem.stem.weight",
+            "backbone.feature_stem.0.weight",
+            "backbone.head.head_mu.0.weight",
+            "backbone.head.head_var.0.weight",
+            "backbone.head.head_aux_mu.0.weight",
+            "backbone.head.head_aux_var.0.weight"
+          ],
+          "parameter_count": 21350,
+          "validation_evaluated": false,
+          "checkpoint_written": false,
+          "score_evidence": null,
+          "module_gradient_summary": {
+            "backbone.sequence_stem.": {
+              "tensors_with_gradient": 19,
+              "sum_tensor_l2_norms": 14.078497372567654,
+              "all_finite": true
+            },
+            "backbone.feature_stem.": {
+              "tensors_with_gradient": 3,
+              "sum_tensor_l2_norms": 0.2820529490709305,
+              "all_finite": true
+            },
+            "backbone.encoder.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            },
+            "backbone.head.": {
+              "tensors_with_gradient": 20,
+              "sum_tensor_l2_norms": 8.885027892887592,
+              "all_finite": true
+            },
+            "context_pool.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            },
+            "context_projection.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            },
+            "ball_encoder.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            },
+            "context_gate.": {
+              "tensors_with_gradient": 0,
+              "sum_tensor_l2_norms": 0,
+              "all_finite": true
+            }
+          },
+          "full_gradient_evidence": "Unabridged per-parameter norms retained in corresponding cache_optimizer.json under tests/.tmp/implementation_engineering/final"
+        }
+      ],
+      "scope": "Synthetic properties plus bounded existing-cache implementation checks; no validation or score evidence"
+    }
+  ],
+  "summary": {
+    "current_test_cases": 82,
+    "final_run_passed": 81,
+    "final_run_failures": 0,
+    "final_run_errors": 0,
+    "final_run_skipped": 0,
+    "final_run_deselected": 1,
+    "final_run_pytest_seconds": 9.09,
+    "synthetic_optimizer_steps_in_visible_continuation": 0,
+    "existing_cache_optimizer_steps_in_visible_continuation": 9,
+    "synthetic_optimizer_acceptance": "Preserved prior 70-test successful run; unchanged synthetic optimizer test was deliberately deselected on continuation",
+    "default_parameter_count": 5401134,
+    "default_champion_parameter_count": 5005452,
+    "generic_128_parameter_count": 2254382,
+    "added_default_parameters": 395682,
+    "cache_optimizer_parameter_count": 21350,
+    "cache_conditions": {
+      "cache_path": "data/cache/leading_reference/data.pkl",
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "cache_bytes": 199476094,
+      "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+      "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+      "split": "training",
+      "selection": "First two numeric game/play identities",
+      "play_ids": [
+        "2023090700_101",
+        "2023090700_194"
+      ],
+      "seed": 20261125,
+      "augmentation_epoch": 0,
+      "augmentation": "Pinned source, index-seeded frame shift/rotation/reflection/translation",
+      "batch_size": 2,
+      "player_slots": 22,
+      "history_capacity": 20,
+      "forecast_capacity": 48,
+      "player_counts": [
+        9,
+        13
+      ],
+      "history_lengths": [
+        16,
+        20
+      ],
+      "requested_player_counts": [
+        3,
+        5
+      ],
+      "requested_horizons": [
+        31,
+        13
+      ],
+      "valid_primary_frames": 158,
+      "target_mean": [
+        2.486388921737671,
+        -0.00033380347304046154
+      ],
+      "target_std": [
+        3.9917733669281006,
+        3.728388786315918
+      ],
+      "observed_history_slots": 404,
+      "labels_used_only_by_loss": true,
+      "cache_unchanged": true
+    },
+    "champion_parity": {
+      "local_cpu_eval": "Bitwise on all four full outputs, including padding, synthetic at widths 16/256 and cache at width 256",
+      "cache_maximum_absolute_difference": 0.0,
+      "copied_cache_state_tensors": 154,
+      "original_extracted_source": "All full output slots within rtol=1e-5, atol=1e-6 at width 16; no notebook top-level execution",
+      "checkpoint_loaded": false
+    },
+    "ball_null_gate_acceptance": {
+      "ball_node": "Off removes only explicit ball route; all ten/twelve source features remain accessed with gradients",
+      "null": "Both normalizers, all-masked neighbors, singleton, zero-value null and forced-null residual identity verified",
+      "gate": "Zero context is bitwise identity; known 0.75 attenuation and saturated on/off limits verified"
+    },
+    "entmax_acceptance": {
+      "primitive": "Existing nfl_target_interaction.entmax15; shared source unchanged",
+      "analytic_probabilities": "For eligible logits (1,0), p=(1/2+sqrt(7)/8,1/2-sqrt(7)/8)",
+      "analytic_jacobian": "dp_first/d(logit_gap)=3/(4*sqrt(7))",
+      "closed_form_dtype": "float64",
+      "closed_form_absolute_tolerance": 2e-15,
+      "finite_difference_eps": 1e-06,
+      "gradcheck_atol": 1e-06,
+      "gradcheck_rtol": 1e-05,
+      "properties": [
+        "exact sparse support",
+        "shift invariance",
+        "poisoned masked-key finite outputs",
+        "zero empty/masked gradients",
+        "pool normalizer/gradients",
+        "cached RAdam autograd"
+      ]
+    },
+    "final_source_sha256": {
+      "src/nfl_engineered.py": "6795ff8945c23a7ec4b408745cc6e07716001b1455d9702cacefa7826008b8b8",
+      "tests/test_engineered.py": "9be25d1fe0d1c021ccd48c8e7b5399618d7380c0d49d3f155f34195ec02d297b",
+      "docs/engineering_combinations.md": "00c1cbe9a7a6536c9e115df90a33d75c7147ae364572f44687363c58478ec433"
+    },
+    "source_changes_in_continuation": "Existing src/nfl_engineered.py preserved; extended tests, documentation and missing acceptance record",
+    "static_review": "Owned source/tests AST and trailing-whitespace checks passed; tested model/tests hashes match final files",
+    "shared_file_write_count": 0,
+    "gpu_use": false,
+    "gpu_queries_or_initialization": false,
+    "packages_installed": false,
+    "downloads": false,
+    "subagents_or_cli_workers": false,
+    "git_mutations": false,
+    "checkpoint_writes": false,
+    "full_training": false,
+    "validation_evaluated": false,
+    "score_evidence": null,
+    "novelty_claim": null,
+    "log": "logs/reproduction/implementation_engineering_tests.log",
+    "temporary_directory": "tests/.tmp/implementation_engineering",
+    "reproduction_helper": "tests/.tmp/implementation_engineering/run_acceptance.py",
+    "parent_interface_needs": [
+      "No shared API change required; current runner already registers engineered and forwards its controls.",
+      "Preserve all observation fields and explicit forecast_horizon/requested_player_mask metadata; forward must not consume labels.",
+      "Use unchanged Gaussian leading_objective; absent adapter auxiliary_mask intentionally falls back to target_mask.",
+      "Exclude padded outputs from loss, especially no-context source-parity execution.",
+      "Explicitly pass hidden_dim=256 for source-capacity champion comparison; generic parent width 128 changes engineered capacity.",
+      "Use copy_champion_state or equal-seed whole-engineered-state copying to document initialization and keep controls matched."
+    ],
+    "coordinator_handoff": {
+      "owned_implementation_stable": true,
+      "end_to_end_cli_acceptance": "Coordinator-owned; not launched here",
+      "coordinator_reported_shared_changes": "Shared trainer validates request==target_mask, rejects unsupported losses before allocation; EMA extra_state corrected and tested by coordinator",
+      "shared_change_validation_by_this_thread": "Existing-cache request equality independently tested; trainer and EMA acceptance remain coordinator-owned"
+    }
+  }
+}

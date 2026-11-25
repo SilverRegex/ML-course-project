@@ -32,3 +32,9 @@ FAILED tests/test_engineered.py::test_increment_decoder_analytic_physical_center
 1 failed, 67 passed in 4.23s
 ......................................................................   [100%]
 70 passed in 4.43s
+
+Visible-thread continued acceptance: 2026-11-25T11:20:43.661732+00:00
+CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_engineering/runtime NFL_ENGINEERING_EXISTING_CACHE=1 .venv-neural/bin/python -m pytest -q -p no:cacheprovider -o addopts= --basetemp=tests/.tmp/implementation_engineering/final --junitxml=tests/.tmp/implementation_engineering/final.xml tests/test_engineered.py -k 'not exactly_one_tiny_cpu_optimizer_step'
+........................................................................ [ 88%]
+.........                                                                [100%]
+81 passed, 1 deselected in 9.09s
