@@ -104,6 +104,12 @@ and trains from scratch for the preselected 97 passes. This uses 14,103 plays
 and 561,607 future targets. It performs no validation checkpoint selection
 during final training and saves the last EMA as `final.pt`. Its split records
 zero validation examples. The completed temporal model and results stay intact.
+The completed seed-zero final fit takes 948.6 seconds including raw-data
+preparation. Its checkpoint SHA-256 is
+`aa5c48bbba9507ca56192c709e356dfe770db1c91b3306f59cfe540a376d34a7`.
+The final checkpoint's official local gateway run produces all 5,837 mock
+requests successfully. The model package is staged in
+`runtime/kaggle/final_seed0/{dataset,notebook}`.
 
 `scripts/prepare_kaggle_bundle.py` stages the checksum-verified inference code
 and model dataset. `submissions/kaggle_inference.py` implements the official

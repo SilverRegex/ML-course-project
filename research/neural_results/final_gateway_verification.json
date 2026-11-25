@@ -1,0 +1,39 @@
+{
+  "purpose": "Completed all-labeled-data model, official local gateway format and coverage",
+  "training_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "training_plays": 14103,
+  "training_target_rows": 561607,
+  "fixed_passes": 97,
+  "rows": 5837,
+  "plays": 143,
+  "columns": [
+    "id",
+    "x",
+    "y"
+  ],
+  "request_ids_exact_set": true,
+  "finite": true,
+  "checkpoint_sha256": "aa5c48bbba9507ca56192c709e356dfe770db1c91b3306f59cfe540a376d34a7",
+  "submission_sha256": "06a8f813f9060d947323a129fdab9b9935cd8bdd488858db5f25e96f2daeb56e",
+  "official_public_score": null,
+  "official_private_score": null
+}
