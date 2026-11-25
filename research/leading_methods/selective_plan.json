@@ -1,0 +1,14 @@
+{
+  "purpose": "Test a simpler temporal CNN with one selective late interaction pool",
+  "training_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  "validation_weeks": [17, 18],
+  "cache": "data/cache/leading_reference",
+  "jobs": [
+    {"name": "selective_seed0", "model": "selective", "seed": 0, "epochs": 120, "hidden_dim": 256},
+    {"name": "selective_seed1", "model": "selective", "seed": 1, "epochs": 120, "hidden_dim": 256},
+    {"name": "selective_seed2", "model": "selective", "seed": 2, "epochs": 120, "hidden_dim": 256},
+    {"name": "selective_softmax_seed0", "model": "selective", "seed": 0, "epochs": 120, "hidden_dim": 256, "controls": {"pool": "softmax"}},
+    {"name": "selective_no_gate_seed0", "model": "selective", "seed": 0, "epochs": 120, "hidden_dim": 256, "controls": {"gate": false}},
+    {"name": "selective_ball_features_seed0", "model": "selective", "seed": 0, "epochs": 120, "hidden_dim": 256, "controls": {"ball_node": false}}
+  ]
+}
