@@ -149,12 +149,17 @@ and matched the repository exactly.
 
 Kaggle accepted CPU Notebook version 2 as official submission **58873688** on
 November 25, 2026 at 07:08:19 UTC. This is direct confirmation of late-submission
-availability for this account. At the latest recorded check it was pending;
-the public/private score fields were empty. Detailed receipts and runtime logs
+availability for this account. Scoring completed about 8.6 minutes later with
+**private RMSE 0.47854 yards**, status `COMPLETE`, and no error. The public-score
+field is `0.00000`. Its interpretation is not established by the API receipt;
+it is preserved without treating it as zero prediction error. Detailed receipts and runtime logs
 are in `research/kaggle_submission/20261125_final_seed0/cpu_alternative/`.
 The live log is `logs/reproduction/kaggle_cpu_final_submit.log`. To resume
 polling, use the earlier command with `gladiabotz_cpu_final_seed0` in both
 runtime paths and add `/cpu_alternative` to the records path. Do not start the
 GPU submission runner as well: the existing CPU submission already evaluates
 the same model. Fourteen focused delivery tests now pass, including both
-competition mount layouts.
+competition mount layouts. The concise final record is
+`research/kaggle_submission/20261125_final_seed0/official_result.json`. No
+additional submissions were made after this result and no ranking is inferred
+from the historical leaderboard.

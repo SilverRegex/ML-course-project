@@ -1,0 +1,19 @@
+{
+  "checkedAtUtc": "2026-11-25T07:17:38.812625+00:00",
+  "submissions": [
+    {
+      "ref": 58873688,
+      "totalBytes": 3823467,
+      "date": "2026-11-25T07:08:19.183Z",
+      "description": "Full labeled-data fit; seed 0, 97 fixed passes selected by temporal validation",
+      "fileName": "submission.parquet",
+      "publicScore": "0.00000",
+      "privateScore": "0.47854",
+      "status": "COMPLETE",
+      "submittedBy": "gladiabotz",
+      "submittedByRef": "gladiabotz",
+      "teamName": "Gladiabot Z",
+      "url": "/code/gladiabotz/nfl-course-trajectory-model-cpu-inference?scriptVersionId=373831059"
+    }
+  ]
+}

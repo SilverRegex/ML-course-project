@@ -50,10 +50,14 @@ every public mock request on Kaggle and was officially submitted as **58873688**
 This confirms late submissions are accepted for the account. The CPU Notebook
 also fixes the current `/kaggle/input/competitions/` data mount and automatic ZIP
 extraction. Its 5,837 predictions differ from local verification by at most
-0.0000076137 yards. The official submission is pending hidden-data scoring.
+0.0000076137 yards. Official scoring completed successfully: **private RMSE
+0.47854 yards**. The API public-score field is `0.00000`; this is retained as
+returned and is not interpreted as zero prediction error.
 Live log: `logs/reproduction/kaggle_cpu_final_submit.log`. Records:
-`research/kaggle_submission/20261125_final_seed0/`. The official hidden score is
-still unknown at this checkpoint; see those live records for newer state.
+`research/kaggle_submission/20261125_final_seed0/`. The final conditions and
+score are in `official_result.json`. Submission used one seed-zero reference
+model, 97 fixed passes, no external data and no test-time augmentation. No
+training, submission polling or course-project GPU jobs remain active.
 
 ## Process state
 

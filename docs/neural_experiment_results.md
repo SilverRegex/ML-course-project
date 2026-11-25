@@ -128,3 +128,20 @@ Commands and original-code deviations are in
 `docs/champion_reference_reproduction.md`. Machine-readable results and figures
 are under `research/neural_results/`; large checkpoints and per-run prediction
 files are under ignored `out/neural/` directories.
+
+On November 25, 2026 the completed final model was submitted through the private
+Kaggle CPU inference Notebook, version 2. Official late submission **58873688**
+completed successfully with **private RMSE 0.47854 yards**. This was one
+seed-zero model trained for 97 fixed passes on 14,103 retained plays from weeks
+1–18, with no external training data, ensemble or test-time augmentation. The
+weights are exactly the final checkpoint identified above. This is a separate
+official hidden-data result from the 0.480041265 temporal validation score used
+to select the training budget. The API public-score field is `0.00000`; it is
+not interpreted as zero trajectory error. No competition ranking is claimed.
+
+Before hidden scoring, the remote CPU Notebook passed every one of the 5,837
+public mock requests and agreed with verified local coordinates within
+0.000007614 yards. Remote serving used PyTorch 2.11.0+cpu rather than the pinned
+CUDA training build; library versions, source digest, Notebook/dataset versions
+and the complete official receipt are archived under
+`research/kaggle_submission/20261125_final_seed0/`.
