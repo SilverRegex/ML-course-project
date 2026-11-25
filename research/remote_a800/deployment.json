@@ -28,12 +28,12 @@
   "full_jobs": 36,
   "initial_active_jobs": 8,
   "latest_snapshot_counts": {
-    "complete": 0,
+    "complete": 4,
     "running": 8,
     "failed": 0,
-    "pending": 28
+    "pending": 24
   },
   "initial_progress": "Eight active full-data jobs, first committed passes, no failed jobs or skipped optimizer steps in observed logs",
-  "latest_verified_snapshot": "research/remote_a800/progress/20261125T1337Z.json",
-  "latest_verified_at_utc": "2026-11-25T13:37:51.981736+00:00"
+  "latest_verified_snapshot": "research/remote_a800/progress/20261125T1415Z.json",
+  "latest_verified_at_utc": "2026-11-25T14:15:53.922366+00:00"
 }
