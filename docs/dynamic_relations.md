@@ -17,7 +17,8 @@ The module exports exactly:
 - `build_dynamic_relations_model(**kwargs)`, returning that class.
 - `dynamic_relations_objective(output, batch, kind='gaussian',
   delta_yards=0.5, time_decay=0.03)`, returning named scalar losses through the
-  existing main objective. The keyword arguments are keyword-only.
+  existing main objective. Supported kinds are `gaussian`, `temporal_huber`
+  and `physical_mse`; the keyword arguments are keyword-only.
 
 ```python
 from nfl_dynamic_relations import (
@@ -75,9 +76,13 @@ be a subset of that layout. Existing masked losses select valid frames before
 arithmetic, allowing poisoned unsupervised targets. The Gaussian objective is
 the existing `0.2 * primary + 0.8 * auxiliary` Gaussian negative log likelihood;
 all four heads have demonstrated nonzero gradients in the tiny CPU fixture.
-`kind='temporal_huber'` uses physical position only; variance and auxiliary heads
+`kind='temporal_huber'` and `kind='physical_mse'` use physical position only;
+variance and auxiliary heads
 are untrained under that objective and must not be presented as learned
-uncertainty. No relation-specific loss or future assignment supervision exists.
+uncertainty. Physical MSE averages squared yard errors over all requested
+coordinates without temporal weights, matching the pooled RMSE point target
+before its square root. No relation-specific loss or future assignment
+supervision exists.
 
 ## Mechanism and controls
 
@@ -158,53 +163,108 @@ advantage over existing models has been measured.
 
 ## Acceptance evidence and remaining risks
 
-Final acceptance: **55 passed, zero failures**, 3.45 seconds reported by pytest,
-using Python 3.13.11 / PyTorch 2.6.0+cu124 installed in `.venv-neural`, CPU tensors
-only, one PyTorch compute thread, `OMP_NUM_THREADS=4`,
-`OPENBLAS_NUM_THREADS=1`, empty `CUDA_VISIBLE_DEVICES`, and disabled bytecode
-writes. The CUDA-built package version does not indicate GPU execution. No
-CUDA query/initialization or GPU task was performed. The suite tests the
-default 128-width/48-frame capacity and a 22-player compact-shape fixture;
-most counterexamples use width 16, relation/score width 4, two synthetic plays,
-four slots and five-frame capacity.
+Independent review continued from commit `1f9de80` on 2026-11-25. The saved
+55-pass acceptance and its original failed chronological fixture remain in the
+JSON record; they were produced by the earlier CLI thread. This continuation
+first ran 54 checks, deselecting the old optimizer test, with zero failures in
+2.72 seconds. The current complete acceptance passed **70 checks, zero failures,
+one skipped optimizer check**, in 9.50 seconds. This includes 58 synthetic
+checks and 12 bounded existing-cache cases. No parameter was updated in this
+continuation. The legacy synthetic optimizer check remains available behind
+`NFL_DYNAMIC_RELATIONS_OPTIMIZER_ACCEPTANCE=1`; do not enable it without separate
+training authorization.
 
-The suite includes analytic relative geometry and its translation/rotation
-laws, reordered history with identical mean and endpoint, fixed-centroid
-neighbor rearrangements, missing-slot relocation, joint predicted geometry and
-supplied event time, actual dynamic/frozen divergence, permutation equivalence,
-poisoned padding, empty/singleton plays, exact null context, explicit ball in
-controls, differentiable access to every retained source feature, physical
-normalization with nonzero center and unequal scales, CPU bfloat16 autocast,
-label-access rejection, analytic Gaussian/Huber losses and zero unsupervised
-output gradients. Geometry-channel transformation checks do **not** establish
-rotation/translation equivariance of the entire learned model: source-scaled
-absolute inputs, coordinate heads and explicit field context remain.
+CPU conditions: Python 3.13.11, PyTorch 2.6.0+cu124 installed in `.venv-neural`,
+CPU tensors only, one PyTorch compute thread, `OMP_NUM_THREADS=4`,
+`OPENBLAS_NUM_THREADS=1`, `PYTHONPATH=src`, empty `CUDA_VISIBLE_DEVICES`, and
+disabled bytecode writes. The CUDA-built package version does not indicate GPU
+execution; there was no CUDA query or initialization. Default models have width
+128, relation/score width 16, 22 slots and capacity 48. Most synthetic
+counterexamples use width 16, relation/score width 4, two plays, four slots and
+five-frame capacity. CPU bfloat16 autocast is checked separately.
 
-One SGD update per complete suite run uses the synthetic two-play fixture,
-learning rate 0.001 and the existing Gaussian objective. It checks repeatable
-forward/backward without global CPU RNG consumption, finite nonzero relation
-and output-head gradients, a changed parameter, and finite post-update loss.
-There were two complete suite runs, so two separate fresh-fixture updates in
-total, not a continuing training run. The first run had 54 passes and one
-failure because the chronological fixture's cautiously gated random forecast
-difference fell below tolerance despite distinct states/weights. The fixture
-was changed to the ungated control to exercise context fully; the model was
-unchanged. Both runs and source hashes are preserved in the acceptance record.
+The suite covers relative-geometry transformation laws, chronological changes
+with the same mean/endpoint, fixed-centroid neighbor rearrangements, missing
+slots, predicted joint geometry and supplied event time, dynamic/frozen
+divergence, permutation equivalence, null identity, singleton/empty plays,
+ball access in controls, all retained source features, nonzero anisotropic
+normalization and poisoned-label access rejection. New backward counterexamples
+verify finite zero gradients at poisoned missing observations for both softmax
+and entmax. Analytic Gaussian, Huber and physical MSE checks establish units,
+request-layout validation and zero unsupervised output gradients. Geometry
+channel laws do **not** establish whole-model equivariance.
 
-Reproduce from the repository root:
+The existing-cache fixture verifies the local 199,476,094-byte `data.pkl` SHA256
+against its manifest before unpickling, verifies source SHA256/configuration,
+and uses the existing checksum-verifying AST loader. It never imports or runs
+the archived notebook's training entry point. Only the first two plays of each
+existing split are sampled, preserving source statistics whose original fitting
+provenance is unknown. The training-split fixture applies the pinned source
+augmentations at seed 3107 and pass index 1; validation is unaugmented. Repeated
+sample reads are exactly equal. Models are initialized at CPU seed 3107.
+
+| Fixture | Game/play IDs | Observed players | Requested players | Requested frames | Valid player/frame pairs |
+|---|---|---|---|---|---|
+| Validation | `2023122800_1094`, `2023122800_1141` | 13, 13 | 4, 1 | 7, 5 | 33 |
+| Training with source augmentation | `2023090700_1001`, `2023090700_101` | 13, 9 | 5, 3 | 26, 21 | 193 |
+
+For each fixture, all three relation modes and both decoders run one forward
+and Gaussian backward at default capacity. Every common output/gradient is
+finite, padded-player output is zero, and output gradients outside the exact
+request mask are zero. Relation gradients are nonzero for dynamic/frozen and
+absent for none. All model parameters and the CPU random-generator state remain
+exactly unchanged. A corrupted supervision mask raises immediately. Loss values
+are recorded solely to reproduce implementation behavior; they are neither
+forecast scores nor grounds for ranking controls. There is no optimizer,
+checkpoint creation, full training, new data acquisition or submission.
+
+Reproduce the current complete acceptance from the repository root, using a
+new timestamped directory so earlier output remains intact:
 
 ```bash
-env PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR="$PWD/tests/.tmp/implementation_dynamic_relations" .venv-neural/bin/python -m pytest tests/test_dynamic_relations.py -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_dynamic_relations/pytest --junitxml=tests/.tmp/implementation_dynamic_relations/junit.xml
+review_dir="$PWD/tests/.tmp/implementation_dynamic_relations/$(date -u +%Y%m%dT%H%M%S%N)"
+mkdir -p "$review_dir"
+set -o pipefail
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 NFL_DYNAMIC_RELATIONS_CACHE_ACCEPTANCE=1 NFL_DYNAMIC_RELATIONS_OPTIMIZER_ACCEPTANCE=0 TMPDIR="$PWD/tests/.tmp/implementation_dynamic_relations" .venv-neural/bin/python -m pytest tests/test_dynamic_relations.py -q -p no:cacheprovider -o junit_family=xunit1 --basetemp="$review_dir/pytest" --junitxml="$review_dir/junit.xml" 2>&1 | tee "$review_dir/pytest.log"
 ```
 
-Exact executed logging commands, counts, failures, dependency/implementation
-SHA256 hashes and CPU environment are in
-`research/implementation_phase/dynamic_relations_acceptance.json`; ordinary
-output is in `logs/reproduction/implementation_dynamic_relations_tests.log`.
-All test temporary files are under
-`tests/.tmp/implementation_dynamic_relations`. No data, reference source,
-checkpoint, shared adapter/runner, global configuration or Git commit was
-changed by this thread.
+The exact executed argument vector, environment, full stdout, counts, fixture
+metadata, dependency SHA256 hashes and CPU conditions are durably embedded in
+`research/implementation_phase/dynamic_relations_acceptance.json`, under
+`independent_review`. The local log and JUnit file are
+`tests/.tmp/implementation_dynamic_relations/20261125T112225247029Z/pytest.log`
+and `junit.xml` in the same directory. The original
+`logs/reproduction/implementation_dynamic_relations_tests.log` remains untouched.
+No shared file, global configuration, data, reference source, checkpoint or Git
+state was mutated by this continuation. Only the coordinator commits.
+
+## Written coordinator handoff
+
+Owned deliverables are `src/nfl_dynamic_relations.py`,
+`tests/test_dynamic_relations.py`, `docs/dynamic_relations.md` and
+`research/implementation_phase/dynamic_relations_acceptance.json`. Class/factory
+exports, parameter schema and forward outputs remain compatible. The substantive
+API correction is support for the shared `physical_mse` loss in the model's
+request-validating objective wrapper. No dynamic recurrence defect was reproduced
+in the inspected mask/history/feedback/units controls or the bounded cache cases.
+
+The coordinator reports that the shared trainer now validates exact
+request/supervision layout for all six exploration families and supports the
+physical/distribution objectives. That resolves the earlier concern about
+bypassing this wrapper's mask validation. No shared trainer edit was made here;
+its final end-to-end CLI acceptance belongs to the coordinator after these files
+stabilize. Nothing in this continuation authorizes training or GPU use.
+
+One existing contract distinction remains: forward permits an empty play with
+an empty request and returns exact zeros, whereas shared `request_mask` rejects
+empty requests and both current losses require nonempty supervision. Thus the
+objective rejects a mixed batch containing an empty play, even if another play
+is supervised. Current cached samples are nonempty, so this is not a blocker.
+If empty plays are later expected in training, the coordinator should define
+that shared behavior explicitly; this thread does not change shared contracts.
+Under physical MSE/Huber the variance/auxiliary heads are unused and must be
+reported as untrained. Preserve the 295,918-parameter nominal schema while
+labelling different active capacity in the none/gate-disabled controls.
 
 Remaining untested risks are autoregressive accumulation error, feedback from
 unrequested and unsupervised context players, fixed future facing, stationary

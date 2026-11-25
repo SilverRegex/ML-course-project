@@ -117,5 +117,318 @@
     "Equal parameter schemas have different active capacity in none and gate=False controls.",
     "Whole-model geometric equivariance is not claimed.",
     "Parent owns registration, adapter and runner integration."
-  ]
+  ],
+  "independent_review": {
+    "base_commit": "1f9de80",
+    "scope": "CPU correctness and bounded existing-cache forward/backward; no optimizer updates, GPU use, training, submissions, Git mutation or shared-file edits.",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=\"$PWD/tests/.tmp/implementation_dynamic_relations\" .venv-neural/bin/python -m pytest tests/test_dynamic_relations.py -q -k 'not one_tiny_optimizer_step' -p no:cacheprovider --basetemp=tests/.tmp/implementation_dynamic_relations/review_baseline --junitxml=tests/.tmp/implementation_dynamic_relations/review_baseline.xml",
+        "exit_code": 0,
+        "passed": 54,
+        "deselected": 1,
+        "pytest_seconds": 2.72,
+        "stdout": "54 passed, 1 deselected in 2.72s",
+        "source_sha256": {
+          "src/nfl_dynamic_relations.py": "e31c4ec12181196d2c4fb890b74b22a68476e25f27da98269552b407291bc117",
+          "tests/test_dynamic_relations.py": "7df43959cb9c16a9f723b9600a69c15a32ac8e3a6c36daefb60da475ed1c4975",
+          "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+          "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_robust_losses.py": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f",
+          "src/nfl_target_interaction.py": "3b879c3b22ba350312b78348aefb2ffeae973f320dc43d09fe0218436b67df16"
+        },
+        "optimizer_updates": 0
+      },
+      {
+        "stage": "candidate",
+        "started_at_utc": "20261125T112225247029Z",
+        "argv": [
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+          "-m",
+          "pytest",
+          "tests/test_dynamic_relations.py",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "-o",
+          "junit_family=xunit1",
+          "--basetemp=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_dynamic_relations/20261125T112225247029Z/pytest",
+          "--junitxml=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_dynamic_relations/20261125T112225247029Z/junit.xml"
+        ],
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "src",
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TMPDIR": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_dynamic_relations",
+          "NFL_DYNAMIC_RELATIONS_CACHE_ACCEPTANCE": "1",
+          "NFL_DYNAMIC_RELATIONS_OPTIMIZER_ACCEPTANCE": null
+        },
+        "source_sha256": {
+          "src/nfl_dynamic_relations.py": "b9320f7b1ea1e30e8b3f06ce23a2f85836619e06db8f280d4798988abe99d5be",
+          "tests/test_dynamic_relations.py": "7a4fa231a9c9f806cfa0d4153682b44d09f5c9432187942fabf07528d8dd7ba8",
+          "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+          "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+          "src/nfl_leading_dataset.py": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+          "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+          "src/nfl_target_interaction.py": "3b879c3b22ba350312b78348aefb2ffeae973f320dc43d09fe0218436b67df16",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_robust_losses.py": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f"
+        },
+        "log": "tests/.tmp/implementation_dynamic_relations/20261125T112225247029Z/pytest.log",
+        "junit": "tests/.tmp/implementation_dynamic_relations/20261125T112225247029Z/junit.xml",
+        "optimizer_updates": 0,
+        "status": "passed",
+        "exit_code": 0,
+        "stdout": ".........................................s.............................  [100%]\n70 passed, 1 skipped in 9.50s\n",
+        "log_sha256": "7fa3a643d05306d944df09f33bfa621f7dca1ea92121fcc3f9c4d00af5d7744f",
+        "junit_counts": {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "1",
+          "tests": "71",
+          "time": "9.504",
+          "timestamp": "2026-11-25T19:22:25.394479+08:00",
+          "hostname": "10-0-2-233"
+        },
+        "cached_cases": [
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[increments-dynamic-validation]",
+            "seconds": "4.416",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "validation",
+              "game_play_ids": "[\"2023122800_1094\", \"2023122800_1141\"]",
+              "forecast_horizons": "[7, 5]",
+              "requested_players": "[4, 1]",
+              "observed_players": "[13, 13]",
+              "valid_player_frames": "33",
+              "implementation_loss_only": "0.16728654503822327",
+              "optimizer_updates": "0"
+            }
+          },
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[increments-dynamic-training]",
+            "seconds": "0.324",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "training",
+              "game_play_ids": "[\"2023090700_1001\", \"2023090700_101\"]",
+              "forecast_horizons": "[26, 21]",
+              "requested_players": "[5, 3]",
+              "observed_players": "[13, 9]",
+              "valid_player_frames": "193",
+              "implementation_loss_only": "0.3567996621131897",
+              "optimizer_updates": "0"
+            }
+          },
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[increments-frozen-validation]",
+            "seconds": "0.184",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "validation",
+              "game_play_ids": "[\"2023122800_1094\", \"2023122800_1141\"]",
+              "forecast_horizons": "[7, 5]",
+              "requested_players": "[4, 1]",
+              "observed_players": "[13, 13]",
+              "valid_player_frames": "33",
+              "implementation_loss_only": "0.1672859787940979",
+              "optimizer_updates": "0"
+            }
+          },
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[increments-frozen-training]",
+            "seconds": "0.178",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "training",
+              "game_play_ids": "[\"2023090700_1001\", \"2023090700_101\"]",
+              "forecast_horizons": "[26, 21]",
+              "requested_players": "[5, 3]",
+              "observed_players": "[13, 9]",
+              "valid_player_frames": "193",
+              "implementation_loss_only": "0.35679683089256287",
+              "optimizer_updates": "0"
+            }
+          },
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[increments-none-validation]",
+            "seconds": "0.143",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "validation",
+              "game_play_ids": "[\"2023122800_1094\", \"2023122800_1141\"]",
+              "forecast_horizons": "[7, 5]",
+              "requested_players": "[4, 1]",
+              "observed_players": "[13, 13]",
+              "valid_player_frames": "33",
+              "implementation_loss_only": "0.1666642725467682",
+              "optimizer_updates": "0"
+            }
+          },
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[increments-none-training]",
+            "seconds": "0.142",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "training",
+              "game_play_ids": "[\"2023090700_1001\", \"2023090700_101\"]",
+              "forecast_horizons": "[26, 21]",
+              "requested_players": "[5, 3]",
+              "observed_players": "[13, 9]",
+              "valid_player_frames": "193",
+              "implementation_loss_only": "0.356671541929245",
+              "optimizer_updates": "0"
+            }
+          },
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[direct-dynamic-validation]",
+            "seconds": "0.321",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "validation",
+              "game_play_ids": "[\"2023122800_1094\", \"2023122800_1141\"]",
+              "forecast_horizons": "[7, 5]",
+              "requested_players": "[4, 1]",
+              "observed_players": "[13, 13]",
+              "valid_player_frames": "33",
+              "implementation_loss_only": "0.16619467735290527",
+              "optimizer_updates": "0"
+            }
+          },
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[direct-dynamic-training]",
+            "seconds": "0.335",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "training",
+              "game_play_ids": "[\"2023090700_1001\", \"2023090700_101\"]",
+              "forecast_horizons": "[26, 21]",
+              "requested_players": "[5, 3]",
+              "observed_players": "[13, 9]",
+              "valid_player_frames": "193",
+              "implementation_loss_only": "0.33273929357528687",
+              "optimizer_updates": "0"
+            }
+          },
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[direct-frozen-validation]",
+            "seconds": "0.178",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "validation",
+              "game_play_ids": "[\"2023122800_1094\", \"2023122800_1141\"]",
+              "forecast_horizons": "[7, 5]",
+              "requested_players": "[4, 1]",
+              "observed_players": "[13, 13]",
+              "valid_player_frames": "33",
+              "implementation_loss_only": "0.16619384288787842",
+              "optimizer_updates": "0"
+            }
+          },
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[direct-frozen-training]",
+            "seconds": "0.176",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "training",
+              "game_play_ids": "[\"2023090700_1001\", \"2023090700_101\"]",
+              "forecast_horizons": "[26, 21]",
+              "requested_players": "[5, 3]",
+              "observed_players": "[13, 9]",
+              "valid_player_frames": "193",
+              "implementation_loss_only": "0.3327386975288391",
+              "optimizer_updates": "0"
+            }
+          },
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[direct-none-validation]",
+            "seconds": "0.142",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "validation",
+              "game_play_ids": "[\"2023122800_1094\", \"2023122800_1141\"]",
+              "forecast_horizons": "[7, 5]",
+              "requested_players": "[4, 1]",
+              "observed_players": "[13, 13]",
+              "valid_player_frames": "33",
+              "implementation_loss_only": "0.1656087189912796",
+              "optimizer_updates": "0"
+            }
+          },
+          {
+            "name": "test_existing_cache_forward_backward_and_request_layout[direct-none-training]",
+            "seconds": "0.143",
+            "properties": {
+              "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+              "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+              "split": "training",
+              "game_play_ids": "[\"2023090700_1001\", \"2023090700_101\"]",
+              "forecast_horizons": "[26, 21]",
+              "requested_players": "[5, 3]",
+              "observed_players": "[13, 9]",
+              "valid_player_frames": "193",
+              "implementation_loss_only": "0.33255481719970703",
+              "optimizer_updates": "0"
+            }
+          }
+        ],
+        "failed_tests": []
+      }
+    ],
+    "status": "complete",
+    "interpretation": "Implementation correctness only; no performance improvement or semantic assignment claim.",
+    "owned_files": [
+      "src/nfl_dynamic_relations.py",
+      "tests/test_dynamic_relations.py",
+      "docs/dynamic_relations.md",
+      "research/implementation_phase/dynamic_relations_acceptance.json"
+    ],
+    "cpu_environment": {
+      "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+      "python_executable": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "pytorch": "2.6.0+cu124",
+      "platform": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
+      "device": "cpu",
+      "torch_compute_threads_in_tests": 1,
+      "cuda_queried_or_initialized": false
+    },
+    "final_source_dependency_changes_since_pass": [],
+    "final_artifact_sha256": {
+      "src/nfl_dynamic_relations.py": "b9320f7b1ea1e30e8b3f06ce23a2f85836619e06db8f280d4798988abe99d5be",
+      "tests/test_dynamic_relations.py": "7a4fa231a9c9f806cfa0d4153682b44d09f5c9432187942fabf07528d8dd7ba8",
+      "docs/dynamic_relations.md": "bd3bd96d95b24257a2f12fc072403988c5abceea390aadee2c01519f6bf2b457"
+    },
+    "verification": {
+      "ast_parse": "passed",
+      "trailing_whitespace": "none",
+      "git_mutations": false,
+      "optimizer_updates": 0,
+      "cache_rebuilds": 0,
+      "shared_file_edits": false
+    },
+    "written_handoff": "docs/dynamic_relations.md#written-coordinator-handoff",
+    "remaining_integration": [
+      "Coordinator owns final end-to-end CLI acceptance and commits; trainer request-layout validation reported updated.",
+      "Empty-play forward returns zeros, but shared request_mask/objectives reject empty requests; current existing-cache fixtures are nonempty.",
+      "Physical MSE/Huber leave variance and auxiliary heads untrained."
+    ],
+    "historical_evidence_note": "Top-level runs/environment/optimizer/final hashes describe the original pre-1f9de80 CLI acceptance. Current continuation evidence and hashes are under independent_review; historical optimizer updates were not rerun."
+  }
 }

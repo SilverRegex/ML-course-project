@@ -308,12 +308,15 @@ def dynamic_relations_objective(output, batch, *, kind='gaussian',
     """Existing main objective, after checking exact explicit request supervision.
 
     Gaussian trains all four heads with the existing 0.2/0.8 primary/auxiliary
-    weighting. Temporal Huber trains only the primary mean. There is no relation
+    weighting. Physical MSE and temporal Huber train only the primary mean.
+    Physical MSE uses the unweighted valid-coordinate mean of squared yard
+    errors, matching the pooled RMSE regression target before taking its root.
+    There is no relation
     penalty, assignment supervision, or hidden extra loss. Explicit request
     fields are required here, even though forward permits their omission.
     """
-    if kind not in ('gaussian', 'temporal_huber'):
-        raise ValueError('kind must be gaussian or temporal_huber')
+    if kind not in ('gaussian', 'temporal_huber', 'physical_mse'):
+        raise ValueError('kind must be gaussian, temporal_huber or physical_mse')
     expected = request_mask(observation_inputs(batch), output['mean'].shape[2])
     actual = batch['target_mask']
     if (actual.dtype != torch.bool or actual.shape != expected.shape
