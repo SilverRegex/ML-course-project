@@ -1,0 +1,39 @@
+[#34f5c5 18MiB/633MiB(2%) CN:12 DL:25MiB ETA:23s]
+[#34f5c5 64MiB/633MiB(10%) CN:12 DL:37MiB ETA:15s]
+[#34f5c5 96MiB/633MiB(15%) CN:12 DL:35MiB ETA:15s]
+[#34f5c5 135MiB/633MiB(21%) CN:12 DL:36MiB ETA:13s]
+[#34f5c5 168MiB/633MiB(26%) CN:12 DL:35MiB ETA:13s]
+[#34f5c5 209MiB/633MiB(32%) CN:12 DL:36MiB ETA:11s]
+[#34f5c5 234MiB/633MiB(36%) CN:12 DL:34MiB ETA:11s]
+[#34f5c5 266MiB/633MiB(42%) CN:12 DL:34MiB ETA:10s]
+[#34f5c5 293MiB/633MiB(46%) CN:12 DL:33MiB ETA:10s]
+[#34f5c5 318MiB/633MiB(50%) CN:12 DL:32MiB ETA:9s]
+[#34f5c5 347MiB/633MiB(54%) CN:12 DL:31MiB ETA:9s]
+[#34f5c5 375MiB/633MiB(59%) CN:12 DL:31MiB ETA:8s]
+[#34f5c5 405MiB/633MiB(64%) CN:12 DL:30MiB ETA:7s]
+[#34f5c5 425MiB/633MiB(67%) CN:12 DL:29MiB ETA:7s]
+[#34f5c5 451MiB/633MiB(71%) CN:12 DL:27MiB ETA:6s]
+ *** Download Progress Summary as of Wed Nov 25 13:20:46 2026 *** 
+===============================================================================
+[#34f5c5 472MiB/633MiB(74%) CN:12 DL:26MiB ETA:6s]
+FILE: runtime/wheels/nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl
+-------------------------------------------------------------------------------
+
+[#34f5c5 472MiB/633MiB(74%) CN:12 DL:26MiB ETA:6s]
+[#34f5c5 493MiB/633MiB(77%) CN:12 DL:26MiB ETA:5s]
+[#34f5c5 508MiB/633MiB(80%) CN:12 DL:24MiB ETA:5s]
+[#34f5c5 528MiB/633MiB(83%) CN:12 DL:23MiB ETA:4s]
+[#34f5c5 550MiB/633MiB(86%) CN:12 DL:23MiB ETA:3s]
+[#34f5c5 572MiB/633MiB(90%) CN:12 DL:22MiB ETA:2s]
+[#34f5c5 591MiB/633MiB(93%) CN:10 DL:21MiB ETA:1s]
+[#34f5c5 607MiB/633MiB(95%) CN:9 DL:20MiB ETA:1s]
+[#34f5c5 622MiB/633MiB(98%) CN:8 DL:19MiB]
+[#34f5c5 632MiB/633MiB(99%) CN:2 DL:18MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+34f5c5|OK  |    24MiB/s|runtime/wheels/nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl
+
+Status Legend:
+(OK):download completed.

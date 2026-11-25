@@ -1,0 +1,16 @@
+[DL:258KiB][#674d38 34KiB/0B][#32fc7f 0B/0B][#503db8 0B/0B]
+[DL:7.3MiB][#32fc7f 93KiB/0B][#503db8 38KiB/0B]
+[DL:13MiB][#32fc7f 9.0MiB/0B][#503db8 11MiB/0B]
+[DL:19MiB][#32fc7f 14MiB/0B][#503db8 39MiB/0B]
+[#32fc7f 30MiB/0B CN:1 DL:9.0MiB]
+[#32fc7f 40MiB/0B CN:1 DL:9.3MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+674d38|OK  |   4.5MiB/s|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/test_input.csv
+503db8|OK  |    10MiB/s|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w15.csv
+32fc7f|OK  |   6.8MiB/s|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w02.csv
+
+Status Legend:
+(OK):download completed.

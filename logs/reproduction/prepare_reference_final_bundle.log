@@ -1,0 +1,7 @@
+{
+  "dataset": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/kaggle/reference_final_validation/dataset",
+  "notebook": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/kaggle/reference_final_validation/notebook",
+  "final_model": false,
+  "upload_metadata": false,
+  "model_sha256": "933ec6edacc7e7ae4d22f87337110d2dffb6c86eed4c26a11879091dfb46bc56"
+}

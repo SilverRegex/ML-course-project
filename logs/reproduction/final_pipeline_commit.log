@@ -1,0 +1,14 @@
+[codex/public-solution-study b0ec28b] Add final all-data fit and verified competition serving pipeline
+ 13 files changed, 2707 insertions(+)
+ create mode 100644 logs/reproduction/all_pytest_final_pipeline.log
+ create mode 100644 scripts/check_neural_checkpoint.py
+ create mode 100644 scripts/compare_reference.py
+ create mode 100644 scripts/plot_neural_results.py
+ create mode 100644 scripts/prepare_kaggle_bundle.py
+ create mode 100644 scripts/train_champion_all.py
+ create mode 100644 src/nfl_neural_predict.py
+ create mode 100644 src/nfl_reference_predict.py
+ create mode 100644 submissions/kaggle_inference.py
+ create mode 100644 tests/test_final_training.py
+ create mode 100644 tests/test_neural_predict.py
+ create mode 100644 tests/test_reference_predict.py

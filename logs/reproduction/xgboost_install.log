@@ -1,0 +1,7 @@
+Using Python 3.13.11 environment at: .venv-neural
+Resolved 3 packages in 1.00s
+Downloading xgboost-cpu (4.3MiB)
+ Downloaded xgboost-cpu
+Prepared 1 package in 304ms
+Installed 1 package in 13ms
+ + xgboost-cpu==2.1.4

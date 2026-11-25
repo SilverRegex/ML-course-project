@@ -1,0 +1,64 @@
+[#ddff6f 32KiB/732MiB(0%) CN:12 DL:95KiB ETA:2h11m23s]
+[#ddff6f 1.7MiB/732MiB(0%) CN:12 DL:1.2MiB ETA:9m41s]
+[#ddff6f 11MiB/732MiB(1%) CN:12 DL:4.6MiB ETA:2m35s]
+[#ddff6f 40MiB/732MiB(5%) CN:12 DL:12MiB ETA:57s]
+[#ddff6f 60MiB/732MiB(8%) CN:12 DL:13MiB ETA:48s]
+[#ddff6f 90MiB/732MiB(12%) CN:12 DL:16MiB ETA:38s]
+[#ddff6f 124MiB/732MiB(16%) CN:12 DL:19MiB ETA:31s]
+[#ddff6f 155MiB/732MiB(21%) CN:12 DL:21MiB ETA:27s]
+[#ddff6f 188MiB/732MiB(25%) CN:12 DL:22MiB ETA:24s]
+[#ddff6f 220MiB/732MiB(30%) CN:12 DL:23MiB ETA:21s]
+[#ddff6f 248MiB/732MiB(33%) CN:12 DL:26MiB ETA:18s]
+[#ddff6f 270MiB/732MiB(36%) CN:12 DL:28MiB ETA:16s]
+[#ddff6f 291MiB/732MiB(39%) CN:12 DL:28MiB ETA:15s]
+[#ddff6f 325MiB/732MiB(44%) CN:12 DL:29MiB ETA:13s]
+ *** Download Progress Summary as of Wed Nov 25 13:05:31 2026 *** 
+===============================================================================
+[#ddff6f 353MiB/732MiB(48%) CN:12 DL:29MiB ETA:12s]
+FILE: runtime/wheels/torch-2.6.0+cu124-cp313-cp313-linux_x86_64.whl
+-------------------------------------------------------------------------------
+
+[#ddff6f 353MiB/732MiB(48%) CN:12 DL:29MiB ETA:12s]
+[#ddff6f 375MiB/732MiB(51%) CN:12 DL:28MiB ETA:12s]
+[#ddff6f 401MiB/732MiB(54%) CN:12 DL:27MiB ETA:11s]
+[#ddff6f 421MiB/732MiB(57%) CN:12 DL:26MiB ETA:11s]
+[#ddff6f 445MiB/732MiB(60%) CN:12 DL:25MiB ETA:11s]
+[#ddff6f 473MiB/732MiB(64%) CN:12 DL:25MiB ETA:10s]
+[#ddff6f 499MiB/732MiB(68%) CN:12 DL:25MiB ETA:9s]
+[#ddff6f 522MiB/732MiB(71%) CN:12 DL:25MiB ETA:8s]
+[#ddff6f 543MiB/732MiB(74%) CN:12 DL:24MiB ETA:7s]
+[#ddff6f 566MiB/732MiB(77%) CN:12 DL:23MiB ETA:6s]
+[#ddff6f 594MiB/732MiB(81%) CN:12 DL:24MiB ETA:5s]
+[#ddff6f 616MiB/732MiB(84%) CN:12 DL:23MiB ETA:4s]
+[#ddff6f 644MiB/732MiB(87%) CN:12 DL:24MiB ETA:3s]
+[#ddff6f 664MiB/732MiB(90%) CN:12 DL:24MiB ETA:2s]
+[#ddff6f 691MiB/732MiB(94%) CN:11 DL:24MiB ETA:1s]
+[#ddff6f 711MiB/732MiB(97%) CN:9 DL:23MiB]
+ *** Download Progress Summary as of Wed Nov 25 13:05:47 2026 *** 
+===============================================================================
+[#ddff6f 719MiB/732MiB(98%) CN:5 DL:21MiB]
+FILE: runtime/wheels/torch-2.6.0+cu124-cp313-cp313-linux_x86_64.whl
+-------------------------------------------------------------------------------
+
+[#ddff6f 719MiB/732MiB(98%) CN:5 DL:21MiB]
+[#ddff6f 724MiB/732MiB(98%) CN:4 DL:20MiB]
+[#ddff6f 726MiB/732MiB(99%) CN:4 DL:17MiB]
+[#ddff6f 729MiB/732MiB(99%) CN:2 DL:14MiB]
+[#ddff6f 729MiB/732MiB(99%) CN:1 DL:12MiB]
+[#ddff6f 729MiB/732MiB(99%) CN:1 DL:9.1MiB]
+[#ddff6f 729MiB/732MiB(99%) CN:1 DL:6.7MiB]
+[#ddff6f 729MiB/732MiB(99%) CN:1 DL:4.0MiB]
+[#ddff6f 729MiB/732MiB(99%) CN:1 DL:1.8MiB ETA:1s]
+[#ddff6f 730MiB/732MiB(99%) CN:1 DL:584KiB ETA:4s]
+[#ddff6f 730MiB/732MiB(99%) CN:1 DL:375KiB ETA:6s]
+[#ddff6f 732MiB/732MiB(99%) CN:1 DL:339KiB ETA:2s]
+[#ddff6f 732MiB/732MiB(99%) CN:1 DL:310KiB ETA:2s]
+[#ddff6f 732MiB/732MiB(99%) CN:1 DL:279KiB ETA:2s]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+ddff6f|OK  |    16MiB/s|runtime/wheels/torch-2.6.0+cu124-cp313-cp313-linux_x86_64.whl
+
+Status Legend:
+(OK):download completed.

@@ -1,0 +1,7 @@
+{
+  "dataset": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/kaggle/reference_smoke/dataset",
+  "notebook": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/kaggle/reference_smoke/notebook",
+  "final_model": false,
+  "upload_metadata": false,
+  "model_sha256": "322dba25bf37c136351434d936542dad26322bf1e72d33af908c7634a09c6e13"
+}

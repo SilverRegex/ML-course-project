@@ -1,0 +1,8 @@
+Verified champion_full: 62758 rows, RMSE 0.51779470 yards
+Verified champion_huber: 62758 rows, RMSE 0.50686246 yards
+Verified champion_no_auxiliary: 62758 rows, RMSE 0.57083448 yards
+Verified champion_no_frame_shift: 62758 rows, RMSE 0.51668708 yards
+Verified champion_no_rotation: 62758 rows, RMSE 0.51578288 yards
+Verified gru_individual: 62758 rows, RMSE 0.58316465 yards
+Verified gru_interaction: 62758 rows, RMSE 0.56028473 yards
+Wrote /DATA/disk0/zuocy/workspace/ml/ML-course-project/research/neural_results/controlled_20261125/metrics.json and /DATA/disk0/zuocy/workspace/ml/ML-course-project/research/neural_results/controlled_20261125/comparison.csv

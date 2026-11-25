@@ -1,0 +1,127 @@
+{
+  "verified_kaggle_notebooks": 20,
+  "verified_github_source_files": 25,
+  "champion_passer_fixture": {
+    "fixture_passer_features": [
+      25.0,
+      10.0,
+      2.0,
+      0.0,
+      30.0,
+      40.0
+    ],
+    "feature_order": [
+      "x",
+      "y",
+      "s",
+      "a",
+      "dir",
+      "o"
+    ],
+    "selected_value": [
+      25.0,
+      10.0
+    ],
+    "selected_shape": [
+      2
+    ],
+    "selects_xy": true,
+    "source_file": "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py",
+    "assignment_lines": [
+      588,
+      669
+    ]
+  },
+  "community_reproduction_passer_fixture": {
+    "fixture_passer_features": [
+      25.0,
+      10.0,
+      2.0,
+      0.0,
+      30.0,
+      40.0
+    ],
+    "feature_order": [
+      "x",
+      "y",
+      "s",
+      "a",
+      "dir",
+      "o"
+    ],
+    "selected_value": 40.0,
+    "selected_shape": [],
+    "selects_xy": false,
+    "source_file": "research/public_solutions/code/yunsuxiaozi/nfl2026-public-3rd-train-6/source.py",
+    "assignment_lines": [
+      516,
+      578
+    ]
+  },
+  "heading_transforms": {
+    "conditions": "Speed 2 yd/s, raw heading 60 degrees, counterclockwise rotation 90 degrees",
+    "raw_velocity_xy": [
+      1.7320508075688772,
+      1.0000000000000002
+    ],
+    "math_angle_after_conversion_degrees": 30.0,
+    "flip_velocity_xy": [
+      1.7320508075688767,
+      -1.0000000000000009
+    ],
+    "rotation_velocity_xy": [
+      -0.9999999999999996,
+      1.7320508075688774
+    ],
+    "source_flip_and_rotation_are_consistent_after_angle_conversion": true,
+    "raw_heading_formula_for_y_reflection": "(180 - heading) % 360",
+    "raw_heading_formula_for_counterclockwise_rotation": "(heading - rotation_angle) % 360",
+    "directly_using_math_flip_on_raw_heading_max_velocity_error": 3.4641016151377544
+  },
+  "horizons": {
+    "source": "Provided full-season 2023 data, 14108 plays before exclusions",
+    "excluded_play_horizons": [
+      {
+        "game_id": 2023091001,
+        "play_id": 3216,
+        "num_frames_output": 13,
+        "week": 1,
+        "game_play_id": "2023091001_3216"
+      },
+      {
+        "game_id": 2023091100,
+        "play_id": 3167,
+        "num_frames_output": 94,
+        "week": 1,
+        "game_play_id": "2023091100_3167"
+      },
+      {
+        "game_id": 2023112606,
+        "play_id": 4180,
+        "num_frames_output": 14,
+        "week": 12,
+        "game_play_id": "2023112606_4180"
+      },
+      {
+        "game_id": 2023121009,
+        "play_id": 3594,
+        "num_frames_output": 15,
+        "week": 14,
+        "game_play_id": "2023121009_3594"
+      },
+      {
+        "game_id": 2023122100,
+        "play_id": 1450,
+        "num_frames_output": 55,
+        "week": 16,
+        "game_play_id": "2023122100_1450"
+      }
+    ],
+    "maximum_retained_horizon": 40,
+    "retained_plays_above_30_frames": 63,
+    "retained_plays_above_40_frames": 0,
+    "weeks_17_18_maximum_horizon": 32,
+    "mock_maximum_horizon": 30,
+    "input_parquet_sha256": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab"
+  }
+}

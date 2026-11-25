@@ -1,0 +1,10 @@
+[codex/public-solution-study 08fd560] Complete fixed-budget full-label training and final gateway verification
+ 9 files changed, 2756 insertions(+)
+ create mode 100644 logs/reproduction/final_all_data_seed0.log
+ create mode 100644 logs/reproduction/official_gateway_final_all.log
+ create mode 100644 logs/reproduction/prepare_final_bundle.log
+ create mode 100644 research/neural_results/final_all_data/conditions.json
+ create mode 100644 research/neural_results/final_all_data/epochs.jsonl
+ create mode 100644 research/neural_results/final_all_data/result.json
+ create mode 100644 research/neural_results/final_all_data/selection.json
+ create mode 100644 research/neural_results/final_gateway_verification.json

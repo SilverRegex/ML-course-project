@@ -1,0 +1,6 @@
+[codex/public-solution-study b502171] Package complete Kaggle code artifacts and validate gateway upload format
+ 17 files changed, 135 insertions(+), 14 deletions(-)
+ create mode 100644 logs/reproduction/kaggle_bundle_pytest.log
+ rewrite research/neural_results/figures/learning_curves.png (75%)
+ create mode 100644 research/neural_results/official_gateway_packaged_reference.json
+ create mode 100644 tests/test_kaggle_bundle.py

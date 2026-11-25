@@ -1,0 +1,6 @@
+verified 25 /143
+verified 50 /143
+verified 75 /143
+verified 100 /143
+verified 125 /143
+{'purpose': 'Source-faithful serving compatibility, tiny smoke-training weights; no official score', 'rows': 5837, 'plays': 143, 'finite': True, 'batch_maxdiff_yards': 1.9034258400552062e-06, 'elapsed_seconds': 8.92821966484189, 'checkpoint_sha256': '322dba25bf37c136351434d936542dad26322bf1e72d33af908c7634a09c6e13'}

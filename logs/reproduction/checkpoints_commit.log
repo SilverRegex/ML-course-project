@@ -1,0 +1,15 @@
+[codex/public-solution-study 562638e] Verify every controlled checkpoint against full validation predictions
+ 13 files changed, 38021 insertions(+)
+ create mode 100644 logs/reproduction/champion_full_checkpoint.log
+ create mode 100644 logs/reproduction/champion_no_auxiliary_checkpoint.log
+ create mode 100644 logs/reproduction/champion_no_frame_shift_checkpoint.log
+ create mode 100644 logs/reproduction/champion_no_rotation_checkpoint.log
+ create mode 100644 logs/reproduction/gru_individual_checkpoint.log
+ create mode 100644 logs/reproduction/gru_interaction_checkpoint.log
+ create mode 100644 logs/reproduction/huber_final_checkpoint.log
+ create mode 100644 research/neural_results/checkpoints/champion_full.json
+ create mode 100644 research/neural_results/checkpoints/champion_no_auxiliary.json
+ create mode 100644 research/neural_results/checkpoints/champion_no_frame_shift.json
+ create mode 100644 research/neural_results/checkpoints/champion_no_rotation.json
+ create mode 100644 research/neural_results/checkpoints/gru_individual.json
+ create mode 100644 research/neural_results/checkpoints/gru_interaction.json

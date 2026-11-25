@@ -1,0 +1,5 @@
+Using Python 3.13.11 environment at: .venv-neural
+Resolved 1 package in 1.67s
+Prepared 1 package in 317ms
+Installed 1 package in 14ms
+ + six==1.17.0

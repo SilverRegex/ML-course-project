@@ -1,0 +1,19 @@
+per-play verification 25 of143
+per-play verification 50 of143
+per-play verification 75 of143
+per-play verification 100 of143
+per-play verification 125 of143
+{
+  "purpose": "Unlabelled official mock input coverage; this is not hidden-test scoring",
+  "rows": 5837,
+  "plays": 143,
+  "finite": true,
+  "whole_set_vs_per_play_max_difference_yards": 7.62939453125e-06,
+  "allclose_at_1e-5": true,
+  "elapsed_seconds": 6.547052353620529,
+  "checkpoint_sha256": "2748f67b8dd443e8a57e57a59ef2fb6a53828b3daba07a24a115e04a7dd7445f",
+  "checkpoint_epoch": 51,
+  "validation_rmse_yards": 0.5575614923052005,
+  "test_sha256": "6f45e50eb79442561cdb2cc6ba2d05b05f7967fad3964a98916c9a8ffecd44b2",
+  "history_sha256": "f894c3380da3caba2f0dbc0618ccf8e2a256e4e0fec56760fab050b03d964fd7"
+}

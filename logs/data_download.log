@@ -1,0 +1,745 @@
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#36753d 0B/0B][#f61411 0B/0B](+7)
+[DL:2.0KiB][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:1.3KiB][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:1.0KiB][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:826B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:687B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:587B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:513B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:456B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:2.6KiB][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:1.3KiB][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:917B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:688B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:550B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+ *** Download Progress Summary as of Sun Nov 22 01:45:01 2026 *** 
+===============================================================================
+[#987480 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/__init__.py
+-------------------------------------------------------------------------------
+[#6f4a14 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/base_gateway.py
+-------------------------------------------------------------------------------
+[#0fe142 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/generated/__init__.py
+-------------------------------------------------------------------------------
+[#f61411 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/generated/kaggle_evaluation_pb2_grpc.py
+-------------------------------------------------------------------------------
+[#fb4415 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/kaggle_evaluation.proto
+-------------------------------------------------------------------------------
+[#b354ce 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/relay.py
+-------------------------------------------------------------------------------
+[#3ee8c1 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/templates.py
+-------------------------------------------------------------------------------
+[#16369f 0B/4.1KiB(0%) CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/nfl_gateway.py
+-------------------------------------------------------------------------------
+[#82c2b6 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/nfl_inference_server.py
+-------------------------------------------------------------------------------
+[#2e44f0 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/test.csv
+-------------------------------------------------------------------------------
+[#937974 0B/8.1MiB(0%) CN:1 DL:458B ETA:5h9m38s]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/test_input.csv
+-------------------------------------------------------------------------------
+[#a5555d 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w01.csv
+-------------------------------------------------------------------------------
+
+[DL:458B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:393B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:321B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:0B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:13KiB][#987480 0B/0B][#6f4a14 16KiB/22KiB(70%)][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
+[DL:8.2KiB][#987480 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#b354ce 0B/0B](+7)
+[DL:6.0KiB][#987480 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#b354ce 0B/0B](+7)
+[DL:4.7KiB][#987480 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#b354ce 0B/0B](+7)
+ *** Download Progress Summary as of Sun Nov 22 01:45:21 2026 *** 
+===============================================================================
+[#987480 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/__init__.py
+-------------------------------------------------------------------------------
+[#0fe142 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/generated/__init__.py
+-------------------------------------------------------------------------------
+[#f61411 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/generated/kaggle_evaluation_pb2_grpc.py
+-------------------------------------------------------------------------------
+[#fb4415 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/kaggle_evaluation.proto
+-------------------------------------------------------------------------------
+[#b354ce 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/relay.py
+-------------------------------------------------------------------------------
+[#3ee8c1 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/templates.py
+-------------------------------------------------------------------------------
+[#16369f 0B/4.1KiB(0%) CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/nfl_gateway.py
+-------------------------------------------------------------------------------
+[#82c2b6 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/nfl_inference_server.py
+-------------------------------------------------------------------------------
+[#2e44f0 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/test.csv
+-------------------------------------------------------------------------------
+[#937974 0B/8.1MiB(0%) CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/test_input.csv
+-------------------------------------------------------------------------------
+[#a5555d 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w01.csv
+-------------------------------------------------------------------------------
+[#c725e7 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w02.csv
+-------------------------------------------------------------------------------
+
+[DL:3.9KiB][#987480 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#b354ce 0B/0B](+7)
+[DL:3.3KiB][#987480 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#b354ce 0B/0B](+7)
+[DL:4.8KiB][#987480 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#b354ce 0B/0B](+7)
+[DL:13KiB][#987480 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#b354ce 0B/0B](+7)
+
+11/22 01:45:24 [[1;31mERROR[0m] CUID#9 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/kaggle_evaluation/core/generated/__init__.py
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:45:24 [[1;31mERROR[0m] CUID#13 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/kaggle_evaluation/core/relay.py
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:17KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#3ee8c1 0B/0B][#16369f 0B/4.1KiB(0%)](+7)
+
+11/22 01:45:25 [[1;31mERROR[0m] CUID#14 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/kaggle_evaluation/core/templates.py
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:18KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:36KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:31KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:30KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:26KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:27KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:19KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:15KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:16KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:15KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:15KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:18KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:24KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+ *** Download Progress Summary as of Sun Nov 22 01:45:41 2026 *** 
+===============================================================================
+[#987480 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/__init__.py
+-------------------------------------------------------------------------------
+[#f61411 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/generated/kaggle_evaluation_pb2_grpc.py
+-------------------------------------------------------------------------------
+[#fb4415 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/kaggle_evaluation.proto
+-------------------------------------------------------------------------------
+[#16369f 0B/4.1KiB(0%) CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/nfl_gateway.py
+-------------------------------------------------------------------------------
+[#82c2b6 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/nfl_inference_server.py
+-------------------------------------------------------------------------------
+[#2e44f0 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/test.csv
+-------------------------------------------------------------------------------
+[#937974 0B/8.1MiB(0%) CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/test_input.csv
+-------------------------------------------------------------------------------
+[#a5555d 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w01.csv
+-------------------------------------------------------------------------------
+[#c725e7 496KiB/47MiB(1%) CN:2 DL:26KiB ETA:29m39s]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w02.csv
+-------------------------------------------------------------------------------
+[#6c79a8 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w03.csv
+-------------------------------------------------------------------------------
+[#8713ca 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w04.csv
+-------------------------------------------------------------------------------
+[#7427b8 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w05.csv
+-------------------------------------------------------------------------------
+
+[DL:26KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:27KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+[DL:29KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
+
+11/22 01:45:43 [[1;31mERROR[0m] CUID#12 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/kaggle_evaluation/core/kaggle_evaluation.proto
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:45:43 [[1;31mERROR[0m] CUID#15 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/kaggle_evaluation/nfl_gateway.py
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:45:43 [[1;31mERROR[0m] CUID#16 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/kaggle_evaluation/nfl_inference_server.py
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:45:43 [[1;31mERROR[0m] CUID#19 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w01.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:29KiB][#987480 0B/0B][#f61411 0B/0B][#2e44f0 0B/0B][#937974 0B/8.1MiB(0%)][#c725e7 592KiB/47MiB(1%)](+7)
+
+11/22 01:45:44 [[1;31mERROR[0m] CUID#7 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/kaggle_evaluation/core/__init__.py
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:24KiB][#f61411 0B/0B][#2e44f0 0B/0B][#937974 0B/8.1MiB(0%)][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B](+7)
+
+11/22 01:45:46 [[1;31mERROR[0m] CUID#11 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/kaggle_evaluation/core/generated/kaggle_evaluation_pb2_grpc.py
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:45:46 [[1;31mERROR[0m] CUID#17 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/test.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:45:46 [[1;31mERROR[0m] CUID#21 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/test_input.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:25KiB][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:19KiB][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:15KiB][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:10KiB][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:7.3KiB][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:6.5KiB][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:3.3KiB][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+ *** Download Progress Summary as of Sun Nov 22 01:46:01 2026 *** 
+===============================================================================
+[#c725e7 592KiB/47MiB(1%) CN:2 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w02.csv
+-------------------------------------------------------------------------------
+[#6c79a8 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w03.csv
+-------------------------------------------------------------------------------
+[#8713ca 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w04.csv
+-------------------------------------------------------------------------------
+[#7427b8 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w05.csv
+-------------------------------------------------------------------------------
+[#351140 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w06.csv
+-------------------------------------------------------------------------------
+[#cb3d1a 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w07.csv
+-------------------------------------------------------------------------------
+[#712ceb 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w08.csv
+-------------------------------------------------------------------------------
+[#50391b 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w09.csv
+-------------------------------------------------------------------------------
+[#d21af4 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w10.csv
+-------------------------------------------------------------------------------
+[#983280 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w11.csv
+-------------------------------------------------------------------------------
+[#e850f3 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w12.csv
+-------------------------------------------------------------------------------
+[#a8c2ac 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w13.csv
+-------------------------------------------------------------------------------
+
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+
+11/22 01:46:03 [[1;31mERROR[0m] CUID#26 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w02.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
+
+11/22 01:46:05 [[1;31mERROR[0m] CUID#27 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w03.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:46:05 [[1;31mERROR[0m] CUID#28 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w04.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#7427b8 0B/0B][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B](+7)
+
+11/22 01:46:06 [[1;31mERROR[0m] CUID#29 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w05.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:5.3KiB][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:2.6KiB][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:1.7KiB][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:1.3KiB][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:1.0KiB][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:917B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:786B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:688B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:611B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+ *** Download Progress Summary as of Sun Nov 22 01:46:22 2026 *** 
+===============================================================================
+[#c725e7 592KiB/47MiB(1%) CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w02.csv
+-------------------------------------------------------------------------------
+[#351140 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w06.csv
+-------------------------------------------------------------------------------
+[#cb3d1a 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w07.csv
+-------------------------------------------------------------------------------
+[#712ceb 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w08.csv
+-------------------------------------------------------------------------------
+[#50391b 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w09.csv
+-------------------------------------------------------------------------------
+[#d21af4 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w10.csv
+-------------------------------------------------------------------------------
+[#983280 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w11.csv
+-------------------------------------------------------------------------------
+[#e850f3 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w12.csv
+-------------------------------------------------------------------------------
+[#a8c2ac 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w13.csv
+-------------------------------------------------------------------------------
+[#1a8f04 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w14.csv
+-------------------------------------------------------------------------------
+[#98425c 0B/46MiB(0%) CN:2 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w15.csv
+-------------------------------------------------------------------------------
+[#90562b 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w16.csv
+-------------------------------------------------------------------------------
+
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
+
+11/22 01:46:25 [[1;31mERROR[0m] CUID#31 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w06.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:46:25 [[1;31mERROR[0m] CUID#32 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w07.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:46:25 [[1;31mERROR[0m] CUID#35 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w09.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#d21af4 0B/0B][#983280 0B/0B][#e850f3 0B/0B](+7)
+
+11/22 01:46:26 [[1;31mERROR[0m] CUID#36 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w10.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#983280 0B/0B][#e850f3 0B/0B][#a8c2ac 0B/0B](+7)
+
+11/22 01:46:27 [[1;31mERROR[0m] CUID#39 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w11.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:46:27 [[1;31mERROR[0m] CUID#40 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w12.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:46:27 [[1;31mERROR[0m] CUID#41 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w13.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+ *** Download Progress Summary as of Sun Nov 22 01:46:42 2026 *** 
+===============================================================================
+[#c725e7 592KiB/47MiB(1%) CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w02.csv
+-------------------------------------------------------------------------------
+[#712ceb 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w08.csv
+-------------------------------------------------------------------------------
+[#1a8f04 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w14.csv
+-------------------------------------------------------------------------------
+[#98425c 0B/46MiB(0%) CN:2 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w15.csv
+-------------------------------------------------------------------------------
+[#90562b 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w16.csv
+-------------------------------------------------------------------------------
+[#025d83 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w17.csv
+-------------------------------------------------------------------------------
+[#474b3c 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w18.csv
+-------------------------------------------------------------------------------
+[#46f1e7 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w01.csv
+-------------------------------------------------------------------------------
+[#91c56f 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w02.csv
+-------------------------------------------------------------------------------
+[#ae2c50 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w03.csv
+-------------------------------------------------------------------------------
+[#6ce5fc 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w04.csv
+-------------------------------------------------------------------------------
+[#b1cdf7 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w05.csv
+-------------------------------------------------------------------------------
+
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
+
+11/22 01:46:44 [[1;31mERROR[0m] CUID#33 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w08.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B][#025d83 0B/0B](+7)
+[DL:0B][#c725e7 592KiB/47MiB(1%)][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B][#025d83 0B/0B](+7)
+
+11/22 01:46:46 [[1;31mERROR[0m] CUID#23 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w02.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:46:46 [[1;31mERROR[0m] CUID#44 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w14.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B](+7)
+
+11/22 01:46:47 [[1;31mERROR[0m] CUID#46 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w16.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+
+11/22 01:46:48 [[1;31mERROR[0m] CUID#45 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w15.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+ *** Download Progress Summary as of Sun Nov 22 01:47:02 2026 *** 
+===============================================================================
+[#98425c 0B/46MiB(0%) CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w15.csv
+-------------------------------------------------------------------------------
+[#025d83 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w17.csv
+-------------------------------------------------------------------------------
+[#474b3c 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w18.csv
+-------------------------------------------------------------------------------
+[#46f1e7 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w01.csv
+-------------------------------------------------------------------------------
+[#91c56f 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w02.csv
+-------------------------------------------------------------------------------
+[#ae2c50 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w03.csv
+-------------------------------------------------------------------------------
+[#6ce5fc 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w04.csv
+-------------------------------------------------------------------------------
+[#b1cdf7 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w05.csv
+-------------------------------------------------------------------------------
+[#30e8e1 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w06.csv
+-------------------------------------------------------------------------------
+[#e1385e 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w07.csv
+-------------------------------------------------------------------------------
+[#42785e 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w08.csv
+-------------------------------------------------------------------------------
+[#983b7a 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w09.csv
+-------------------------------------------------------------------------------
+
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+[DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
+
+11/22 01:47:05 [[1;31mERROR[0m] CUID#50 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w17.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:47:05 [[1;31mERROR[0m] CUID#51 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w18.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:47:05 [[1;31mERROR[0m] CUID#52 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w01.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#98425c 0B/46MiB(0%)][#91c56f 0B/0B][#ae2c50 0B/0B][#6ce5fc 0B/0B][#b1cdf7 0B/0B](+7)
+
+11/22 01:47:06 [[1;31mERROR[0m] CUID#53 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w02.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#98425c 0B/46MiB(0%)][#ae2c50 0B/0B][#6ce5fc 0B/0B][#b1cdf7 0B/0B][#30e8e1 0B/0B](+7)
+
+11/22 01:47:07 [[1;31mERROR[0m] CUID#54 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w03.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:47:07 [[1;31mERROR[0m] CUID#55 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w04.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:47:07 [[1;31mERROR[0m] CUID#56 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w05.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#98425c 0B/46MiB(0%)][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B](+7)
+
+11/22 01:47:08 [[1;31mERROR[0m] CUID#48 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/input_2023_w15.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+ *** Download Progress Summary as of Sun Nov 22 01:47:22 2026 *** 
+===============================================================================
+[#30e8e1 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w06.csv
+-------------------------------------------------------------------------------
+[#e1385e 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w07.csv
+-------------------------------------------------------------------------------
+[#42785e 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w08.csv
+-------------------------------------------------------------------------------
+[#983b7a 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w09.csv
+-------------------------------------------------------------------------------
+[#b5a63e 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w10.csv
+-------------------------------------------------------------------------------
+[#f7b64d 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w11.csv
+-------------------------------------------------------------------------------
+[#cc7d28 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w12.csv
+-------------------------------------------------------------------------------
+[#fe836d 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w13.csv
+-------------------------------------------------------------------------------
+[#5bed59 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w14.csv
+-------------------------------------------------------------------------------
+[#8d286c 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w15.csv
+-------------------------------------------------------------------------------
+[#f284d8 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w16.csv
+-------------------------------------------------------------------------------
+[#8cda9b 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w17.csv
+-------------------------------------------------------------------------------
+
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+[DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
+
+11/22 01:47:24 [[1;31mERROR[0m] CUID#57 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w06.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B][#f7b64d 0B/0B](+7)
+[DL:0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B][#f7b64d 0B/0B](+7)
+
+11/22 01:47:26 [[1;31mERROR[0m] CUID#59 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w07.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:47:26 [[1;31mERROR[0m] CUID#61 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w08.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#983b7a 0B/0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B](+5)
+
+11/22 01:47:27 [[1;31mERROR[0m] CUID#62 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w09.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+ *** Download Progress Summary as of Sun Nov 22 01:47:42 2026 *** 
+===============================================================================
+[#b5a63e 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w10.csv
+-------------------------------------------------------------------------------
+[#f7b64d 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w11.csv
+-------------------------------------------------------------------------------
+[#cc7d28 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w12.csv
+-------------------------------------------------------------------------------
+[#fe836d 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w13.csv
+-------------------------------------------------------------------------------
+[#5bed59 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w14.csv
+-------------------------------------------------------------------------------
+[#8d286c 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w15.csv
+-------------------------------------------------------------------------------
+[#f284d8 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w16.csv
+-------------------------------------------------------------------------------
+[#8cda9b 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w17.csv
+-------------------------------------------------------------------------------
+[#411d28 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w18.csv
+-------------------------------------------------------------------------------
+
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+[DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
+
+11/22 01:47:45 [[1;31mERROR[0m] CUID#65 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w10.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:47:45 [[1;31mERROR[0m] CUID#66 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w11.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:47:45 [[1;31mERROR[0m] CUID#67 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w12.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#fe836d 0B/0B][#5bed59 0B/0B][#8d286c 0B/0B][#f284d8 0B/0B][#8cda9b 0B/0B](+1)
+
+11/22 01:47:46 [[1;31mERROR[0m] CUID#68 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w13.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#5bed59 0B/0B][#8d286c 0B/0B][#f284d8 0B/0B][#8cda9b 0B/0B][#411d28 0B/0B]
+
+11/22 01:47:47 [[1;31mERROR[0m] CUID#69 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w14.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:47:47 [[1;31mERROR[0m] CUID#70 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w15.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+11/22 01:47:47 [[1;31mERROR[0m] CUID#71 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w16.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[DL:0B][#8cda9b 0B/0B][#411d28 0B/0B]
+
+11/22 01:47:48 [[1;31mERROR[0m] CUID#74 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w17.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+ *** Download Progress Summary as of Sun Nov 22 01:48:02 2026 *** 
+===============================================================================
+[#411d28 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w18.csv
+-------------------------------------------------------------------------------
+
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+[#411d28 0B/0B CN:1 DL:0B]
+
+11/22 01:48:04 [[1;31mERROR[0m] CUID#75 - Download aborted. URI=https://raw.githubusercontent.com/BenBeef/nfl_big_data_bowl_2026/9d28641d6abcafb803687cf43223ebe51b4ccae8/data/train/output_2023_w18.csv
+Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
+
+Download Results:
+gid   |stat|avg speed  |  %|path/URI
+======+====+===========+===+===================================================
+36753d|OK  |        n/a|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/generated/kaggle_evaluation_pb2.py
+6f4a14|OK  |    12KiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/base_gateway.py
+0fe142|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/generated/__init__.py
+b354ce|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/relay.py
+3ee8c1|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/templates.py
+fb4415|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/kaggle_evaluation.proto
+82c2b6|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/nfl_inference_server.py
+a5555d|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w01.csv
+16369f|ERR |       0B/s|  0|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/nfl_gateway.py
+987480|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/__init__.py
+f61411|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/generated/kaggle_evaluation_pb2_grpc.py
+2e44f0|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/test.csv
+937974|ERR |      53B/s|  0|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/test_input.csv
+6c79a8|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w03.csv
+8713ca|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w04.csv
+7427b8|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w05.csv
+351140|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w06.csv
+cb3d1a|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w07.csv
+50391b|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w09.csv
+d21af4|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w10.csv
+983280|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w11.csv
+e850f3|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w12.csv
+a8c2ac|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w13.csv
+712ceb|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w08.csv
+1a8f04|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w14.csv
+c725e7|ERR |   7.0KiB/s|  0|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w02.csv
+90562b|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w16.csv
+025d83|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w17.csv
+474b3c|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w18.csv
+46f1e7|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w01.csv
+91c56f|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w02.csv
+ae2c50|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w03.csv
+6ce5fc|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w04.csv
+b1cdf7|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w05.csv
+98425c|ERR |      91B/s|  0|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w15.csv
+30e8e1|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w06.csv
+e1385e|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w07.csv
+42785e|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w08.csv
+983b7a|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w09.csv
+b5a63e|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w10.csv
+f7b64d|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w11.csv
+cc7d28|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w12.csv
+fe836d|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w13.csv
+5bed59|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w14.csv
+8d286c|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w15.csv
+f284d8|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w16.csv
+8cda9b|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w17.csv
+411d28|ERR |       0B/s|  -|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w18.csv
+
+Status Legend:
+(OK):download completed.(ERR):error occurred.
+
+aria2 will resume download if the transfer is restarted.
+If there are any errors, then see the log file. See '-l' option in help/man page for details.

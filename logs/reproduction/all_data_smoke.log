@@ -1,0 +1,22 @@
+{"time_utc": "2026-11-25T06:14:22.868429+00:00", "event": "starting", "arguments": {"selection_run": "out/neural/reference_smoke_fixed", "output": "out/neural/all_data_smoke", "seed": 0, "device": "cuda:0", "workers": 0, "limit_train_plays": 16, "epochs": 2, "batch_size": 4, "threads": 6, "progress_seconds": 30.0}, "actual_passes": 2}
+{"time_utc": "2026-11-25T06:14:22.869783+00:00", "event": "reading_raw_csvs", "path": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train"}
+{"time_utc": "2026-11-25T06:14:40.939031+00:00", "event": "checking_alignment", "training_plays": 12544, "validation_plays": 1559}
+{"time_utc": "2026-11-25T06:14:46.084152+00:00", "event": "alignment_progress", "completed": 1000, "total": 14103}
+{"time_utc": "2026-11-25T06:14:50.411933+00:00", "event": "alignment_progress", "completed": 2000, "total": 14103}
+{"time_utc": "2026-11-25T06:14:54.790109+00:00", "event": "alignment_progress", "completed": 3000, "total": 14103}
+{"time_utc": "2026-11-25T06:14:59.127748+00:00", "event": "alignment_progress", "completed": 4000, "total": 14103}
+{"time_utc": "2026-11-25T06:15:03.498175+00:00", "event": "alignment_progress", "completed": 5000, "total": 14103}
+{"time_utc": "2026-11-25T06:15:07.865215+00:00", "event": "alignment_progress", "completed": 6000, "total": 14103}
+{"time_utc": "2026-11-25T06:15:12.197391+00:00", "event": "alignment_progress", "completed": 7000, "total": 14103}
+{"time_utc": "2026-11-25T06:15:16.556219+00:00", "event": "alignment_progress", "completed": 8000, "total": 14103}
+{"time_utc": "2026-11-25T06:15:20.894244+00:00", "event": "alignment_progress", "completed": 9000, "total": 14103}
+{"time_utc": "2026-11-25T06:15:25.231616+00:00", "event": "alignment_progress", "completed": 10000, "total": 14103}
+{"time_utc": "2026-11-25T06:15:29.546860+00:00", "event": "alignment_progress", "completed": 11000, "total": 14103}
+{"time_utc": "2026-11-25T06:15:33.873085+00:00", "event": "alignment_progress", "completed": 12000, "total": 14103}
+{"time_utc": "2026-11-25T06:15:38.197486+00:00", "event": "alignment_progress", "completed": 13000, "total": 14103}
+{"time_utc": "2026-11-25T06:15:42.524360+00:00", "event": "alignment_progress", "completed": 14000, "total": 14103}
+{"time_utc": "2026-11-25T06:15:42.983004+00:00", "event": "building_source_data_dict", "plays": 14103}
+{"time_utc": "2026-11-25T06:16:35.486467+00:00", "event": "data_ready", "training_plays": 16, "training_target_rows": 831, "batches_per_pass": 4, "actual_passes": 2, "smoke_only": true}
+{"time_utc": "2026-11-25T06:16:36.597070+00:00", "event": "pass_complete", "actual_pass": 1, "total_passes": 2, "train_loss": 1.1123237243441284, "pass_seconds": 1.110156375914812, "elapsed_seconds": 1.110157623887062, "estimated_remaining_seconds": 1.110157623887062, "ema_updates": 0, "optimizer_steps": 4, "skipped_optimizer_steps": 0}
+{"time_utc": "2026-11-25T06:16:36.743578+00:00", "event": "pass_complete", "actual_pass": 2, "total_passes": 2, "train_loss": 0.9489417848668896, "pass_seconds": 0.14605512097477913, "elapsed_seconds": 1.2566982321441174, "estimated_remaining_seconds": 0.0, "ema_updates": 0, "optimizer_steps": 8, "skipped_optimizer_steps": 0}
+{"time_utc": "2026-11-25T06:16:36.809743+00:00", "event": "complete", "actual_passes": 2, "model_kind": "live", "checkpoint_sha256": "2d723dadd7b3b07939ad61b70826be98e4b6922925e447d1bcdd16056c16f6f5", "elapsed_seconds": 133.91497671231627}

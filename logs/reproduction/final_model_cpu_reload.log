@@ -1,0 +1,1 @@
+{'rows': 5837, 'plays': 143, 'finite': True, 'device': 'cpu', 'checkpoint_sha256': 'aa5c48bbba9507ca56192c709e356dfe770db1c91b3306f59cfe540a376d34a7', 'purpose': 'Final all-label model checkpoint reload and mock inference, no test scoring'}

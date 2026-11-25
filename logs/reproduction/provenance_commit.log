@@ -1,0 +1,4 @@
+[codex/public-solution-study 366e0c3] Require final checkpoint provenance and record complete regression checks
+ 5 files changed, 42 insertions(+), 7 deletions(-)
+ create mode 100644 logs/reproduction/final_pytest.log
+ create mode 100644 research/neural_results/reference_raw_input_checkpoint.json

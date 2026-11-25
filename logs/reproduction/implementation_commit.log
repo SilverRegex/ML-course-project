@@ -1,0 +1,19 @@
+[codex/public-solution-study 4ddb1a1] Add deterministic trajectory models and controlled parallel experiment pipeline
+ 18 files changed, 2128 insertions(+), 1 deletion(-)
+ create mode 100644 .gitattributes
+ create mode 100644 docs/neural_reproduction_protocol.md
+ create mode 100644 logs/reproduction/core_pytest.log
+ create mode 100644 logs/reproduction/neural_pytest.log
+ create mode 100644 requirements-neural.lock
+ create mode 100644 requirements-neural.txt
+ create mode 100644 scripts/build_sequence_cache.py
+ create mode 100644 scripts/run_neural_experiments.py
+ create mode 100644 scripts/train_neural.py
+ create mode 100644 src/nfl_champion.py
+ create mode 100644 src/nfl_gru.py
+ create mode 100644 src/nfl_losses.py
+ create mode 100644 src/nfl_sequence.py
+ create mode 100644 tests/test_champion.py
+ create mode 100644 tests/test_gru.py
+ create mode 100644 tests/test_neural_losses.py
+ create mode 100644 tests/test_reference_architecture.py

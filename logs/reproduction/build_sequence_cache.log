@@ -1,0 +1,75 @@
+Cached 2000 / 14103 retained plays
+Cached 4000 / 14103 retained plays
+Cached 6000 / 14103 retained plays
+Cached 8000 / 14103 retained plays
+Cached 10000 / 14103 retained plays
+Cached 12000 / 14103 retained plays
+Cached 14000 / 14103 retained plays
+{
+  "format_version": 1,
+  "input_sha256": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+  "output_sha256": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf",
+  "coverage_before_exclusions": {
+    "pred_frames_total": 562936,
+    "pred_frames_unmatched": 0,
+    "out_rows_unrequested": 0,
+    "out_rows_beyond_nfo": 0
+  },
+  "exclusions": [
+    {
+      "game_id": 2023091001,
+      "play_id": 3216,
+      "week": 1,
+      "horizon": 13
+    },
+    {
+      "game_id": 2023091100,
+      "play_id": 3167,
+      "week": 1,
+      "horizon": 94
+    },
+    {
+      "game_id": 2023112606,
+      "play_id": 4180,
+      "week": 12,
+      "horizon": 14
+    },
+    {
+      "game_id": 2023121009,
+      "play_id": 3594,
+      "week": 14,
+      "horizon": 15
+    },
+    {
+      "game_id": 2023122100,
+      "play_id": 1450,
+      "week": 16,
+      "horizon": 55
+    }
+  ],
+  "retained_plays": 14103,
+  "retained_target_rows": 561607,
+  "fixed_target_scale_yards": 4.0,
+  "dynamic_features": [
+    "x",
+    "y",
+    "orientation_y",
+    "orientation_x",
+    "ball_dx",
+    "ball_dy",
+    "receiver_dx",
+    "receiver_dy",
+    "velocity_y",
+    "velocity_x"
+  ]
+}
+es.py", line 595, in __init__
+    NDFrame.__init__(self, data)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/pandas/core/generic.py", line 286, in __init__
+    object.__setattr__(self, "_flags", Flags(self, allows_duplicate_labels=True))
+                                       ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/pandas/core/flags.py", line 51, in __init__
+    def __init__(self, obj: NDFrame, *, allows_duplicate_labels: bool) -> None:
+    
+KeyboardInterrupt

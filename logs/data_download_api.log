@@ -1,0 +1,132 @@
+[DL:579KiB][#0f1e5d 94KiB/0B][#3a24b9 0B/0B][#7f1716 0B/0B][#42d7d8 0B/0B][#fa3e69 0B/0B](+7)
+[DL:5.3MiB][#3a24b9 0B/0B][#7f1716 0B/0B][#42d7d8 0B/0B][#fa3e69 0B/0B][#24c807 10KiB/0B](+7)
+[DL:20MiB][#3a24b9 1.5MiB/0B][#7f1716 11MiB/0B][#42d7d8 704KiB/0B][#fa3e69 544KiB/0B][#24c807 2.2MiB/0B](+7)
+[DL:23MiB][#3a24b9 2.9MiB/0B][#7f1716 20MiB/0B][#42d7d8 0.9MiB/0B][#fa3e69 1.4MiB/0B][#24c807 4.5MiB/0B](+7)
+[DL:25MiB][#3a24b9 4.5MiB/0B][#7f1716 30MiB/0B][#42d7d8 1.7MiB/0B][#fa3e69 1.9MiB/0B][#24c807 5.9MiB/0B](+7)
+[DL:26MiB][#3a24b9 6.6MiB/0B][#7f1716 34MiB/0B][#42d7d8 2.1MiB/0B][#fa3e69 2.1MiB/0B][#24c807 6.7MiB/0B](+7)
+[DL:26MiB][#3a24b9 7.5MiB/0B][#7f1716 37MiB/0B][#42d7d8 2.4MiB/0B][#fa3e69 2.2MiB/0B][#24c807 8.6MiB/0B](+7)
+[DL:27MiB][#3a24b9 8.0MiB/0B][#7f1716 40MiB/0B][#42d7d8 2.7MiB/0B][#fa3e69 2.3MiB/0B][#24c807 9.5MiB/0B](+7)
+[DL:25MiB][#3a24b9 8.4MiB/0B][#7f1716 43MiB/0B][#42d7d8 3.1MiB/0B][#fa3e69 2.5MiB/0B][#24c807 10MiB/0B](+7)
+[DL:25MiB][#3a24b9 8.8MiB/0B][#7f1716 45MiB/0B][#42d7d8 3.6MiB/0B][#fa3e69 2.7MiB/0B][#24c807 10MiB/0B](+7)
+[DL:28MiB][#3a24b9 9.1MiB/0B][#42d7d8 4.1MiB/0B][#fa3e69 3.0MiB/0B][#24c807 11MiB/0B][#5eadc2 10MiB/0B](+7)
+[DL:29MiB][#3a24b9 9.4MiB/0B][#42d7d8 4.7MiB/0B][#fa3e69 3.3MiB/0B][#24c807 11MiB/0B][#5eadc2 11MiB/0B](+7)
+[DL:27MiB][#3a24b9 9.8MiB/0B][#42d7d8 5.5MiB/0B][#fa3e69 3.6MiB/0B][#24c807 11MiB/0B][#5eadc2 12MiB/0B](+7)
+[DL:26MiB][#3a24b9 10MiB/0B][#42d7d8 6.6MiB/0B][#fa3e69 3.9MiB/0B][#24c807 11MiB/0B][#5eadc2 12MiB/0B](+7)
+[DL:25MiB][#3a24b9 10MiB/0B][#42d7d8 8.2MiB/0B][#fa3e69 4.3MiB/0B][#24c807 12MiB/0B][#5eadc2 14MiB/0B](+7)
+[DL:26MiB][#3a24b9 11MiB/0B][#42d7d8 10MiB/0B][#fa3e69 4.8MiB/0B][#24c807 12MiB/0B][#5eadc2 15MiB/0B](+7)
+[DL:26MiB][#3a24b9 11MiB/0B][#42d7d8 12MiB/0B][#fa3e69 5.3MiB/0B][#24c807 12MiB/0B][#5eadc2 17MiB/0B](+7)
+[DL:26MiB][#3a24b9 12MiB/0B][#42d7d8 14MiB/0B][#fa3e69 5.8MiB/0B][#24c807 13MiB/0B][#5eadc2 18MiB/0B](+7)
+[DL:28MiB][#3a24b9 12MiB/0B][#42d7d8 16MiB/0B][#fa3e69 6.5MiB/0B][#24c807 13MiB/0B][#5eadc2 19MiB/0B](+7)
+[DL:27MiB][#3a24b9 13MiB/0B][#42d7d8 17MiB/0B][#fa3e69 7.2MiB/0B][#24c807 14MiB/0B][#5eadc2 21MiB/0B](+7)
+ *** Download Progress Summary as of Sun Nov 22 01:48:27 2026 *** 
+===============================================================================
+[#3a24b9 14MiB/0B CN:1 DL:509KiB]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w01.csv
+-------------------------------------------------------------------------------
+[#42d7d8 19MiB/0B CN:1 DL:1.5MiB]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w03.csv
+-------------------------------------------------------------------------------
+[#fa3e69 8.0MiB/0B CN:1 DL:540KiB]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w04.csv
+-------------------------------------------------------------------------------
+[#24c807 14MiB/0B CN:1 DL:389KiB]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w05.csv
+-------------------------------------------------------------------------------
+[#5eadc2 22MiB/0B CN:1 DL:1.1MiB]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w06.csv
+-------------------------------------------------------------------------------
+[#2e184b 17MiB/0B CN:1 DL:428KiB]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w07.csv
+-------------------------------------------------------------------------------
+[#93aea7 18MiB/0B CN:1 DL:1.7MiB]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w08.csv
+-------------------------------------------------------------------------------
+[#ab9b29 37MiB/0B CN:1 DL:2.3MiB]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w12.csv
+-------------------------------------------------------------------------------
+[#e86b21 32MiB/0B CN:1 DL:3.6MiB]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w15.1.csv
+-------------------------------------------------------------------------------
+[#f9a885 27MiB/0B CN:1 DL:3.3MiB]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w16.csv
+-------------------------------------------------------------------------------
+[#d7564d 18MiB/0B CN:1 DL:7.0MiB]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w18.csv
+-------------------------------------------------------------------------------
+[#52cd23 0B/0B CN:1 DL:0B]
+FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w04.csv
+-------------------------------------------------------------------------------
+
+[DL:27MiB][#3a24b9 14MiB/0B][#42d7d8 19MiB/0B][#fa3e69 8.0MiB/0B][#24c807 14MiB/0B][#5eadc2 22MiB/0B](+7)
+[DL:27MiB][#3a24b9 14MiB/0B][#42d7d8 20MiB/0B][#fa3e69 9.0MiB/0B][#24c807 15MiB/0B][#5eadc2 23MiB/0B](+7)
+[DL:27MiB][#3a24b9 15MiB/0B][#42d7d8 22MiB/0B][#fa3e69 10MiB/0B][#24c807 16MiB/0B][#5eadc2 24MiB/0B](+7)
+[DL:27MiB][#3a24b9 16MiB/0B][#42d7d8 23MiB/0B][#fa3e69 11MiB/0B][#24c807 16MiB/0B][#5eadc2 26MiB/0B](+7)
+[DL:26MiB][#3a24b9 16MiB/0B][#42d7d8 25MiB/0B][#fa3e69 12MiB/0B][#24c807 17MiB/0B][#5eadc2 27MiB/0B](+4)
+[DL:23MiB][#3a24b9 17MiB/0B][#42d7d8 27MiB/0B][#fa3e69 13MiB/0B][#24c807 18MiB/0B][#5eadc2 29MiB/0B](+4)
+[DL:22MiB][#3a24b9 19MiB/0B][#42d7d8 29MiB/0B][#fa3e69 14MiB/0B][#24c807 18MiB/0B][#5eadc2 30MiB/0B](+4)
+[DL:21MiB][#3a24b9 20MiB/0B][#42d7d8 30MiB/0B][#fa3e69 15MiB/0B][#24c807 19MiB/0B][#5eadc2 32MiB/0B](+4)
+[DL:19MiB][#3a24b9 22MiB/0B][#42d7d8 33MiB/0B][#fa3e69 16MiB/0B][#24c807 21MiB/0B][#5eadc2 33MiB/0B](+4)
+[DL:19MiB][#3a24b9 24MiB/0B][#42d7d8 35MiB/0B][#fa3e69 18MiB/0B][#24c807 22MiB/0B][#5eadc2 35MiB/0B](+3)
+[DL:18MiB][#3a24b9 27MiB/0B][#42d7d8 39MiB/0B][#fa3e69 20MiB/0B][#24c807 24MiB/0B][#5eadc2 38MiB/0B](+2)
+[DL:18MiB][#3a24b9 32MiB/0B][#42d7d8 43MiB/0B][#fa3e69 23MiB/0B][#24c807 27MiB/0B][#5eadc2 42MiB/0B](+2)
+[DL:18MiB][#3a24b9 38MiB/0B][#fa3e69 27MiB/0B][#24c807 32MiB/0B][#2e184b 33MiB/0B][#93aea7 45MiB/0B]
+[DL:18MiB][#3a24b9 43MiB/0B][#fa3e69 30MiB/0B][#24c807 35MiB/0B][#2e184b 37MiB/0B]
+[DL:17MiB][#fa3e69 33MiB/0B][#24c807 38MiB/0B]
+[#fa3e69 36MiB/0B CN:1 DL:2.3MiB]
+[#fa3e69 39MiB/0B CN:1 DL:2.5MiB]
+[#fa3e69 42MiB/0B CN:1 DL:2.7MiB]
+
+Download Results:
+gid   |stat|avg speed  |  %|path/URI
+======+====+===========+===+===================================================
+65905c|OK  |        n/a|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/generated/kaggle_evaluation_pb2_grpc.py
+60715d|OK  |        n/a|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/templates.py
+1ab687|OK  |        n/a|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/generated/__init__.py
+271766|OK  |        n/a|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/__init__.py
+36057c|OK  |        n/a|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/nfl_inference_server.py
+9c9334|OK  |        n/a|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/nfl_gateway.py
+a442d4|OK  |        n/a|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/kaggle_evaluation.proto
+7fce56|OK  |       0B/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/generated/kaggle_evaluation_pb2.py
+769e26|OK  |    25KiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/relay.py
+4e3747|OK  |    32KiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/base_gateway.1.py
+2fc954|OK  |   187KiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/test.csv
+0f1e5d|OK  |   4.4MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/test_input.1.csv
+f13678|OK  |   5.5MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w09.csv
+7e93e1|OK  |   5.6MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w10.csv
+7f1716|OK  |   4.7MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w02.1.csv
+ff31c4|OK  |   3.8MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w11.csv
+b89ee6|OK  |   8.0MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w13.csv
+d206fd|OK  |   5.2MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w14.csv
+97cb68|OK  |   7.5MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w17.csv
+ca5846|OK  |   2.0MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w01.csv
+df00fc|OK  |   2.0MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w02.csv
+6d1c10|OK  |   2.0MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w03.csv
+52cd23|OK  |   2.4MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w04.csv
+6a20d2|OK  |   2.4MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w05.csv
+7ee965|OK  |   2.5MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w06.csv
+68d4c7|OK  |   2.2MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w07.csv
+e86b21|OK  |   3.7MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w15.1.csv
+a314ce|OK  |   2.1MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w08.csv
+5d39b1|OK  |   2.0MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w09.csv
+095c2d|OK  |   1.6MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w10.csv
+320dfa|OK  |   2.0MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w11.csv
+d7564d|OK  |   6.0MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w18.csv
+031102|OK  |   2.1MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w12.csv
+761f17|OK  |   2.1MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w13.csv
+15f731|OK  |   2.1MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w14.csv
+f876d7|OK  |   2.1MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w15.csv
+74d821|OK  |   2.5MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w16.csv
+c8b904|OK  |   2.2MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w17.csv
+45df78|OK  |   2.3MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w18.csv
+ab9b29|OK  |   1.7MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w12.csv
+f9a885|OK  |   2.7MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w16.csv
+5eadc2|OK  |   1.3MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w06.csv
+42d7d8|OK  |   1.5MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w03.csv
+93aea7|OK  |   1.4MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w08.csv
+2e184b|OK  |   1.1MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w07.csv
+3a24b9|OK  |   1.3MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w01.csv
+24c807|OK  |   1.1MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w05.csv
+fa3e69|OK  |   1.1MiB/s|100|/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w04.csv
+
+Status Legend:
+(OK):download completed.

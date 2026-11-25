@@ -1,0 +1,16 @@
+Champion full: complete epoch 60/60; observed 60 actual dataset passes
+Champion with Huber loss: complete epoch 60/60; observed 60 actual dataset passes
+Champion without auxiliary loss: complete epoch 60/60; observed 60 actual dataset passes
+Champion without frame shift: complete epoch 60/60; observed 60 actual dataset passes
+Champion without rotation: complete epoch 60/60; observed 60 actual dataset passes
+GRU without player attention: interim epoch 45/60; observed 45 actual dataset passes
+GRU with player attention: interim epoch 56/60; observed 56 actual dataset passes
+Archived reference: interim pass 140/210; observed 140 actual dataset passes
+Learning-curve x limits: 0 to 145.6; maximum pass in the frozen log snapshot: 140
+Wrote /DATA/disk0/zuocy/workspace/ml/ML-course-project/research/neural_results/figures/learning_curves.png
+Wrote /DATA/disk0/zuocy/workspace/ml/ML-course-project/research/neural_results/figures/learning_curves.pdf
+Wrote /DATA/disk0/zuocy/workspace/ml/ML-course-project/research/neural_results/figures/ablation_scores.png
+Wrote /DATA/disk0/zuocy/workspace/ml/ML-course-project/research/neural_results/figures/ablation_scores.pdf
+Wrote /DATA/disk0/zuocy/workspace/ml/ML-course-project/research/neural_results/figures/role_horizon_rmse_1.png
+Wrote /DATA/disk0/zuocy/workspace/ml/ML-course-project/research/neural_results/figures/role_horizon_rmse_1.pdf
+Generated 6 figure files in /DATA/disk0/zuocy/workspace/ml/ML-course-project/research/neural_results/figures

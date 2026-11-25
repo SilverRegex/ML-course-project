@@ -1,0 +1,29 @@
+[codex/public-solution-study e28360b] Record completed neural comparisons and submission acceptance evidence
+ 27 files changed, 16874 insertions(+)
+ create mode 100644 docs/kaggle_submission.md
+ create mode 100644 docs/neural_experiment_results.md
+ create mode 100644 requirements-serving.txt
+ create mode 100644 research/neural_results/champion_interim_checkpoint.json
+ create mode 100644 research/neural_results/controlled_20261125/comparison.csv
+ create mode 100644 research/neural_results/controlled_20261125/metrics.json
+ create mode 100644 research/neural_results/figures/ablation_scores.pdf
+ create mode 100644 research/neural_results/figures/ablation_scores.png
+ create mode 100644 research/neural_results/figures/learning_curves.pdf
+ create mode 100644 research/neural_results/figures/learning_curves.png
+ create mode 100644 research/neural_results/figures/role_horizon_rmse_1.pdf
+ create mode 100644 research/neural_results/figures/role_horizon_rmse_1.png
+ create mode 100644 research/neural_results/figures/role_horizon_rmse_2.pdf
+ create mode 100644 research/neural_results/figures/role_horizon_rmse_2.png
+ create mode 100644 research/neural_results/huber_final_checkpoint.json
+ create mode 100644 research/neural_results/mock_neural_verification.json
+ create mode 100644 research/neural_results/official_gateway_verification.json
+ create mode 100644 research/neural_results/reference_comparison.json
+ create mode 100644 research/neural_results/reference_final_checkpoint.json
+ create mode 100644 research/neural_results/reference_run/best.json
+ create mode 100644 research/neural_results/reference_run/conditions.json
+ create mode 100644 research/neural_results/reference_run/epochs.jsonl
+ create mode 100644 research/neural_results/reference_run/result.json
+ create mode 100644 research/neural_results/reference_serving_smoke.json
+ create mode 100644 research/neural_results/smoke_champion_checkpoint.json
+ create mode 100644 research/neural_results/smoke_gru_checkpoint.json
+ create mode 100644 research/neural_results/smoke_verification.json

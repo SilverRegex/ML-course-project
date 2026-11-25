@@ -1,0 +1,32 @@
+{"time_utc": "2026-11-25T05:23:43.832089+00:00", "event": "starting", "arguments": {"output": "out/neural/reference_smoke", "epochs": 1, "batch_size": 4, "seed": 0, "device": "cuda:0", "validation_weeks": [17, 18], "limit_train_plays": 16, "limit_val_plays": 8, "ema_start_after_passes": 30, "workers": 0, "threads": 6, "progress_seconds": 30.0}, "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2"}
+{"time_utc": "2026-11-25T05:23:43.832531+00:00", "event": "reading_raw_csvs", "path": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train"}
+{"time_utc": "2026-11-25T05:24:01.188090+00:00", "event": "checking_alignment", "training_plays": 16, "validation_plays": 8}
+{"time_utc": "2026-11-25T05:24:01.296267+00:00", "event": "building_source_data_dict", "plays": 24}
+{"time_utc": "2026-11-25T05:24:03.267609+00:00", "event": "data_ready", "training_plays": 16, "validation_plays": 8, "batches_per_pass": 4, "parameter_count": 5005452}
+{"time_utc": "2026-11-25T05:24:04.514235+00:00", "event": "failed", "error_type": "PicklingError", "message": "Can't pickle <class 'DictDotNotation'>: attribute lookup DictDotNotation on builtins failed"}
+Traceback (most recent call last):
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_champion_reference.py", line 494, in <module>
+    main()
+    ~~~~^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_champion_reference.py", line 361, in main
+    run(args, output, device, reference, cfg, extraction)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_champion_reference.py", line 469, in run
+    torch.save({'state_dict': selected_model.state_dict(), 'actual_pass': actual_pass,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                'model_kind': kind, 'rmse_yards': score, 'conditions': conditions}, output / 'best.pt')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/torch/serialization.py", line 944, in save
+    _save(
+    ~~~~~^
+        obj,
+        ^^^^
+    ...<3 lines>...
+        _disable_byteorder_record,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/torch/serialization.py", line 1190, in _save
+    pickler.dump(obj)
+    ~~~~~~~~~~~~^^^^^
+_pickle.PicklingError: Can't pickle <class 'DictDotNotation'>: attribute lookup DictDotNotation on builtins failed

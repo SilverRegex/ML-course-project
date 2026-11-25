@@ -1,0 +1,4 @@
+[codex/public-solution-study 07571f3] Add source-faithful champion training and explicit reproduction guide
+ 2 files changed, 684 insertions(+)
+ create mode 100644 docs/champion_reference_reproduction.md
+ create mode 100644 scripts/train_champion_reference.py

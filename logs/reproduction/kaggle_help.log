@@ -1,0 +1,60 @@
+usage: kaggle [-h] [-v] [-W] [--debug]
+              {competitions,c,datasets,d,kernels,k,models,m,files,forums,f,benchmarks,b,config,auth,quota,search} ...
+
+options:
+  -h, --help            show this help message and exit
+  -v, --version         Print the Kaggle CLI version
+  -W, --no-warn         Disable out-of-date API version warning
+  --debug               Print the full traceback when an unexpected error occurs
+
+commands:
+  {competitions,c,datasets,d,kernels,k,models,m,files,forums,f,benchmarks,b,config,auth,quota,search}
+                        Use one of:
+                        competitions {list, files, download, submit, submissions, submission, leaderboard, team-submissions, submission-limits, submission-download, episodes, replay, logs, pages, hosts, host-add, data, settings, solution, launch, init, create, topics, topic-messages}
+                        competitions topics {list, show}
+                        datasets {list, files, download, create, version, init, metadata, status, delete, topics}
+                        datasets topics {list, show}
+                        kernels {list, files, get, init, push, pull, output, status, logs, update, delete, topics}
+                        kernels topics {list, show}
+                        models {instances, i, variations, v, get, list, init, create, delete, update, topics}
+                        models topics {list, show}
+                        models variations {versions, v, get, files, list, init, create, delete, update}
+                        models variations versions {init, create, download, delete, files, list}
+                        forums {list, topics}
+                        forums topics {list, show}
+                        benchmarks {tasks, t, auth, init, quota, topics, leaderboard}
+                        benchmarks topics {list, show}
+                        config {view, set, unset}
+                        auth {login, print-access-token, revoke}
+                        quota
+    competitions (c)    Commands related to Kaggle competitions
+    datasets (d)        Commands related to Kaggle datasets
+    kernels (k)         Commands related to Kaggle kernels
+    models (m)          Commands related to Kaggle models
+    files               Commands related files
+    forums (f)          Commands related to Kaggle discussion forums
+    benchmarks (b)      Commands related to Kaggle benchmarks
+    config              Configuration settings
+    auth                Commands related to authentication
+    quota               Show the current user's weekly GPU and TPU accelerator quota
+    search              Search across Kaggle competitions, datasets, notebooks, models, users, and discussions
+
+examples:
+  Log in (opens a browser; only needed once):
+    kaggle auth login
+
+  Find something to work on:
+    kaggle competitions list
+    kaggle datasets list -s "air quality"
+
+  Download competition data into the current directory:
+    kaggle competitions download -c titanic
+
+  Submit to a competition:
+    kaggle competitions submit -c titanic -f submission.csv -m "my first entry"
+
+  Download a dataset and unzip it:
+    kaggle datasets download -d zillow/zecon --unzip
+
+Run 'kaggle <command> --help' (e.g. 'kaggle competitions --help') for the
+options a specific command accepts.

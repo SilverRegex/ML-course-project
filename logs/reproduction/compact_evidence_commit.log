@@ -1,0 +1,8 @@
+[codex/public-solution-study 72ca452] Keep checkpoint evidence concise with validated split hashes
+ 6 files changed, 598 insertions(+), 38014 deletions(-)
+ rewrite research/neural_results/checkpoints/champion_full.json (95%)
+ rewrite research/neural_results/checkpoints/champion_no_auxiliary.json (95%)
+ rewrite research/neural_results/checkpoints/champion_no_frame_shift.json (95%)
+ rewrite research/neural_results/checkpoints/champion_no_rotation.json (95%)
+ rewrite research/neural_results/checkpoints/gru_individual.json (95%)
+ rewrite research/neural_results/checkpoints/gru_interaction.json (95%)
