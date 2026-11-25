@@ -118,7 +118,20 @@ def predict(test: pl.DataFrame, test_input: pl.DataFrame) -> pd.DataFrame:
     return result
 
 
-competition = os.environ.get('NFL_COMPETITION_DATA', '/kaggle/input/nfl-big-data-bowl-2026-prediction')
+def locate_competition():
+    configured = os.environ.get('NFL_COMPETITION_DATA')
+    if configured:
+        candidates = [Path(configured)]
+    else:
+        candidates = [Path('/kaggle/input/competitions/nfl-big-data-bowl-2026-prediction'),
+                      Path('/kaggle/input/nfl-big-data-bowl-2026-prediction')]
+    matches = [path for path in candidates if (path / 'kaggle_evaluation').is_dir()]
+    if len(matches) != 1:
+        raise ValueError(f'Expected exactly one competition mount, found {len(matches)}')
+    return str(matches[0])
+
+
+competition = locate_competition()
 sys.path.insert(0, competition)
 import kaggle_evaluation.nfl_inference_server
 

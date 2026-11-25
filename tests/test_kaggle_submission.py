@@ -58,6 +58,9 @@ class FakeApi:
             output / 'submission.parquet', index=False)
         (output / 'inference_environment.json').write_text('{}')
 
+    def kernels_logs(self, kernel):
+        return 'fixture execution log\n'
+
     def competition_submit_code(self, *args, **kwargs):
         self.submits += 1
         assert kwargs['kernel'] == 'test-owner/inference'
@@ -109,7 +112,11 @@ def test_public_mock_difference_stops_before_submission(tmp_path):
 
 
 def test_resume_starts_at_server_confirmed_offset(tmp_path, monkeypatch):
-    from kaggle.api.kaggle_api_extended import ResumableUploadResult
+    # Exercise the storage protocol without importing the live authenticated
+    # Kaggle package; tests must also run on a machine without credentials.
+    result_types = SimpleNamespace(COMPLETE=1, EXPIRED=2, INCOMPLETE=3, FAILED=4)
+    monkeypatch.setitem(sys.modules, 'kaggle.api.kaggle_api_extended', SimpleNamespace(
+        ResumableUploadResult=result_types, TqdmBufferedReader=lambda handle, progress: handle))
     path = tmp_path / 'model.pt'
     path.write_bytes(b'0123456789')
     calls = []
@@ -123,7 +130,7 @@ def test_resume_starts_at_server_confirmed_offset(tmp_path, monkeypatch):
 
     monkeypatch.setattr(upload.requests, 'put', put)
     result = upload.bounded_upload(None, str(path), 'https://example.invalid/upload', True, resume=True)
-    assert result == ResumableUploadResult.COMPLETE
+    assert result == result_types.COMPLETE
     assert calls[1]['headers']['Content-Range'] == 'bytes 6-9/10'
     assert all('timeout' in call for call in calls)
 
@@ -154,3 +161,21 @@ def test_autoexpanded_code_matches_archive_and_detects_changed_modules(tmp_path)
     assert namespace['read_bundle_file'](tmp_path, 'code.zip') == original
     (tmp_path / 'code/src/example.py').write_text('example = 2\n')
     assert namespace['read_bundle_file'](tmp_path, 'code.zip') != original
+
+
+@pytest.mark.parametrize('layout', ['competitions/nfl-big-data-bowl-2026-prediction',
+                                   'nfl-big-data-bowl-2026-prediction'])
+def test_competition_mount_supports_current_and_legacy_layouts(tmp_path, layout):
+    source = Path(__file__).resolve().parents[1] / 'submissions/kaggle_inference.py'
+    tree = ast.parse(source.read_text())
+    function = next(node for node in tree.body
+                    if isinstance(node, ast.FunctionDef) and node.name == 'locate_competition')
+    mount = tmp_path / layout
+    (mount / 'kaggle_evaluation').mkdir(parents=True)
+
+    def relocated_path(value):
+        return tmp_path / value.removeprefix('/kaggle/input/')
+
+    namespace = {'Path': relocated_path, 'os': SimpleNamespace(environ={})}
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), 'exec'), namespace)
+    assert namespace['locate_competition']() == str(mount)

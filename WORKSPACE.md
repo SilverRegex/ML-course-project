@@ -44,12 +44,14 @@ must be regenerated after subsequent commits.
 
 Kaggle authentication succeeded for `gladiabotz` on November 25, 2026 using the
 user-authorized credential file outside the repository. The account had already
-joined the competition. Private model dataset version 1 is ready. Inference
-Notebook version 2 is queued; version 1 was superseded to support Kaggle's
-automatic ZIP extraction. Local verification of the extracted layout passed all
-5,837 mock requests. The saved submission runner will verify the exact remote
-Notebook's mock output, submit once, and retain the official receipt and scores.
-Live log: `logs/reproduction/kaggle_final_submit.log`. Records:
+joined the competition. Private model dataset version 1 is ready. GPU Notebook
+version 2 remained queued, so CPU Notebook version 2 was run instead. It passed
+every public mock request on Kaggle and was officially submitted as **58873688**.
+This confirms late submissions are accepted for the account. The CPU Notebook
+also fixes the current `/kaggle/input/competitions/` data mount and automatic ZIP
+extraction. Its 5,837 predictions differ from local verification by at most
+0.0000076137 yards. The official submission is pending hidden-data scoring.
+Live log: `logs/reproduction/kaggle_cpu_final_submit.log`. Records:
 `research/kaggle_submission/20261125_final_seed0/`. The official hidden score is
 still unknown at this checkpoint; see those live records for newer state.
 

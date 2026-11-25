@@ -136,3 +136,25 @@ exactly. The full public gateway also passed locally with that extracted layout:
 5,837 requested IDs in exact order, finite predictions, and a maximum coordinate
 difference of 0.0000057103 yards against the previously verified GPU output.
 These are interface and numerical checks, not an official score.
+
+GPU Notebook version 2 stayed queued. The identical model was therefore run in
+the private CPU Notebook `gladiabotz/nfl-course-trajectory-model-cpu-inference`.
+CPU version 1 exposed Kaggle's current competition mount under
+`/kaggle/input/competitions/`; version 2 supports this path and the earlier
+mount. Its public gateway run completed successfully. All 5,837 requests were
+covered, with a maximum coordinate difference of 0.0000076137 yards from the
+verified local GPU output. Remote versions were PyTorch 2.11.0+cpu, NumPy 2.1.3,
+pandas 2.3.3, Polars 1.35.2 and PyArrow 23.0.1. The remote source was downloaded
+and matched the repository exactly.
+
+Kaggle accepted CPU Notebook version 2 as official submission **58873688** on
+November 25, 2026 at 07:08:19 UTC. This is direct confirmation of late-submission
+availability for this account. At the latest recorded check it was pending;
+the public/private score fields were empty. Detailed receipts and runtime logs
+are in `research/kaggle_submission/20261125_final_seed0/cpu_alternative/`.
+The live log is `logs/reproduction/kaggle_cpu_final_submit.log`. To resume
+polling, use the earlier command with `gladiabotz_cpu_final_seed0` in both
+runtime paths and add `/cpu_alternative` to the records path. Do not start the
+GPU submission runner as well: the existing CPU submission already evaluates
+the same model. Fourteen focused delivery tests now pass, including both
+competition mount layouts.

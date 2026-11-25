@@ -52,8 +52,7 @@ def wait_kernel(api, kernel, records, timeout, interval):
             return
         if response.status.name in {'ERROR', 'CANCEL_REQUESTED', 'CANCEL_ACKNOWLEDGED'}:
             try:
-                api.kernels_output(kernel, str(records / 'failed_kernel_output'),
-                                   file_pattern=r'.*\.log$', quiet=True)
+                (records / 'kernel_execution.log').write_text(api.kernels_logs(kernel))
             except Exception as error:
                 emit('failure_log_download_error', error=safe_error(error))
             raise RuntimeError(f'Kernel failed: {response.failure_message}')
@@ -78,6 +77,7 @@ def verify_outputs(api, kernel, output, local_submission, records):
     if not np.isfinite(actual).all() or not np.allclose(actual, expected, rtol=0, atol=1e-3):
         raise ValueError('Kaggle mock predictions differ from verified local serving by more than 0.001 yards')
     environment = json.loads((output / 'inference_environment.json').read_text())
+    (records / 'kernel_execution.log').write_text(api.kernels_logs(kernel))
     save(records / 'inference_environment.json', environment)
     payload = {'verified_at_utc': utc_now(), 'kernel': kernel, 'rows': len(remote),
                'request_ids_exact_set': True, 'finite': True,
@@ -168,6 +168,12 @@ def main():
     while True:
         result = api.get_submission(reference)
         payload = result.to_dict()
+        # The SDK omits default enum/string fields from to_dict. Keep pending
+        # status and unavailable scores explicit in the research record.
+        payload.update({'status': result.status.name,
+                        'publicScore': result.public_score or None,
+                        'privateScore': result.private_score or None,
+                        'checkedAtUtc': utc_now(), 'errorDescription': result.error_description})
         save(args.records / 'submission_status.json', payload)
         emit('submission_status', reference=reference, status=result.status.name,
              public_score=result.public_score, private_score=result.private_score,

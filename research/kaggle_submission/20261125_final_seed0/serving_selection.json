@@ -1,0 +1,8 @@
+{
+  "selected_serving_candidate": "gladiabotz/nfl-course-trajectory-model-cpu-inference/2",
+  "reason": "GPU queue had not started; identical weights were verified on CPU locally",
+  "same_model_sha256": "aa5c48bbba9507ca56192c709e356dfe770db1c91b3306f59cfe540a376d34a7",
+  "failed_cpu_version": 1,
+  "failure": "Competition mounted under /kaggle/input/competitions; corrected in version 2",
+  "official_submission_created_at_selection": false
+}

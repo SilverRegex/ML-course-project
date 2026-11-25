@@ -1,0 +1,11 @@
+{
+  "verified_at_utc": "2026-11-25T07:08:13.976867+00:00",
+  "kernel": "gladiabotz/nfl-course-trajectory-model-cpu-inference/2",
+  "rows": 5837,
+  "request_ids_exact_set": true,
+  "finite": true,
+  "max_coordinate_difference_yards": 7.61370334600997e-06,
+  "absolute_tolerance_yards": 0.001,
+  "submission_sha256": "c45c5030182fef86d7c69671d81c003e40e3455deff8725fdcd5216e9eb171df",
+  "purpose": "Kaggle runtime public mock inference; not hidden-data scoring"
+}

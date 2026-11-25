@@ -1,0 +1,17 @@
+{
+  "id": "gladiabotz/nfl-course-trajectory-model-cpu-inference",
+  "title": "NFL Course Trajectory Model CPU Inference",
+  "code_file": "inference.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "gladiabotz/nfl-course-trajectory-model/1"
+  ],
+  "competition_sources": [
+    "nfl-big-data-bowl-2026-prediction"
+  ],
+  "kernel_sources": []
+}

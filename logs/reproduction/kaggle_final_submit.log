@@ -1,0 +1,100 @@
+{"time_utc": "2026-11-25T06:56:32.055915+00:00", "event": "error", "type": "ValueError", "message": "Kaggle notebook receipt has an unexpected address or version"}
+{"time_utc": "2026-11-25T06:56:56.915780+00:00", "event": "kernel_saved", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/1", "dataset_version": 1}
+{"time_utc": "2026-11-25T06:56:58.870215+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T06:56:58.869735+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/1", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T06:57:22.428186+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T06:57:22.427610+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/1", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T06:57:43.700449+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T06:57:43.699918+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/1", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T06:58:05.670702+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T06:58:05.670197+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/1", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T06:58:27.092532+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T06:58:27.091030+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/1", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T06:58:47.804819+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T06:58:47.804454+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/1", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T06:59:09.431635+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T06:59:09.431266+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/1", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T06:59:30.102925+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T06:59:30.102413+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/1", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T06:59:50.817446+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T06:59:50.816960+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/1", "status": "QUEUED", "failure_message": ""}
+Traceback (most recent call last):
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/submit_kaggle.py", line 183, in <module>
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/submit_kaggle.py", line 147, in main
+    raise ValueError('Kaggle notebook receipt has an unexpected address or version')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/submit_kaggle.py", line 62, in wait_kernel
+    time.sleep(interval)
+    ~~~~~~~~~~^^^^^^^^^^
+KeyboardInterrupt
+{"time_utc": "2026-11-25T07:01:31.004903+00:00", "event": "kernel_saved", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/2", "dataset_version": 1}
+{"time_utc": "2026-11-25T07:01:32.698154+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T07:01:32.697743+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/2", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T07:01:53.957147+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T07:01:53.956640+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/2", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T07:02:15.516194+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T07:02:15.515646+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/2", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T07:02:36.266352+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T07:02:36.265830+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/2", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T07:02:57.153239+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T07:02:57.152854+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/2", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T07:03:18.040541+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T07:03:18.040044+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/2", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T07:03:39.190246+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T07:03:39.189722+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/2", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T07:03:59.986263+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T07:03:59.985759+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/2", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T07:04:21.046026+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T07:04:21.045484+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/2", "status": "QUEUED", "failure_message": ""}
+{"time_utc": "2026-11-25T07:04:41.845695+00:00", "event": "kernel_status", "checked_at_utc": "2026-11-25T07:04:41.844921+00:00", "kernel": "gladiabotz/nfl-course-trajectory-model-inference/2", "status": "QUEUED", "failure_message": ""}
+Traceback (most recent call last):
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/submit_kaggle.py", line 186, in <module>
+    main()
+    ~~~~^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/submit_kaggle.py", line 150, in main
+    wait_kernel(api, exact_kernel, args.records, args.timeout, args.poll_interval)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/submit_kaggle.py", line 45, in wait_kernel
+    response = api.kernels_status(kernel)
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/kaggle/api/kaggle_api_extended.py", line 7651, in kernels_status
+    return kaggle.kernels.kernels_api_client.get_kernel_session_status(request)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/kagglesdk/kernels/services/kernels_api_service.py", line 82, in get_kernel_session_status
+    return self._client.call("kernels.KernelsApiService", "GetKernelSessionStatus", request, ApiGetKernelSessionStatusResponse)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/urllib3/connectionpool.py", line 779, in urlopen
+    self._prepare_proxy(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1074, in _prepare_proxy
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/urllib3/connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<14 lines>...
+        assert_fingerprint=self.assert_fingerprint,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/urllib3/connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+        sock=sock,
+    ...<8 lines>...
+        tls_in_tls=tls_in_tls,
+    )
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/miniconda3/lib/python3.13/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<5 lines>...
+        session=session
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/DATA/disk0/zuocy/miniconda3/lib/python3.13/ssl.py", line 1076, in _create
+    self.do_handshake()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/DATA/disk0/zuocy/miniconda3/lib/python3.13/ssl.py", line 1372, in do_handshake
+    self._sslobj.do_handshake()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+KeyboardInterrupt
