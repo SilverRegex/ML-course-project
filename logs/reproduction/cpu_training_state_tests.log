@@ -1,0 +1,92 @@
+FFF..                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_exact_pass_boundary_continuation _____________________
+
+tmp_path = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/cpu_training_state/test_exact_pass_boundary_conti0')
+
+    def test_exact_pass_boundary_continuation(tmp_path):
+        original = setup()
+>       update(original)
+
+tests/test_training_state.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_training_state.py:48: in update
+    ema.update(model)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <train_champion_reference.ReferenceEma object at 0x7ff7c00e01a0>
+model = Sequential(
+  (0): Linear(in_features=3, out_features=8, bias=True)
+  (1): Dropout(p=0.2, inplace=False)
+  (2): Linear(in_features=8, out_features=2, bias=True)
+)
+
+    def update(self, model):
+>       with torch.no_grad():
+             ^^^^^
+E       NameError: name 'torch' is not defined
+
+scripts/train_champion_reference.py:138: NameError
+____________ test_identity_or_bytes_mismatch_fails_before_mutation _____________
+
+tmp_path = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/cpu_training_state/test_identity_or_bytes_mismatc0')
+
+    def test_identity_or_bytes_mismatch_fails_before_mutation(tmp_path):
+        objects = setup()
+>       update(objects)
+
+tests/test_training_state.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_training_state.py:48: in update
+    ema.update(model)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <train_champion_reference.ReferenceEma object at 0x7ff7c01efed0>
+model = Sequential(
+  (0): Linear(in_features=3, out_features=8, bias=True)
+  (1): Dropout(p=0.2, inplace=False)
+  (2): Linear(in_features=8, out_features=2, bias=True)
+)
+
+    def update(self, model):
+>       with torch.no_grad():
+             ^^^^^
+E       NameError: name 'torch' is not defined
+
+scripts/train_champion_reference.py:138: NameError
+_______________ test_latest_commit_survives_unfinished_next_save _______________
+
+tmp_path = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/cpu_training_state/test_latest_commit_survives_un0')
+
+    def test_latest_commit_survives_unfinished_next_save(tmp_path):
+        objects = setup()
+        first = save(tmp_path, objects)
+        (tmp_path / 'pass_000003.pt.partial').write_bytes(b'incomplete')
+        payload = load_training_state(tmp_path / 'latest.json', {'cache': 'verified', 'recipe': 'same'})
+        assert payload['completed_pass'] == 2
+>       update(objects)
+
+tests/test_training_state.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_training_state.py:48: in update
+    ema.update(model)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <train_champion_reference.ReferenceEma object at 0x7ff7c010c910>
+model = Sequential(
+  (0): Linear(in_features=3, out_features=8, bias=True)
+  (1): Dropout(p=0.2, inplace=False)
+  (2): Linear(in_features=8, out_features=2, bias=True)
+)
+
+    def update(self, model):
+>       with torch.no_grad():
+             ^^^^^
+E       NameError: name 'torch' is not defined
+
+scripts/train_champion_reference.py:138: NameError
+=========================== short test summary info ============================
+FAILED tests/test_training_state.py::test_exact_pass_boundary_continuation - ...
+FAILED tests/test_training_state.py::test_identity_or_bytes_mismatch_fails_before_mutation
+FAILED tests/test_training_state.py::test_latest_commit_survives_unfinished_next_save
+3 failed, 2 passed in 2.11s

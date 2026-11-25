@@ -1,0 +1,21 @@
+{
+  "status": "accepted_cpu_real_data_smoke",
+  "checks": {
+    "model_state": true,
+    "optimizer_state": true,
+    "scheduler_state": true,
+    "scaler_state": true,
+    "ema": true,
+    "rng": true,
+    "best_score": true,
+    "best_pass": true,
+    "predictions_bitwise_equal": true,
+    "all_four_pass_metrics_equal": true
+  },
+  "conditions": "seed0 hidden16 recurrent_delta physicalHuber; 32train/8val plays;4passes batch8 workers0 CPU2threads EMAafter1; interruptedafterpass2; not performance evidence",
+  "limitations": "Exact CPU state/data continuation verified; CUDA continuation not tested; old interrupted runs contain no full state and remain non-resumable",
+  "paths": [
+    "out/neural/cpu_resume_verification/uninterrupted",
+    "out/neural/cpu_resume_verification/interrupted"
+  ]
+}

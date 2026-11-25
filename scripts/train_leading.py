@@ -8,6 +8,7 @@ import math
 import os
 from pathlib import Path
 import pickle
+import shutil
 import subprocess
 import sys
 import time
@@ -23,6 +24,8 @@ from nfl_leading_dataset import LeadingPlayDataset, leading_collate, reference_r
 from nfl_leading_objectives import leading_objective
 from nfl_reference_predict import _load_reference
 from nfl_sequence import sha256
+from nfl_training_state import save_training_state, load_training_state, restore_training_state
+from run_leading_experiments import Job, training_source_hashes
 from train_neural import set_seed, atomic_json
 import train_champion_reference as reference_runner
 reference_runner.torch = torch
@@ -112,6 +115,8 @@ def main():
     parser.add_argument('--limit-train-plays', type=int)
     parser.add_argument('--limit-val-plays', type=int)
     parser.add_argument('--progress-seconds', type=float, default=30)
+    parser.add_argument('--resume', action='store_true', help='Restore the complete committed end-of-pass state in --output')
+    parser.add_argument('--stop-after-pass', type=int, help='Save complete state and stop at this pass; intended for controlled interruptions')
     args = parser.parse_args()
     if min(args.epochs, args.batch_size, args.threads) <= 0 or args.workers < 0:
         raise ValueError('Invalid training dimensions')
@@ -127,10 +132,16 @@ def main():
         raise ValueError('Dense auxiliary loss requires the matching multi-head model')
     if args.model == 'dual_auxiliary' and args.loss == 'gaussian':
         raise ValueError('Dual-path model has placeholder variance fields; use its physical Huber objectives')
+    if args.stop_after_pass is not None and not 1 <= args.stop_after_pass <= args.epochs:
+        raise ValueError('stop-after-pass must lie within the training budget')
     output = args.output.resolve()
     if not output.is_relative_to(ROOT):
         raise ValueError('Run must remain inside workspace')
-    output.mkdir(parents=True, exist_ok=False)
+    if args.resume:
+        if not (output / 'training_state/latest.json').is_file():
+            raise ValueError('Complete training state is required; best.pt alone cannot resume optimization')
+    else:
+        output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(args.threads)
     set_seed(args.seed)
     device = torch.device(args.device)
@@ -192,6 +203,14 @@ def main():
     scheduler = (torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, T_max=args.epochs, eta_min=args.minimum_learning_rate)
         if args.scheduler == 'cosine' else None)
+    training_identity = {
+        'arguments': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()
+                      if key not in ('output', 'resume', 'stop_after_pass', 'progress_seconds')},
+        'cache_sha256': manifest['cache_sha256'],
+        'source_sha256': training_source_hashes(Path(__file__).resolve(), jobs=[Job(name='identity', model=args.model)]),
+        'dependencies': {name: importlib.metadata.version(name) for name in ['torch', 'numpy', 'pandas']},
+        'backend': device.type,
+    }
     conditions = {'arguments': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
                   'started_at_utc': datetime.now(timezone.utc).isoformat(),
                   'git_commit': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
@@ -206,7 +225,9 @@ def main():
                   'gpu_name': torch.cuda.get_device_name(device) if device.type == 'cuda' else 'CPU',
                   'cuda_visible_devices': os.environ.get('CUDA_VISIBLE_DEVICES'),
                   'dependencies': {name: importlib.metadata.version(name) for name in ['torch', 'numpy', 'pandas']},
-                  'precision': 'FP16 CUDA autocast, FP32 validation; TF32 disabled; deterministic math attention',
+                  'precision': ('FP16 CUDA autocast, FP32 validation; TF32 disabled; deterministic math attention'
+                                if device.type == 'cuda' else 'FP32 CPU training/validation; deterministic algorithms'),
+                  'training_identity': training_identity,
                   'loss': {'gaussian': '0.2 masked coordinate-mean Gaussian NLL + 0.8 masked auxiliary-coordinate-mean Gaussian NLL',
                            'temporal_huber': 'Position Huber in physical yards, once-weighted time numerator, unweighted valid-coordinate count',
                            'dual_auxiliary': 'Physical position Huber plus masked input-pair/endpoint/dense correspondence terms, weights 1/1/0.1/0.1'}[args.loss],
@@ -220,16 +241,55 @@ def main():
                                                      for group in optimizer.param_groups]},
                   'selection': f'Best pooled raw-coordinate temporal validation RMSE; EMA decay {args.ema_decay} after {args.ema_start} passes',
                   'smoke_only': bool(args.limit_train_plays or args.limit_val_plays)}
-    atomic_json(output / 'conditions.json', conditions)
-    atomic_json(output / 'split.json', {'training': train.to_dict('records'), 'validation': validation.to_dict('records')})
-    for name in conditions['source_sha256']:
-        target = output / 'source' / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes((ROOT / name).read_bytes())
+    payload = None
+    if args.resume:
+        payload = load_training_state(output / 'training_state/latest.json', training_identity)
+        conditions = json.loads((output / 'conditions.json').read_text())
+        if conditions.get('training_identity') != training_identity:
+            raise ValueError('Original run conditions and committed state disagree')
+    else:
+        atomic_json(output / 'conditions.json', conditions)
+        atomic_json(output / 'split.json', {'training': train.to_dict('records'), 'validation': validation.to_dict('records')})
+        for name in conditions['source_sha256']:
+            target = output / 'source' / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / name).read_bytes())
     print(json.dumps({key: conditions[key] for key in ['training_plays', 'validation_plays', 'parameter_count', 'gpu_name']}), flush=True)
     best, best_pass, ema = float('inf'), 0, None
+    completed_pass, prior_elapsed, selection = 0, 0., None
+    if payload is not None:
+        completed_pass = payload['completed_pass']
+        if completed_pass >= args.epochs:
+            raise ValueError('Training budget already completed')
+        selection = payload['selection']
+        if not isinstance(selection, dict):
+            raise ValueError('Complete state is missing its immutable selected artifacts')
+        for name, record in selection.items():
+            path = (output / 'training_state' / record['file']).resolve()
+            if not path.is_relative_to((output / 'training_state').resolve()) or sha256(path) != record['sha256']:
+                raise ValueError('Selected training-state artifact checksum/path mismatch')
+        best, best_pass, prior_elapsed = payload['best_score'], payload['best_pass'], payload['elapsed_seconds']
+        scaler_for_restore = torch.amp.GradScaler('cuda', init_scale=1024., enabled=device.type == 'cuda')
+        ema = restore_training_state(payload, model=model, optimizer=optimizer, scheduler=scheduler,
+                                     scaler=scaler_for_restore, ema_factory=ReferenceEma,
+                                     generator=generator, include_cuda=device.type == 'cuda')
+        for name, record in selection.items():
+            shutil.copyfile(output / 'training_state' / record['file'], output / name)
+        epoch_log = output / 'epochs.jsonl'
+        records = [json.loads(line) for line in epoch_log.read_text().splitlines()]
+        committed = [record for record in records if record['pass'] <= completed_pass]
+        if [record['pass'] for record in committed] != list(range(1, completed_pass + 1)):
+            raise ValueError('Committed training pass log is incomplete or duplicated')
+        if len(committed) != len(records):
+            abandoned = output / f'uncommitted_after_pass_{completed_pass:06d}.jsonl'
+            abandoned.write_text('\n'.join(json.dumps(record) for record in records[len(committed):]) + '\n')
+            epoch_log.write_text('\n'.join(json.dumps(record) for record in committed) + '\n')
+        with (output / 'resume_events.jsonl').open('a') as stream:
+            stream.write(json.dumps({'event': 'resume', 'completed_pass': completed_pass,
+                                     'restored_rng': True, 'cuda_visible_devices': os.environ.get('CUDA_VISIBLE_DEVICES'),
+                                     'at_utc': datetime.now(timezone.utc).isoformat()}) + '\n')
     started = time.monotonic()
-    for epoch in range(1, args.epochs + 1):
+    for epoch in range(completed_pass + 1, args.epochs + 1):
         train_data.epoch = epoch
         if epoch == args.ema_start + 1:
             ema = ReferenceEma(model, args.ema_decay)
@@ -283,7 +343,15 @@ def main():
                         'model': args.model, 'controls': args.controls, 'hidden_dim': args.hidden_dim,
                         'epoch': epoch, 'rmse_yards': score, 'model_kind': 'live' if ema is None else 'ema'}, output / 'best.pt')
             frame.to_parquet(output / 'validation_predictions.parquet', index=False)
-        elapsed = time.monotonic() - started
+            selected_directory = output / 'training_state/selected' / f'pass_{epoch:06d}'
+            selected_directory.mkdir(parents=True, exist_ok=False)
+            selection = {}
+            for name in ('best.pt', 'validation_predictions.parquet'):
+                selected_path = selected_directory / name
+                shutil.copyfile(output / name, selected_path)
+                selection[name] = {'file': str(selected_path.relative_to(output / 'training_state')),
+                                   'sha256': sha256(selected_path)}
+        elapsed = prior_elapsed + time.monotonic() - started
         record = {'pass': epoch, 'total_passes': args.epochs, 'validation_rmse_yards': score,
                   'best_rmse_yards': best, 'best_pass': best_pass, 'train_loss': loss_sum / batches,
                   'pass_seconds': time.monotonic() - pass_started, 'elapsed_seconds': elapsed,
@@ -295,8 +363,18 @@ def main():
         with (output / 'epochs.jsonl').open('a') as stream:
             stream.write(json.dumps(record) + '\n')
         atomic_json(output / 'status.json', {'state': 'running', **record})
+        state_manifest = save_training_state(output / 'training_state', identity=training_identity,
+                                             model=model, optimizer=optimizer, scheduler=scheduler,
+                                             scaler=scaler, ema=ema, generator=generator,
+                                             completed_pass=epoch, best_pass=best_pass, best_score=best,
+                                             elapsed_seconds=elapsed, include_cuda=device.type == 'cuda',
+                                             selection=selection)
         print(json.dumps(record), flush=True)
-    result = {'best_rmse_yards': best, 'best_pass': best_pass, 'elapsed_seconds': time.monotonic() - started,
+        if args.stop_after_pass == epoch and epoch < args.epochs:
+            atomic_json(output / 'status.json', {'state': 'paused', 'training_state': state_manifest, **record})
+            print(json.dumps({'event': 'paused_after_committed_pass', 'pass': epoch}), flush=True)
+            return
+    result = {'best_rmse_yards': best, 'best_pass': best_pass, 'elapsed_seconds': prior_elapsed + time.monotonic() - started,
               'peak_gpu_memory_bytes': torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else None,
               'checkpoint_sha256': sha256(output / 'best.pt'),
               'prediction_sha256': sha256(output / 'validation_predictions.parquet'), 'conditions': conditions}
