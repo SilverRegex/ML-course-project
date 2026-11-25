@@ -1,0 +1,70 @@
+{
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "created_at": "2026-11-25T08:00:19.039442+00:00",
+  "gpus": [
+    0,
+    1,
+    2,
+    3,
+    5
+  ],
+  "jobs": [
+    {
+      "controls": {},
+      "epochs": 120,
+      "hidden_dim": 128,
+      "limit_train_plays": null,
+      "limit_val_plays": null,
+      "model": "champion",
+      "name": "champion_common_seed0",
+      "seed": 0
+    },
+    {
+      "controls": {},
+      "epochs": 120,
+      "hidden_dim": 128,
+      "limit_train_plays": null,
+      "limit_val_plays": null,
+      "model": "target_interaction",
+      "name": "target_interaction_seed0",
+      "seed": 0
+    },
+    {
+      "controls": {},
+      "epochs": 120,
+      "hidden_dim": 128,
+      "limit_train_plays": null,
+      "limit_val_plays": null,
+      "model": "spatiotemporal",
+      "name": "spatiotemporal_seed0",
+      "seed": 0
+    },
+    {
+      "controls": {},
+      "epochs": 120,
+      "hidden_dim": 128,
+      "limit_train_plays": null,
+      "limit_val_plays": null,
+      "model": "coarse_to_fine",
+      "name": "coarse_to_fine_seed0",
+      "seed": 0
+    }
+  ],
+  "model_source_sha256": {
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_coarse_to_fine.py": "9b0e7ea752ffe917c2acf7027bf5043bb3766259e9d49dbd0723ee921bbda21a",
+    "src/nfl_spatiotemporal.py": "07ca274fbbd75db7d73550634ec74706907e20161cbb138202e969bf16f24bd1",
+    "src/nfl_target_interaction.py": "f938053cf85212ddfc8ad5a06262a60a0e8a07ec6abbaf6de64f53cf0121f25a"
+  },
+  "plan_id": "387404504e874466852e2eb5ed7292a7",
+  "script_sha256": "121759b07fc2e90e8a73baaef07082e53e5073e4504c9f97cb96ef38a41cd882",
+  "settings": {
+    "batch_size": 64,
+    "cache": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/cache/leading_reference",
+    "python": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "root": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/leading_round_20261125",
+    "threads": 4,
+    "trainer": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_leading.py",
+    "workers": 2
+  }
+}

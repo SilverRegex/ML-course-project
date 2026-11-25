@@ -1,0 +1,110 @@
+{
+  "gpu_error": null,
+  "gpus": [
+    {
+      "index": 0,
+      "memory_mib": 10996,
+      "utilization": 95,
+      "uuid": "GPU-563e13d9-298c-c8e3-2eb1-9583de6ca819"
+    },
+    {
+      "index": 1,
+      "memory_mib": 1578,
+      "utilization": 43,
+      "uuid": "GPU-24475045-c77c-fe68-dc91-11884f40a247"
+    },
+    {
+      "index": 2,
+      "memory_mib": 2654,
+      "utilization": 65,
+      "uuid": "GPU-b6088889-2ce8-928b-c241-99187b189ada"
+    },
+    {
+      "index": 3,
+      "memory_mib": 2266,
+      "utilization": 54,
+      "uuid": "GPU-f276536f-9e3d-9116-dd5b-eb47fe6eec97"
+    },
+    {
+      "index": 4,
+      "memory_mib": 11660,
+      "utilization": 42,
+      "uuid": "GPU-c449c36c-b7b7-ad9a-7afa-086fc4e5ff58"
+    },
+    {
+      "index": 5,
+      "memory_mib": 1260,
+      "utilization": 38,
+      "uuid": "GPU-a2e8bab2-699d-803f-dd8c-09780fa9fd6d"
+    },
+    {
+      "index": 6,
+      "memory_mib": 19770,
+      "utilization": 50,
+      "uuid": "GPU-fc82bc42-e093-054d-cc92-9ad4c5cd9be7"
+    },
+    {
+      "index": 7,
+      "memory_mib": 21972,
+      "utilization": 46,
+      "uuid": "GPU-8f6af6d3-6f9e-357c-9230-403e0ccc4532"
+    }
+  ],
+  "jobs": {
+    "champion_common_seed0": {
+      "gpu": 1,
+      "pid": 3842633,
+      "progress": {
+        "alerts": [],
+        "epoch": 20,
+        "errors": [],
+        "eta_seconds": 1270.5774255655706,
+        "stage": "running",
+        "status_age_seconds": 7.164844274520874
+      },
+      "state": "running"
+    },
+    "coarse_to_fine_seed0": {
+      "gpu": 5,
+      "pid": 3842639,
+      "progress": {
+        "alerts": [],
+        "epoch": 20,
+        "errors": [],
+        "eta_seconds": 1270.4032523185015,
+        "stage": "running",
+        "status_age_seconds": 6.517332077026367
+      },
+      "state": "running"
+    },
+    "spatiotemporal_seed0": {
+      "gpu": 3,
+      "pid": 3842637,
+      "progress": {
+        "alerts": [],
+        "epoch": 20,
+        "errors": [],
+        "eta_seconds": 1291.1530899256468,
+        "stage": "running",
+        "status_age_seconds": 2.369187593460083
+      },
+      "state": "running"
+    },
+    "target_interaction_seed0": {
+      "gpu": 2,
+      "pid": 3842635,
+      "progress": {
+        "alerts": [],
+        "epoch": 16,
+        "errors": [],
+        "eta_seconds": 1660.984134234488,
+        "stage": "running",
+        "status_age_seconds": 5.333077907562256
+      },
+      "state": "running"
+    }
+  },
+  "launcher_pid": 3842616,
+  "plan_id": "387404504e874466852e2eb5ed7292a7",
+  "time_utc": "2026-11-25T08:04:49.584424+00:00"
+}
