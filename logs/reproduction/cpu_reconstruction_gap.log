@@ -1,0 +1,195 @@
+CPU reconstruction-gap audit started 2026-11-25 Asia/Shanghai.
+Authorization: saved-prediction/static-source analysis only; maximum 4 CPU threads; no GPU, model construction/evaluation/training, downloads, agents, credentials, commits, or shared-file edits.
+Exclusive outputs: docs/reconstruction_gap_audit.md; research/cpu_phase/reconstruction_gap/**; this log.
+Initial read-only command journal (before this log existed):
+  pwd
+  rg --files with bounded src/docs/research/cpu_phase/source/logs paths and reconstruction/diagram/source/CSV patterns
+  rg --files -g AGENTS.md with bounded repository exclusions
+  git status --short
+  cat docs/second_place_reconstruction.md docs/target_interaction_reconstruction.md docs/fifth_place_reconstruction.md docs/spatiotemporal_reconstruction.md docs/leading_source_availability.md docs/leading_source_round2.md
+  sed -n '1,280p' src/nfl_recurrent_delta.py
+  sed -n '1,300p' src/nfl_target_interaction.py
+  sed -n '1,260p' src/nfl_rope_recurrent.py
+  CSV header/first-row inspection for all seven completed_comparison CSVs
+  Python JSON projection of comparison.json provenance, two run conditions/artifact hashes, status, splits and epochs
+  rg -n normalization/decoder/objective/training references in the shared dataset, champion, loss and runner sources
+  sed/cat targeted source sections for feature constants, static construction, original decoding and local physical Huber reduction
+Initial inspection notes: nonexistent source/ and not-yet-created reconstruction_gap/ were reported by rg; adjusted to existing docs/research paths. A diagnostic probe used epoch instead of pass for JSONL fields and failed immediately with KeyError; corrected probe used pass. No data or source mutation resulted.
+Numeric analysis commands, exact input/source/output hashes, and verification results follow below.
+2026-11-25T10:08:09.232805+00:00 COMMAND research/cpu_phase/reconstruction_gap/analyze_saved.py
+2026-11-25T10:08:09.234062+00:00 READ research/cpu_phase/completed_comparison/comparison.json bytes=595693 sha256=6cd61c03cb372fc2910281d70401bdccf2e3d065787c38418fd39dce344b2392
+2026-11-25T10:08:09.239130+00:00 READ research/cpu_phase/completed_comparison/horizon.csv bytes=21529 sha256=e14a58c55ff157c7706d9087439e6c9c17850241ccae0aba54bdc0ec968e7958
+2026-11-25T10:08:09.241194+00:00 READ research/cpu_phase/completed_comparison/roles.csv bytes=1470 sha256=b27b5991051682a0757ac1b121892a4dad3f2a3ec88c7c002b3b47072438df91
+2026-11-25T10:08:09.244065+00:00 READ research/cpu_phase/completed_comparison/plays.csv bytes=1099904 sha256=c67dd0a8611d985b0284315d97d0eb02e30161c02d5c3d98784a0d19b14262a0
+2026-11-25T10:08:09.255370+00:00 READ research/cpu_phase/completed_comparison/games.csv bytes=20338 sha256=51ef8113b17de1d57cc7860f95f685c5a880f12d1b2fb82af4d3daf989b24c3e
+2026-11-25T10:08:09.256529+00:00 READ research/cpu_phase/completed_comparison/models.csv bytes=2029 sha256=eab91147c850810b3bd3c3b43650e22a866bc83e581af4277a814077979482f0
+2026-11-25T10:08:09.257720+00:00 READ research/cpu_phase/completed_comparison/pairs.csv bytes=5568 sha256=19d5a31cd0e7cec47ebacc87a31495b76e826f9c2d25f3e4a258b253d3868252
+2026-11-25T10:08:09.258906+00:00 READ research/cpu_phase/completed_comparison/bootstrap.csv bytes=8183 sha256=05538e32988e3bb0dbd09cb6de9cf3df9b11bfcc4ebd1d023c8f36566e0aa321
+2026-11-25T10:08:09.259866+00:00 READ src/nfl_recurrent_delta.py bytes=11701 sha256=07291d637b91eec59269955e58fb4af939bc961dba069db33c0d3048498c2c1c
+2026-11-25T10:08:09.260019+00:00 READ src/nfl_champion.py bytes=10027 sha256=62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7
+2026-11-25T10:08:09.260144+00:00 READ src/nfl_leading_dataset.py bytes=6845 sha256=1bd98061c064b0e97701a224d885486853a8de2f657ad25a50bc3bfddf739c70
+2026-11-25T10:08:09.260258+00:00 READ src/nfl_leading_objectives.py bytes=2672 sha256=84ea0f987175e56a5d3d38f58dd165bed0c72f8b7d1b141e9c84edaed3fe1cba
+2026-11-25T10:08:09.260378+00:00 READ src/nfl_robust_losses.py bytes=12837 sha256=a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f
+2026-11-25T10:08:09.260508+00:00 READ src/nfl_target_interaction.py bytes=19947 sha256=3b879c3b22ba350312b78348aefb2ffeae973f320dc43d09fe0218436b67df16
+2026-11-25T10:08:09.260653+00:00 READ src/nfl_rope_recurrent.py bytes=20312 sha256=c2c707d0178617de15a138b2af0a278457b29882829dcfba835991d29a587bec
+2026-11-25T10:08:09.260782+00:00 READ scripts/train_leading.py bytes=19268 sha256=0311292fc2b1d0e7b5a9d5006799dbb3f159d5045306b3aeee1362ffc4ddbfbe
+2026-11-25T10:08:09.260927+00:00 READ scripts/analyze_leading.py bytes=36234 sha256=5e3e819ff13f1cc5310643d5e634c789d411b68246a928969b594d80a407486c
+2026-11-25T10:08:09.261140+00:00 READ research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py bytes=59731 sha256=6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2
+2026-11-25T10:08:09.261262+00:00 READ docs/second_place_reconstruction.md bytes=7658 sha256=5bb094879a5bfa972682d8e39a383b7a1fe698c514f20264bd16d3940bf4fbf1
+2026-11-25T10:08:09.261383+00:00 READ docs/target_interaction_reconstruction.md bytes=10917 sha256=8b7e41c9cce1f1e6f4c38984760cc3abc2c77f9dcc17c8e413d3e2c5fd40db7d
+2026-11-25T10:08:09.261501+00:00 READ docs/fifth_place_reconstruction.md bytes=10191 sha256=da4a97229dbe3af27e4730286bee054deadfe0e49ff0085c2047abc8f075e78d
+2026-11-25T10:08:09.261616+00:00 READ docs/spatiotemporal_reconstruction.md bytes=9159 sha256=e27452aacfdf6e94483b69afc8c2be90260d4b1fc715d53924a953ededa51f6d
+2026-11-25T10:08:09.261744+00:00 READ docs/public_solution_findings.md bytes=20813 sha256=b6a596cf2fbf2120f5d9fc6f05d97e5c2d184cbbe87effbfa86ce61cb8ac8568
+2026-11-25T10:08:09.261866+00:00 READ docs/first_five_design_advantages.md bytes=14230 sha256=8880ff21816f152c790df5b9c17bff0575eb925294674a684ecede219c226d55
+2026-11-25T10:08:09.261986+00:00 READ docs/leading_source_availability.md bytes=8972 sha256=7f38ed9effc0d3964fc38b9bea3ff39af9f8afc50ec0351e078a67732f973efc
+2026-11-25T10:08:09.262103+00:00 READ docs/leading_source_round2.md bytes=9155 sha256=1d3142e6e8b78fc3285fdf88b1febb446462428c2e31ac24ab8f1b6414ec320e
+2026-11-25T10:08:09.262222+00:00 READ docs/champion_reference_reproduction.md bytes=10957 sha256=21a9c93d53e2a5eaf4c9b621e9fd20e82ef890ab2c5b18b25949c2debfa7f57b
+2026-11-25T10:08:09.262341+00:00 READ docs/top_places_reproduction.md bytes=7468 sha256=986b7d4c123177db83e304b82a6523ac46a89c7148c5b6c1170e535fe0dfe5a0
+2026-11-25T10:08:09.262464+00:00 READ docs/historical_data_reconstruction_plan.md bytes=13041 sha256=2fc5bfff1061823c3dd5391b4b6a15109e6317c6853f2491fa116cee30691ac3
+2026-11-25T10:08:09.262623+00:00 READ research/cpu_phase/reconstruction_gap/analyze_saved.py bytes=24985 sha256=009c51384c5e70d20eb6797b6ada1cc9661585237e739bfae2c966826d61e4ac
+2026-11-25T10:08:09.262783+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/status.json bytes=532 sha256=62bf29a8715097c5cb1df0bad92d07b48bfeea9a0aa71986e46dce13566757d4
+2026-11-25T10:08:09.262943+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/conditions.json bytes=13084 sha256=522c6e3e0ffb6fa89e5e510be95ea9415ea9bbfa4216d02bbe65ccd7c9f1c925
+2026-11-25T10:08:09.265629+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/split.json bytes=1777380 sha256=d15003dd4e0f0648ae03092247cff70a6dd62e38a3004abcfb47663e3fe488bd
+2026-11-25T10:08:09.265867+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/epochs.jsonl bytes=57006 sha256=1de2e8d25ad6f28edfbd35fb59515c84e50700e6d19de491ebe5325873439907
+2026-11-25T10:08:09.269138+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/best.pt bytes=2164500 sha256=410e03c3e0d65b0f74617ccb2aeaa735090f5fc338bfeedc4c96dc06c76a4b65
+2026-11-25T10:08:09.271695+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/validation_predictions.parquet bytes=1591806 sha256=f31868bbf4126ab25697a6cb5a60a406effd4f0269a52169a5474115c3fc547f
+2026-11-25T10:08:09.271891+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/result.json bytes=14131 sha256=415435c26b539ac0fa6fe8cde5624b134647047048c33c19a3e1b680ce17e581
+2026-11-25T10:08:09.313741+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/status.json bytes=533 sha256=9521dda6a21e141df3444ab867afc8606e3f74ce2f66af13962753479cfb18d2
+2026-11-25T10:08:09.313976+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/conditions.json bytes=13080 sha256=5b7ffe2b03365547daa0df8e5f2a07792060cccdbd57d748ec8740f9d0579d9c
+2026-11-25T10:08:09.316842+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/split.json bytes=1777380 sha256=d15003dd4e0f0648ae03092247cff70a6dd62e38a3004abcfb47663e3fe488bd
+2026-11-25T10:08:09.317105+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/epochs.jsonl bytes=56977 sha256=4f9cebdeca866251353dea4b1d3525befb8fbe28f1dcba3df7639de4bfef3d35
+2026-11-25T10:08:09.346030+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/best.pt bytes=20124708 sha256=1007d9e2aad1a0ccad18d41197d58d15ee03eb72317f18ec94480660f802bdbf
+2026-11-25T10:08:09.348816+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/validation_predictions.parquet bytes=1591806 sha256=5590a5c7a13978b07e35a043d834beb163f72ea2292a30e65a5bb62066ae2e55
+2026-11-25T10:08:09.349044+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/result.json bytes=14125 sha256=663c83ee069f1c13279affc59e66090cedd7cf3dbf7e76e9e6034df63adfd964
+2026-11-25T10:08:09.372982+00:00 PROGRESS 1/4: completed-run coherence, source records and comparison CSV hashes verified
+2026-11-25T10:08:09.373289+00:00 READ data/cache/leading_reference/manifest.json bytes=7980 sha256=cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45
+2026-11-25T10:08:09.374861+00:00 READ data/raw/train/output_2023_w17.csv bytes=1183218 sha256=7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983
+2026-11-25T10:08:09.461003+00:00 READ data/raw/train/input_2023_w17.csv bytes=47524865 sha256=c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da
+2026-11-25T10:08:09.787881+00:00 READ data/raw/train/output_2023_w18.csv bytes=1061178 sha256=f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d
+2026-11-25T10:08:09.869055+00:00 READ data/raw/train/input_2023_w18.csv bytes=43583927 sha256=ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2
+2026-11-25T10:08:10.825803+00:00 PROGRESS 2/4: every saved forecast aligned to full-key raw labels and raw input roles
+2026-11-25T10:08:10.836038+00:00 WRITE research/cpu_phase/reconstruction_gap/games_paired.csv rows=32
+2026-11-25T10:08:10.873659+00:00 WRITE research/cpu_phase/reconstruction_gap/plays_paired.csv rows=1559
+2026-11-25T10:08:10.885754+00:00 WRITE research/cpu_phase/reconstruction_gap/roles_paired.csv rows=2
+2026-11-25T10:08:10.893443+00:00 WRITE research/cpu_phase/reconstruction_gap/horizon_frames_paired.csv rows=32
+2026-11-25T10:08:10.901456+00:00 WRITE research/cpu_phase/reconstruction_gap/weeks_paired.csv rows=2
+2026-11-25T10:08:10.910938+00:00 WRITE research/cpu_phase/reconstruction_gap/horizon_bands_paired.csv rows=6
+2026-11-25T10:08:11.196428+00:00 WRITE research/cpu_phase/reconstruction_gap/worst_rows_by_second.csv rows=20
+2026-11-25T10:08:11.448376+00:00 WRITE research/cpu_phase/reconstruction_gap/worst_rows_by_champion.csv rows=20
+2026-11-25T10:08:11.449374+00:00 WRITE research/cpu_phase/reconstruction_gap/worst_row_tail.csv rows=6
+2026-11-25T10:08:11.460304+00:00 WRITE research/cpu_phase/reconstruction_gap/curves.csv rows=240
+2026-11-25T10:08:11.460369+00:00 PROGRESS 3/4: paired uncertainty, role/horizon/play/tail tables and last-20-pass curves computed
+2026-11-25T10:08:11.476160+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/analyze_saved.py bytes=24985 sha256=009c51384c5e70d20eb6797b6ada1cc9661585237e739bfae2c966826d61e4ac
+2026-11-25T10:08:11.476199+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/curves.csv bytes=25293 sha256=d4eb22471dbaea9e6963732f5cd987837b82d410b2d89a5060f9edeeb9b6c27d
+2026-11-25T10:08:11.476221+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/evidence.json bytes=16371 sha256=4a0a824f730043e783d243097e57bde7fe8ce6332dc8d24c616a9022a3ef4f9b
+2026-11-25T10:08:11.476243+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/games_paired.csv bytes=5322 sha256=d2899cdded0fdc5558efce927e09ce00d07ade75c9ee6ca8b419c747591ef8ef
+2026-11-25T10:08:11.476263+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/horizon_bands_paired.csv bytes=1161 sha256=7c62f3777d3d22f5e31358cc59688f46d5a52b7c0da5ce57a0da6037904a01f4
+2026-11-25T10:08:11.476280+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/horizon_frames_paired.csv bytes=4998 sha256=8ab3a6aa4a94e859933a3a8ea276358e913f9a6a7f11dc8b40f8148a2ea1a356
+2026-11-25T10:08:11.476297+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/plays_paired.csv bytes=257356 sha256=65226d820fdbf84828f7092b9c295361458fb1cc764dbcd0c511f9275af21a58
+2026-11-25T10:08:11.476315+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/roles_paired.csv bytes=577 sha256=92bdb9121ea94bb4c4a72dd34331a5c3bf715cb3ede51ba85255b3b2e06a42db
+2026-11-25T10:08:11.476332+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/weeks_paired.csv bytes=538 sha256=9271d6c40d4cf2353d3e3c7493035a1a430227897ed14647cda6806b6c7a6ea4
+2026-11-25T10:08:11.476349+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/worst_row_tail.csv bytes=1081 sha256=595727defd1bae501535a388670dab8639fe93b546b890e2ec273d157edb3f9c
+2026-11-25T10:08:11.476367+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/worst_rows_by_champion.csv bytes=4425 sha256=79740cae72d7c1572634f2aa2ac648ba1616fdceb175db58bebe2ec5649b60c1
+2026-11-25T10:08:11.476384+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/worst_rows_by_second.csv bytes=4392 sha256=f766bf5848e3cce30e94cd36f494b0f4a135c2f039ad4765affc504d9ee90217
+2026-11-25T10:08:11.476402+00:00 PROGRESS 4/4: evidence.json and hashes.json saved; all numeric coherence checks passed; torch was never imported
+2026-11-25T10:10:28.525222+00:00 COMMAND research/cpu_phase/reconstruction_gap/analyze_saved.py
+2026-11-25T10:10:28.526430+00:00 READ research/cpu_phase/completed_comparison/comparison.json bytes=595693 sha256=6cd61c03cb372fc2910281d70401bdccf2e3d065787c38418fd39dce344b2392
+2026-11-25T10:10:28.531561+00:00 READ research/cpu_phase/completed_comparison/horizon.csv bytes=21529 sha256=e14a58c55ff157c7706d9087439e6c9c17850241ccae0aba54bdc0ec968e7958
+2026-11-25T10:10:28.533744+00:00 READ research/cpu_phase/completed_comparison/roles.csv bytes=1470 sha256=b27b5991051682a0757ac1b121892a4dad3f2a3ec88c7c002b3b47072438df91
+2026-11-25T10:10:28.536606+00:00 READ research/cpu_phase/completed_comparison/plays.csv bytes=1099904 sha256=c67dd0a8611d985b0284315d97d0eb02e30161c02d5c3d98784a0d19b14262a0
+2026-11-25T10:10:28.548275+00:00 READ research/cpu_phase/completed_comparison/games.csv bytes=20338 sha256=51ef8113b17de1d57cc7860f95f685c5a880f12d1b2fb82af4d3daf989b24c3e
+2026-11-25T10:10:28.549437+00:00 READ research/cpu_phase/completed_comparison/models.csv bytes=2029 sha256=eab91147c850810b3bd3c3b43650e22a866bc83e581af4277a814077979482f0
+2026-11-25T10:10:28.550706+00:00 READ research/cpu_phase/completed_comparison/pairs.csv bytes=5568 sha256=19d5a31cd0e7cec47ebacc87a31495b76e826f9c2d25f3e4a258b253d3868252
+2026-11-25T10:10:28.552045+00:00 READ research/cpu_phase/completed_comparison/bootstrap.csv bytes=8183 sha256=05538e32988e3bb0dbd09cb6de9cf3df9b11bfcc4ebd1d023c8f36566e0aa321
+2026-11-25T10:10:28.553081+00:00 READ src/nfl_recurrent_delta.py bytes=11701 sha256=07291d637b91eec59269955e58fb4af939bc961dba069db33c0d3048498c2c1c
+2026-11-25T10:10:28.553241+00:00 READ src/nfl_champion.py bytes=10027 sha256=62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7
+2026-11-25T10:10:28.553370+00:00 READ src/nfl_leading_dataset.py bytes=6845 sha256=1bd98061c064b0e97701a224d885486853a8de2f657ad25a50bc3bfddf739c70
+2026-11-25T10:10:28.553493+00:00 READ src/nfl_leading_objectives.py bytes=2672 sha256=84ea0f987175e56a5d3d38f58dd165bed0c72f8b7d1b141e9c84edaed3fe1cba
+2026-11-25T10:10:28.553630+00:00 READ src/nfl_robust_losses.py bytes=12837 sha256=a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f
+2026-11-25T10:10:28.553786+00:00 READ src/nfl_target_interaction.py bytes=19947 sha256=3b879c3b22ba350312b78348aefb2ffeae973f320dc43d09fe0218436b67df16
+2026-11-25T10:10:28.553927+00:00 READ src/nfl_rope_recurrent.py bytes=20312 sha256=c2c707d0178617de15a138b2af0a278457b29882829dcfba835991d29a587bec
+2026-11-25T10:10:28.554058+00:00 READ scripts/train_leading.py bytes=19268 sha256=0311292fc2b1d0e7b5a9d5006799dbb3f159d5045306b3aeee1362ffc4ddbfbe
+2026-11-25T10:10:28.554204+00:00 READ scripts/analyze_leading.py bytes=36234 sha256=5e3e819ff13f1cc5310643d5e634c789d411b68246a928969b594d80a407486c
+2026-11-25T10:10:28.554345+00:00 READ scripts/train_champion_reference.py bytes=29800 sha256=01108501dd5cd02b5319ed555a40e876587a3851e4166d38e07ed2f3c537857d
+2026-11-25T10:10:28.554566+00:00 READ research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py bytes=59731 sha256=6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2
+2026-11-25T10:10:28.554917+00:00 READ research/public_solutions/code/pankajiitr/nfl-2026-3-models/source.py bytes=173868 sha256=495b15237d144fde2ea0be99bb37a56e0d78ad2475ab4439f95967416fa3f15c
+2026-11-25T10:10:28.555213+00:00 READ research/public_solutions/code/yunsuxiaozi/nfl2026-nn-inference-final-ensemble-open/source.py bytes=132597 sha256=28ac7e237a3a3ab5781d4eeeac4ab5ad77fb96853014a6c98d3cfdac4c5108fa
+2026-11-25T10:10:28.555337+00:00 READ docs/second_place_reconstruction.md bytes=7658 sha256=5bb094879a5bfa972682d8e39a383b7a1fe698c514f20264bd16d3940bf4fbf1
+2026-11-25T10:10:28.555457+00:00 READ docs/target_interaction_reconstruction.md bytes=10917 sha256=8b7e41c9cce1f1e6f4c38984760cc3abc2c77f9dcc17c8e413d3e2c5fd40db7d
+2026-11-25T10:10:28.555578+00:00 READ docs/fifth_place_reconstruction.md bytes=10191 sha256=da4a97229dbe3af27e4730286bee054deadfe0e49ff0085c2047abc8f075e78d
+2026-11-25T10:10:28.555718+00:00 READ docs/spatiotemporal_reconstruction.md bytes=9159 sha256=e27452aacfdf6e94483b69afc8c2be90260d4b1fc715d53924a953ededa51f6d
+2026-11-25T10:10:28.555883+00:00 READ docs/public_solution_findings.md bytes=20813 sha256=b6a596cf2fbf2120f5d9fc6f05d97e5c2d184cbbe87effbfa86ce61cb8ac8568
+2026-11-25T10:10:28.556007+00:00 READ docs/first_five_design_advantages.md bytes=14230 sha256=8880ff21816f152c790df5b9c17bff0575eb925294674a684ecede219c226d55
+2026-11-25T10:10:28.556123+00:00 READ docs/leading_source_availability.md bytes=8972 sha256=7f38ed9effc0d3964fc38b9bea3ff39af9f8afc50ec0351e078a67732f973efc
+2026-11-25T10:10:28.556241+00:00 READ docs/leading_source_round2.md bytes=9155 sha256=1d3142e6e8b78fc3285fdf88b1febb446462428c2e31ac24ab8f1b6414ec320e
+2026-11-25T10:10:28.556360+00:00 READ docs/champion_reference_reproduction.md bytes=10957 sha256=21a9c93d53e2a5eaf4c9b621e9fd20e82ef890ab2c5b18b25949c2debfa7f57b
+2026-11-25T10:10:28.556474+00:00 READ docs/top_places_reproduction.md bytes=7468 sha256=986b7d4c123177db83e304b82a6523ac46a89c7148c5b6c1170e535fe0dfe5a0
+2026-11-25T10:10:28.556599+00:00 READ docs/historical_data_reconstruction_plan.md bytes=15962 sha256=e2c73c604f385c0ddd7d42a72ce18e207c95f04a69b29e72a1f1f96dfaa19473
+2026-11-25T10:10:28.556752+00:00 READ research/cpu_phase/reconstruction_gap/analyze_saved.py bytes=26136 sha256=f8039d84952215fde4db36bb5c30070a9470a7d26e5cf4d3892ca5d883839e97
+2026-11-25T10:10:28.556913+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/status.json bytes=532 sha256=62bf29a8715097c5cb1df0bad92d07b48bfeea9a0aa71986e46dce13566757d4
+2026-11-25T10:10:28.557069+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/conditions.json bytes=13084 sha256=522c6e3e0ffb6fa89e5e510be95ea9415ea9bbfa4216d02bbe65ccd7c9f1c925
+2026-11-25T10:10:28.559706+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/split.json bytes=1777380 sha256=d15003dd4e0f0648ae03092247cff70a6dd62e38a3004abcfb47663e3fe488bd
+2026-11-25T10:10:28.559974+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/epochs.jsonl bytes=57006 sha256=1de2e8d25ad6f28edfbd35fb59515c84e50700e6d19de491ebe5325873439907
+2026-11-25T10:10:28.563158+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/best.pt bytes=2164500 sha256=410e03c3e0d65b0f74617ccb2aeaa735090f5fc338bfeedc4c96dc06c76a4b65
+2026-11-25T10:10:28.565681+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/validation_predictions.parquet bytes=1591806 sha256=f31868bbf4126ab25697a6cb5a60a406effd4f0269a52169a5474115c3fc547f
+2026-11-25T10:10:28.565873+00:00 READ out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/result.json bytes=14131 sha256=415435c26b539ac0fa6fe8cde5624b134647047048c33c19a3e1b680ce17e581
+2026-11-25T10:10:28.607785+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/status.json bytes=533 sha256=9521dda6a21e141df3444ab867afc8606e3f74ce2f66af13962753479cfb18d2
+2026-11-25T10:10:28.608021+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/conditions.json bytes=13080 sha256=5b7ffe2b03365547daa0df8e5f2a07792060cccdbd57d748ec8740f9d0579d9c
+2026-11-25T10:10:28.610815+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/split.json bytes=1777380 sha256=d15003dd4e0f0648ae03092247cff70a6dd62e38a3004abcfb47663e3fe488bd
+2026-11-25T10:10:28.611064+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/epochs.jsonl bytes=56977 sha256=4f9cebdeca866251353dea4b1d3525befb8fbe28f1dcba3df7639de4bfef3d35
+2026-11-25T10:10:28.639083+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/best.pt bytes=20124708 sha256=1007d9e2aad1a0ccad18d41197d58d15ee03eb72317f18ec94480660f802bdbf
+2026-11-25T10:10:28.641544+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/validation_predictions.parquet bytes=1591806 sha256=5590a5c7a13978b07e35a043d834beb163f72ea2292a30e65a5bb62066ae2e55
+2026-11-25T10:10:28.641744+00:00 READ out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/result.json bytes=14125 sha256=663c83ee069f1c13279affc59e66090cedd7cf3dbf7e76e9e6034df63adfd964
+2026-11-25T10:10:28.665091+00:00 PROGRESS 1/4: completed-run coherence, source records and comparison CSV hashes verified
+2026-11-25T10:10:28.665350+00:00 READ data/cache/leading_reference/manifest.json bytes=7980 sha256=cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45
+2026-11-25T10:10:28.666886+00:00 READ data/raw/train/output_2023_w17.csv bytes=1183218 sha256=7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983
+2026-11-25T10:10:28.753594+00:00 READ data/raw/train/input_2023_w17.csv bytes=47524865 sha256=c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da
+2026-11-25T10:10:29.082759+00:00 READ data/raw/train/output_2023_w18.csv bytes=1061178 sha256=f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d
+2026-11-25T10:10:29.162699+00:00 READ data/raw/train/input_2023_w18.csv bytes=43583927 sha256=ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2
+2026-11-25T10:10:30.081837+00:00 PROGRESS 2/4: every saved forecast aligned to full-key raw labels and raw input roles
+2026-11-25T10:10:30.093241+00:00 WRITE research/cpu_phase/reconstruction_gap/games_paired.csv rows=32
+2026-11-25T10:10:30.131398+00:00 WRITE research/cpu_phase/reconstruction_gap/plays_paired.csv rows=1559
+2026-11-25T10:10:30.143084+00:00 WRITE research/cpu_phase/reconstruction_gap/roles_paired.csv rows=2
+2026-11-25T10:10:30.150800+00:00 WRITE research/cpu_phase/reconstruction_gap/horizon_frames_paired.csv rows=32
+2026-11-25T10:10:30.159045+00:00 WRITE research/cpu_phase/reconstruction_gap/weeks_paired.csv rows=2
+2026-11-25T10:10:30.168880+00:00 WRITE research/cpu_phase/reconstruction_gap/horizon_bands_paired.csv rows=6
+2026-11-25T10:10:30.454640+00:00 WRITE research/cpu_phase/reconstruction_gap/worst_rows_by_second.csv rows=20
+2026-11-25T10:10:30.705607+00:00 WRITE research/cpu_phase/reconstruction_gap/worst_rows_by_champion.csv rows=20
+2026-11-25T10:10:30.706583+00:00 WRITE research/cpu_phase/reconstruction_gap/worst_row_tail.csv rows=6
+2026-11-25T10:10:30.717131+00:00 WRITE research/cpu_phase/reconstruction_gap/curves.csv rows=240
+2026-11-25T10:10:30.717197+00:00 PROGRESS 3/4: paired uncertainty, role/horizon/play/tail tables and last-20-pass curves computed
+2026-11-25T10:10:30.732857+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/analysis_stdout.txt bytes=10641 sha256=b817b711d61793605f2a9c32d3fbe189591f2363fe574fc5742454e0cb7289e2
+2026-11-25T10:10:30.732899+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/analyze_saved.py bytes=26136 sha256=f8039d84952215fde4db36bb5c30070a9470a7d26e5cf4d3892ca5d883839e97
+2026-11-25T10:10:30.732920+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/curves.csv bytes=25293 sha256=d4eb22471dbaea9e6963732f5cd987837b82d410b2d89a5060f9edeeb9b6c27d
+2026-11-25T10:10:30.732939+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/evidence.json bytes=17747 sha256=0df464688468281cc1c36512132f13b3b573c7d485346f928d0d7c9af23d1187
+2026-11-25T10:10:30.732958+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/games_paired.csv bytes=5322 sha256=d2899cdded0fdc5558efce927e09ce00d07ade75c9ee6ca8b419c747591ef8ef
+2026-11-25T10:10:30.732976+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/horizon_bands_paired.csv bytes=1161 sha256=7c62f3777d3d22f5e31358cc59688f46d5a52b7c0da5ce57a0da6037904a01f4
+2026-11-25T10:10:30.732993+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/horizon_frames_paired.csv bytes=4998 sha256=8ab3a6aa4a94e859933a3a8ea276358e913f9a6a7f11dc8b40f8148a2ea1a356
+2026-11-25T10:10:30.733011+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/plays_paired.csv bytes=257356 sha256=65226d820fdbf84828f7092b9c295361458fb1cc764dbcd0c511f9275af21a58
+2026-11-25T10:10:30.733028+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/roles_paired.csv bytes=577 sha256=92bdb9121ea94bb4c4a72dd34331a5c3bf715cb3ede51ba85255b3b2e06a42db
+2026-11-25T10:10:30.733048+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/weeks_paired.csv bytes=538 sha256=9271d6c40d4cf2353d3e3c7493035a1a430227897ed14647cda6806b6c7a6ea4
+2026-11-25T10:10:30.733069+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/worst_row_tail.csv bytes=1081 sha256=595727defd1bae501535a388670dab8639fe93b546b890e2ec273d157edb3f9c
+2026-11-25T10:10:30.733087+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/worst_rows_by_champion.csv bytes=4425 sha256=79740cae72d7c1572634f2aa2ac648ba1616fdceb175db58bebe2ec5649b60c1
+2026-11-25T10:10:30.733103+00:00 ARTIFACT research/cpu_phase/reconstruction_gap/worst_rows_by_second.csv bytes=4392 sha256=f766bf5848e3cce30e94cd36f494b0f4a135c2f039ad4765affc504d9ee90217
+2026-11-25T10:10:30.733123+00:00 PROGRESS 4/4: evidence.json and hashes.json saved; all numeric coherence checks passed; torch was never imported
+2026-11-25T10:14:37.416758+00:00 COMMAND final CPU1 Python review: parse JSON/AST, verify all input hashes, verify local links, finalize output hashes
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/README.md bytes=3109 sha256=a364636135022e21bdb24a37dbf2ffe584bdf2c92e617a15fa26197a6c9b4990
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/analyze_saved.py bytes=26136 sha256=f8039d84952215fde4db36bb5c30070a9470a7d26e5cf4d3892ca5d883839e97
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/control_plan.json bytes=6774 sha256=91810223d58c9569aca65e7db5312caff2c9978eaf64cb647925170235381534
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/curves.csv bytes=25293 sha256=d4eb22471dbaea9e6963732f5cd987837b82d410b2d89a5060f9edeeb9b6c27d
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/evidence.json bytes=17747 sha256=0df464688468281cc1c36512132f13b3b573c7d485346f928d0d7c9af23d1187
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/games_paired.csv bytes=5322 sha256=d2899cdded0fdc5558efce927e09ce00d07ade75c9ee6ca8b419c747591ef8ef
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/horizon_bands_paired.csv bytes=1161 sha256=7c62f3777d3d22f5e31358cc59688f46d5a52b7c0da5ce57a0da6037904a01f4
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/horizon_frames_paired.csv bytes=4998 sha256=8ab3a6aa4a94e859933a3a8ea276358e913f9a6a7f11dc8b40f8148a2ea1a356
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/plays_paired.csv bytes=257356 sha256=65226d820fdbf84828f7092b9c295361458fb1cc764dbcd0c511f9275af21a58
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/roles_paired.csv bytes=577 sha256=92bdb9121ea94bb4c4a72dd34331a5c3bf715cb3ede51ba85255b3b2e06a42db
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/weeks_paired.csv bytes=538 sha256=9271d6c40d4cf2353d3e3c7493035a1a430227897ed14647cda6806b6c7a6ea4
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/worst_row_tail.csv bytes=1081 sha256=595727defd1bae501535a388670dab8639fe93b546b890e2ec273d157edb3f9c
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/worst_rows_by_champion.csv bytes=4425 sha256=79740cae72d7c1572634f2aa2ac648ba1616fdceb175db58bebe2ec5649b60c1
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT research/cpu_phase/reconstruction_gap/worst_rows_by_second.csv bytes=4392 sha256=f766bf5848e3cce30e94cd36f494b0f4a135c2f039ad4765affc504d9ee90217
+2026-11-25T10:14:37.416758+00:00 FINAL_ARTIFACT docs/reconstruction_gap_audit.md bytes=20023 sha256=024fbc65313e59ca05fb8dd8253cbbfce593d9456dd34f0da78f8797452720a8
+2026-11-25T10:14:37.416758+00:00 HASH_MANIFEST sha256=d1e612c223074e280cfbcc53fc550b80c031a2113c4097fee9ddd87009a23747
+2026-11-25T10:14:37.416758+00:00 VERIFICATION {"input_hashes_rechecked": 52, "artifact_hashes": 15, "plan_controls": 5, "document_links_exist": true, "analysis_ast_valid": true, "torch_imported": false}
+2026-11-25T10:15:03.408326+00:00 Exact scoring invocation (both runs): env PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 ARROW_NUM_THREADS=4 .venv-neural/bin/python -B research/cpu_phase/reconstruction_gap/analyze_saved.py
+Read-only final commands: git diff --stat -- docs/reconstruction_gap_audit.md research/cpu_phase/reconstruction_gap logs/reproduction/cpu_reconstruction_gap.log; git status --short -- same authorized paths. Outputs remain uncommitted.
+Complete: report, five-control specification, full-key numeric evidence and final hashes reviewed; no model evaluation/training/GPU/network/agents/credentials/outside-workspace writes.

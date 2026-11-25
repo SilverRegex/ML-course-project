@@ -1,0 +1,283 @@
+{
+  "inputs": {
+    "research/cpu_phase/completed_comparison/comparison.json": {
+      "sha256": "6cd61c03cb372fc2910281d70401bdccf2e3d065787c38418fd39dce344b2392",
+      "bytes": 595693
+    },
+    "research/cpu_phase/completed_comparison/horizon.csv": {
+      "sha256": "e14a58c55ff157c7706d9087439e6c9c17850241ccae0aba54bdc0ec968e7958",
+      "bytes": 21529
+    },
+    "research/cpu_phase/completed_comparison/roles.csv": {
+      "sha256": "b27b5991051682a0757ac1b121892a4dad3f2a3ec88c7c002b3b47072438df91",
+      "bytes": 1470
+    },
+    "research/cpu_phase/completed_comparison/plays.csv": {
+      "sha256": "c67dd0a8611d985b0284315d97d0eb02e30161c02d5c3d98784a0d19b14262a0",
+      "bytes": 1099904
+    },
+    "research/cpu_phase/completed_comparison/games.csv": {
+      "sha256": "51ef8113b17de1d57cc7860f95f685c5a880f12d1b2fb82af4d3daf989b24c3e",
+      "bytes": 20338
+    },
+    "research/cpu_phase/completed_comparison/models.csv": {
+      "sha256": "eab91147c850810b3bd3c3b43650e22a866bc83e581af4277a814077979482f0",
+      "bytes": 2029
+    },
+    "research/cpu_phase/completed_comparison/pairs.csv": {
+      "sha256": "19d5a31cd0e7cec47ebacc87a31495b76e826f9c2d25f3e4a258b253d3868252",
+      "bytes": 5568
+    },
+    "research/cpu_phase/completed_comparison/bootstrap.csv": {
+      "sha256": "05538e32988e3bb0dbd09cb6de9cf3df9b11bfcc4ebd1d023c8f36566e0aa321",
+      "bytes": 8183
+    },
+    "src/nfl_recurrent_delta.py": {
+      "sha256": "07291d637b91eec59269955e58fb4af939bc961dba069db33c0d3048498c2c1c",
+      "bytes": 11701
+    },
+    "src/nfl_champion.py": {
+      "sha256": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+      "bytes": 10027
+    },
+    "src/nfl_leading_dataset.py": {
+      "sha256": "1bd98061c064b0e97701a224d885486853a8de2f657ad25a50bc3bfddf739c70",
+      "bytes": 6845
+    },
+    "src/nfl_leading_objectives.py": {
+      "sha256": "84ea0f987175e56a5d3d38f58dd165bed0c72f8b7d1b141e9c84edaed3fe1cba",
+      "bytes": 2672
+    },
+    "src/nfl_robust_losses.py": {
+      "sha256": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f",
+      "bytes": 12837
+    },
+    "src/nfl_target_interaction.py": {
+      "sha256": "3b879c3b22ba350312b78348aefb2ffeae973f320dc43d09fe0218436b67df16",
+      "bytes": 19947
+    },
+    "src/nfl_rope_recurrent.py": {
+      "sha256": "c2c707d0178617de15a138b2af0a278457b29882829dcfba835991d29a587bec",
+      "bytes": 20312
+    },
+    "scripts/train_leading.py": {
+      "sha256": "0311292fc2b1d0e7b5a9d5006799dbb3f159d5045306b3aeee1362ffc4ddbfbe",
+      "bytes": 19268
+    },
+    "scripts/analyze_leading.py": {
+      "sha256": "5e3e819ff13f1cc5310643d5e634c789d411b68246a928969b594d80a407486c",
+      "bytes": 36234
+    },
+    "scripts/train_champion_reference.py": {
+      "sha256": "01108501dd5cd02b5319ed555a40e876587a3851e4166d38e07ed2f3c537857d",
+      "bytes": 29800
+    },
+    "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": {
+      "sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+      "bytes": 59731
+    },
+    "research/public_solutions/code/pankajiitr/nfl-2026-3-models/source.py": {
+      "sha256": "495b15237d144fde2ea0be99bb37a56e0d78ad2475ab4439f95967416fa3f15c",
+      "bytes": 173868
+    },
+    "research/public_solutions/code/yunsuxiaozi/nfl2026-nn-inference-final-ensemble-open/source.py": {
+      "sha256": "28ac7e237a3a3ab5781d4eeeac4ab5ad77fb96853014a6c98d3cfdac4c5108fa",
+      "bytes": 132597
+    },
+    "docs/second_place_reconstruction.md": {
+      "sha256": "5bb094879a5bfa972682d8e39a383b7a1fe698c514f20264bd16d3940bf4fbf1",
+      "bytes": 7658
+    },
+    "docs/target_interaction_reconstruction.md": {
+      "sha256": "8b7e41c9cce1f1e6f4c38984760cc3abc2c77f9dcc17c8e413d3e2c5fd40db7d",
+      "bytes": 10917
+    },
+    "docs/fifth_place_reconstruction.md": {
+      "sha256": "da4a97229dbe3af27e4730286bee054deadfe0e49ff0085c2047abc8f075e78d",
+      "bytes": 10191
+    },
+    "docs/spatiotemporal_reconstruction.md": {
+      "sha256": "e27452aacfdf6e94483b69afc8c2be90260d4b1fc715d53924a953ededa51f6d",
+      "bytes": 9159
+    },
+    "docs/public_solution_findings.md": {
+      "sha256": "b6a596cf2fbf2120f5d9fc6f05d97e5c2d184cbbe87effbfa86ce61cb8ac8568",
+      "bytes": 20813
+    },
+    "docs/first_five_design_advantages.md": {
+      "sha256": "8880ff21816f152c790df5b9c17bff0575eb925294674a684ecede219c226d55",
+      "bytes": 14230
+    },
+    "docs/leading_source_availability.md": {
+      "sha256": "7f38ed9effc0d3964fc38b9bea3ff39af9f8afc50ec0351e078a67732f973efc",
+      "bytes": 8972
+    },
+    "docs/leading_source_round2.md": {
+      "sha256": "1d3142e6e8b78fc3285fdf88b1febb446462428c2e31ac24ab8f1b6414ec320e",
+      "bytes": 9155
+    },
+    "docs/champion_reference_reproduction.md": {
+      "sha256": "21a9c93d53e2a5eaf4c9b621e9fd20e82ef890ab2c5b18b25949c2debfa7f57b",
+      "bytes": 10957
+    },
+    "docs/top_places_reproduction.md": {
+      "sha256": "986b7d4c123177db83e304b82a6523ac46a89c7148c5b6c1170e535fe0dfe5a0",
+      "bytes": 7468
+    },
+    "docs/historical_data_reconstruction_plan.md": {
+      "sha256": "e2c73c604f385c0ddd7d42a72ce18e207c95f04a69b29e72a1f1f96dfaa19473",
+      "bytes": 15962
+    },
+    "research/cpu_phase/reconstruction_gap/analyze_saved.py": {
+      "sha256": "f8039d84952215fde4db36bb5c30070a9470a7d26e5cf4d3892ca5d883839e97",
+      "bytes": 26136
+    },
+    "out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/status.json": {
+      "sha256": "62bf29a8715097c5cb1df0bad92d07b48bfeea9a0aa71986e46dce13566757d4",
+      "bytes": 532
+    },
+    "out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/conditions.json": {
+      "sha256": "522c6e3e0ffb6fa89e5e510be95ea9415ea9bbfa4216d02bbe65ccd7c9f1c925",
+      "bytes": 13084
+    },
+    "out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/split.json": {
+      "sha256": "d15003dd4e0f0648ae03092247cff70a6dd62e38a3004abcfb47663e3fe488bd",
+      "bytes": 1777380
+    },
+    "out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/epochs.jsonl": {
+      "sha256": "1de2e8d25ad6f28edfbd35fb59515c84e50700e6d19de491ebe5325873439907",
+      "bytes": 57006
+    },
+    "out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/best.pt": {
+      "sha256": "410e03c3e0d65b0f74617ccb2aeaa735090f5fc338bfeedc4c96dc06c76a4b65",
+      "bytes": 2164500
+    },
+    "out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/validation_predictions.parquet": {
+      "sha256": "f31868bbf4126ab25697a6cb5a60a406effd4f0269a52169a5474115c3fc547f",
+      "bytes": 1591806
+    },
+    "out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0/result.json": {
+      "sha256": "415435c26b539ac0fa6fe8cde5624b134647047048c33c19a3e1b680ce17e581",
+      "bytes": 14131
+    },
+    "out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/status.json": {
+      "sha256": "9521dda6a21e141df3444ab867afc8606e3f74ce2f66af13962753479cfb18d2",
+      "bytes": 533
+    },
+    "out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/conditions.json": {
+      "sha256": "5b7ffe2b03365547daa0df8e5f2a07792060cccdbd57d748ec8740f9d0579d9c",
+      "bytes": 13080
+    },
+    "out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/split.json": {
+      "sha256": "d15003dd4e0f0648ae03092247cff70a6dd62e38a3004abcfb47663e3fe488bd",
+      "bytes": 1777380
+    },
+    "out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/epochs.jsonl": {
+      "sha256": "4f9cebdeca866251353dea4b1d3525befb8fbe28f1dcba3df7639de4bfef3d35",
+      "bytes": 56977
+    },
+    "out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/best.pt": {
+      "sha256": "1007d9e2aad1a0ccad18d41197d58d15ee03eb72317f18ec94480660f802bdbf",
+      "bytes": 20124708
+    },
+    "out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/validation_predictions.parquet": {
+      "sha256": "5590a5c7a13978b07e35a043d834beb163f72ea2292a30e65a5bb62066ae2e55",
+      "bytes": 1591806
+    },
+    "out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/result.json": {
+      "sha256": "663c83ee069f1c13279affc59e66090cedd7cf3dbf7e76e9e6034df63adfd964",
+      "bytes": 14125
+    },
+    "data/cache/leading_reference/manifest.json": {
+      "sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+      "bytes": 7980
+    },
+    "data/raw/train/output_2023_w17.csv": {
+      "sha256": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "bytes": 1183218
+    },
+    "data/raw/train/input_2023_w17.csv": {
+      "sha256": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "bytes": 47524865
+    },
+    "data/raw/train/output_2023_w18.csv": {
+      "sha256": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d",
+      "bytes": 1061178
+    },
+    "data/raw/train/input_2023_w18.csv": {
+      "sha256": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "bytes": 43583927
+    }
+  },
+  "artifacts": {
+    "research/cpu_phase/reconstruction_gap/README.md": {
+      "sha256": "a364636135022e21bdb24a37dbf2ffe584bdf2c92e617a15fa26197a6c9b4990",
+      "bytes": 3109
+    },
+    "research/cpu_phase/reconstruction_gap/analyze_saved.py": {
+      "sha256": "f8039d84952215fde4db36bb5c30070a9470a7d26e5cf4d3892ca5d883839e97",
+      "bytes": 26136
+    },
+    "research/cpu_phase/reconstruction_gap/control_plan.json": {
+      "sha256": "91810223d58c9569aca65e7db5312caff2c9978eaf64cb647925170235381534",
+      "bytes": 6774
+    },
+    "research/cpu_phase/reconstruction_gap/curves.csv": {
+      "sha256": "d4eb22471dbaea9e6963732f5cd987837b82d410b2d89a5060f9edeeb9b6c27d",
+      "bytes": 25293
+    },
+    "research/cpu_phase/reconstruction_gap/evidence.json": {
+      "sha256": "0df464688468281cc1c36512132f13b3b573c7d485346f928d0d7c9af23d1187",
+      "bytes": 17747
+    },
+    "research/cpu_phase/reconstruction_gap/games_paired.csv": {
+      "sha256": "d2899cdded0fdc5558efce927e09ce00d07ade75c9ee6ca8b419c747591ef8ef",
+      "bytes": 5322
+    },
+    "research/cpu_phase/reconstruction_gap/horizon_bands_paired.csv": {
+      "sha256": "7c62f3777d3d22f5e31358cc59688f46d5a52b7c0da5ce57a0da6037904a01f4",
+      "bytes": 1161
+    },
+    "research/cpu_phase/reconstruction_gap/horizon_frames_paired.csv": {
+      "sha256": "8ab3a6aa4a94e859933a3a8ea276358e913f9a6a7f11dc8b40f8148a2ea1a356",
+      "bytes": 4998
+    },
+    "research/cpu_phase/reconstruction_gap/plays_paired.csv": {
+      "sha256": "65226d820fdbf84828f7092b9c295361458fb1cc764dbcd0c511f9275af21a58",
+      "bytes": 257356
+    },
+    "research/cpu_phase/reconstruction_gap/roles_paired.csv": {
+      "sha256": "92bdb9121ea94bb4c4a72dd34331a5c3bf715cb3ede51ba85255b3b2e06a42db",
+      "bytes": 577
+    },
+    "research/cpu_phase/reconstruction_gap/weeks_paired.csv": {
+      "sha256": "9271d6c40d4cf2353d3e3c7493035a1a430227897ed14647cda6806b6c7a6ea4",
+      "bytes": 538
+    },
+    "research/cpu_phase/reconstruction_gap/worst_row_tail.csv": {
+      "sha256": "595727defd1bae501535a388670dab8639fe93b546b890e2ec273d157edb3f9c",
+      "bytes": 1081
+    },
+    "research/cpu_phase/reconstruction_gap/worst_rows_by_champion.csv": {
+      "sha256": "79740cae72d7c1572634f2aa2ac648ba1616fdceb175db58bebe2ec5649b60c1",
+      "bytes": 4425
+    },
+    "research/cpu_phase/reconstruction_gap/worst_rows_by_second.csv": {
+      "sha256": "f766bf5848e3cce30e94cd36f494b0f4a135c2f039ad4765affc504d9ee90217",
+      "bytes": 4392
+    },
+    "docs/reconstruction_gap_audit.md": {
+      "sha256": "024fbc65313e59ca05fb8dd8253cbbfce593d9456dd34f0da78f8797452720a8",
+      "bytes": 20023
+    }
+  },
+  "final_review_utc": "2026-11-25T10:14:37.416758+00:00",
+  "verification": {
+    "input_hashes_rechecked": 52,
+    "artifact_hashes": 15,
+    "plan_controls": 5,
+    "document_links_exist": true,
+    "analysis_ast_valid": true,
+    "torch_imported": false
+  }
+}

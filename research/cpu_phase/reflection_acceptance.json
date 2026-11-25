@@ -1,0 +1,232 @@
+{
+  "updated_at_utc": "2026-11-25T10:13:36.545357+00:00",
+  "state": "complete",
+  "implementation_accepted": true,
+  "identity_restoration_accepted": true,
+  "performance_improvement_accepted": false,
+  "decision": "Fixed equal four-reflection inference worsens RMSE for this checkpoint; preserve identity as the control. No weights or subsets fitted.",
+  "evidence_scope": "Already-used temporal validation only; not official/private score or independent test; paired statistical analysis belongs to the coordinator",
+  "checkpoint_run": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0",
+  "evaluation_directory": "out/neural/cpu_reflection_20261125/champion_physical_huber_seed0",
+  "selected_pass": 113,
+  "checkpoint_sha256": "1007d9e2aad1a0ccad18d41197d58d15ee03eb72317f18ec94480660f802bdbf",
+  "completed_training_passes": 120,
+  "training_conditions": {
+    "training_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "seed": 0,
+    "batch_size": 64,
+    "loss": "physical Huber",
+    "huber_delta_yards": 0.5,
+    "time_decay": 0.03,
+    "optimizer": "RAdam",
+    "learning_rate": 0.0005,
+    "ema_decay": 0.9995,
+    "ema_start_pass": 30
+  },
+  "tests": {
+    "passed": 58,
+    "helper_tests": 34,
+    "evaluation_tests": 24,
+    "elapsed_seconds": 1.99,
+    "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:scripts OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 NUMEXPR_NUM_THREADS=8 .venv-neural/bin/python -B -m pytest -q -o addopts= -p no:cacheprovider --basetemp=tests/.tmp/cpu_reflection_thread tests/test_leading_tta.py tests/test_leading_tta_evaluation.py",
+    "log": "logs/reproduction/cpu_reflection_tests.log",
+    "dependencies": {
+      "torch": "2.6.0+cu124",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3"
+    }
+  },
+  "evaluation": {
+    "state": "complete",
+    "pid": 4189375,
+    "process_exit_code": 0,
+    "background_pid": null,
+    "device": "cpu",
+    "threads": 8,
+    "interop_threads": 1,
+    "batch_size": 64,
+    "cuda_visible_devices": "",
+    "autocast": false,
+    "precision": "Model, reflection and equal mean FP32; deterministic math attention; no autocast/TF32; raw decoding/RMSE float64",
+    "elapsed_seconds": 50.47032933682203,
+    "reflection_elapsed_seconds": {
+      "identity": 10.57148740068078,
+      "x": 9.894899632781744,
+      "y": 9.78907384723425,
+      "both": 10.399108588695526
+    },
+    "reflection_forward_seconds": {
+      "identity": 7.795595031231642,
+      "x": 7.283162742853165,
+      "y": 7.660372618585825,
+      "both": 8.182651828974485
+    },
+    "log": "logs/reproduction/cpu_reflection_champion.log"
+  },
+  "identity_restoration": {
+    "passed": true,
+    "identity_rmse_yards": 0.4778751436796699,
+    "saved_rmse_yards": 0.4778751235568051,
+    "maximum_coordinate_difference_yards": 9.517129200276031e-06,
+    "rmse_tolerance_yards": 2e-06,
+    "coordinate_tolerance_yards": 0.001,
+    "input_identity": "bitwise equal across every allowlisted input, including finite padding",
+    "inverse_identity": "bitwise equal for every observed player prediction"
+  },
+  "validation_plays": 1559,
+  "raw_target_rows": 62758,
+  "plays_by_week": {
+    "17": 809,
+    "18": 750
+  },
+  "rows_by_week": {
+    "17": 33076,
+    "18": 29682
+  },
+  "coverage": "Exact one-to-one full raw CSV game/play/player/frame keys; no missing, extra or duplicate keys",
+  "reflection_scores_yards": {
+    "identity": 0.4778751436796699,
+    "x": 0.5136804061724829,
+    "y": 0.4798225044425231,
+    "both": 0.5185032718050517
+  },
+  "reflection_weights": {
+    "identity": 0.25,
+    "x": 0.25,
+    "y": 0.25,
+    "both": 0.25
+  },
+  "identity_rmse_yards": 0.4778751436796699,
+  "tta_rmse_yards": 0.4900240808992751,
+  "improvement_yards": -0.01214893721960525,
+  "relative_rmse_increase_percent": 2.542282723905176,
+  "artifact_audit": {
+    "passed": true,
+    "process_exit_code": 0,
+    "independent_method": "Reload raw week17-18 CSVs and every Parquet; integer-key sort, exact truth, math.fsum coordinate SSE in float64 yards",
+    "raw_target_rows": 62758,
+    "validation_plays": 1559,
+    "independent_rmse_yards": {
+      "identity": 0.4778751436796699,
+      "x": 0.5136804061724829,
+      "y": 0.4798225044425231,
+      "both": 0.5185032718050517,
+      "tta": 0.4900240808992751
+    },
+    "maximum_tta_vs_equal_decoded_coordinate_mean_yards": 2.3792822929635804e-06,
+    "mean_arithmetic": "Evaluator averages normalized FP32 displacements equally before float64 decoding; separately averaged decoded coordinates differ only by FP32 rounding",
+    "relative_rmse_increase_percent": 2.542282723905176,
+    "artifacts_hashes_verified": true,
+    "checkpoint_and_saved_prediction_hashes_verified": true
+  },
+  "source_sha256": {
+    "scripts/evaluate_leading_tta.py": "307559875f2f4f2771706fcf43c86d5e4bc54bdd9f7de22e0800eb14fd65468b",
+    "src/nfl_leading_tta.py": "ad3f008989706acacbd76588a60c8faab0a0474bf1bf7ac9061dd5b5651a3a37",
+    "src/nfl_leading_dataset.py": "1bd98061c064b0e97701a224d885486853a8de2f657ad25a50bc3bfddf739c70",
+    "scripts/benchmark_leading.py": "03365a2aa00b13fb91d7074f2c004398b151cd40877f19c3385ba2bfa13f0778",
+    "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+    "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+    "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2"
+  },
+  "restored_sources_sha256": {
+    "scripts/train_leading.py": {
+      "path": "scripts/train_leading.py",
+      "sha256": "0311292fc2b1d0e7b5a9d5006799dbb3f159d5045306b3aeee1362ffc4ddbfbe"
+    },
+    "src/nfl_champion.py": {
+      "path": "src/nfl_champion.py",
+      "sha256": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7"
+    },
+    "src/nfl_data.py": {
+      "path": "src/nfl_data.py",
+      "sha256": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96"
+    },
+    "src/nfl_eval.py": {
+      "path": "src/nfl_eval.py",
+      "sha256": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b"
+    },
+    "src/nfl_feats.py": {
+      "path": "src/nfl_feats.py",
+      "sha256": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a"
+    },
+    "src/nfl_gru.py": {
+      "path": "src/nfl_gru.py",
+      "sha256": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb"
+    },
+    "src/nfl_leading_dataset.py": {
+      "path": "src/nfl_leading_dataset.py",
+      "sha256": "1bd98061c064b0e97701a224d885486853a8de2f657ad25a50bc3bfddf739c70"
+    },
+    "src/nfl_leading_objectives.py": {
+      "path": "src/nfl_leading_objectives.py",
+      "sha256": "84ea0f987175e56a5d3d38f58dd165bed0c72f8b7d1b141e9c84edaed3fe1cba"
+    },
+    "src/nfl_losses.py": {
+      "path": "src/nfl_losses.py",
+      "sha256": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d"
+    },
+    "src/nfl_neural_predict.py": {
+      "path": "src/nfl_neural_predict.py",
+      "sha256": "8bfa0c140fec8ce7e2866916b6855f606f164d5f59d2786e075170c174c92f18"
+    },
+    "src/nfl_predict.py": {
+      "path": "src/nfl_predict.py",
+      "sha256": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd"
+    },
+    "src/nfl_reference_predict.py": {
+      "path": "src/nfl_reference_predict.py",
+      "sha256": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6"
+    },
+    "src/nfl_robust_losses.py": {
+      "path": "src/nfl_robust_losses.py",
+      "sha256": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f"
+    },
+    "src/nfl_sequence.py": {
+      "path": "src/nfl_sequence.py",
+      "sha256": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541"
+    },
+    "src/nfl_xgb.py": {
+      "path": "src/nfl_xgb.py",
+      "sha256": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+    }
+  },
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "raw_validation_sha256": {
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "files_sha256": {
+    "identity_predictions.parquet": "5243b3cad722027224cb12bd1655b1a1a8372e1b447f9d36ec14ee5cfa732caa",
+    "x_predictions.parquet": "1ecf11dbc4086469b092d19ab6c2ffccffaebd70ad8e70f21ba737255a23b989",
+    "y_predictions.parquet": "d7376d228c4b032c22328c0839d0e1462b52c4389a8a8288edee151184d7e950",
+    "both_predictions.parquet": "6645fae4dd3a3c6a6a999132be8fa7f54002ff7d61c0259944340f5c30b8c3f9",
+    "tta_predictions.parquet": "382765332039d5de440920ce4fe8a3d9ea86e17ed805c45c5c40a3c1c5aee7ee",
+    "identity_restoration.json": "df2e77987521e8dea8519f5851de93650f0fc47d96d884ea42360a1f3388f4ec",
+    "result.json": "01ec939101d20337e09b7700096cea51328d5f6304a81b723940264831d2760d",
+    "artifact_audit.json": "95fd42139ed86d8996e16f1f72b68b5d69b863470bed08f9f34dfa7dbf3af44c",
+    "audit_artifacts.py": "7a79e88c892c1597717e098d52951f74760cacb219a7c5e444815804a7406a36"
+  },
+  "paired_analysis_outputs": {
+    "identity": "out/neural/cpu_reflection_20261125/champion_physical_huber_seed0/identity_predictions.parquet",
+    "tta": "out/neural/cpu_reflection_20261125/champion_physical_huber_seed0/tta_predictions.parquet"
+  },
+  "diagnostic": "Initial source tuple/JSON list comparison failed before inference; preserved in diagnostics/configuration_check. Successful evaluator uses the trainer serialization.",
+  "blocker": null
+}

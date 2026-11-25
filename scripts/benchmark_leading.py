@@ -8,10 +8,13 @@ automatically. Run --help without importing torch or the model factory.
 """
 
 import argparse
+import ast
+import builtins
 from datetime import datetime, timezone
 import gc
 import hashlib
 import importlib.metadata
+import importlib.util
 import json
 import math
 import os
@@ -19,19 +22,29 @@ from pathlib import Path
 import pickle
 import sys
 import time
+from types import ModuleType
 
 import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MODELS = ('champion', 'target_interaction', 'spatiotemporal', 'coarse_to_fine')
+MODELS = ('champion', 'target_interaction', 'spatiotemporal', 'coarse_to_fine',
+          'selective', 'recurrent_delta', 'rope_recurrent', 'dual_auxiliary')
 MODEL_SOURCES = {'champion': 'src/nfl_champion.py',
                  'target_interaction': 'src/nfl_target_interaction.py',
                  'spatiotemporal': 'src/nfl_spatiotemporal.py',
-                 'coarse_to_fine': 'src/nfl_coarse_to_fine.py'}
+                 'coarse_to_fine': 'src/nfl_coarse_to_fine.py',
+                 'selective': 'src/nfl_selective.py',
+                 'recurrent_delta': 'src/nfl_recurrent_delta.py',
+                 'rope_recurrent': 'src/nfl_rope_recurrent.py',
+                 'dual_auxiliary': 'src/nfl_dual_auxiliary.py'}
+MODEL_DEPENDENCIES = {'selective': ('src/nfl_champion.py', 'src/nfl_target_interaction.py')}
+SNAPSHOT_SOURCES = ('scripts/train_leading.py', 'src/nfl_leading_dataset.py')
 MODEL_INPUTS = ('dynamic', 'static', 'player_mask', 'history_mask', 'positions',
-                'velocities', 'orientation', 'ball', 'target_mean', 'target_std')
+                'velocities', 'orientation', 'ball', 'target_mean', 'target_std', 'raw_motion')
 OUTPUT_NAMES = ('mean', 'raw_variance', 'auxiliary_mean', 'auxiliary_raw_variance')
+DUAL_OUTPUT_SHAPES = {'input_pair': (1, 22, 20, 20, 2), 'endpoint': (1, 22, 20, 2),
+                      'correspondence': (1, 22, 20, 48, 2)}
 THREADS = 4
 RTOL, ATOL = 1e-5, 1e-6
 
@@ -206,8 +219,24 @@ def stationary_data(frame, data):
 
 
 def inference_inputs(batch):
-    """Allowlist prevents targets, future masks and indexes reaching models."""
-    return {name: batch[name] for name in MODEL_INPUTS}
+    """Allowlist removes supervision; raw_motion is optional for older adapters."""
+    return {name: batch[name] for name in MODEL_INPUTS if name != 'raw_motion' or name in batch}
+
+
+def verified_source_path(run, name, snapshot_allowed=False):
+    """Resolve a recorded checksum without substituting an unrecorded source."""
+    recorded = run['conditions']['source_sha256'].get(name)
+    current = (ROOT / name).resolve()
+    if not recorded or not current.is_relative_to(ROOT):
+        raise ValueError(f'Missing or invalid recorded source: {name}')
+    if current.is_file() and digest(current) == recorded:
+        return current
+    if snapshot_allowed:
+        source_root = (Path(run['directory']) / 'source').resolve()
+        archived = (source_root / name).resolve()
+        if archived.is_relative_to(source_root) and archived.is_file() and digest(archived) == recorded:
+            return archived
+    raise ValueError(f'Restored source differs from training: {name}')
 
 
 def verify_sources(run):
@@ -215,19 +244,97 @@ def verify_sources(run):
     if not isinstance(hashes, dict) or not hashes:
         raise ValueError('Completed run is missing source hashes')
     selected_source = MODEL_SOURCES[run['arguments']['model']]
+    dependencies = set(MODEL_DEPENDENCIES.get(run['arguments']['model'], ()))
     required = {'scripts/train_leading.py', 'src/nfl_leading_dataset.py',
-                'src/nfl_reference_predict.py', selected_source}
+                'src/nfl_reference_predict.py', selected_source} | dependencies
     if not required <= set(hashes):
         raise ValueError('Completed run is missing factory/dataset/model source hashes')
-    unrelated_models = set(MODEL_SOURCES.values()) - {selected_source}
-    for name, recorded in hashes.items():
+    unrelated_models = set(MODEL_SOURCES.values()) - {selected_source} - dependencies
+    resolved = {}
+    for name in hashes:
         # The trainer archives every model, including those unused by this
         # checkpoint. Changes to another model do not affect its restoration.
         if name in unrelated_models:
             continue
-        path = (ROOT / name).resolve()
-        if not path.is_relative_to(ROOT) or not path.is_file() or digest(path) != recorded:
-            raise ValueError(f'Restored source differs from training: {name}')
+        snapshot_allowed = name in SNAPSHOT_SOURCES or name == selected_source or name in dependencies
+        resolved[name] = verified_source_path(run, name, snapshot_allowed)
+    return resolved
+
+
+def load_recorded_factory(run):
+    """Compile make_model and isolate its checksum-pinned model imports.
+
+    Archived models and their local model dependencies use a private module
+    cache. Global sys.modules and active trainers remain untouched. Ordinary
+    torch/stdlib imports retain normal Python behavior.
+    """
+    path = verified_source_path(run, 'scripts/train_leading.py', snapshot_allowed=True)
+    tree = ast.parse(path.read_bytes(), filename=str(path))
+    definitions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'make_model']
+    if len(definitions) != 1 or definitions[0].decorator_list:
+        raise ValueError('Verified trainer must contain one undecorated make_model definition')
+    selected = MODEL_SOURCES[run['arguments']['model']]
+    source_names = {selected, *MODEL_DEPENDENCIES.get(run['arguments']['model'], ())}
+    module_sources = {Path(name).stem: name for name in source_names}
+    modules = {}
+
+    def recorded_import(name, globals=None, locals=None, fromlist=(), level=0):
+        if level == 0 and name in module_sources:
+            if name not in modules:
+                model_path = verified_source_path(run, module_sources[name], snapshot_allowed=True)
+                module = ModuleType(name)
+                module.__file__ = str(model_path)
+                module.__dict__['__builtins__'] = private_builtins
+                modules[name] = module
+                exec(compile(model_path.read_bytes(), str(model_path), 'exec'), module.__dict__)
+            return modules[name]
+        return builtins.__import__(name, globals, locals, fromlist, level)
+
+    private_builtins = {**vars(builtins), '__import__': recorded_import}
+    namespace = {'__builtins__': private_builtins}
+    exec(compile(ast.Module(body=definitions, type_ignores=[]), str(path), 'exec'), namespace)
+    return namespace['make_model']
+
+
+def load_recorded_adapter(run):
+    """Load only the checksum-verified, side-effect-free dataset module."""
+    path = verified_source_path(run, 'src/nfl_leading_dataset.py', snapshot_allowed=True)
+    spec = importlib.util.spec_from_file_location(f'_benchmark_adapter_{digest(path)}', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def prepare_input_batches(run, reference, configuration, frame, data):
+    """Use each run's frozen adapter while keeping identical histories/play order."""
+    adapter = load_recorded_adapter(run)
+    dataset = adapter.LeadingPlayDataset(reference, configuration, frame, data, train=False, seed=0)
+    batches, descriptions = [], []
+    for index, row in enumerate(frame.to_dict('records')):
+        sample = inference_inputs(dataset[index])
+        batch = inference_inputs(adapter.leading_collate([sample]))
+        if batch['target_mean'].shape != (2,) or batch['target_std'].shape != (2,):
+            raise ValueError('Batch-one target scales must remain unbatched [2]')
+        batches.append(batch)
+        item = data[row['game_play_id']]
+        descriptions.append({**row, 'players': int(sample['player_mask'].sum()),
+                             'observed_history_frames': int(sample['history_mask'].sum()),
+                             'requested_players': item['o_data'].shape[0],
+                             'requested_horizon': item['o_data'].shape[1]})
+    return batches, descriptions
+
+
+def forward_contract(model_name):
+    if model_name == 'dual_auxiliary':
+        return {'timed': 'Full compatible forward: primary prediction, three dense task predictions, zero compatibility fields',
+                'standard_fields': 'mean learned; raw_variance/auxiliary_mean/auxiliary_raw_variance are zero placeholders',
+                'extra_outputs': list(DUAL_OUTPUT_SHAPES),
+                'inference_only_equivalence': False,
+                'limitation': 'Includes dense auxiliary computation; not author/source primary-only serving cost or Gaussian uncertainty'}
+    return {'timed': 'Full compatible forward returning all four learned prediction heads',
+            'standard_fields': 'Learned means and raw variance logits', 'extra_outputs': [],
+            'inference_only_equivalence': False,
+            'limitation': 'All compatible heads computed; not claimed to equal author/source optimized inference-only cost'}
 
 
 def verify_run_unchanged(run):
@@ -236,22 +343,26 @@ def verify_run_unchanged(run):
             raise ValueError(f'Completed run changed during benchmark: {run["name"]}/{name}')
 
 
-def check_outputs(output, expected=None):
-    """Validate all four tensors outside the timed region, against a CPU copy."""
+def check_outputs(output, expected=None, model_name=None):
+    """Check standard fields and explicit dual task tensors outside timing."""
     import torch
 
-    if not isinstance(output, dict) or set(output) != set(OUTPUT_NAMES):
-        raise ValueError('Model must return all four prediction tensors')
+    extra_shapes = DUAL_OUTPUT_SHAPES if model_name == 'dual_auxiliary' else {}
+    if not isinstance(output, dict) or set(output) != set(OUTPUT_NAMES) | set(extra_shapes):
+        raise ValueError('Model must return the four standard fields and its declared task tensors')
     copied, maximum = {}, 0.0
-    for name in OUTPUT_NAMES:
+    for name in (*OUTPUT_NAMES, *extra_shapes):
         value = output[name]
         channels = 4 if name.startswith('auxiliary') else 2
-        if (not isinstance(value, torch.Tensor) or value.shape != (1, 22, 48, channels)
+        shape = extra_shapes.get(name, (1, 22, 48, channels))
+        if (not isinstance(value, torch.Tensor) or value.shape != shape
                 or not value.is_floating_point()):
             raise ValueError(f'Invalid benchmark output: {name}')
         value = value.detach().cpu().clone()
         if not torch.isfinite(value).all():
             raise ValueError(f'Nonfinite benchmark output: {name}')
+        if model_name == 'dual_auxiliary' and name in OUTPUT_NAMES[1:] and torch.count_nonzero(value):
+            raise ValueError(f'Dual auxiliary {name} must remain a zero compatibility placeholder')
         if expected is not None:
             maximum = max(maximum, float((value - expected[name]).abs().max()))
             if not torch.allclose(value, expected[name], rtol=RTOL, atol=ATOL):
@@ -260,7 +371,7 @@ def check_outputs(output, expected=None):
     return copied, maximum
 
 
-def benchmark_model(model, batches, descriptions, device, repeats, warmup, emit):
+def benchmark_model(model, batches, descriptions, device, repeats, warmup, emit, model_name=None):
     import torch
 
     sync = (lambda: torch.cuda.synchronize(device)) if device.type == 'cuda' else (lambda: None)
@@ -275,6 +386,9 @@ def benchmark_model(model, batches, descriptions, device, repeats, warmup, emit)
     transfer_seconds = 0.0
     last_report = time.monotonic()
     model.eval()
+    for module in model.modules():
+        if isinstance(module, torch.nn.RNNBase):
+            module.flatten_parameters()
     with torch.inference_mode():
         for index, batch in enumerate(batches):
             sync()
@@ -286,7 +400,7 @@ def benchmark_model(model, batches, descriptions, device, repeats, warmup, emit)
             for _ in range(warmup):
                 output = model(inputs)
                 sync()
-                copied, difference = check_outputs(output, expected)
+                copied, difference = check_outputs(output, expected, model_name)
                 expected = copied if expected is None else expected
                 max_difference = max(max_difference, difference)
                 del output, copied
@@ -296,7 +410,7 @@ def benchmark_model(model, batches, descriptions, device, repeats, warmup, emit)
                 output = model(inputs)
                 sync()
                 timings[index, repeat] = (time.perf_counter_ns() - begin) / 1e9
-                copied, difference = check_outputs(output, expected)
+                copied, difference = check_outputs(output, expected, model_name)
                 expected = copied if expected is None else expected
                 max_difference = max(max_difference, difference)
                 del output, copied
@@ -353,10 +467,11 @@ def run(args):
     cache_hash = digest(cache_path)
     if cache_hash != manifest.get('cache_sha256'):
         raise ValueError('Shared cache checksum mismatch')
+    source_paths = {}
     for record in runs:
         if record['conditions'].get('cache_sha256') != cache_hash:
             raise ValueError(f'{record["name"]}: benchmark cache differs from training cache')
-        verify_sources(record)
+        source_paths[record['directory']] = verify_sources(record)
     # Imports do not train or alter frozen files. Models are constructed only
     # through the common factory and restored with strict state-dict loading.
     sys.path.insert(0, str(ROOT / 'scripts'))
@@ -364,9 +479,7 @@ def run(args):
     os.environ['CUBLAS_WORKSPACE_CONFIG'] = ':4096:8'
     import pandas as pd
     import torch
-    from train_leading import make_model
     from train_neural import set_seed
-    from nfl_leading_dataset import LeadingPlayDataset, leading_collate
     from nfl_reference_predict import SOURCE, _load_reference
 
     torch.set_num_threads(THREADS)
@@ -398,21 +511,16 @@ def run(args):
         if not recorded_keys <= expected_keys:
             raise ValueError(f'{record["name"]}: validation contains plays outside the common cache split')
     data = stationary_data(frame, cache['data'])
-    dataset = LeadingPlayDataset(reference, config, frame, data, train=False, seed=0)
-    batches, descriptions = [], []
-    for index, row in enumerate(frame.to_dict('records')):
-        sample = inference_inputs(dataset[index])
-        batch = inference_inputs(leading_collate([sample]))
-        if batch['target_mean'].shape != (2,) or batch['target_std'].shape != (2,):
-            raise ValueError('Batch-one target scales must remain unbatched [2]')
-        batches.append(batch)
-        item = data[row['game_play_id']]
-        descriptions.append({**row, 'players': int(sample['player_mask'].sum()),
-                             'observed_history_frames': int(sample['history_mask'].sum()),
-                             'requested_players': item['o_data'].shape[0],
-                             'requested_horizon': item['o_data'].shape[1]})
+    prepared = {}
+    for record in runs:
+        adapter_hash = record['conditions']['source_sha256']['src/nfl_leading_dataset.py']
+        if adapter_hash not in prepared:
+            prepared[adapter_hash] = prepare_input_batches(record, reference, config, frame, data)
+    descriptions = next(iter(prepared.values()))[1]
+    if any(items[1] != descriptions for items in prepared.values()):
+        raise ValueError('Frozen adapters disagree on selected play/history/request sizes')
     cache_preparation_seconds = time.perf_counter() - start
-    del cache, data, dataset
+    del cache, data
     gc.collect()
     output.mkdir(parents=True, exist_ok=False)
 
@@ -431,7 +539,7 @@ def run(args):
         'cache_preparation_seconds': cache_preparation_seconds,
         'reference_source_sha256': digest(SOURCE),
         'seed_helper_sha256': digest(ROOT / 'scripts/train_neural.py'),
-        'input_fields': list(MODEL_INPUTS), 'selected_validation_plays': descriptions,
+        'allowed_input_fields': list(MODEL_INPUTS), 'selected_validation_plays': descriptions,
         'device': str(device), 'gpu_name': torch.cuda.get_device_name(device) if device.type == 'cuda' else None,
         'gpu_properties': str(torch.cuda.get_device_properties(device)) if device.type == 'cuda' else None,
         'cuda_visible_devices': os.environ.get('CUDA_VISIBLE_DEVICES'), 'torch_cuda': torch.version.cuda,
@@ -443,7 +551,7 @@ def run(args):
                      'deterministic_algorithms': True, 'attention': 'math backend',
                      'timer': 'perf_counter_ns; CUDA synchronized before and after each forward',
                      'warmup_per_play': args.warmup, 'repeats_per_play': args.repeats,
-                     'timed': 'model(inputs) returning all four heads',
+                     'timed': 'Full model(inputs) returning four compatible fields plus declared model-specific tasks',
                      'excluded': 'load/imports, input preparation/transfer, warmup, output copies/checks, coordinate decoding'},
         'diagnostic_only': any(record['smoke_only'] for record in runs), 'models': [],
     }
@@ -454,6 +562,7 @@ def run(args):
             begin = time.perf_counter()
             checkpoint = torch.load(Path(record['directory']) / 'best.pt', map_location='cpu', weights_only=True)
             validate_checkpoint(checkpoint, record)
+            make_model = load_recorded_factory(record)
             model = make_model(checkpoint['model'], hidden_dim=checkpoint['hidden_dim'], **checkpoint['controls'])
             model.load_state_dict(checkpoint['state_dict'], strict=True)
             model.to(device).eval()
@@ -465,9 +574,17 @@ def run(args):
                 raise ValueError('Restored parameter count differs from training conditions')
             model_kind = checkpoint['model_kind']
             del checkpoint
+            adapter_hash = record['conditions']['source_sha256']['src/nfl_leading_dataset.py']
+            batches, _ = prepared[adapter_hash]
+            requires_raw = (record['arguments']['model'] == 'dual_auxiliary'
+                            or record['arguments']['model'] == 'recurrent_delta'
+                            and record['arguments'].get('controls', {}).get('feature_source', 'raw') == 'raw')
+            if requires_raw and any('raw_motion' not in batch for batch in batches):
+                raise ValueError('Frozen adapter lacks raw_motion required by the selected model')
             measured, rows = benchmark_model(
                 model, batches, descriptions, device, args.repeats, args.warmup,
                 lambda event, **values: emit(event, run=record['name'], **values),
+                model_name=record['arguments']['model'],
             )
             model_evidence = {'run': record['name'], 'model': record['arguments']['model'],
                               'controls': record['arguments'].get('controls', {}),
@@ -475,6 +592,9 @@ def run(args):
                               'checkpoint_sha256': record['artifact_sha256']['best.pt'],
                               'run_artifact_sha256': record['artifact_sha256'],
                               'training_source_sha256': record['conditions']['source_sha256'],
+                              'verified_source_paths': {name: str(path) for name, path in source_paths[record['directory']].items()},
+                              'input_fields': list(batches[0]),
+                              'forward_contract': forward_contract(record['arguments']['model']),
                               'selected_pass': record['result']['best_pass'],
                               'model_kind': model_kind, 'load_seconds': load_seconds,
                               'diagnostic_only': record['smoke_only'], **measured}
@@ -495,7 +615,8 @@ def run(args):
         (output / 'metrics.json').write_text(json.dumps(evidence, indent=2, allow_nan=False) + '\n')
         pd.DataFrame([{name: value for name, value in row.items()
                        if name not in ('run_artifact_sha256', 'training_source_sha256', 'repeat_equality',
-                                       'controls', 'total_per_repeat_seconds')}
+                                       'controls', 'total_per_repeat_seconds', 'verified_source_paths',
+                                       'input_fields', 'forward_contract')}
                       for row in evidence['models']]).to_csv(output / 'comparison.csv', index=False)
         pd.DataFrame(all_rows).to_csv(output / 'timings.csv', index=False)
         emit('complete', models=len(runs), plays=len(batches), diagnostic_only=evidence['diagnostic_only'])

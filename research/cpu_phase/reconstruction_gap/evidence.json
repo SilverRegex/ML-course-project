@@ -1,0 +1,484 @@
+{
+  "created_at_utc": "2026-11-25T10:10:30.726339+00:00",
+  "analysis": "saved-prediction and static-source audit; no model execution",
+  "conditions": {
+    "seed": 0,
+    "batch_size": 64,
+    "epochs": 120,
+    "ema_start": 30,
+    "ema_decay": 0.9995,
+    "loss": "temporal_huber",
+    "huber_delta_yards": 0.5,
+    "time_decay": 0.03,
+    "optimizer": "radam",
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "clip_norm": 200.0,
+    "scheduler": "constant"
+  },
+  "training_budget": {
+    "retained_training_plays": 12544,
+    "original_training_target_rows": 498849,
+    "batch_size": 64,
+    "drop_last": true,
+    "batches_per_pass": 196,
+    "completed_passes": 120,
+    "total_optimizer_step_opportunities": 23520,
+    "ema_first_evaluated_pass": 31,
+    "ema_updates_per_batch": true
+  },
+  "models": {
+    "second": {
+      "run": "second_recurrent_huber_seed0",
+      "run_directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/top_places_round_20261125/runs/second_recurrent_huber_seed0",
+      "actual_width": 128,
+      "parameter_count": 534924,
+      "model_kind": "ema",
+      "precision": "FP16 CUDA autocast, FP32 validation; TF32 disabled; deterministic math attention",
+      "augmentation": "Source numerics; index/pass-seeded frame shift, rotation, reflection, translation"
+    },
+    "champion": {
+      "run": "champion_physical_huber_seed0",
+      "run_directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0",
+      "actual_width": 256,
+      "parameter_count": 5005452,
+      "model_kind": "ema",
+      "precision": "FP16 CUDA autocast, FP32 validation; TF32 disabled; deterministic math attention",
+      "augmentation": "Source numerics; index/pass-seeded frame shift, rotation, reflection, translation"
+    }
+  },
+  "metric": "sqrt(total original-coordinate x/y squared error/(2*full raw target rows)), yards",
+  "train_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "validation_weeks": [
+    17,
+    18
+  ],
+  "validation_rows": 62758,
+  "validation_plays": 1559,
+  "validation_games": 32,
+  "validation_horizon_frames": [
+    1,
+    32
+  ],
+  "raw_roles": [
+    "Defensive Coverage",
+    "Targeted Receiver"
+  ],
+  "runtime": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "cpu_thread_limit": 4,
+    "gpu_visible_devices": "",
+    "torch_imported": false
+  },
+  "prediction_checks": {
+    "second": {
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "duplicate_keys": 0,
+      "maximum_stored_label_difference_yards": 0.0,
+      "rmse_yards": 0.5610269111794647,
+      "target_rows": 62758,
+      "squared_error_sum": 39506.31100010123,
+      "x_rmse_yards": 0.5781980105060758,
+      "y_rmse_yards": 0.5433134001494513
+    },
+    "champion": {
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "duplicate_keys": 0,
+      "maximum_stored_label_difference_yards": 0.0,
+      "rmse_yards": 0.4778751235568051,
+      "target_rows": 62758,
+      "squared_error_sum": 28663.415365300614,
+      "x_rmse_yards": 0.4982543324531536,
+      "y_rmse_yards": 0.45658721797760143
+    }
+  },
+  "paired_game_uncertainty": {
+    "estimand": "pooled RMSE(second) minus pooled RMSE(champion), yards",
+    "difference_yards": 0.08315178762265957,
+    "relative_to_champion": 0.17400317263590578,
+    "ci95_low_yards": 0.0665084602325192,
+    "ci95_high_yards": 0.10022765168417393,
+    "cluster": "game_id",
+    "game_clusters": 32,
+    "resamples": 2000,
+    "seed": 0,
+    "interval": "paired percentile, conditional on selected seed-0 checkpoints",
+    "training_seed_uncertainty_estimated": false,
+    "leave_one_game_out_gap_range_yards": [
+      0.07796091562815682,
+      0.08598278999900694
+    ]
+  },
+  "wins": {
+    "rows": {
+      "total": 62758,
+      "second_wins": 19573,
+      "champion_wins": 43185,
+      "ties": 0,
+      "second_win_fraction": 0.3118805570604544
+    },
+    "plays": {
+      "total": 1559,
+      "second_wins": 342,
+      "champion_wins": 1217,
+      "ties": 0,
+      "second_win_fraction": 0.2193713919178961,
+      "median_second_minus_champion_rmse_yards": 0.03344378268698979
+    },
+    "games": {
+      "total": 32,
+      "second_wins": 1,
+      "champion_wins": 31,
+      "ties": 0,
+      "second_win_fraction": 0.03125
+    }
+  },
+  "worst_row_tail": [
+    {
+      "ranked_by_model": "second_recurrent_huber_seed0",
+      "fraction": 0.01,
+      "selected_rows": 628,
+      "own_squared_error_share": 0.3994697925262519,
+      "share_of_total_excess_squared_error": 0.4359790458552308,
+      "second_rmse_yards_on_same_rows": 3.5447073961658866,
+      "champion_rmse_yards_on_same_rows": 2.966681026016655,
+      "remaining_rows_rmse_gap_yards": 0.06050694347902652
+    },
+    {
+      "ranked_by_model": "second_recurrent_huber_seed0",
+      "fraction": 0.05,
+      "selected_rows": 3138,
+      "own_squared_error_share": 0.7109794514905273,
+      "share_of_total_excess_squared_error": 0.8159734921889282,
+      "second_rmse_yards_on_same_rows": 2.115535396438941,
+      "champion_rmse_yards_on_same_rows": 1.7509289125590493,
+      "remaining_rows_rmse_gap_yards": 0.028336153424912525
+    },
+    {
+      "ranked_by_model": "second_recurrent_huber_seed0",
+      "fraction": 0.1,
+      "selected_rows": 6276,
+      "own_squared_error_share": 0.8379291150068677,
+      "share_of_total_excess_squared_error": 0.948344326914274,
+      "second_rmse_yards_on_same_rows": 1.6239790196912827,
+      "champion_rmse_yards_on_same_rows": 1.3483663855676113,
+      "remaining_rows_rmse_gap_yards": 0.010651304773153208
+    },
+    {
+      "ranked_by_model": "champion_physical_huber_seed0",
+      "fraction": 0.01,
+      "selected_rows": 628,
+      "own_squared_error_share": 0.41918678004164267,
+      "share_of_total_excess_squared_error": 0.22632416525399998,
+      "second_rmse_yards_on_same_rows": 3.394137660462226,
+      "champion_rmse_yards_on_same_rows": 3.0929502735876238,
+      "remaining_rows_rmse_gap_yards": 0.08284496585956702
+    },
+    {
+      "ranked_by_model": "champion_physical_huber_seed0",
+      "fraction": 0.05,
+      "selected_rows": 3138,
+      "own_squared_error_share": 0.7202344647239206,
+      "share_of_total_excess_squared_error": 0.5092748558275892,
+      "second_rmse_yards_on_same_rows": 2.0418811908713934,
+      "champion_rmse_yards_on_same_rows": 1.8136749339117326,
+      "remaining_rows_rmse_gap_yards": 0.07514807401715179
+    },
+    {
+      "ranked_by_model": "champion_physical_huber_seed0",
+      "fraction": 0.1,
+      "selected_rows": 6276,
+      "own_squared_error_share": 0.843618509450887,
+      "share_of_total_excess_squared_error": 0.6485748209000333,
+      "second_rmse_yards_on_same_rows": 1.5769364465491804,
+      "champion_rmse_yards_on_same_rows": 1.3879715146966058,
+      "remaining_rows_rmse_gap_yards": 0.07174742736946185
+    }
+  ],
+  "worst_tail_overlap": {
+    "top_one_percent_rows_each": 628,
+    "intersection_rows": 453
+  },
+  "curves": {
+    "second": {
+      "selected_pass": 120,
+      "selected_rmse_yards": 0.5610269111794647,
+      "final_pass": 120,
+      "final_rmse_yards": 0.5610269111794647,
+      "final_minus_selected_rmse_yards": 0.0,
+      "last20_pass_range_inclusive": [
+        101,
+        120
+      ],
+      "last20_evaluated_model": "ema",
+      "last20_validation_ols_slope_yards_per_pass": -0.0002093116887877835,
+      "last20_training_huber_ols_slope_yards_squared_per_pass": -0.0001259829142474307,
+      "pass101_rmse_yards": 0.5646343117572243,
+      "pass120_minus_pass101_rmse_yards": -0.0036074005777596563,
+      "last20_best_curve_slope_yards_per_pass": -0.00016803978744459166,
+      "last20_new_best_passes": 9,
+      "skipped_optimizer_steps_sum": 0
+    },
+    "champion": {
+      "selected_pass": 113,
+      "selected_rmse_yards": 0.4778751235568051,
+      "final_pass": 120,
+      "final_rmse_yards": 0.48018754662239554,
+      "final_minus_selected_rmse_yards": 0.00231242306559043,
+      "last20_pass_range_inclusive": [
+        101,
+        120
+      ],
+      "last20_evaluated_model": "ema",
+      "last20_validation_ols_slope_yards_per_pass": 3.763963086498879e-05,
+      "last20_training_huber_ols_slope_yards_squared_per_pass": -0.00010735326980634845,
+      "pass101_rmse_yards": 0.4787578022523122,
+      "pass120_minus_pass101_rmse_yards": 0.0014297443700833634,
+      "last20_best_curve_slope_yards_per_pass": -3.381680785472353e-05,
+      "last20_new_best_passes": 4,
+      "skipped_optimizer_steps_sum": 0
+    },
+    "final_to_final_gap_yards": 0.08083936455706914
+  },
+  "static_audit": {
+    "pooling_equation": "context_i = (sum_j valid_j*z_j - z_i)/(number_of_other_valid_players)",
+    "same_target_same_neighbor_sum_implies_same_fusion_input": true,
+    "collision_example_neighbor_states_a": [
+      [
+        2.0,
+        0.0
+      ],
+      [
+        -2.0,
+        0.0
+      ]
+    ],
+    "collision_example_neighbor_states_b": [
+      [
+        0.0,
+        2.0
+      ],
+      [
+        0.0,
+        -2.0
+      ]
+    ],
+    "both_means": [
+      0.0,
+      0.0
+    ],
+    "qualification": "Collision is at the encoded pooling interface, not proof that actual physical plays collide or pooling causes this RMSE gap.",
+    "learned_target_specific_neighbor_selection": false,
+    "physical_increment_decoder": "normalized_mean_t = (sum_{k=1..t} increment_yards_k - target_mean)/target_std",
+    "decoded_position": "last_observed_position + normalized_mean_t*target_std + target_mean, then undo left-play rotation",
+    "loss": "sum(mask*exp(-0.03*(frame_id-1))*Huber_0.5(error_yards))/(2*sum(mask))",
+    "loss_time_weight_frame1": 1.0,
+    "loss_time_weight_frame32": 0.39455371037160114,
+    "loss_time_weight_frame48": 0.2441432831534371,
+    "mean_center_subtracted_once": true,
+    "position_only_huber_trains_variance_or_auxiliary_heads": false,
+    "archived_target_statistics_yards": {
+      "target_mean": {
+        "dx": 2.4863890033680556,
+        "dy": -0.0003338034874301969
+      },
+      "target_std": {
+        "dx": 3.9917733048457364,
+        "dy": 3.728388769750037
+      }
+    },
+    "selected_archived_feature_standard_deviations": {
+      "x": 23.479941313323085,
+      "y": 10.00749618625406,
+      "ori_sin": 0.543936436139763,
+      "ori_cos": 0.8342039901959803,
+      "ball_land_x_dx": 12.124398080266454,
+      "ball_land_y_dy": 17.957146201379818,
+      "receiver_dx": 7.586012961533925,
+      "receiver_dy": 14.293949140615915,
+      "dir_sin_s": 2.29624100410567,
+      "dir_cos_s": 2.399019308047086,
+      "passer_last_y": 4.039143779870031
+    }
+  },
+  "source_matches_recorded_runs": {
+    "second": {
+      "scripts/train_leading.py": true,
+      "src/nfl_champion.py": true,
+      "src/nfl_leading_dataset.py": true,
+      "src/nfl_leading_objectives.py": true,
+      "src/nfl_recurrent_delta.py": true,
+      "src/nfl_robust_losses.py": true,
+      "src/nfl_rope_recurrent.py": true,
+      "src/nfl_target_interaction.py": true
+    },
+    "champion": {
+      "scripts/train_leading.py": true,
+      "src/nfl_champion.py": true,
+      "src/nfl_leading_dataset.py": true,
+      "src/nfl_leading_objectives.py": true,
+      "src/nfl_recurrent_delta.py": true,
+      "src/nfl_robust_losses.py": true,
+      "src/nfl_rope_recurrent.py": true,
+      "src/nfl_target_interaction.py": true
+    }
+  },
+  "numeric_tables": {
+    "roles_paired": [
+      {
+        "player_role": "Defensive Coverage",
+        "target_rows": 44792,
+        "second_squared_error_sum": 34213.70763895329,
+        "champion_squared_error_sum": 24856.7011531625,
+        "coordinate_count": 89584,
+        "second_rmse_yards": 0.6179948342724707,
+        "champion_rmse_yards": 0.5267523967943615,
+        "second_minus_champion_rmse_yards": 0.09124243747810923,
+        "second_minus_champion_squared_error_sum": 9357.00648579079,
+        "share_of_total_excess_squared_error": 0.8629619615408985
+      },
+      {
+        "player_role": "Targeted Receiver",
+        "target_rows": 17966,
+        "second_squared_error_sum": 5292.603361147946,
+        "champion_squared_error_sum": 3806.714212138115,
+        "coordinate_count": 35932,
+        "second_rmse_yards": 0.383790286341834,
+        "champion_rmse_yards": 0.3254875949163867,
+        "second_minus_champion_rmse_yards": 0.058302691425447306,
+        "second_minus_champion_squared_error_sum": 1485.8891490098313,
+        "share_of_total_excess_squared_error": 0.1370380384591015
+      }
+    ],
+    "weeks_paired": [
+      {
+        "week": 17,
+        "target_rows": 33076,
+        "second_squared_error_sum": 21225.26638319594,
+        "champion_squared_error_sum": 14946.074231128554,
+        "coordinate_count": 66152,
+        "second_rmse_yards": 0.5664415275203505,
+        "champion_rmse_yards": 0.47532655537779245,
+        "second_minus_champion_rmse_yards": 0.09111497214255804,
+        "second_minus_champion_squared_error_sum": 6279.192152067386,
+        "share_of_total_excess_squared_error": 0.5791065748077587
+      },
+      {
+        "week": 18,
+        "target_rows": 29682,
+        "second_squared_error_sum": 18281.044616905292,
+        "champion_squared_error_sum": 13717.341134172058,
+        "coordinate_count": 59364,
+        "second_rmse_yards": 0.5549309229429804,
+        "champion_rmse_yards": 0.4806991911658564,
+        "second_minus_champion_rmse_yards": 0.074231731777124,
+        "second_minus_champion_squared_error_sum": 4563.703482733234,
+        "share_of_total_excess_squared_error": 0.4208934251922412
+      }
+    ],
+    "horizon_bands_paired": [
+      {
+        "horizon_band": "01-05",
+        "target_rows": 25190,
+        "second_squared_error_sum": 240.18494125602584,
+        "champion_squared_error_sum": 127.26142323854195,
+        "coordinate_count": 50380,
+        "second_rmse_yards": 0.0690468397748264,
+        "champion_rmse_yards": 0.05025963223072651,
+        "second_minus_champion_rmse_yards": 0.018787207544099883,
+        "second_minus_champion_squared_error_sum": 112.92351801748389,
+        "share_of_total_excess_squared_error": 0.010414516732509373
+      },
+      {
+        "horizon_band": "06-10",
+        "target_rows": 20970,
+        "second_squared_error_sum": 3175.59700360927,
+        "champion_squared_error_sum": 2153.0268587678593,
+        "coordinate_count": 41940,
+        "second_rmse_yards": 0.27516834937210277,
+        "champion_rmse_yards": 0.22657422896164225,
+        "second_minus_champion_rmse_yards": 0.04859412041046052,
+        "second_minus_champion_squared_error_sum": 1022.5701448414106,
+        "share_of_total_excess_squared_error": 0.09430784721006068
+      },
+      {
+        "horizon_band": "11-15",
+        "target_rows": 9617,
+        "second_squared_error_sum": 8656.153670737272,
+        "champion_squared_error_sum": 6069.914326220378,
+        "coordinate_count": 19234,
+        "second_rmse_yards": 0.6708534738837709,
+        "champion_rmse_yards": 0.5617673246984974,
+        "second_minus_champion_rmse_yards": 0.10908614918527348,
+        "second_minus_champion_squared_error_sum": 2586.2393445168946,
+        "share_of_total_excess_squared_error": 0.23851925091082468
+      },
+      {
+        "horizon_band": "16-20",
+        "target_rows": 4483,
+        "second_squared_error_sum": 12165.248284672407,
+        "champion_squared_error_sum": 8962.245581473975,
+        "coordinate_count": 8966,
+        "second_rmse_yards": 1.164826175172209,
+        "champion_rmse_yards": 0.9997906083181359,
+        "second_minus_champion_rmse_yards": 0.16503556685407317,
+        "second_minus_champion_squared_error_sum": 3203.002703198432,
+        "share_of_total_excess_squared_error": 0.2954010451708391
+      },
+      {
+        "horizon_band": "21-25",
+        "target_rows": 1909,
+        "second_squared_error_sum": 9567.112832533956,
+        "champion_squared_error_sum": 7099.510011397836,
+        "coordinate_count": 3818,
+        "second_rmse_yards": 1.5829692770033803,
+        "champion_rmse_yards": 1.3636289913440556,
+        "second_minus_champion_rmse_yards": 0.21934028565932473,
+        "second_minus_champion_squared_error_sum": 2467.60282113612,
+        "share_of_total_excess_squared_error": 0.22757784490853808
+      },
+      {
+        "horizon_band": "26-32",
+        "target_rows": 589,
+        "second_squared_error_sum": 5702.014267292301,
+        "champion_squared_error_sum": 4251.457164202023,
+        "coordinate_count": 1178,
+        "second_rmse_yards": 2.200095357420262,
+        "champion_rmse_yards": 1.8997491488863514,
+        "second_minus_champion_rmse_yards": 0.3003462085339106,
+        "second_minus_champion_squared_error_sum": 1450.5571030902784,
+        "share_of_total_excess_squared_error": 0.13377949506722808
+      }
+    ]
+  },
+  "limits": [
+    "No verified original second-author executable or score on this exact split exists.",
+    "One training seed per model; selected temporal validation is reused and is not a fresh test set.",
+    "Bootstrap resamples games conditional on checkpoint selection; no training-seed or selection uncertainty.",
+    "Capacity, dynamic features, normalization, interaction, decoder and network normalization differ simultaneously.",
+    "Final champion has aggregate curve score only; saved row predictions belong to selected pass113.",
+    "Last20 EMA slopes are descriptive and neither prove undertraining nor predict later performance.",
+    "No validation frames exceed32; fourth-model hold-last-position after34 is unobserved here.",
+    "No external-data stage, original source-spatiotemporal blocks, learned target-specific neighbor selection, Muon control, or ensemble is established by this reconstruction."
+  ]
+}

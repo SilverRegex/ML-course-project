@@ -1,0 +1,77 @@
+{
+  "status": "specification only; no model implementation, training or execution in this thread",
+  "shared_protocol": {
+    "train_weeks": [1, 16],
+    "validation_weeks": [17, 18],
+    "train_plays": 12544,
+    "train_original_target_rows": 498849,
+    "validation_plays": 1559,
+    "validation_games": 32,
+    "validation_target_rows": 62758,
+    "forecast_keys": ["game_id", "play_id", "nfl_id", "frame_id"],
+    "future_capacity_frames": 48,
+    "batch_size": 64,
+    "baseline_actual_passes": 120,
+    "baseline_optimizer_step_opportunities": 23520,
+    "prospective_paired_training_seeds": [0, 1, 2],
+    "primary_objective": "physical position-only Huber, delta0.5 yards, exp(-0.03*(frame_id-1)) once in numerator, unweighted valid-coordinate denominator",
+    "baseline_optimizer": "constant-rate RAdam0.0005, decoupled weight_decay0.0001, gradient cap200",
+    "baseline_ema": "decay0.9995, copied at start of pass31, updated each batch",
+    "augmentation": "same index/pass/seed keyed source frame shift, rotation, reflection, translation",
+    "selection": "same predeclared best pooled original-coordinate temporal validation rule and total update budget within each pair",
+    "report": ["full-key raw RMSE", "paired game bootstrap", "role/horizon denominators", "play wins", "worst-row tail", "selected/final scores", "live/EMA curves", "actual parameters and step cost", "source/scaler/data hashes"],
+    "limitation": "Validation is already used for selection; no original-second same-split score exists. Source-defined Gaussian anchor remains a separate recipe."
+  },
+  "controls": [
+    {
+      "priority": 1,
+      "name": "Same-split source anchor and fidelity ledger",
+      "reuse": ["research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py", "scripts/train_champion_reference.py", "completed champion_physical_huber_seed0"],
+      "contrast": "Source-defined champion numerical recipe on identical raw keys versus declared local adaptations; keep existing physical-Huber anchor for matched-objective comparisons",
+      "review_gate": "Record actual passes/updates, normalization provenance, each original-source versus reconstructed mechanism, selected/full-key score and hashes; retain missing second-author source/score explicitly",
+      "continuation_policy": "If pursued, predeclare the same extended total update budget and record live plus EMA curves for both models; do not infer closure from last20 slopes",
+      "does_not_establish": "Original second-author score, full champion winning ensemble, or pure loss causality"
+    },
+    {
+      "priority": 2,
+      "name": "Recurrent temporal encoding plus per-frame learned spatial attention",
+      "reuse": ["src/nfl_target_interaction.py:_TemporalSpatialBlock", "src/nfl_target_interaction.py:TargetInteractionModel", "src/nfl_rope_recurrent.py:existing player-attention components"],
+      "existing_scaffold": {"module": "TargetInteractionModel", "layers": 2, "ball_node": false, "sparse_pool": false, "prediction_horizon": null, "horizon": 48},
+      "existing_scaffold_limit": "Bundled architecture comparison: its physical inputs, final pooling and convolutional decoder differ from recurrent_delta",
+      "isolated_contrast": "Narrow future reuse of fourth per-player temporal-GRU/per-frame attention block in the two-block recurrent scaffold versus mean-neighbor GRUCell, with raw/static features, final context, future GRU, objective and parameter budget matched",
+      "followup": "Target-specific final pooling only as a separate paired switch",
+      "keep_out_of_first_pair": ["ball node", "sparse pooling", "extra depth", "rotary encoding", "historical data", "optimizer changes"],
+      "review_gate": "Inspect that attention weights depend on target queries; record exact parameter and feature differences; score full raw keys and defenders/horizons"
+    },
+    {
+      "priority": 3,
+      "name": "Direct versus cumulative physical displacement",
+      "reuse": ["src/nfl_recurrent_delta.py:existing backbone and two-channel head", "src/nfl_target_interaction.py:increment normalization semantics", "src/nfl_rope_recurrent.py:FP32 cumulative conversion semantics"],
+      "contrast": "With identical latent backbone/head/initialization, displacement_t=u_t versus displacement_t=sum_{k<=t}u_k; normalize total displacement once",
+      "held_fixed": ["physical head units", "position Huber", "all raw keys", "recurrent layers", "capacity", "source/static inputs", "normalization statistics"],
+      "not_already_available": "decoder='linear' changes recurrence but retains cumsum; no current direct/cumulative toggle",
+      "review_gate": "Equal parameter count and saved initialization; affine nonzero-center roundtrip and frame1 boundary; compare role/horizon/tail errors without claiming horizon growth proves accumulation defect"
+    },
+    {
+      "priority": 4,
+      "name": "Capacity controls and independent normalization controls",
+      "reuse": ["src/nfl_recurrent_delta.py:hidden_dim/layers/feature_source", "existing fourth/fifth width/depth settings"],
+      "diagnostic_grid": {"widths": [128, 256], "feature_sources": ["raw", "common"]},
+      "diagnostic_grid_limit": "Raw/common changes feature content and scaling together; same width does not match actual parameter count",
+      "capacity_contrast": "Predeclare actual parameter tolerance5% using existing widths/depths; keep exact channels/scales and objective fixed",
+      "pure_normalization_contrast": "Identical ten raw channels and twelve static channels; current scales versus training-weeks-only fitted/frozen per-channel means/std; fixed network normalization policy",
+      "separate_followup": "LayerNorm/BatchNorm policy if justified; not bundled with input normalization",
+      "review_gate": "Record actual parameters, compute/update budget, train-only scaler fingerprints, input definitions and full raw-key score"
+    },
+    {
+      "priority": 5,
+      "name": "Historical-data stage kept separate",
+      "owner": "independent historical-data thread; no data processing/acquisition here",
+      "reuse": ["selected existing current-data backbone", "historical owner's documented dataset/alignment pipeline"],
+      "contrast": "Current-data-only versus historical pretraining plus identical current-data fine-tuning, plus current-data-only equal-total-update control",
+      "held_fixed": ["backbone", "fine-tuning objective", "fine-tuning split/budget", "selection", "raw forecast keys"],
+      "separate_factors": ["pseudo-labels", "optimizer", "ensemble"],
+      "review_gate": "Actual source/season/release alignment/ball imputation/missingness/heldout contamination and hashes established; no assertion of exact second-author stage fidelity"
+    }
+  ]
+}

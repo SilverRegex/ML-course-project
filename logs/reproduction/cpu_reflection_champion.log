@@ -1,0 +1,29 @@
+{"event": "started", "pid": 4185244, "elapsed_seconds": 4.656612873077393e-06, "device": "cpu", "threads": 8}
+{"event": "failed", "pid": 4185244, "elapsed_seconds": 3.430464781820774, "error_type": "ValueError", "error": "Source configuration differs from checkpoint cache configuration"}
+Traceback (most recent call last):
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/evaluate_leading_tta.py", line 332, in <module>
+    main()
+    ~~~~^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/evaluate_leading_tta.py", line 325, in main
+    execute(args, emit)
+    ~~~~~~~^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/evaluate_leading_tta.py", line 179, in execute
+    raise ValueError('Source configuration differs from checkpoint cache configuration')
+ValueError: Source configuration differs from checkpoint cache configuration
+{"event": "started", "pid": 4189375, "elapsed_seconds": 1.1578202247619629e-05, "device": "cpu", "threads": 8}
+{"event": "preparation_complete", "pid": 4189375, "elapsed_seconds": 7.75424075499177, "plays": 1559, "raw_target_rows": 62758, "preparation_seconds": 3.850778713822365}
+{"event": "inference_start", "pid": 4189375, "elapsed_seconds": 7.819145258516073, "reflection": "identity", "batches": 0, "total_batches": 25}
+{"event": "inference_progress", "pid": 4189375, "elapsed_seconds": 15.777784243226051, "reflection": "identity", "batches": 25, "total_batches": 25, "plays": 1559, "total_plays": 1559, "phase_seconds": 7.958547804504633, "estimated_remaining_seconds": 0.0}
+{"event": "identity_restoration_passed", "pid": 4189375, "elapsed_seconds": 18.159712582826614, "passed": true, "identity_rmse_yards": 0.4778751436796699, "saved_rmse_yards": 0.4778751235568051, "maximum_coordinate_difference_yards": 9.517129200276031e-06, "rmse_tolerance_yards": 2e-06, "coordinate_tolerance_yards": 0.001, "input_identity": "bitwise equal across every allowlisted input, including finite padding", "inverse_identity": "bitwise equal for every observed player prediction"}
+{"event": "reflection_complete", "pid": 4189375, "elapsed_seconds": 18.390628162771463, "reflection": "identity", "rmse_yards": 0.4778751436796699, "phase_seconds": 10.57148740068078}
+{"event": "inference_start", "pid": 4189375, "elapsed_seconds": 18.39095015451312, "reflection": "x", "batches": 0, "total_batches": 25}
+{"event": "inference_progress", "pid": 4189375, "elapsed_seconds": 25.887645158916712, "reflection": "x", "batches": 25, "total_batches": 25, "plays": 1559, "total_plays": 1559, "phase_seconds": 7.4966666623950005, "estimated_remaining_seconds": 0.0}
+{"event": "reflection_complete", "pid": 4189375, "elapsed_seconds": 28.285829033702612, "reflection": "x", "rmse_yards": 0.5136804061724829, "phase_seconds": 9.894899632781744}
+{"event": "inference_start", "pid": 4189375, "elapsed_seconds": 28.286134835332632, "reflection": "y", "batches": 0, "total_batches": 25}
+{"event": "inference_progress", "pid": 4189375, "elapsed_seconds": 36.159778259694576, "reflection": "y", "batches": 25, "total_batches": 25, "plays": 1559, "total_plays": 1559, "phase_seconds": 7.8735540844500065, "estimated_remaining_seconds": 0.0}
+{"event": "reflection_complete", "pid": 4189375, "elapsed_seconds": 38.07520579174161, "reflection": "y", "rmse_yards": 0.4798225044425231, "phase_seconds": 9.78907384723425}
+{"event": "inference_start", "pid": 4189375, "elapsed_seconds": 38.07551719248295, "reflection": "both", "batches": 0, "total_batches": 25}
+{"event": "inference_progress", "pid": 4189375, "elapsed_seconds": 46.53448221832514, "reflection": "both", "batches": 25, "total_batches": 25, "plays": 1559, "total_plays": 1559, "phase_seconds": 8.458894021809101, "estimated_remaining_seconds": 0.0}
+{"event": "reflection_complete", "pid": 4189375, "elapsed_seconds": 48.47461908310652, "reflection": "both", "rmse_yards": 0.5185032718050517, "phase_seconds": 10.399108588695526}
+{"event": "complete", "pid": 4189375, "elapsed_seconds": 50.47032933682203, "raw_target_rows": 62758, "validation_plays": 1559, "identity_rmse_yards": 0.4778751436796699, "tta_rmse_yards": 0.4900240808992751, "improvement_yards": -0.01214893721960525}
+{"event": "independent_artifact_audit", "passed": true, "process_exit_code": 0, "independent_method": "Reload raw week17-18 CSVs and every Parquet; integer-key sort, exact truth, math.fsum coordinate SSE in float64 yards", "raw_target_rows": 62758, "validation_plays": 1559, "independent_rmse_yards": {"identity": 0.4778751436796699, "x": 0.5136804061724829, "y": 0.4798225044425231, "both": 0.5185032718050517, "tta": 0.4900240808992751}, "maximum_tta_vs_equal_decoded_coordinate_mean_yards": 2.3792822929635804e-06, "mean_arithmetic": "Evaluator averages normalized FP32 displacements equally before float64 decoding; separately averaged decoded coordinates differ only by FP32 rounding", "relative_rmse_increase_percent": 2.542282723905176, "artifacts_hashes_verified": true, "checkpoint_and_saved_prediction_hashes_verified": true}

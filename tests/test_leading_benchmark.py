@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 import json
+from pathlib import Path
 import shutil
 
 import numpy as np
@@ -211,7 +212,8 @@ def test_source_check_excludes_other_models_but_requires_selected_and_shared_sou
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text('frozen fixture source')
         hashes[name] = benchmark.digest(path)
-    run = {'arguments': {'model': 'target_interaction'},
+    run = {'directory': str(tmp_path / 'completed'),
+           'arguments': {'model': 'target_interaction'},
            'conditions': {'source_sha256': hashes}}
     (tmp_path / 'src/nfl_coarse_to_fine.py').write_text('unrelated model updated')
     benchmark.verify_sources(run)
@@ -219,6 +221,136 @@ def test_source_check_excludes_other_models_but_requires_selected_and_shared_sou
     with pytest.raises(ValueError, match='Restored source differs'):
         benchmark.verify_sources(run)
     del hashes['src/nfl_leading_dataset.py']
+    with pytest.raises(ValueError, match='missing factory/dataset/model'):
+        benchmark.verify_sources(run)
+
+
+@pytest.mark.parametrize('name', ['selective', 'recurrent_delta', 'rope_recurrent', 'dual_auxiliary'])
+def test_new_model_names_preserve_completed_checkpoint_metadata_checks(completed, name):
+    update_conditions(completed, lambda value: value['arguments'].update(model=name, controls={}))
+    run = benchmark.validate_run(completed)
+    checkpoint = {'state_dict': {}, 'conditions': run['conditions'],
+                  'model': name, 'hidden_dim': 128, 'controls': {},
+                  'epoch': 87, 'rmse_yards': 0.6, 'model_kind': 'ema'}
+    benchmark.validate_checkpoint(checkpoint, run)
+    assert benchmark.MODEL_SOURCES[name] == f'src/nfl_{name}.py'
+    assert benchmark.forward_contract(name)['inference_only_equivalence'] is False
+
+
+def frozen_source_fixture(tmp_path, monkeypatch, model='champion'):
+    monkeypatch.setattr(benchmark, 'ROOT', tmp_path)
+    directory = tmp_path / 'completed'
+    directory.mkdir()
+    names = {'scripts/train_leading.py', 'src/nfl_leading_dataset.py',
+             'src/nfl_reference_predict.py', benchmark.MODEL_SOURCES[model]}
+    names.update(benchmark.MODEL_DEPENDENCIES.get(model, ()))
+    hashes = {}
+    for name in names:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('# original frozen source\n')
+        hashes[name] = benchmark.digest(path)
+    return {'directory': str(directory), 'arguments': {'model': model},
+            'conditions': {'source_sha256': hashes}}
+
+
+def test_old_run_restores_verified_factory_and_adapter_snapshots_without_trainer_execution(tmp_path, monkeypatch):
+    run = frozen_source_fixture(tmp_path, monkeypatch)
+    contents = {
+        'scripts/train_leading.py': (
+            "raise AssertionError('Trainer top-level code must not execute')\n"
+            "import nonexistent_training_package\n"
+            "def make_model(name, hidden_dim=128, **controls):\n"
+            "    return (name, hidden_dim, controls)\n"
+        ),
+        'src/nfl_leading_dataset.py': (
+            "class LeadingPlayDataset:\n"
+            "    version = 'recorded adapter'\n"
+            "def leading_collate(samples):\n"
+            "    return samples[0]\n"
+        ),
+    }
+    for name, content in contents.items():
+        current = tmp_path / name
+        current.write_text(content)
+        run['conditions']['source_sha256'][name] = benchmark.digest(current)
+        snapshot = Path(run['directory']) / 'source' / name
+        snapshot.parent.mkdir(parents=True, exist_ok=True)
+        snapshot.write_text(content)
+        current.write_text("raise AssertionError('Changed current code must not execute')\n")
+    resolved = benchmark.verify_sources(run)
+    assert all(resolved[name] == Path(run['directory']) / 'source' / name for name in contents)
+    factory = benchmark.load_recorded_factory(run)
+    assert factory('champion', hidden_dim=64, example=False) == ('champion', 64, {'example': False})
+    adapter = benchmark.load_recorded_adapter(run)
+    assert adapter.LeadingPlayDataset.version == 'recorded adapter'
+    assert adapter.leading_collate([{'old': True}]) == {'old': True}
+    snapshot = Path(run['directory']) / 'source/scripts/train_leading.py'
+    snapshot.write_text('def make_model(name): return None\n')
+    with pytest.raises(ValueError, match='Restored source differs'):
+        benchmark.load_recorded_factory(run)
+
+
+def test_current_exact_sources_need_no_archived_snapshot(tmp_path, monkeypatch):
+    run = frozen_source_fixture(tmp_path, monkeypatch, model='rope_recurrent')
+    resolved = benchmark.verify_sources(run)
+    assert all(path == tmp_path / name for name, path in resolved.items())
+
+
+def test_archived_model_and_local_dependency_are_isolated_from_changed_current_code(tmp_path, monkeypatch):
+    import sys
+    from types import ModuleType
+
+    run = frozen_source_fixture(tmp_path, monkeypatch, model='selective')
+    contents = {
+        'scripts/train_leading.py': (
+            "raise AssertionError('Do not execute trainer main')\n"
+            "def make_model(name, hidden_dim=128, **controls):\n"
+            "    from nfl_selective import SelectiveTrajectoryModel\n"
+            "    return SelectiveTrajectoryModel(hidden_dim, **controls)\n"
+        ),
+        'src/nfl_selective.py': (
+            "from nfl_champion import marker\n"
+            "from nfl_target_interaction import second_marker\n"
+            "class SelectiveTrajectoryModel:\n"
+            "    def __init__(self, width, **controls):\n"
+            "        self.evidence = (marker, second_marker, width, controls)\n"
+        ),
+        'src/nfl_champion.py': "marker = 'recorded champion dependency'\n",
+        'src/nfl_target_interaction.py': "second_marker = 'recorded entmax dependency'\n",
+    }
+    global_modules = {}
+    for name, content in contents.items():
+        current = tmp_path / name
+        current.write_text(content)
+        run['conditions']['source_sha256'][name] = benchmark.digest(current)
+        archived = Path(run['directory']) / 'source' / name
+        archived.parent.mkdir(parents=True, exist_ok=True)
+        archived.write_text(content)
+        current.write_text("raise AssertionError('Unrecorded current model must not execute')\n")
+        if name.startswith('src/'):
+            module_name = current.stem
+            sentinel = ModuleType(module_name)
+            monkeypatch.setitem(sys.modules, module_name, sentinel)
+            global_modules[module_name] = sentinel
+    resolved = benchmark.verify_sources(run)
+    assert all(resolved[name] == Path(run['directory']) / 'source' / name for name in contents)
+    factory = benchmark.load_recorded_factory(run)
+    model = factory('selective', hidden_dim=64, gate=False)
+    assert model.evidence == ('recorded champion dependency', 'recorded entmax dependency', 64, {'gate': False})
+    assert all(sys.modules[name] is module for name, module in global_modules.items())
+    (Path(run['directory']) / 'source/src/nfl_target_interaction.py').write_text('# tampered dependency\n')
+    with pytest.raises(ValueError, match='Restored source differs'):
+        benchmark.verify_sources(run)
+
+
+def test_selective_import_dependencies_cannot_be_treated_as_unrelated_models(tmp_path, monkeypatch):
+    run = frozen_source_fixture(tmp_path, monkeypatch, model='selective')
+    benchmark.verify_sources(run)
+    (tmp_path / 'src/nfl_target_interaction.py').write_text('# changed entmax dependency\n')
+    with pytest.raises(ValueError, match='src/nfl_target_interaction.py'):
+        benchmark.verify_sources(run)
+    del run['conditions']['source_sha256']['src/nfl_champion.py']
     with pytest.raises(ValueError, match='missing factory/dataset/model'):
         benchmark.verify_sources(run)
 
@@ -271,6 +403,48 @@ def test_input_allowlist_cannot_pass_labels_masks_or_indexes():
     assert tuple(inputs) == benchmark.MODEL_INPUTS
     assert all(inputs[name] is sample[name] for name in inputs)
     assert not set(inputs) & {'target', 'auxiliary_target', 'target_mask', 'auxiliary_mask', 'index', 'original_future'}
+
+
+def test_optional_raw_motion_preserves_old_and_new_adapter_contracts():
+    old = {name: object() for name in benchmark.MODEL_INPUTS if name != 'raw_motion'}
+    assert tuple(benchmark.inference_inputs(old)) == benchmark.MODEL_INPUTS[:-1]
+    raw_motion = object()
+    assert benchmark.inference_inputs({**old, 'raw_motion': raw_motion})['raw_motion'] is raw_motion
+    old.pop('history_mask')
+    with pytest.raises(KeyError, match='history_mask'):
+        benchmark.inference_inputs(old)
+
+
+def test_dual_forward_outputs_check_placeholders_and_dense_tasks():
+    import torch
+
+    output = {name: torch.zeros(1, 22, 48, 4 if name.startswith('auxiliary') else 2)
+              for name in benchmark.OUTPUT_NAMES}
+    output.update({name: torch.zeros(shape) for name, shape in benchmark.DUAL_OUTPUT_SHAPES.items()})
+    expected, maximum = benchmark.check_outputs(output, model_name='dual_auxiliary')
+    assert maximum == 0.0 and set(expected) == set(output)
+    _, difference = benchmark.check_outputs(output, expected, model_name='dual_auxiliary')
+    assert difference == 0.0
+    changed = dict(output)
+    changed['correspondence'] = output['correspondence'].clone()
+    changed['correspondence'][0, 0, 0, 0, 0] = 1.0
+    with pytest.raises(ValueError, match='Nondeterministic repeated evaluation: correspondence'):
+        benchmark.check_outputs(changed, expected, model_name='dual_auxiliary')
+    changed['correspondence'][0, 0, 0, 0, 0] = float('nan')
+    with pytest.raises(ValueError, match='Nonfinite benchmark output: correspondence'):
+        benchmark.check_outputs(changed, model_name='dual_auxiliary')
+    changed = dict(output)
+    changed['raw_variance'] = torch.ones_like(output['raw_variance'])
+    with pytest.raises(ValueError, match='zero compatibility placeholder'):
+        benchmark.check_outputs(changed, model_name='dual_auxiliary')
+    with pytest.raises(ValueError, match='declared task tensors'):
+        benchmark.check_outputs({name: value for name, value in output.items() if name != 'endpoint'},
+                                model_name='dual_auxiliary')
+    with pytest.raises(ValueError, match='declared task tensors'):
+        benchmark.check_outputs(output, model_name='rope_recurrent')
+    contract = benchmark.forward_contract('dual_auxiliary')
+    assert contract['extra_outputs'] == list(benchmark.DUAL_OUTPUT_SHAPES)
+    assert 'not author/source primary-only' in contract['limitation']
 
 
 def test_cli_budget_defaults():
