@@ -94,3 +94,44 @@ smoke run before the full parallel launch.
 
 Bitwise reproducibility is checked on the same hardware/software combination;
 it is not promised across PyTorch versions or different GPU architectures.
+
+## Commands
+
+Run from the repository root. Python 3.13.11 and NVIDIA driver 535.274.02 are
+used for the recorded A800 runs. Install the lock into a workspace-local
+environment; it includes the CUDA 12.4 wheel and complete transitive versions.
+Raw/consolidated data follow the existing verified source manifest.
+
+```bash
+uv venv .venv-neural --python python3.13
+uv pip install --python .venv-neural/bin/python -r requirements-neural.lock
+.venv-neural/bin/python -m pytest -q -p no:cacheprovider
+.venv-neural/bin/python scripts/build_sequence_cache.py
+.venv-neural/bin/python -u scripts/run_neural_experiments.py \
+  --root out/neural/controlled_20261125 --epochs 60 --parallel 7 \
+  --gpus 0 1 3 4 5 6 7 --max-existing-memory-mib 24000
+```
+
+The cache builder refuses overwriting an existing cache. Use `--cache` with a
+new path if deliberately rebuilding. Run outputs likewise require fresh
+directories. A launcher restart can use `--resume` to adopt verified existing
+training processes without restarting their optimization. This is monitor
+recovery, not checkpoint-based training continuation.
+
+The original numerical pipeline uses the separate executable and raw CSVs:
+
+```bash
+CUDA_VISIBLE_DEVICES=2 PYTHONHASHSEED=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=6 .venv-neural/bin/python -u \
+  scripts/train_champion_reference.py --output out/neural/reference_20261125 \
+  --epochs 210 --batch-size 64 --workers 2
+.venv-neural/bin/python scripts/summarize_neural.py \
+  --root out/neural/controlled_20261125 \
+  --output research/neural_results/controlled_20261125 --include-running
+```
+
+The source-faithful runner changes temporal splitting, execution/compilation,
+evaluation frequency and DataLoader traversal details from the competition
+notebook. Its exact deviations are recorded in
+`docs/champion_reference_reproduction.md`. The temporal validation result is
+therefore not a reproduction of the original five-fold leaderboard score.
