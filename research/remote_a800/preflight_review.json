@@ -1,0 +1,3365 @@
+{
+  "schema_version": 1,
+  "status": "completed_bounded_review",
+  "scope": "Read-only remote CPU checkpoint/hash/prediction inspection; no remote writes, model forward, training, GPU initialization or spawned workers.",
+  "host": "t_a800",
+  "remote_repo": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83",
+  "preflight_commit": "bc9e00ea73aa9bc929d0657c3ee37032d0567bc3",
+  "full_commit": "bc92b32430d2bf1dfc19893ad2d81e4ee1028449",
+  "preflight_state_time_utc": "2026-11-25T12:00:49.945854+00:00",
+  "preflight_read_at_utc": "2026-11-25T12:03:46.824295+00:00",
+  "first_full_read_at_utc": "2026-11-25T12:04:59.764847+00:00",
+  "summary": {
+    "status": "completed_bounded_review",
+    "completed_at_utc": "2026-11-25T12:07:58.638049+00:00",
+    "preflight_jobs": 22,
+    "preflight_failures": 0,
+    "passes_per_job": 2,
+    "optimizer_updates_per_job": 4,
+    "skipped_updates": 0,
+    "validation_rows_per_job": 1205,
+    "complete_states_verified": 22,
+    "cuda_sampler_optimizer_replay": "6 CUDA tests passed; source assertions for flow/diffusion show exact forward, replayed loss, parameters, samples and external generator state. Existing coordinator-run log only; reviewer did not execute tests.",
+    "cuda_full_cli_pass_boundary_resume": "not run; no --resume or resume_events in these preflights. Saved complete state is verified, not replay certification.",
+    "training_source_differences_preflight_vs_first_full_jobs": [],
+    "first_full_jobs_reviewed": 8,
+    "first_full_completed_pass_counts": {
+      "champion_huber_remote_control": 3,
+      "dynamic_relations_gaussian": 1,
+      "dynamic_relations_physical_mse": 1,
+      "restart_fifth_rope_huber_seed0": 2,
+      "restart_fourth_horizon34_huber_seed0": 2,
+      "restart_second_recurrent_gaussian_seed0": 3,
+      "restart_third_dual_auxiliary_seed0": 2,
+      "selective_seed0": 3
+    },
+    "first_full_numerical_memory_errors": 0,
+    "blockers": [],
+    "remaining_conditions": [
+      "Full CLI pass-boundary CUDA resume/replay remains unverified.",
+      "FP16 policy explicitly updates EMA after a skipped optimizer step; no skip seen in this snapshot. Continue monitoring before EMA activation after pass30.",
+      "Measured peaks are torch allocator peaks, not total GPU/process memory; admission includes margin but does not reserve against other users future allocations.",
+      "Preflight scores are not generalization or method-selection evidence; diffusion smoke paths are finite but have very large coordinate error in the untrained fixture.",
+      "Full probability/generative/path/geometric jobs were pending at this first-full-pass snapshot; their full-data behavior is not certified by the first eight jobs."
+    ],
+    "mutations": {
+      "remote_files": false,
+      "remote_gpu_use_by_reviewer": false,
+      "local_gpu_use": false,
+      "source_files": false,
+      "git": false
+    },
+    "owned_files": [
+      "docs/remote_preflight_review.md",
+      "research/remote_a800/preflight_review.json"
+    ]
+  },
+  "common_conditions": {
+    "preflight": {
+      "training_plays": 128,
+      "validation_plays": 32,
+      "validation_requested_rows": 1205,
+      "batch_size": 64,
+      "epochs": 2,
+      "seed": 0,
+      "workers": 0,
+      "threads": 2,
+      "ema_decay": 0.9,
+      "ema_start": 0,
+      "torch": "2.6.0+cu124",
+      "gpu": "NVIDIA A800-SXM4-80GB",
+      "validation_precision": "float32",
+      "tf32": false,
+      "attention": "deterministic math",
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd"
+    },
+    "first_full": {
+      "training_plays": 12544,
+      "validation_plays": 1559,
+      "validation_requested_rows": 62758,
+      "batch_size": 64,
+      "epochs": 120,
+      "seed": 0,
+      "ema_start": 30,
+      "workers": 0,
+      "threads": 2
+    }
+  },
+  "reader_environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+    "torch": "2.6.0+cu124",
+    "pandas": "2.3.3",
+    "platform": "Linux-5.4.119-19-0009.11-x86_64-with-glibc2.31",
+    "reader_device": "cpu",
+    "cuda_visible_devices": "",
+    "torch_threads": 1,
+    "cuda_queried_or_initialized": false
+  },
+  "source_sha256": {
+    "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+    "scripts/run_leading_experiments.py": "245d460d5a7a26c288099bc87f174a12670622ab2d05592032397e07960ed33f",
+    "scripts/train_champion_reference.py": "4cf3abbf67c4d6160eb181136af6a03610ab7b2a9616c2e0289ecee083ddd642",
+    "scripts/train_leading.py": "a4737309b1cf7ee584dd0319cb036f678440f0e45339475bfbf6990734526fc1",
+    "scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+    "src/nfl_exploration_common.py": "a266a6eb1993171a5b6903952797050abab1159374ec01bc99a09f648a72a2ef",
+    "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+    "src/nfl_leading_dataset.py": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe",
+    "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+    "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+    "src/nfl_neural_predict.py": "8bfa0c140fec8ce7e2866916b6855f606f164d5f59d2786e075170c174c92f18",
+    "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+    "src/nfl_robust_losses.py": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f",
+    "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+    "src/nfl_training_state.py": "3a901e875ddd369f07c5b47775a0d219948d64ceb3ff5030dfd1addc2578988a",
+    "src/nfl_coarse_to_fine.py": "9b0e7ea752ffe917c2acf7027bf5043bb3766259e9d49dbd0723ee921bbda21a",
+    "src/nfl_dual_auxiliary.py": "8bc1ce6724f8a307fc4570f83793b85a060f57da21408d848c23c7e238f089f4",
+    "src/nfl_dynamic_relations.py": "b9320f7b1ea1e30e8b3f06ce23a2f85836619e06db8f280d4798988abe99d5be",
+    "src/nfl_engineered.py": "6795ff8945c23a7ec4b408745cc6e07716001b1455d9702cacefa7826008b8b8",
+    "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+    "src/nfl_generative.py": "8bc30daabc5986bbb0d693c09469a7355388f4a88b712393c25eeddaff1851bd",
+    "src/nfl_geometric.py": "a83c19a8f3e620d433794064c38972fdfa2872a20179cf4cdb0261c7caada6d1",
+    "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+    "src/nfl_historical.py": "c68627ebada795b7584c84f07d224ef7f0a3eb4c4ac3af1cf9ee5b51dac29360",
+    "src/nfl_leading_tta.py": "ad3f008989706acacbd76588a60c8faab0a0474bf1bf7ac9061dd5b5651a3a37",
+    "src/nfl_muon.py": "3feff08fb15799f440028cc67c0f90fa11f584a8ab1b7807a2e4f25ea8d78b99",
+    "src/nfl_path_models.py": "60205862b589a15a19fbcf03b82a275298d9dc8254407a9df4c8d993200b404e",
+    "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+    "src/nfl_probabilistic.py": "3e62b5e7e3a227b9d34a668a5852d7549bd133a92dd68d18116df3f328d458e5",
+    "src/nfl_recurrent_delta.py": "07291d637b91eec59269955e58fb4af939bc961dba069db33c0d3048498c2c1c",
+    "src/nfl_rope_recurrent.py": "c2c707d0178617de15a138b2af0a278457b29882829dcfba835991d29a587bec",
+    "src/nfl_selective.py": "1fcd3b8d4c88a756e4ae04c55cb2e6df88d2b610f69af49863177f5b3f652f02",
+    "src/nfl_spatiotemporal.py": "07ca274fbbd75db7d73550634ec74706907e20161cbb138202e969bf16f24bd1",
+    "src/nfl_target_interaction.py": "3b879c3b22ba350312b78348aefb2ffeae973f320dc43d09fe0218436b67df16",
+    "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+  },
+  "artifact_paths": {
+    "preflight": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_preflight",
+    "preflight_plan": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_preflight/plan.json",
+    "monitor": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_preflight/monitor.jsonl",
+    "full": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round",
+    "admission": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_admission",
+    "runtime_logs": "/AIRvePFS/dair/zcy-data/nfl-trajectory/logs",
+    "per_job_convention": "For queue root Q and job J: Q/jobs/J.json (launch receipt), Q/jobs/J.source/manifest.json (dependency closure), Q/logs/J.log, Q/runs/J/{conditions.json,result.json,epochs.jsonl,source/,training_state/latest.json,best.pt,validation_predictions.parquet}."
+  },
+  "artifact_sha256": {
+    "preflight_plan": "04377c5a59b38de958618b73f08cbff0024a4c99003269507296499f9d1ad4e8",
+    "preflight_monitor": "89deabee4b023bd970f93716f482ad107157a997d1f253a6cfe4aa7098898f51",
+    "full_plan": "a287bf3044a7d92c833ea44a2755aca1553566dce78a504d54a5cf79e03666e4",
+    "admission/training_plan.json": "ec29e302560b5429ca8fb3a4eee99930ce090f1d5b51c29098dfb2f800783513",
+    "admission/launch_receipt.json": "e6da0b3131a8698f02b60e686926ae58bcdb562d9d8ad69dd9846a6c41aadce5",
+    "admission/acceptance.json": "c99b491fc7c9765c245cfb7fca8a329315b2cca8b29aeb17bac8adc0e9d4f7a6"
+  },
+  "jobs": {
+    "preflight_champion_huber_remote_control": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "d4458fe17a5543a8047b09cab12cc1ddeb8efdc3a5897e573e8dd4114f3eac90",
+      "model": "champion",
+      "objective": "temporal_huber",
+      "controls": {},
+      "precision": "float16",
+      "hidden_dim": 128,
+      "parameter_count": 5005452,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 5,
+      "gpu_uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07",
+      "gpu_admission": {
+        "free_mib": 5135,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 0
+      },
+      "peak_allocated_bytes": 758628352,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "a243c3862ea06add7d494c98536db3a4bc6e6d7b609b157bff4fc7064f2b65de",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "2f64200c9735d0bccd2ebe8ad061ab8570178c812f41b25daa85d4ee4a89cf25",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "188af2d001e00c465ccc016c5c370ba267da7dd52114e87b48114906fc9acbb8",
+        "bytes": 80389564,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 154,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 291,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 154,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 154,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "fa43fd9cc3ab4a08c9202ddc743d57a4e170a8e1e747688e269d8afae0ba7739",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "ada9b9fedc547e3c5c0451d27e9f4aaf439c882725671d5216e7bb224bcd7f50",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.404385429184713,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_conditional_diffusion": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "219fcb4be570f1dda42b125e753bd58f384dff492dc23444176da1ce3d21afb8",
+      "model": "generative",
+      "objective": "generative",
+      "controls": {
+        "algorithm": "diffusion",
+        "sample_count": 8,
+        "sampling_steps": 8
+      },
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 567298,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 6,
+      "gpu_uuid": "GPU-8ccebcb7-201e-758b-7a8d-4294fd314aac",
+      "gpu_admission": {
+        "free_mib": 16232,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 6144,
+        "utilization": 0
+      },
+      "peak_allocated_bytes": 13246327296,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "30b7d8797904c530878954b0d008a4f6595071ac519e87483b460e84ce4201d6",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "cd67fc727c0b9b799d465e1b869d06eabae9197435a9feba9cd07da1907fa1a2",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "1a00d020d5701fc9c733ca092eb9abfb86e97b8cb177496a6a44697f4bd7d69a",
+        "bytes": 9220090,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 59,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 168,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 59,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 59,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": true
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "a95a54e05314b24d72208575d0b1549c2e6ec378f8ac9cb08d6d03179fc6ca54",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "e318b6d725c79a8b9de9c5f56842ac45f813244418059a966b9f51d8c1e171ab",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 318.0198260554353,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_conditional_flow_matching": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "e337f58d26c060d07c9308111a913f39cb50c71b0bc45cb85a3cd1226d3b74da",
+      "model": "generative",
+      "objective": "generative",
+      "controls": {
+        "algorithm": "flow_matching",
+        "sample_count": 8,
+        "sampling_steps": 8
+      },
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 567298,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 6,
+      "gpu_uuid": "GPU-8ccebcb7-201e-758b-7a8d-4294fd314aac",
+      "gpu_admission": {
+        "free_mib": 16232,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 6144,
+        "utilization": 100
+      },
+      "peak_allocated_bytes": 13246327296,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "94e99e04eb3cb1b9295a4300f12eaa94684c750eed0919316813c9a6d627c5a3",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "c5a83eb4da4c05cd9a382a82ff92aaaca1637622816fa56eb52972f90b851d09",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "32e4aa40171a721c1c75dc9e2e22a8843db5346f72a0da32a79cfbe995be7c45",
+        "bytes": 9220090,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 59,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 168,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 59,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 59,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": true
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "37791f94d7407b78124dec1e6cdaa8fabb5bd854e662c3d4a66c886c34c5c010",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "75e051b78364d2d9c3fdb547bd135bbe74dfcfdcb3b1276a7371c00a2f83a317",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 4.334179650744855,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_dynamic_relations_gaussian": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "f2ce096647216002abbca7d55f19b118bd8e9a3ea5985949759782d4b0db584a",
+      "model": "dynamic_relations",
+      "objective": "gaussian",
+      "controls": {},
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 295918,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 2,
+      "gpu_uuid": "GPU-b89423ca-8e22-3c47-18bc-6a42b19afb1b",
+      "gpu_admission": {
+        "free_mib": 21335,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 4096,
+        "utilization": 17
+      },
+      "peak_allocated_bytes": 3322897920,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "97d687d8eb3cffeaf2c083aabc29b87275a791855131bae2e93530575ce7ce87",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "4e8272b59b7e8c552f3e3790c81f724880da9f11023811694fd6d011a2c8c839",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "254884250316b3bb338121311423b884556b126af92fb8b4ec955d39988cc0ae",
+        "bytes": 4813874,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 40,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 114,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 40,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 40,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "5341b974966029a07c522aeda1a50f8166baeee66cc1268e86b62f414a31fb33",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "79dc110aabc3e7822837b92f200e71946ba4e6c7cdcdfc7fa936b47b8d711a8a",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 1.119810350237173,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_dynamic_relations_physical_mse": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "b29a5b915c155cd2f5bb3fdea72afbd23dd8c96a527aa2137aa5d333fb950938",
+      "model": "dynamic_relations",
+      "objective": "physical_mse",
+      "controls": {},
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 295918,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 6,
+      "gpu_uuid": "GPU-8ccebcb7-201e-758b-7a8d-4294fd314aac",
+      "gpu_admission": {
+        "free_mib": 16232,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 4096,
+        "utilization": 0
+      },
+      "peak_allocated_bytes": 3322897920,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "50c5754bb86baf7eb3c2f77f1034656ee1de4795b79f0b849f0f1760ae7ad237",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "5daceb78fb4a1bdff111aafa7f16c269efc57af19affac35352dd84f6305ee29",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "b2178a0ae65844d5559497990154c161beb66535df4c368b11b6691f5ab63004",
+        "bytes": 4813874,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 40,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 114,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 40,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 40,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "17ff120882c4473b2a11a6cc14019ffe1f376f609bba98bbe53b8f1d2af7ee52",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "20c31d343acc950098d04ff1cb09eadcb6f03591d12cf5b3827baa1b2e927596",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 1.1176695318991385,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_engineered_entmax": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "653cca71d3b1e9fe6b5bc9568efeddbc3d9cea5bd990b05078de13ef69ab9b74",
+      "model": "engineered",
+      "objective": "gaussian",
+      "controls": {},
+      "precision": "float16",
+      "hidden_dim": 256,
+      "parameter_count": 5401134,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 1,
+      "gpu_uuid": "GPU-66a270d6-41b0-1c26-de27-5284a5375f22",
+      "gpu_admission": {
+        "free_mib": 42461,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 56
+      },
+      "peak_allocated_bytes": 773867520,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "3f73289160f67fb227674d076b75b7fda2e9f60d251656f9a48c61a970538e0b",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "37deee6f83c7b232d5a4cb92dc82fb680e45a6a77c064085b8225047dcf749e6",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "dc9a0ebf867135c3d747576dbe55b6e8e04dccd62a62eb31e13496ed09b14a4f",
+        "bytes": 86761060,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 172,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 363,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 172,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 172,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "f05dd55657cd6d268f3fc0ab2d6ca3cf3bccec3b0a83ac110a14a512dd7289c4",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "28dab63f8214ea9cc1780f96a20b219adec7538ea5a5d111c9039893c4fc1e37",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.4038356112504102,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_fifth_muon_huber": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "f3ba6381b9c45bf45f6fced8d6ebcdeae49bb65f0fd6696de1b4db5b9fe5e59e",
+      "model": "rope_recurrent",
+      "objective": "temporal_huber",
+      "controls": {},
+      "precision": "float16",
+      "hidden_dim": 128,
+      "parameter_count": 2292060,
+      "optimizer": {
+        "optimizer": "muon_adamw",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 2,
+      "gpu_uuid": "GPU-b89423ca-8e22-3c47-18bc-6a42b19afb1b",
+      "gpu_admission": {
+        "free_mib": 21335,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 4096,
+        "utilization": 15
+      },
+      "peak_allocated_bytes": 4249933824,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "dae719ec6181844d89c3029926fe93161d2d7b27365a50d4963f476d2d71cc6a",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "457becf334129a969d570fb09e1b8cff733437d6840f7ba248046c302d642f6f",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "8d20a6dfb433634a9eed65bc8bd62c7d931dbe359d81601bc498556cebea494d",
+        "bytes": 27953902,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 255,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 412,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 255,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 255,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "c35859d724e37b2a654b53774f82ddb0ba817b8ed1ca90ad978fc2adacff6e93",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "e7cac5dc26d0bbec3723370350632c6ec29a9936941bf0203d4d39f200ddbb3e",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 9.192895232324233,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_geometric_interaction": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "b148c8660e6a471eaefd9f29f548b7ddd7d9875b7ea083880f6f242142b9fbec",
+      "model": "geometric",
+      "objective": "physical_mse",
+      "controls": {},
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 154897,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 1,
+      "gpu_uuid": "GPU-66a270d6-41b0-1c26-de27-5284a5375f22",
+      "gpu_admission": {
+        "free_mib": 42461,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 34
+      },
+      "peak_allocated_bytes": 3792181248,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "87a9675f5bef6de34632576d6e3980f0ab1ca602a4bed497fab74fdc23946a6c",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "02ddfec4f746cc13a0c1b68d66a235e1ae734e0577b68de82af97e0942bc243f",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "b78591689ba9a0bb9bd549bae4086ac9d575ca496be70d549b5e6a4f2415032e",
+        "bytes": 2528782,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 18,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 54,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 18,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 18,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "6c1d38160ede0fa73ce73df6aa92aa20a5135e41cc0e863ed4932e9924b07f8a",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "702948920e54528564dbb88e5f3ae0a1902e06d267b35129a4848d3e5d0d5544",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 1.1263556730747855,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_path_direct": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "ed0ca4e5174c8a29ebd58b463bcdedcbdf937280c2502ead09ece6f902016f78",
+      "model": "path",
+      "objective": "physical_mse",
+      "controls": {},
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 180960,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 7,
+      "gpu_uuid": "GPU-87b548e0-a738-a2d8-6e96-6d770b0dfb32",
+      "gpu_admission": {
+        "free_mib": 32261,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 39
+      },
+      "peak_allocated_bytes": 567843328,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "8b69e7fdfdfaf2268e38c590b94dc552bf4534111ab5dbd0cd59e8cdb4882e37",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "d43c12b663b1b36d2c371704ee6d01d1a2bad2bdb846e42d8be2ff7ded452a4b",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "f9b48525f7354f6f4af4f3818bd8057b39b4a8d07eb23831acc5e1c4411d2957",
+        "bytes": 2943590,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 17,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 48,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 17,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 17,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "d01efa6bca3250f5a1c1caed0e856b23126288b034c56509e6a172222e330150",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "2684371131d9e3ddb8b93cebab94a6f1dbb25b6a7c2bb0c659b0996c34af9273",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.484713554188096,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_path_spline10": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "3f695a388cb90cef2110174116e2ae229c1678dd96edfcddd7e4af168549dfdb",
+      "model": "path",
+      "objective": "physical_mse",
+      "controls": {
+        "num_controls": 10,
+        "representation": "bspline"
+      },
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 170898,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 3,
+      "gpu_uuid": "GPU-84446106-909d-5648-1845-b928d77e0588",
+      "gpu_admission": {
+        "free_mib": 3445,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 0
+      },
+      "peak_allocated_bytes": 567643648,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "14aeacb5b5239318867f5aea8a7c045a18fa63efeae2cfa43a46d45355d541d4",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "3d500262f73eeb3361d732718d4f6ba899e7d79e4ce7b164e229cf840c42dceb",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "c8da0fef9fccde60091b0acbfc2e1d67b8e46a507c37e9c840c35ed6a2293a9c",
+        "bytes": 2782694,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 17,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 48,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 17,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 17,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "2320108e21b834b80345e46d31736b16d896435410cc1f0fcdf6870c2fe40910",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "262ad0176cd2229fa9894bf03938413c3d1d44de13057ad9d558f3616f4d0d82",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.395742829288692,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_path_spline10_arrival": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "8f253faadb67228acf727b6727b1a1290552fdfd62be59f2e4ab8cf7e557e658",
+      "model": "path",
+      "objective": "physical_mse",
+      "controls": {
+        "known_forecast_horizon": true,
+        "num_controls": 10,
+        "phase": "arrival_progress",
+        "representation": "bspline"
+      },
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 187538,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 1,
+      "gpu_uuid": "GPU-66a270d6-41b0-1c26-de27-5284a5375f22",
+      "gpu_admission": {
+        "free_mib": 36948,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 23
+      },
+      "peak_allocated_bytes": 567976448,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "87cd9c735c39d8b60fa4113f20fc811e1dc16c18faf2589a8a1703457894f4b1",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "804b25d81ff517efc9db1187df3f730fadc1fecd02c7c96f360b8fcd4233751b",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "486a5f02dab190b61837d82e8908f24a3d0b37552f5a7229512df76d951f4aae",
+        "bytes": 3052040,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 19,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 54,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 19,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 19,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "a5c17182b6162726ef31145ec2de6245de5e655cfc116aff231107f1dbd8d008",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "95cdc3f6a5abfc1f74f7fd583327b8e96130de3bd085646801324b3cd9471f32",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.5197252714768315,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_path_switching": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "f9d634e2797da788357277fff02578586dd241d6877b13779855484dcc5d111e",
+      "model": "path",
+      "objective": "physical_mse",
+      "controls": {
+        "representation": "switching"
+      },
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 186377,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 2,
+      "gpu_uuid": "GPU-b89423ca-8e22-3c47-18bc-6a42b19afb1b",
+      "gpu_admission": {
+        "free_mib": 21335,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 25
+      },
+      "peak_allocated_bytes": 566567424,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "dfdce35c2925bbadeceea04af4be75a9e676c36ad68e423797f05568e566e32e",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "6e50ec15a114a21e98d7613e4b766f38f6eb09b112e825ab85db4a4fecfc49bd",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "0226667b94cbd8b34b8998863fe656a47ffc741519d97be07e4316132062fe80",
+        "bytes": 3036202,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 21,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 60,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 21,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 21,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "3880eb103c823527a1546bed23e490c265f043b77aa024fc8eb77dbfc275d81e",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "3dcc40398d5208f351fae0b16df02b3cc8609f96595caddd69b17a071e25f8db",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 1.934282792715282,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_probability_diagonal_gaussian": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "028eb5fa5414dc4de6f5929ad6779da3114d27e14fd23a664c7b4156eab59cac",
+      "model": "probabilistic",
+      "objective": "probabilistic",
+      "controls": {
+        "distribution": "diagonal_gaussian"
+      },
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 202244,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.1
+      },
+      "gpu": 4,
+      "gpu_uuid": "GPU-9047ee6d-59a7-c6fe-af05-6ec70027fc7f",
+      "gpu_admission": {
+        "free_mib": 36189,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 16
+      },
+      "peak_allocated_bytes": 566179840,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "d1111c614c96b30b6d140c399d4f78d2a74917bf6848216da7a85132148b0e34",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "011a5a17958cc57023dd038b665519a31f5a961d4e45c2889cea9a890a392f8a",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "2975852e867234d9ee764a5a6f8b8bf31d1a3448751017e3e21b375783311856",
+        "bytes": 3291866,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 22,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 66,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 22,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 22,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "0ec191d041fd72bc00b76c2a7d321c5c704e3125ba84a6c82c0157e38ae01270",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "2d316256edb82d1a19792557e9c0a4f4d2bde4ee6403bd5487986070159cc756",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.4925742459314684,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_probability_low_rank_gaussian": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "637a639985574fa7e8fe433be1b5e1566446ff5295c19c33399ec5c179d27ec6",
+      "model": "probabilistic",
+      "objective": "probabilistic",
+      "controls": {
+        "distribution": "low_rank_gaussian"
+      },
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 203276,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.1
+      },
+      "gpu": 1,
+      "gpu_uuid": "GPU-66a270d6-41b0-1c26-de27-5284a5375f22",
+      "gpu_admission": {
+        "free_mib": 42461,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 16
+      },
+      "peak_allocated_bytes": 566202880,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "0e410b664069f2e71f67b1448b9917ecadf1e34c286e3029d7eda55485ec598d",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "fe25b7070da464762f1d7eb78a42c79cbafaad45809eb0e2a9c90c8409f83f72",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "4e7bc985a0da883895ac2b757bc4b6b9bdea59968f3258f6f2cd8db95fbe125b",
+        "bytes": 3311238,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 24,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 72,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 24,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 24,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "a879232dea27289f0b515ae8267021734613c365790e51ad1b1db27e50be3434",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "4c4e9a8b386cf91437500c7513fab44de9a9aef0d29e022c736e4a4be9c8c865",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.4926038743575085,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_probability_mixture": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "931607c2904808ea6a6bf20c0589909307a75e19760c33e02e85e2ef1ff77377",
+      "model": "probabilistic",
+      "objective": "probabilistic",
+      "controls": {
+        "distribution": "mixture"
+      },
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 203921,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.1
+      },
+      "gpu": 2,
+      "gpu_uuid": "GPU-b89423ca-8e22-3c47-18bc-6a42b19afb1b",
+      "gpu_admission": {
+        "free_mib": 21335,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 40
+      },
+      "peak_allocated_bytes": 566218240,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "73c6b1be4e237d93db28fa9322de89d0d9b726916d2023735a9cc26d11904d92",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "8d09a931ac81d89ec1366f2625e3c53b7fb89103eb4243ac829314e689193aea",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "af7fabf1c6109c208b5647c1267668fd06dbcd69070810b905af272334d0ee53",
+        "bytes": 3324594,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 26,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 78,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 26,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 26,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "b5237ac7e562c992c92aa96bad04cae8adb639b0832872e26eed961aa800c38d",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "66c501d520ca6ad5512e913869d6229dc613ed5de7da00b1ed1064818f841a5c",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.4729620846843123,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_probability_student_t": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "5c7d704bd1071305432c828510ab17969637fce08119a5b99dd6217f9f106aa2",
+      "model": "probabilistic",
+      "objective": "probabilistic",
+      "controls": {
+        "distribution": "student_t"
+      },
+      "precision": "float32",
+      "hidden_dim": 128,
+      "parameter_count": 202502,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.1
+      },
+      "gpu": 7,
+      "gpu_uuid": "GPU-87b548e0-a738-a2d8-6e96-6d770b0dfb32",
+      "gpu_admission": {
+        "free_mib": 32261,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 34
+      },
+      "peak_allocated_bytes": 566187520,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "ff7f8af8e51afb6728b4d8fe283f76d27f2e60373a247a2389b719db71acaeb4",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "4d72b0a16e05be6a5cd24eac1bf639e44d6ad187afd18292ba4b064b2693c52a",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "d8411c8f9a87ed80332f78eef3f9b1735d49f96f99d3545417d8c091314dacab",
+        "bytes": 3298950,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 24,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 72,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 24,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 24,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "d45ffc35e10eec1a61d99daefcf49bbdcbed50b447eb6645280e4960dd91546b",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "8ccb84165da75ebec3c4883db85c17dc46cdce189b52914d65905ad12ed9c751",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.4925940510012063,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_restart_fifth_rope_huber_seed0": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "dcea4d1d613d207a84cae26fc370f43d3a6b7e913d1ec31d371c31faaf450b0b",
+      "model": "rope_recurrent",
+      "objective": "temporal_huber",
+      "controls": {},
+      "precision": "float16",
+      "hidden_dim": 128,
+      "parameter_count": 2292060,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 4,
+      "gpu_uuid": "GPU-9047ee6d-59a7-c6fe-af05-6ec70027fc7f",
+      "gpu_admission": {
+        "free_mib": 36189,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 4096,
+        "utilization": 17
+      },
+      "peak_allocated_bytes": 4258989056,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "484bc5087191bce5d2e3cf361b674cf974ae6b25e052fc823e7facd16db10b98",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "f367db38b67a2763cd082f4835d492955e51a48e04e7956dfb6f76902b67f6a0",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "419b4b58dce0af06056b957c6565fd08a7e4a316e0773437547b4afdd7c3549f",
+        "bytes": 37079961,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 255,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 747,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 255,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 255,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "28bcc9e81bbc7f9572e275ec97b3f0699e27e469e7a2b975b02c4aeaaaf87db4",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "a7fd64af72273b0b50535c5c9535e8e45e950e9df7a269660d1f86bed50ec444",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 15.393700386422877,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_restart_fourth_horizon34_huber_seed0": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "009fcf259f2edaed3c371e0dc906f078251025d29f1d468ab572001cd2d5e0b0",
+      "model": "target_interaction",
+      "objective": "temporal_huber",
+      "controls": {
+        "prediction_horizon": 34
+      },
+      "precision": "float16",
+      "hidden_dim": 128,
+      "parameter_count": 1400109,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 4,
+      "gpu_uuid": "GPU-9047ee6d-59a7-c6fe-af05-6ec70027fc7f",
+      "gpu_admission": {
+        "free_mib": 36189,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 4096,
+        "utilization": 27
+      },
+      "peak_allocated_bytes": 1430437376,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "e1127ca6f1c35c5faaf360812d48686a0398a6732fbb91509475381c7fc08d5f",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "d747725da36bab1b3fd0f38ac50a3170eca422ab88c68addc963e1b702aadac6",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "fbdf7974b6f8f73d79ace99a341b6c8d410167fa0d9bcff5a35833967c9bf6bd",
+        "bytes": 22578644,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 113,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 321,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 113,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 113,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "f7957793b05dc5a1e47dc9ae250bac1aecf77ced0d72c55b73fc8d177ee675c4",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "aa83c41ece55ab3a8915d8d57c65cce77335b5401dc08bd98862c6cb3e49e2dd",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 4.205109774254827,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_restart_second_recurrent_gaussian_seed0": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "1bca5ddde0ac0bd960bbc58410a42f0b97fc651e48f6c83cdf3f43c402a5b35d",
+      "model": "recurrent_delta",
+      "objective": "gaussian",
+      "controls": {},
+      "precision": "float16",
+      "hidden_dim": 128,
+      "parameter_count": 534924,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 6,
+      "gpu_uuid": "GPU-8ccebcb7-201e-758b-7a8d-4294fd314aac",
+      "gpu_admission": {
+        "free_mib": 16232,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 4096,
+        "utilization": 0
+      },
+      "peak_allocated_bytes": 1072166912,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "85e8fdcd0eff8ea3e2e1c7209490731d4769daa2e6bb26835c709c8be55f6d61",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "881752309eb8ca3aea93b781eab0aaf0389b0faba66a31fc5f7859294ff4e9ed",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "f8b9d20b3b065fe289d42bbb8f137787d07fa86dd9e4832ccc0bfd6658391d57",
+        "bytes": 8654746,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 50,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 150,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 50,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 50,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "dfd1e9d632e1b16dca2d65f620d502fd225f1771dec1bd3e1f3b239e5921878b",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "9e44be84aa6ac79a3afed08799e8799d8845800b878ea70f3dda6051be31588f",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 4.186755155851434,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_restart_third_dual_auxiliary_seed0": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "422ee389f5696edf70dfc509cf3390665d09715fda231ce4f142d014fecce3af",
+      "model": "dual_auxiliary",
+      "objective": "dual_auxiliary",
+      "controls": {},
+      "precision": "float16",
+      "hidden_dim": 384,
+      "parameter_count": 7350140,
+      "optimizer": {
+        "optimizer": "adamw",
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0001,
+        "clip_norm": 1.0,
+        "scheduler": "cosine",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 1,
+      "gpu_uuid": "GPU-66a270d6-41b0-1c26-de27-5284a5375f22",
+      "gpu_admission": {
+        "free_mib": 42461,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 8192,
+        "utilization": 33
+      },
+      "peak_allocated_bytes": 3373889536,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "30d7a64480313fe48ec3a2876b084a7b13af4634fed9624cd000cbea654e054b",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "3479cd18f4a56db50bd1c832e373cd240508821fee4f5416d942af92a5013700",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "fb84a0cc80f2bd6f57d3b0adaca432d5265c04dfc27db4f1886efb7fd043f124",
+        "bytes": 117864452,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 151,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 453,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 151,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 151,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "c9fc9a0972f748bc92e8351305e3f69270c0ab7de09a7b84f31f77c53701fb3f",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "928f0a671bdf9bc6e63675da4a914815d196554fb21ad11e83c7c8178f1b7159",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.4113891833645917,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_restart_third_primary_only_seed0": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "10bcbe9729d8e65a6eb0866595b19aae60d9b43d9bc38a9615a81e5c5de9579e",
+      "model": "dual_auxiliary",
+      "objective": "temporal_huber",
+      "controls": {},
+      "precision": "float16",
+      "hidden_dim": 384,
+      "parameter_count": 7350140,
+      "optimizer": {
+        "optimizer": "adamw",
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0001,
+        "clip_norm": 1.0,
+        "scheduler": "cosine",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 7,
+      "gpu_uuid": "GPU-87b548e0-a738-a2d8-6e96-6d770b0dfb32",
+      "gpu_admission": {
+        "free_mib": 32261,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 8192,
+        "utilization": 16
+      },
+      "peak_allocated_bytes": 3346783232,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "70919d9d4470923eaf568f1b1af03a96bda878f292234dd1f99f791cadeccdaf",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "49b992d7eef108f59a79e687283fb29fb36c37ee666731693aa73fff9e61e2d1",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "0096dc47f485b9d54cce1146ce5b1f7330a8b1bbefac2a0c3d28d908439454a7",
+        "bytes": 111701280,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 151,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 375,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 151,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 151,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "f111fbde7a4beff3869fe542e5599b98c59e2a5e453c0aa91896461b8d21fdd1",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "4e9e0d0ee12e88cd9484a4885013a7abf0f1281ef72c9f1e5718023606066ae1",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 2,
+        "model_kind": "ema",
+        "state_equals_saved_ema": true
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.38162540947609,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    },
+    "preflight_selective_seed0": {
+      "state": "complete",
+      "exit_code": 0,
+      "conditions_sha256": "cd3bab8f2b37d322ec80d1f946334ea0f6164be92f482d66aae62bdab2da9a5e",
+      "model": "selective",
+      "objective": "gaussian",
+      "controls": {},
+      "precision": "float16",
+      "hidden_dim": 256,
+      "parameter_count": 1779630,
+      "optimizer": {
+        "optimizer": "radam",
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "clip_norm": 200.0,
+        "scheduler": "constant",
+        "mean_mse_weight": 0.0
+      },
+      "gpu": 2,
+      "gpu_uuid": "GPU-b89423ca-8e22-3c47-18bc-6a42b19afb1b",
+      "gpu_admission": {
+        "free_mib": 21335,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2048,
+        "utilization": 15
+      },
+      "peak_allocated_bytes": 459437056,
+      "per_pass_skipped_updates": [
+        0,
+        0
+      ],
+      "log_sha256": "6a5d599a49c2bc4be11c3f750f16d33ba8c5ce8a183b5713424f288166526dd9",
+      "actual_error_lines": [],
+      "sources": {
+        "deployed_and_complete_run_copy_hash_failures": [],
+        "dependency_closure_manifest_matches_plan": true,
+        "dependency_closure_receipt_matches_plan": true,
+        "dependency_closure_hash_failures": []
+      },
+      "full_state": {
+        "pointer": {
+          "format_version": 1,
+          "file": "pass_000002.pt",
+          "sha256": "3c6feffc2a52507a230c82f45dc0bc33a3607851bea22136017ea289ab51cbbd",
+          "completed_pass": 2
+        },
+        "pointer_sha256": "e2a5f9c259376d0add6aca0edd3fa7616e1cfc9fa6bd0cb7b803f16d0b8d8bec",
+        "bytes": 28721544,
+        "hash_ok": true,
+        "identity_matches_conditions": true,
+        "required_keys_missing": [],
+        "completed_pass": 2,
+        "optimizer_steps": [
+          4.0
+        ],
+        "ema_updates": 4,
+        "cuda_rng_states": 1,
+        "finite_checks": {
+          "model_state": {
+            "tensors": 130,
+            "nonfinite_paths": []
+          },
+          "optimizer_state": {
+            "tensors": 237,
+            "nonfinite_paths": []
+          },
+          "ema": {
+            "tensors": 130,
+            "nonfinite_paths": []
+          },
+          "rng": {
+            "tensors": 4,
+            "nonfinite_paths": []
+          },
+          "best_state": {
+            "tensors": 130,
+            "nonfinite_paths": []
+          }
+        },
+        "sampler_extra_state_preserved": null
+      },
+      "selected_artifact_hash_checks": [
+        {
+          "name": "best.pt",
+          "sha256": "3a39db0eccc338607fc9d54c813a323780cb50a6b44b7df65d3d2749f504e4f0",
+          "hash_ok": true
+        },
+        {
+          "name": "validation_predictions.parquet",
+          "sha256": "965b370e314db65ec35f04b84b9ba0f17042edbd69aee37d66b667305cc8431b",
+          "hash_ok": true
+        }
+      ],
+      "checkpoint": {
+        "hash_ok": true,
+        "epoch": 1,
+        "model_kind": "ema",
+        "state_equals_saved_ema": null
+      },
+      "predictions": {
+        "hash_ok": true,
+        "rows": 1205,
+        "expected_rows": 1205,
+        "finite_coordinates": true,
+        "duplicate_keys": 0,
+        "recomputed_smoke_rmse_yards": 3.199410352537051,
+        "matches_result_within_1e-12": true
+      },
+      "resume_evidence": {
+        "resume": false,
+        "resume_events_exists": false
+      }
+    }
+  },
+  "first_full_jobs": {
+    "champion_huber_remote_control": {
+      "log_sha256": "46b45d292e1a269aa4de0a8068a27870701380a3760e4570f0931fd1909531ae",
+      "state": "running",
+      "gpu": 2,
+      "gpu_uuid": "GPU-b89423ca-8e22-3c47-18bc-6a42b19afb1b",
+      "gpu_admission": {
+        "free_mib": 21335,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2560,
+        "utilization": 31
+      },
+      "precision": "float16",
+      "objective": "temporal_huber",
+      "controls": {},
+      "ema_decay": 0.9995,
+      "source_hash_mismatches": [],
+      "actual_error_lines": [],
+      "completed_passes": 3,
+      "pass_checks": [
+        {
+          "pass": 1,
+          "train_loss": 0.37098075221387705,
+          "components": {
+            "position_loss": 0.37098075221387705
+          },
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 739343360,
+          "evaluated_model": "live"
+        },
+        {
+          "pass": 2,
+          "train_loss": 0.15417037235230815,
+          "components": {
+            "position_loss": 0.15417037235230815
+          },
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 739343360,
+          "evaluated_model": "live"
+        },
+        {
+          "pass": 3,
+          "train_loss": 0.13501386059334083,
+          "components": {
+            "position_loss": 0.13501386059334083
+          },
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 739343360,
+          "evaluated_model": "live"
+        }
+      ],
+      "latest_progress": {
+        "event": "training_progress",
+        "pass": 4,
+        "batch": 154,
+        "total_batches": 196,
+        "loss": 0.1287575943226164,
+        "skipped_optimizer_steps": 0
+      },
+      "state_pointer_observed": {
+        "format_version": 1,
+        "file": "pass_000003.pt",
+        "sha256": "8f1c684fb7f61499df72fa3b5a0c8c8394b933a51b1b410dfcd646b9a4296db6",
+        "completed_pass": 3
+      }
+    },
+    "dynamic_relations_gaussian": {
+      "log_sha256": "17f54c20118e32a5d4accbf9b666e1f85815716e29e9d79e458307fd6737abed",
+      "state": "running",
+      "gpu": 4,
+      "gpu_uuid": "GPU-9047ee6d-59a7-c6fe-af05-6ec70027fc7f",
+      "gpu_admission": {
+        "free_mib": 36189,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 5888,
+        "utilization": 30
+      },
+      "precision": "float32",
+      "objective": "gaussian",
+      "controls": {},
+      "ema_decay": 0.9995,
+      "source_hash_mismatches": [],
+      "actual_error_lines": [],
+      "completed_passes": 1,
+      "pass_checks": [
+        {
+          "pass": 1,
+          "train_loss": 0.2775018639014369,
+          "components": {},
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 3323284992,
+          "evaluated_model": "live"
+        }
+      ],
+      "latest_progress": {
+        "event": "training_progress",
+        "pass": 2,
+        "batch": 20,
+        "total_batches": 196,
+        "loss": -0.20315979942679405,
+        "skipped_optimizer_steps": 0
+      },
+      "state_pointer_observed": {
+        "format_version": 1,
+        "file": "pass_000001.pt",
+        "sha256": "ebd5f2940f496f3d4878c01f5aaf0f9ea34ef989603a021ae029ed436327f59e",
+        "completed_pass": 1
+      }
+    },
+    "dynamic_relations_physical_mse": {
+      "log_sha256": "fe3b188c3b7bb8eba51df391dfc94c23b63625c23419ebafb457768c226ffb87",
+      "state": "running",
+      "gpu": 6,
+      "gpu_uuid": "GPU-8ccebcb7-201e-758b-7a8d-4294fd314aac",
+      "gpu_admission": {
+        "free_mib": 16232,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 5888,
+        "utilization": 100
+      },
+      "precision": "float32",
+      "objective": "physical_mse",
+      "controls": {},
+      "ema_decay": 0.9995,
+      "source_hash_mismatches": [],
+      "actual_error_lines": [],
+      "completed_passes": 1,
+      "pass_checks": [
+        {
+          "pass": 1,
+          "train_loss": 3.4620909885484346,
+          "components": {
+            "position_loss": 3.4620909885484346
+          },
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 3323284992,
+          "evaluated_model": "live"
+        }
+      ],
+      "latest_progress": {
+        "pass": 1,
+        "total_passes": 120,
+        "validation_rmse_yards": 1.076041060385677,
+        "best_rmse_yards": 1.076041060385677,
+        "best_pass": 1,
+        "train_loss": 3.4620909885484346,
+        "pass_seconds": 171.30428303405643,
+        "elapsed_seconds": 171.30447916686535,
+        "estimated_remaining_seconds": 20385.233020856977,
+        "skipped_optimizer_steps": 0,
+        "learning_rates": [
+          0.0005
+        ],
+        "train_components": {
+          "position_loss": 3.4620909885484346
+        },
+        "peak_gpu_memory_bytes": 3323284992,
+        "evaluated_model": "live"
+      },
+      "state_pointer_observed": {
+        "format_version": 1,
+        "file": "pass_000001.pt",
+        "sha256": "66a31c7baeda44d6faaffe193b3301d40bc17eb61ca7bdcbc76e9dd1ccb84984",
+        "completed_pass": 1
+      }
+    },
+    "restart_fifth_rope_huber_seed0": {
+      "log_sha256": "2ae2cea32833d9b3367261b8cd51411f2ef25a6a8f49ed18746083889bae2d4d",
+      "state": "running",
+      "gpu": 1,
+      "gpu_uuid": "GPU-66a270d6-41b0-1c26-de27-5284a5375f22",
+      "gpu_admission": {
+        "free_mib": 42461,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 6912,
+        "utilization": 57
+      },
+      "precision": "float16",
+      "objective": "temporal_huber",
+      "controls": {},
+      "ema_decay": 0.995,
+      "source_hash_mismatches": [],
+      "actual_error_lines": [],
+      "completed_passes": 2,
+      "pass_checks": [
+        {
+          "pass": 1,
+          "train_loss": 0.9106057704407342,
+          "components": {
+            "position_loss": 0.9106057704407342
+          },
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 4249816576,
+          "evaluated_model": "live"
+        },
+        {
+          "pass": 2,
+          "train_loss": 0.5060695085902603,
+          "components": {
+            "position_loss": 0.5060695085902603
+          },
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 4249816576,
+          "evaluated_model": "live"
+        }
+      ],
+      "latest_progress": {
+        "event": "training_progress",
+        "pass": 3,
+        "batch": 52,
+        "total_batches": 196,
+        "loss": 0.36927830485197216,
+        "skipped_optimizer_steps": 0
+      },
+      "state_pointer_observed": {
+        "format_version": 1,
+        "file": "pass_000002.pt",
+        "sha256": "96ad16af9e8a0ddbd3e0ecf7a08f06a0f1cddd514cb93c4503b1f7a8725d0100",
+        "completed_pass": 2
+      }
+    },
+    "restart_fourth_horizon34_huber_seed0": {
+      "log_sha256": "5e31e18d862863da591026697dd151e1962c7ec07a200d590f83991d6e8245b9",
+      "state": "running",
+      "gpu": 5,
+      "gpu_uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07",
+      "gpu_admission": {
+        "free_mib": 5135,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 3328,
+        "utilization": 87
+      },
+      "precision": "float16",
+      "objective": "temporal_huber",
+      "controls": {
+        "prediction_horizon": 34
+      },
+      "ema_decay": 0.9995,
+      "source_hash_mismatches": [],
+      "actual_error_lines": [],
+      "completed_passes": 2,
+      "pass_checks": [
+        {
+          "pass": 1,
+          "train_loss": 0.44731051801722876,
+          "components": {
+            "position_loss": 0.44731051801722876
+          },
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 1427021824,
+          "evaluated_model": "live"
+        },
+        {
+          "pass": 2,
+          "train_loss": 0.268271661686654,
+          "components": {
+            "position_loss": 0.268271661686654
+          },
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 1427021824,
+          "evaluated_model": "live"
+        }
+      ],
+      "latest_progress": {
+        "event": "training_progress",
+        "pass": 3,
+        "batch": 111,
+        "total_batches": 196,
+        "loss": 0.2417282078180227,
+        "skipped_optimizer_steps": 0
+      },
+      "state_pointer_observed": {
+        "format_version": 1,
+        "file": "pass_000002.pt",
+        "sha256": "9277e329f77a28ea675023ef16d682d68dd4c72a5a984bf044b335d554b9b9ce",
+        "completed_pass": 2
+      }
+    },
+    "restart_second_recurrent_gaussian_seed0": {
+      "log_sha256": "5928b0f1b742f06165625e6d3c161f7e3f3359f6bcfa5ba248f79e59823f0bda",
+      "state": "running",
+      "gpu": 3,
+      "gpu_uuid": "GPU-84446106-909d-5648-1845-b928d77e0588",
+      "gpu_admission": {
+        "free_mib": 3445,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 3072,
+        "utilization": 65
+      },
+      "precision": "float16",
+      "objective": "gaussian",
+      "controls": {},
+      "ema_decay": 0.9995,
+      "source_hash_mismatches": [],
+      "actual_error_lines": [],
+      "completed_passes": 3,
+      "pass_checks": [
+        {
+          "pass": 1,
+          "train_loss": 0.348787423237512,
+          "components": {},
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 1070822912,
+          "evaluated_model": "live"
+        },
+        {
+          "pass": 2,
+          "train_loss": -0.046652214038565905,
+          "components": {},
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 1070822912,
+          "evaluated_model": "live"
+        },
+        {
+          "pass": 3,
+          "train_loss": -0.22173503125609106,
+          "components": {},
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 1070822912,
+          "evaluated_model": "live"
+        }
+      ],
+      "latest_progress": {
+        "event": "training_progress",
+        "pass": 4,
+        "batch": 68,
+        "total_batches": 196,
+        "loss": -0.2952277943053666,
+        "skipped_optimizer_steps": 0
+      },
+      "state_pointer_observed": {
+        "format_version": 1,
+        "file": "pass_000003.pt",
+        "sha256": "c9697a7a1cea8cf1e90de3c681462780046cfae425b3c15aa75cd82af8ee8761",
+        "completed_pass": 3
+      }
+    },
+    "restart_third_dual_auxiliary_seed0": {
+      "log_sha256": "fa3dee3958215e2bd32c2875e6cafa9e7edda15136a3197a93e087d8d8301c97",
+      "state": "running",
+      "gpu": 7,
+      "gpu_uuid": "GPU-87b548e0-a738-a2d8-6e96-6d770b0dfb32",
+      "gpu_admission": {
+        "free_mib": 32261,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 5888,
+        "utilization": 16
+      },
+      "precision": "float16",
+      "objective": "dual_auxiliary",
+      "controls": {},
+      "ema_decay": 0.999,
+      "source_hash_mismatches": [],
+      "actual_error_lines": [],
+      "completed_passes": 2,
+      "pass_checks": [
+        {
+          "pass": 1,
+          "train_loss": 0.8652936084842195,
+          "components": {
+            "position_loss": 0.4757909168090139,
+            "input_pair_loss": 0.17430783481318124,
+            "endpoint_loss": 1.159456069068033,
+            "correspondence_loss": 0.992492425046405
+          },
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 3343874048,
+          "evaluated_model": "live"
+        },
+        {
+          "pass": 2,
+          "train_loss": 0.4166748500904258,
+          "components": {
+            "position_loss": 0.2610991420034243,
+            "input_pair_loss": 0.0375324849001303,
+            "endpoint_loss": 0.7089688969509942,
+            "correspondence_loss": 0.47146331382041073
+          },
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 3343874048,
+          "evaluated_model": "live"
+        }
+      ],
+      "latest_progress": {
+        "event": "training_progress",
+        "pass": 3,
+        "batch": 47,
+        "total_batches": 196,
+        "loss": 0.3567341077835002,
+        "skipped_optimizer_steps": 0
+      },
+      "state_pointer_observed": {
+        "format_version": 1,
+        "file": "pass_000002.pt",
+        "sha256": "e99ab7191890b752c1791ffbc1653193baf88cc5a725d9dc0dc1cb2baab7a9b2",
+        "completed_pass": 2
+      }
+    },
+    "selective_seed0": {
+      "log_sha256": "a214b783118deeb7403081ffba375b35bb9e74a7a0d252b5f1675555e5780528",
+      "state": "running",
+      "gpu": 0,
+      "gpu_uuid": "GPU-b97eed80-bc2d-6f28-ff74-a7d83ccd2cd1",
+      "gpu_admission": {
+        "free_mib": 3161,
+        "idle_seconds": 0.0,
+        "max_utilization": 100,
+        "min_free_mib": 2304,
+        "utilization": 84
+      },
+      "precision": "float16",
+      "objective": "gaussian",
+      "controls": {},
+      "ema_decay": 0.9995,
+      "source_hash_mismatches": [],
+      "actual_error_lines": [],
+      "completed_passes": 3,
+      "pass_checks": [
+        {
+          "pass": 1,
+          "train_loss": 0.37563832972925726,
+          "components": {},
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 451742720,
+          "evaluated_model": "live"
+        },
+        {
+          "pass": 2,
+          "train_loss": -0.36535608900737077,
+          "components": {},
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 451742720,
+          "evaluated_model": "live"
+        },
+        {
+          "pass": 3,
+          "train_loss": -0.5208674334607334,
+          "components": {},
+          "skipped_optimizer_steps": 0,
+          "peak_allocated_bytes": 451742720,
+          "evaluated_model": "live"
+        }
+      ],
+      "latest_progress": {
+        "event": "training_progress",
+        "pass": 4,
+        "batch": 68,
+        "total_batches": 196,
+        "loss": -0.5534672890515888,
+        "skipped_optimizer_steps": 0
+      },
+      "state_pointer_observed": {
+        "format_version": 1,
+        "file": "pass_000003.pt",
+        "sha256": "226ebfcce532e468afd8f08bfbb948b55132605318cc32f305201e49410e8b2f",
+        "completed_pass": 3
+      }
+    }
+  },
+  "replay": {
+    "cuda_tests": {
+      "log": "/AIRvePFS/dair/zcy-data/nfl-trajectory/logs/generative_cuda_tests.log",
+      "log_sha256": "9e3aba87a391b4c1a86e30fb6d68333b0a9c6908a198673a5f9521e3eda72b1e",
+      "result": "......                                                                   [100%]\n6 passed, 94 deselected in 24.44s",
+      "source": "tests/test_generative.py",
+      "source_sha256": "919b293373b35377254e31ea254405dd0d42f6bf2498242a7bed4303302359d0",
+      "test": "test_cuda_loss_masks_rng_optimizer_and_sampler_roundtrip",
+      "conditions": {
+        "algorithms": [
+          "flow_matching",
+          "diffusion"
+        ],
+        "optimizer": "AdamW",
+        "learning_rate": 0.001,
+        "sample_count": 5,
+        "sampling_steps": 3,
+        "generator": "isolated CPU",
+        "rtol": 0,
+        "atol": 0
+      },
+      "assertions": [
+        "restored forward equals saved forward",
+        "next loss and parameters match uninterrupted optimizer continuation",
+        "samples and external generator state match exactly",
+        "poisoned padding has zero gradients; samples outside request are zero"
+      ]
+    },
+    "full_cli_cuda_pass_boundary": {
+      "status": "not_run",
+      "evidence": "All22 preflight --resume flags false; no resume_events.jsonl or pause event found.",
+      "limitation": "Full-state hash/identity/schema integrity is verified; full CLI loader/scheduler/GradScaler/EMA/pass-boundary replay is not certified."
+    }
+  },
+  "admission": {
+    "rule": "ceil((max_family_allocated_peak_mib * 1.30 + 1536) / 256) * 256",
+    "jobs_checked": 36,
+    "all_match": true,
+    "families": {
+      "champion": {
+        "measured_peak_mib": 723.484375,
+        "full_min_free_mib": 2560,
+        "all_jobs_match": true
+      },
+      "dual_auxiliary": {
+        "measured_peak_mib": 3217.591796875,
+        "full_min_free_mib": 5888,
+        "all_jobs_match": true
+      },
+      "dynamic_relations": {
+        "measured_peak_mib": 3168.96240234375,
+        "full_min_free_mib": 5888,
+        "all_jobs_match": true
+      },
+      "rope_recurrent": {
+        "measured_peak_mib": 4061.6884765625,
+        "full_min_free_mib": 6912,
+        "all_jobs_match": true
+      },
+      "target_interaction": {
+        "measured_peak_mib": 1364.17138671875,
+        "full_min_free_mib": 3328,
+        "all_jobs_match": true
+      },
+      "recurrent_delta": {
+        "measured_peak_mib": 1022.498046875,
+        "full_min_free_mib": 3072,
+        "all_jobs_match": true
+      },
+      "geometric": {
+        "measured_peak_mib": 3616.505859375,
+        "full_min_free_mib": 6400,
+        "all_jobs_match": true
+      },
+      "selective": {
+        "measured_peak_mib": 438.1533203125,
+        "full_min_free_mib": 2304,
+        "all_jobs_match": true
+      },
+      "probabilistic": {
+        "measured_peak_mib": 539.98779296875,
+        "full_min_free_mib": 2304,
+        "all_jobs_match": true
+      },
+      "generative": {
+        "measured_peak_mib": 12632.68212890625,
+        "full_min_free_mib": 18176,
+        "all_jobs_match": true
+      },
+      "path": {
+        "measured_peak_mib": 541.66455078125,
+        "full_min_free_mib": 2304,
+        "all_jobs_match": true
+      },
+      "engineered": {
+        "measured_peak_mib": 738.017578125,
+        "full_min_free_mib": 2560,
+        "all_jobs_match": true
+      }
+    },
+    "historical_provisional_threshold_note": "Generation preflight6144MiB and geometry2048MiB were provisional, below actual allocated peaks; full thresholds corrected. Allocated peaks exclude CUDA context and external users."
+  },
+  "monitor_checks": {
+    "snapshots": 11,
+    "first_time": "2026-11-25T11:58:24.013077+00:00",
+    "last_time": "2026-11-25T12:00:49.945854+00:00",
+    "gpu_errors": [],
+    "job_errors": []
+  },
+  "source_contract_checks": [
+    {
+      "line": 28,
+      "text": "from nfl_exploration_common import observation_inputs, request_mask"
+    },
+    {
+      "line": 103,
+      "text": "                               delta_yards=.5, time_decay=.03, noise_generator=None,"
+    },
+    {
+      "line": 107,
+      "text": "        expected = request_mask(observation_inputs(data), model.horizon)"
+    },
+    {
+      "line": 110,
+      "text": "            raise ValueError('target_mask must exactly match the explicit forecast request')"
+    },
+    {
+      "line": 115,
+      "text": "    with torch.autocast(device_type=device_type, dtype=autocast_dtype,"
+    },
+    {
+      "line": 118,
+      "text": "            components = model.training_objective(data, generator=noise_generator)"
+    },
+    {
+      "line": 156,
+      "text": "    score = float(np.sqrt(np.square(frame[['pred_x', 'pred_y']].to_numpy(dtype=np.float64)"
+    },
+    {
+      "line": 157,
+      "text": "                                   - frame[['x', 'y']].to_numpy(dtype=np.float64)).mean()))"
+    },
+    {
+      "line": 348,
+      "text": "                  'optimizer_skip_policy': ('Reference-compatible FP16 GradScaler: skipped steps counted; EMA still updates each batch'"
+    },
+    {
+      "line": 350,
+      "text": "                                            'No scaling; nonfinite gradients fail before optimizer update'),"
+    },
+    {
+      "line": 351,
+      "text": "                  'smoke_only': bool(args.limit_train_plays or args.limit_val_plays)}"
+    },
+    {
+      "line": 413,
+      "text": "            noise_generator = (torch.Generator(device='cpu').manual_seed("
+    },
+    {
+      "line": 419,
+      "text": "                time_decay=args.time_decay, noise_generator=noise_generator, precision=args.precision)"
+    },
+    {
+      "line": 428,
+      "text": "            previous_scale = scaler.get_scale()"
+    },
+    {
+      "line": 431,
+      "text": "            skipped += int(scaler.get_scale() < previous_scale)"
+    },
+    {
+      "line": 433,
+      "text": "                ema.update(model)"
+    }
+  ],
+  "source_audit_correction": "The first probe compared the full conditions source list against intentionally sparse launcher snapshots. Missing files outside the per-family dependency closure are not corruption. The followup verifies the exact launcher manifest/receipt/plan closure; complete run/source and deployed files match the full conditions list.",
+  "read_only_reproduction": {
+    "full_state_reader": "ssh -o BatchMode=yes -o ConnectTimeout=15 t_a800 'cd /AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83 && env PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /AIRvePFS/dair/zcy-data/nfl-trajectory/envs/neural/bin/python -' <<'PY'\nimport datetime, hashlib, json, math, platform, re, subprocess, sys\nfrom pathlib import Path\nimport torch\nimport pandas as pd\n\ntorch.set_num_threads(1)\nroot=Path.cwd()\npre=root/'out/neural/remote_a800_preflight'\ndef read(path): return json.loads(path.read_text())\ndef digest(path):\n    with path.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()\ndef finite_summary(value):\n    count=0; bad=[]\n    def walk(x,path):\n        nonlocal count\n        if isinstance(x,torch.Tensor):\n            count+=1\n            if x.is_floating_point() and not torch.isfinite(x).all(): bad.append(path)\n        elif isinstance(x,dict):\n            for k,v in x.items(): walk(v,path+'/'+str(k))\n        elif isinstance(x,(list,tuple)):\n            for k,v in enumerate(x): walk(v,path+'/'+str(k))\n        elif isinstance(x,float) and not math.isfinite(x): bad.append(path)\n    walk(value,'')\n    return {'tensors':count,'nonfinite_paths':bad}\nplan=read(pre/'plan.json'); state=read(pre/'state.json')\nreport={'read_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'host':'t_a800','remote_repo':str(root),'remote_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'plan_id':state['plan_id'],'final_state':state,'plan_sha256':digest(pre/'plan.json'),'plan_common':{k:v for k,v in plan.items() if k not in ('jobs','job_source_sha256')},'environment':{'python':sys.version,'torch':torch.__version__,'pandas':pd.__version__,'platform':platform.platform(),'reader_device':'cpu','cuda_visible_devices':'','torch_threads':1,'cuda_queried_or_initialized':False},'jobs':{},'source_contract_excerpts':{},'review_receipts':{}}\nfor name,job_state in state['jobs'].items():\n    run=pre/'runs'/name\n    receipt=read(pre/'jobs'/f'{name}.json'); conditions=read(run/'conditions.json'); result=read(run/'result.json'); pointer=read(run/'training_state/latest.json')\n    epochs=[json.loads(s) for s in (run/'epochs.jsonl').read_text().splitlines()]\n    logs=(pre/'logs'/f'{name}.log').read_text()\n    alerts=[line for line in logs.splitlines() if re.search(r'traceback|out of memory|nonfinite|nan|infinity|runtimeerror|valueerror|exception',line,re.I)]\n    hash_errors=[]\n    for path,expected in conditions['source_sha256'].items():\n        for base in (root,run/'source',pre/'jobs'/f'{name}.source'):\n            file=base/path\n            if not file.is_file() or digest(file)!=expected: hash_errors.append(str(file))\n    state_file=run/'training_state'/pointer['file']\n    state_hash_ok=digest(state_file)==pointer['sha256']\n    assert state_hash_ok, name\n    payload=torch.load(state_file,map_location='cpu',weights_only=True)\n    best=torch.load(run/'best.pt',map_location='cpu',weights_only=True)\n    selected=[]\n    for item,metadata in payload['selection'].items():\n        file=run/'training_state'/metadata['file']\n        selected.append({'name':item,'file':str(file.relative_to(root)),'expected_sha256':metadata['sha256'],'hash_ok':digest(file)==metadata['sha256']})\n    pred=pd.read_parquet(run/'validation_predictions.parquet')\n    columns=['x','y','pred_x','pred_y']\n    coords=torch.tensor(pred[columns].to_numpy(dtype='float64'))\n    rmse=float((coords[:,2:]-coords[:,:2]).square().mean().sqrt())\n    tensor_checks={key:finite_summary(payload[key]) for key in ('model_state','optimizer_state','ema','rng')}\n    tensor_checks['best_state']=finite_summary(best['state_dict'])\n    optimizer_steps=sorted({float(v['step']) for v in payload['optimizer_state']['state'].values() if isinstance(v,dict) and 'step' in v})\n    required=['format_version','identity','completed_pass','best_pass','best_score','elapsed_seconds','selection','model_state','optimizer_state','scheduler_state','scaler_state','ema','rng']\n    report['jobs'][name]={'state':job_state,'command':receipt['command'],'gpu':receipt['gpu'],'gpu_uuid':receipt['gpu_uuid'],'gpu_admission':receipt.get('gpu_admission'),'launch_environment':receipt['environment'],'arguments':conditions['arguments'],'source_sha256':conditions['source_sha256'],'conditions':{k:v for k,v in conditions.items() if k not in ('source_sha256','cache_manifest','training_identity','arguments')},'condition_sha256':digest(run/'conditions.json'),'epochs':epochs,'result':{k:v for k,v in result.items() if k!='conditions'},'log':logs,'log_sha256':digest(pre/'logs'/f'{name}.log'),'error_scan_matches':alerts,'source_hash_errors':hash_errors,'full_state':{'pointer':pointer,'pointer_sha256':digest(run/'training_state/latest.json'),'hash_ok':state_hash_ok,'bytes':state_file.stat().st_size,'required_keys_missing':[k for k in required if k not in payload],'identity_matches_conditions':payload['identity']==conditions['training_identity'],'completed_pass':payload['completed_pass'],'best_pass':payload['best_pass'],'best_score':payload['best_score'],'ema_updates':payload['ema']['updates'],'ema_decay':payload['ema']['decay'],'optimizer_steps':optimizer_steps,'scaler_state':payload['scaler_state'],'scheduler_present':payload['scheduler_state'] is not None,'rng_keys':list(payload['rng']),'cuda_rng_states':len(payload['rng']['torch_cuda']),'cpu_rng_shape':list(payload['rng']['torch_cpu'].shape),'loader_rng_shape':list(payload['rng']['loader'].shape),'model_extra_state':payload['model_state'].get('_extra_state'),'ema_extra_state':payload['ema']['state'].get('_extra_state'),'selected':selected,'finite_checks':tensor_checks},'best_checkpoint':{'hash_ok':digest(run/'best.pt')==result['checkpoint_sha256'],'epoch':best['epoch'],'rmse_yards':best['rmse_yards'],'model_kind':best['model_kind'],'state_equals_saved_ema':all(torch.equal(v,payload['ema']['state'][k]) if isinstance(v,torch.Tensor) else v==payload['ema']['state'][k] for k,v in best['state_dict'].items()) if best['epoch']==payload['completed_pass'] else None},'predictions':{'hash_ok':digest(run/'validation_predictions.parquet')==result['prediction_sha256'],'rows':len(pred),'expected_rows':conditions['validation_target_rows'],'finite_coordinates':bool(torch.isfinite(coords).all()),'duplicate_keys':int(pred.duplicated(['game_id','play_id','nfl_id','frame_id']).sum()),'recomputed_smoke_rmse_yards':rmse,'matches_result_within_1e-12':abs(rmse-result['best_rmse_yards'])<1e-12},'resume_evidence':{'resume_argument':conditions['arguments']['resume'],'resume_events_exists':(run/'resume_events.jsonl').exists(),'paused_pass_events':[e for e in logs.splitlines() if 'paused_after_committed_pass' in e]}}\nfor path in ('scripts/train_leading.py','src/nfl_training_state.py','src/nfl_leading_objectives.py','src/nfl_generative.py','src/nfl_probabilistic.py'):\n    lines=(root/path).read_text().splitlines()\n    report['source_contract_excerpts'][path]=[{'line':i+1,'text':s} for i,s in enumerate(lines) if any(term in s for term in ('request_mask','target_mask must','expected_request','request/supervision','ema.update','previous_scale','skipped +=','nonfinite','noise_generator','torch.autocast','float64','optimizer_skip_policy','smoke_only'))]\nfor folder in (root/'research/remote_a800',root/'out/neural'):\n    report['review_receipts'][str(folder)]=[p.name for p in folder.iterdir()]\nmonitor=[json.loads(s) for s in (pre/'monitor.jsonl').read_text().splitlines()]\nreport['monitor']={'sha256':digest(pre/'monitor.jsonl'),'snapshots':len(monitor),'first_time':monitor[0]['time_utc'],'last_time':monitor[-1]['time_utc'],'gpu_errors':[m['gpu_error'] for m in monitor if m.get('gpu_error')],'job_errors':[{ 'time':m['time_utc'],'name':n,'state':j} for m in monitor for n,j in m['jobs'].items() if j['state']=='failed' or j.get('progress',{}).get('errors') or j.get('progress',{}).get('alerts')]}\nprint(json.dumps(report,allow_nan=False))\nPY",
+    "source_admission_first_full_reader": "ssh -o BatchMode=yes -o ConnectTimeout=15 t_a800 'cd /AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83 && env PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /AIRvePFS/dair/zcy-data/nfl-trajectory/envs/neural/bin/python -' <<'PY'\nimport datetime,hashlib,json,math,re,subprocess\nfrom pathlib import Path\nroot=Path.cwd(); pre=root/'out/neural/remote_a800_preflight'; full=root/'out/neural/remote_a800_full_round'; admission=root/'out/neural/remote_a800_admission'\ndef read(p):return json.loads(p.read_text())\ndef digest(p):\n    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()\nreport={'read_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'preflight_snapshot_audit':{},'full_state':read(full/'state.json'),'full_plan_sha256':digest(full/'plan.json'),'full_jobs':{},'admission':{},'cuda_test_log':{}}\nplan=read(pre/'plan.json')\nfor name, hashes in plan['job_source_sha256'].items():\n    receipt=read(pre/'jobs'/f'{name}.json')\n    base=pre/'jobs'/f'{name}.source'\n    report['preflight_snapshot_audit'][name]={'manifest_matches_plan':read(base/'manifest.json')==hashes,'receipt_matches_plan':receipt['training_source_sha256']==hashes,'hash_failures':[p for p,h in hashes.items() if not (base/p).is_file() or digest(base/p)!=h],'sparse_snapshot_note':'Launcher snapshots include the per-family dependency closure; run/source and conditions contain the full source set.'}\nfor name,js in report['full_state']['jobs'].items():\n    run=full/'runs'/name\n    if not (full/'jobs'/f'{name}.json').exists():continue\n    receipt=read(full/'jobs'/f'{name}.json'); log=full/'logs'/f'{name}.log'; text=log.read_text() if log.exists() else ''\n    progress=[]\n    for line in text.splitlines():\n        try: v=json.loads(line)\n        except json.JSONDecodeError:continue\n        if isinstance(v,dict):progress.append(v)\n    conditions=read(run/'conditions.json') if (run/'conditions.json').exists() else None\n    epochs=[json.loads(l) for l in (run/'epochs.jsonl').read_text().splitlines()] if (run/'epochs.jsonl').exists() else []\n    errors=[l for l in text.splitlines() if re.search(r'traceback|out of memory|nonfinite|runtimeerror|valueerror|exception',l,re.I)]\n    hashes=receipt['training_source_sha256']; expected=plan['job_source_sha256'].get('preflight_'+name)\n    deployed_mismatch=[p for p,h in hashes.items() if not (root/p).is_file() or digest(root/p)!=h]\n    report['full_jobs'][name]={'state':js,'job':receipt['job'],'gpu':receipt['gpu'],'gpu_uuid':receipt['gpu_uuid'],'gpu_admission':receipt.get('gpu_admission'),'launch_environment':receipt['environment'],'command':receipt['command'],'progress_records':progress,'epochs':epochs,'error_lines':errors,'log_sha256':digest(log) if log.exists() else None,'conditions':conditions,'source_hash_mismatches':deployed_mismatch,'state_pointer':read(run/'training_state/latest.json') if (run/'training_state/latest.json').exists() else None}\nfor p in admission.iterdir():\n    if p.is_file():\n        report['admission'][p.name]={'sha256':digest(p),'bytes':p.stat().st_size,'content':read(p) if p.suffix=='.json' else p.read_text()[-12000:]}\nlog=Path('/AIRvePFS/dair/zcy-data/nfl-trajectory/logs/generative_cuda_tests.log')\nreport['cuda_test_log']={'path':str(log),'sha256':digest(log),'text':log.read_text()}\nreport['preflight_resume_receipts']=[p.name for p in root.joinpath('research/remote_a800').iterdir() if any(w in p.name for w in ('replay','resume','preflight'))]\nprint(json.dumps(report,allow_nan=False))\nPY",
+    "cuda_replay_source_reader": "ssh -o BatchMode=yes -o ConnectTimeout=15 t_a800 'cd /AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83 && env PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /AIRvePFS/dair/zcy-data/nfl-trajectory/envs/neural/bin/python -' <<'PY'\nimport hashlib,json\nfrom pathlib import Path\np=Path('tests/test_generative.py')\nlines=p.read_text().splitlines()\nprint(json.dumps({'source':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'cuda_replay_test': [{'line':i+1,'text':lines[i]} for i in range(707,777)],'test_fixture': [{'line':i+1,'text':lines[i]} for i in range(637,668)]}))\nPY",
+    "output_note": "Readers emit JSON on stdout; run through SSH with PYTHONDONTWRITEBYTECODE=1, CUDA_VISIBLE_DEVICES empty, CPU threads1; write output locally if needed. They never run model forward or training. Source/checkpoint/log paths are referenced rather than duplicated."
+  },
+  "full_state_schema_checked": [
+    "format_version",
+    "identity",
+    "completed_pass",
+    "best_pass",
+    "best_score",
+    "elapsed_seconds",
+    "selection",
+    "model_state",
+    "optimizer_state",
+    "scheduler_state",
+    "scaler_state",
+    "ema",
+    "rng"
+  ],
+  "rng_keys_checked": [
+    "python",
+    "numpy",
+    "torch_cpu",
+    "loader",
+    "torch_cuda"
+  ],
+  "document_sha256": "17ee1cdb3620710dec620d837638fe40a75256f1d1e20371fff585f89713ffac",
+  "reader_commit": "bc9e00ea73aa9bc929d0657c3ee37032d0567bc3",
+  "preflight_commit_evidence": "All22 original runs/*/conditions.json git_commit fields captured in the initial artifact audit; reader checkout advanced to bc92b32 while preflight source hashes remained unchanged."
+}
