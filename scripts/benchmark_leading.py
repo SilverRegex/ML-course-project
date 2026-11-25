@@ -25,6 +25,10 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ('champion', 'target_interaction', 'spatiotemporal', 'coarse_to_fine')
+MODEL_SOURCES = {'champion': 'src/nfl_champion.py',
+                 'target_interaction': 'src/nfl_target_interaction.py',
+                 'spatiotemporal': 'src/nfl_spatiotemporal.py',
+                 'coarse_to_fine': 'src/nfl_coarse_to_fine.py'}
 MODEL_INPUTS = ('dynamic', 'static', 'player_mask', 'history_mask', 'positions',
                 'velocities', 'orientation', 'ball', 'target_mean', 'target_std')
 OUTPUT_NAMES = ('mean', 'raw_variance', 'auxiliary_mean', 'auxiliary_raw_variance')
@@ -139,6 +143,17 @@ def validate_checkpoint(checkpoint, run):
         raise ValueError('Checkpoint model_kind must be live or ema')
 
 
+def discover_runs(root):
+    """A run root contains direct run directories; missing artifacts never hide one."""
+    root = Path(root)
+    if (root / 'conditions.json').is_file() or (root / 'result.json').is_file():
+        return [root]
+    directories = sorted(path for path in root.iterdir() if path.is_dir() and path.name != 'source')
+    if not directories:
+        raise ValueError('No leading run directories under --root')
+    return directories
+
+
 def select_validation(frame, plays):
     """Numeric game/play sorting is independent of cache row order or score."""
     import pandas as pd
@@ -195,7 +210,17 @@ def verify_sources(run):
     hashes = run['conditions'].get('source_sha256', {})
     if not isinstance(hashes, dict) or not hashes:
         raise ValueError('Completed run is missing source hashes')
+    selected_source = MODEL_SOURCES[run['arguments']['model']]
+    required = {'scripts/train_leading.py', 'src/nfl_leading_dataset.py',
+                'src/nfl_reference_predict.py', selected_source}
+    if not required <= set(hashes):
+        raise ValueError('Completed run is missing factory/dataset/model source hashes')
+    unrelated_models = set(MODEL_SOURCES.values()) - {selected_source}
     for name, recorded in hashes.items():
+        # The trainer archives every model, including those unused by this
+        # checkpoint. Changes to another model do not affect its restoration.
+        if name in unrelated_models:
+            continue
         path = (ROOT / name).resolve()
         if not path.is_relative_to(ROOT) or not path.is_file() or digest(path) != recorded:
             raise ValueError(f'Restored source differs from training: {name}')
@@ -317,10 +342,7 @@ def run(args):
         raise ValueError('Output must not modify a run root or cache')
     if output.exists():
         raise FileExistsError(f'Output must be new: {output}')
-    directories = sorted({path.parent for pattern in ('conditions.json', 'best.pt', 'result.json')
-                          for path in root.rglob(pattern) if 'source' not in path.relative_to(root).parts})
-    if not directories:
-        raise ValueError('No leading runs under --root')
+    directories = discover_runs(root)
     runs = [validate_run(directory, args.allow_smoke) for directory in directories]
     manifest = read_json(cache_dir / 'manifest.json')
     cache_path = cache_dir / 'data.pkl'
@@ -404,6 +426,7 @@ def run(args):
         'cache_sha256': cache_hash, 'cache_manifest_sha256': digest(cache_dir / 'manifest.json'),
         'cache_preparation_seconds': cache_preparation_seconds,
         'reference_source_sha256': digest(SOURCE),
+        'seed_helper_sha256': digest(ROOT / 'scripts/train_neural.py'),
         'input_fields': list(MODEL_INPUTS), 'selected_validation_plays': descriptions,
         'device': str(device), 'gpu_name': torch.cuda.get_device_name(device) if device.type == 'cuda' else None,
         'gpu_properties': str(torch.cuda.get_device_properties(device)) if device.type == 'cuda' else None,

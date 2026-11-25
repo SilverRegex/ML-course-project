@@ -29,15 +29,21 @@ Each discovered run must have `result.json`, matching `conditions.json`, a
 complete final `status.json`, `split.json`, and a checkpoint matching the result
 SHA-256. A still-running checkpoint is refused even if a usable `best.pt`
 already exists. All discovered runs must pass; active runs are not silently
-skipped. Checkpoint model name, width, controls, selected pass, score and
+skipped. `--root` is a directory whose direct subdirectories are runs, or one
+run directory itself. An empty run subdirectory is an unavailable run and fails
+validation; archive/source subtrees are not searched for alternate checkpoints.
+Checkpoint model name, width, controls, selected pass, score and
 conditions must agree with the completed result. No selection weights are
 averaged or further adapted. Parameter count is recomputed after restoration.
 
 The common cache is checksum-verified and must match every run's cache hash.
-Current source files must match their recorded training hashes, and the pinned
-reference configuration must match the cache. Changed model implementations
-are refused; the sidecar does not modify active jobs' source. Artifact and
-source hashes are checked again before publishing final metrics.
+Shared source files and the restored model's source must match their recorded
+training hashes, and the pinned reference configuration must match the cache.
+The trainer records all four models; unrelated model hashes are retained as
+provenance but excluded from this checkpoint's source check. A changed source
+for the model being restored is refused. The sidecar does not modify active
+jobs' source. Artifact and applicable source hashes are checked again before
+publishing final metrics.
 
 Validation plays are sorted numerically by `(game_id,play_id)`. By default the
 first 143 plays from the cached weeks 17..18 are used for every model; cache
@@ -76,6 +82,10 @@ computed. Requested metadata may influence the source static horizon feature,
 but future position values and future supervision masks cannot enter inputs.
 The benchmark does not represent private-test data, private-test runtime,
 or scoring. No accuracy or leaderboard claim follows from this sample.
+All four models, including the coarse-to-fine reconstruction, use the archived
+champion normalization statistics. Their fitting provenance is unknown; these
+are not newly fitted training-only statistics or the unavailable author's exact
+coarse-to-fine scalers.
 
 ## Timing and memory definitions
 
@@ -151,3 +161,11 @@ The focused tests need no GPU, real checkpoint, cache or training run:
 PYTHONDONTWRITEBYTECODE=1 .venv-neural/bin/python -m pytest -q \
   -p no:cacheprovider -o addopts= tests/test_leading_benchmark.py
 ```
+
+The implementation also passed a completed-checkpoint CPU diagnostic for all
+four model families using four numerically sorted validation plays, two measured
+repeats, one warmup per play, batch size one, FP32 and four CPU threads in
+`.venv-neural` with PyTorch 2.6.0+cu124. Every repeated output tensor matched
+exactly in that diagnostic, and input artifact hashes were unchanged. Temporary
+evidence was removed after the check. No GPU measurements or final-checkpoint
+performance conclusions are reported by that smoke check.

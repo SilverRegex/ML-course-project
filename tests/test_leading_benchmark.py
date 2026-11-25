@@ -93,6 +93,17 @@ def test_missing_result_refuses_even_if_best_exists(completed):
         benchmark.validate_run(completed, allow_smoke=True)
 
 
+def test_discovery_does_not_silently_skip_empty_or_unavailable_runs(completed):
+    root = completed.parent
+    missing = root / 'unavailable_model'
+    missing.mkdir()
+    directories = benchmark.discover_runs(root)
+    assert directories == sorted([completed, missing])
+    with pytest.raises(ValueError, match='completed result.json'):
+        [benchmark.validate_run(path) for path in directories]
+    assert benchmark.discover_runs(completed) == [completed]
+
+
 @pytest.mark.parametrize('status', [dict(state='running', **{'pass': 120}),
                                     dict(state='complete', **{'pass': 119})])
 def test_partial_run_status_cannot_be_benchmarked(completed, status):
@@ -136,6 +147,29 @@ def test_restored_checkpoint_identity_and_selection_are_checked(completed):
         changed[field] = value
         with pytest.raises(ValueError):
             benchmark.validate_checkpoint(changed, run)
+
+
+def test_source_check_excludes_other_models_but_requires_selected_and_shared_sources(tmp_path, monkeypatch):
+    monkeypatch.setattr(benchmark, 'ROOT', tmp_path)
+    names = ['scripts/train_leading.py', 'src/nfl_leading_dataset.py',
+             'src/nfl_reference_predict.py', 'src/nfl_target_interaction.py',
+             'src/nfl_coarse_to_fine.py']
+    hashes = {}
+    for name in names:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('frozen fixture source')
+        hashes[name] = benchmark.digest(path)
+    run = {'arguments': {'model': 'target_interaction'},
+           'conditions': {'source_sha256': hashes}}
+    (tmp_path / 'src/nfl_coarse_to_fine.py').write_text('unrelated model updated')
+    benchmark.verify_sources(run)
+    (tmp_path / 'src/nfl_target_interaction.py').write_text('selected model updated')
+    with pytest.raises(ValueError, match='Restored source differs'):
+        benchmark.verify_sources(run)
+    del hashes['src/nfl_leading_dataset.py']
+    with pytest.raises(ValueError, match='missing factory/dataset/model'):
+        benchmark.verify_sources(run)
 
 
 @pytest.mark.parametrize('best_pass', [True, 0, 121])
