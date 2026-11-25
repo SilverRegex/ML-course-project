@@ -76,10 +76,14 @@ def make_model(name, hidden_dim=128, **controls):
     if name == 'engineered':
         from nfl_engineered import EngineeredTrajectoryModel
         return EngineeredTrajectoryModel(hidden_dim=hidden_dim, **controls)
+    if name == 'parallel_relations':
+        from nfl_parallel_relations import ParallelRelationsModel
+        return ParallelRelationsModel(hidden_dim=hidden_dim, **controls)
     raise ValueError(f'Unknown model: {name}')
 
 
-def validate_training_family(model, loss, mean_mse_weight, device):
+def validate_training_family(model, loss, mean_mse_weight, device,
+                             beta_nll_beta=None, auxiliary_nll_weight=None):
     """Reject unsupported objectives/backends before allocating a run directory."""
     if loss == 'dual_auxiliary' and model != 'dual_auxiliary':
         raise ValueError('Dense auxiliary loss requires the matching multi-head model')
@@ -87,23 +91,40 @@ def validate_training_family(model, loss, mean_mse_weight, device):
         raise ValueError('Dual-path model has placeholder variance fields; use physical objectives')
     if loss in ('probabilistic', 'generative') and model != loss:
         raise ValueError('Distribution/generative objective requires its matching model')
-    if model in ('probabilistic', 'generative') and loss != model:
+    if model == 'generative' and loss != 'generative':
         raise ValueError('Distribution/generative models require their declared objectives')
+    if model == 'probabilistic' and loss not in ('probabilistic', 'physical_mse'):
+        raise ValueError('Distribution model requires its likelihood or explicit physical mean-only control')
     if model in ('geometric', 'path') and loss not in ('physical_mse', 'temporal_huber'):
         raise ValueError('This exploration model has compatibility fields; use a physical point objective')
     if not math.isfinite(mean_mse_weight) or mean_mse_weight < 0:
         raise ValueError('mean-mse-weight must be finite and nonnegative')
     if mean_mse_weight and loss != 'probabilistic':
         raise ValueError('mean-mse-weight applies only to the probabilistic objective')
+    risk_objective = loss in ('beta_nll', 'physical_mse_aux')
+    if risk_objective and model in ('dual_auxiliary', 'geometric', 'path', 'probabilistic', 'generative'):
+        raise ValueError('Mean-risk Gaussian auxiliary controls require real variance/auxiliary heads')
+    if loss == 'beta_nll':
+        if (isinstance(beta_nll_beta, bool) or not isinstance(beta_nll_beta, (int, float))
+                or not math.isfinite(beta_nll_beta) or not 0 <= beta_nll_beta <= 1):
+            raise ValueError('beta_nll requires an explicit beta in [0,1]')
+    elif beta_nll_beta is not None:
+        raise ValueError('beta-nll-beta applies only to beta_nll')
+    if risk_objective:
+        if (isinstance(auxiliary_nll_weight, bool) or not isinstance(auxiliary_nll_weight, (int, float))
+                or not math.isfinite(auxiliary_nll_weight) or auxiliary_nll_weight < 0):
+            raise ValueError('Mean-risk objectives require an explicit nonnegative auxiliary-nll-weight')
+    elif auxiliary_nll_weight is not None:
+        raise ValueError('auxiliary-nll-weight applies only to the named mean-risk controls')
     if torch.device(device).type not in ('cpu', 'cuda'):
         raise ValueError('Trajectory training supports CPU or CUDA devices')
 
 
 def compute_training_objective(model, data, *, family, kind, mean_mse_weight=0.,
                                delta_yards=.5, time_decay=.03, noise_generator=None,
-                               precision='float16'):
+                               precision='float16', beta_nll_beta=None, auxiliary_nll_weight=None):
     """Keep model observations separate from supervised loss and request checks."""
-    if family in ('dynamic_relations', 'geometric', 'probabilistic', 'generative', 'path', 'engineered'):
+    if family in ('dynamic_relations', 'geometric', 'probabilistic', 'generative', 'path', 'engineered', 'parallel_relations'):
         expected = request_mask(observation_inputs(data), model.horizon)
         mask = data['target_mask']
         if mask.shape != expected.shape or mask.dtype != torch.bool or mask.device != expected.device or not torch.equal(mask, expected):
@@ -123,6 +144,18 @@ def compute_training_objective(model, data, *, family, kind, mean_mse_weight=0.,
             from nfl_probabilistic import probabilistic_objective
             components = probabilistic_objective(prediction, data, mean_mse_weight=mean_mse_weight,
                                                 mean_mse_space='physical')
+        elif kind in ('beta_nll', 'physical_mse_aux'):
+            from nfl_mean_risk import beta_nll_objective, physical_mse_objective
+            if auxiliary_nll_weight is None or (kind == 'beta_nll' and beta_nll_beta is None):
+                raise ValueError('Mean-risk objective coefficients must be explicit')
+            if kind == 'beta_nll':
+                components = beta_nll_objective(prediction, data, beta=beta_nll_beta,
+                                                primary_weight=.2, auxiliary_weight=auxiliary_nll_weight,
+                                                time_decay=time_decay)
+            else:
+                components = physical_mse_objective(prediction, data, primary_weight=1.,
+                                                    auxiliary_weight=auxiliary_nll_weight,
+                                                    time_decay=time_decay)
         else:
             components = leading_objective(prediction, data, kind=kind,
                                            delta_yards=delta_yards, time_decay=time_decay)
@@ -165,7 +198,7 @@ def main():
                                           'coarse_to_fine', 'selective', 'recurrent_delta',
                                           'rope_recurrent', 'dual_auxiliary', 'dynamic_relations',
                                           'geometric', 'probabilistic', 'generative', 'path',
-                                          'engineered'], required=True)
+                                          'engineered', 'parallel_relations'], required=True)
     parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
     parser.add_argument('--epochs', type=int, default=120)
     parser.add_argument('--seed', type=int, default=0)
@@ -177,7 +210,9 @@ def main():
     parser.add_argument('--ema-start', type=int, default=30)
     parser.add_argument('--ema-decay', type=float, default=0.9995)
     parser.add_argument('--loss', choices=['gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary',
-                                         'probabilistic', 'generative'], default='gaussian')
+                                         'probabilistic', 'generative', 'beta_nll', 'physical_mse_aux'], default='gaussian')
+    parser.add_argument('--beta-nll-beta', type=float, help='Required explicit detached variance exponent for beta_nll')
+    parser.add_argument('--auxiliary-nll-weight', type=float, help='Required explicit Gaussian auxiliary coefficient for mean-risk controls')
     parser.add_argument('--mean-mse-weight', type=float, default=0., help='Explicit point-mean MSE weight for probability-distribution training')
     parser.add_argument('--huber-delta-yards', type=float, default=0.5)
     parser.add_argument('--time-decay', type=float, default=0.03)
@@ -209,7 +244,8 @@ def main():
         raise ValueError('Invalid EMA conditions')
     if any(not math.isfinite(value) or value < 0 for value in (args.weight_decay, args.time_decay)):
         raise ValueError('Weight/time decay must be nonnegative and finite')
-    validate_training_family(args.model, args.loss, args.mean_mse_weight, args.device)
+    validate_training_family(args.model, args.loss, args.mean_mse_weight, args.device,
+                             args.beta_nll_beta, args.auxiliary_nll_weight)
     if args.optimizer == 'muon_adamw':
         if args.muon_learning_rate is None or not math.isfinite(args.muon_learning_rate) or args.muon_learning_rate <= 0:
             raise ValueError('Muon requires an explicit positive muon-learning-rate')
@@ -331,6 +367,8 @@ def main():
                   'loss': {'gaussian': '0.2 masked coordinate-mean Gaussian NLL + 0.8 masked auxiliary-coordinate-mean Gaussian NLL',
                            'temporal_huber': 'Position Huber in physical yards, once-weighted time numerator, unweighted valid-coordinate count',
                            'physical_mse': 'Unweighted coordinate-mean squared physical displacement error in yards',
+                           'beta_nll': '0.2 detached-variance beta Gaussian primary plus explicit separately weighted Gaussian auxiliary; once-weighted time numerator',
+                           'physical_mse_aux': 'Physical coordinate MSE plus explicit separately weighted Gaussian auxiliary; once-weighted time numerator',
                            'probabilistic': 'Declared trajectory-distribution likelihood plus optional physical conditional-mean MSE',
                            'generative': 'Declared conditional flow velocity matching or diffusion noise prediction on the known requested coordinate layout',
                            'dual_auxiliary': 'Physical position Huber plus masked input-pair/endpoint/dense correspondence terms, weights 1/1/0.1/0.1'}[args.loss],
@@ -416,7 +454,8 @@ def main():
             components = compute_training_objective(
                 model, data, family=args.model, kind=args.loss,
                 mean_mse_weight=args.mean_mse_weight, delta_yards=args.huber_delta_yards,
-                time_decay=args.time_decay, noise_generator=noise_generator, precision=args.precision)
+                time_decay=args.time_decay, noise_generator=noise_generator, precision=args.precision,
+                beta_nll_beta=args.beta_nll_beta, auxiliary_nll_weight=args.auxiliary_nll_weight)
             loss = components['loss']
             if not torch.isfinite(loss):
                 raise FloatingPointError(f'Nonfinite loss pass={epoch} batch={batches}')

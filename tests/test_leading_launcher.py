@@ -450,6 +450,44 @@ def test_placeholder_or_unused_objectives_fail_before_launch(model, loss, weight
         launcher.validate_jobs([dict(name='invalid', model=model, loss=loss, mean_mse_weight=weight)])
 
 
+def test_parallel_and_mean_risk_jobs_record_and_forward_explicit_controls(launch_record):
+    settings = launch_record[0]['settings']
+    rows = [dict(name='parallel', model='parallel_relations', hidden_dim=256,
+                 loss='temporal_huber', precision='float32', controls={'refinements': 2}),
+            dict(name='beta', model='champion', loss='beta_nll', beta_nll_beta=.5,
+                 auxiliary_nll_weight=.8, time_decay=0.),
+            dict(name='mse', model='champion', loss='physical_mse_aux', auxiliary_nll_weight=0.)]
+    jobs = launcher.validate_jobs(rows)
+    for job in jobs:
+        command = launcher.build_command(job, settings, 0)
+        for field in ('beta_nll_beta', 'auxiliary_nll_weight'):
+            actual = launcher.command_option(command, '--' + field.replace('_', '-'))
+            assert actual == (str(getattr(job, field)) if getattr(job, field) is not None else None)
+    for row in [dict(model='champion', loss='beta_nll', auxiliary_nll_weight=.8),
+                dict(model='champion', loss='beta_nll', beta_nll_beta=2., auxiliary_nll_weight=.8),
+                dict(model='champion', loss='physical_mse_aux'),
+                dict(model='champion', loss='gaussian', auxiliary_nll_weight=.8),
+                dict(model='path', loss='physical_mse_aux', auxiliary_nll_weight=.8)]:
+        with pytest.raises(ValueError):
+            launcher.validate_jobs([dict(name='invalid', **row)])
+
+
+def test_conditional_encoder_and_risk_loss_dependencies_are_pinned():
+    workspace = Path(__file__).resolve().parents[1]
+    trainer = workspace / 'scripts/train_leading.py'
+    cases = [dict(name='risk', model='champion', loss='beta_nll', beta_nll_beta=.5,
+                  auxiliary_nll_weight=.8),
+             dict(name='probability', model='probabilistic', loss='physical_mse',
+                  controls={'encoder_kind': 'champion'}),
+             dict(name='path', model='path', loss='physical_mse', controls={'encoder_kind': 'champion'})]
+    jobs = launcher.validate_jobs(cases)
+    for job in jobs:
+        hashes = launcher.training_source_hashes(trainer, workspace, jobs=[job])
+        required = ('src/nfl_mean_risk.py' if job.name == 'risk' else 'src/nfl_champion_context.py')
+        assert hashes[required] == launcher.digest(workspace / required)
+        assert hashes['src/nfl_champion.py'] == launcher.digest(workspace / 'src/nfl_champion.py')
+
+
 def test_shared_idle_gpu_free_memory_guard_and_stability_window():
     devices = [launcher.GPU(0, 'gpu0', 43008, 0, 38912, 81920),
                launcher.GPU(1, 'gpu1', 11264, 0, 15000, 26264),

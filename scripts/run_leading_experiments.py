@@ -49,12 +49,14 @@ MODELS = {
     'generative': None,
     'path': None,
     'engineered': None,
+    'parallel_relations': None,
 }
 OPTIONAL_TRAINING_FIELDS = (
     'loss', 'ema_decay', 'optimizer', 'learning_rate', 'transformer_learning_rate',
     'weight_decay', 'clip_norm', 'scheduler', 'minimum_learning_rate',
     'huber_delta_yards', 'time_decay', 'ema_start',
     'mean_mse_weight',
+    'beta_nll_beta', 'auxiliary_nll_weight',
     'precision', 'muon_learning_rate', 'adamw_module_names', 'ns_dtype',
 )
 OPTIONAL_SCHEDULING_FIELDS = ('min_free_mib',)
@@ -89,6 +91,8 @@ class Job:
     time_decay: float = None
     ema_start: int = None
     mean_mse_weight: float = None
+    beta_nll_beta: float = None
+    auxiliary_nll_weight: float = None
     precision: str = None
     muon_learning_rate: float = None
     adamw_module_names: list[str] = None
@@ -194,7 +198,7 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
         except (ValueError, TypeError) as error:
             raise ValueError(f'{name}: controls must contain finite JSON values') from error
         for field, choices in [('loss', ('gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary',
-                                         'probabilistic', 'generative')),
+                                         'probabilistic', 'generative', 'beta_nll', 'physical_mse_aux')),
                                ('optimizer', ('radam', 'adamw', 'muon_adamw')),
                                ('precision', ('float16', 'bfloat16', 'float32')),
                                ('ns_dtype', ('float32', 'bfloat16')),
@@ -241,12 +245,29 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
             raise ValueError(f'{name}: distribution objective requires its matching model')
         if model == 'generative' and values.get('loss') != 'generative':
             raise ValueError(f'{name}: generative model requires its declared objective')
-        if model == 'probabilistic' and values.get('loss') != 'probabilistic':
-            raise ValueError(f'{name}: probabilistic model requires its declared objective')
+        if model == 'probabilistic' and values.get('loss') not in ('probabilistic', 'physical_mse'):
+            raise ValueError(f'{name}: probabilistic model requires its likelihood or physical mean-only control')
         if model in ('geometric', 'path') and values.get('loss') not in ('physical_mse', 'temporal_huber'):
             raise ValueError(f'{name}: compatibility heads require a physical point objective')
         if values.get('mean_mse_weight') and values.get('loss') != 'probabilistic':
             raise ValueError(f'{name}: mean_mse_weight applies only to the probabilistic objective')
+        risk = values.get('loss') in ('beta_nll', 'physical_mse_aux')
+        if risk and model in ('dual_auxiliary', 'geometric', 'path', 'probabilistic', 'generative'):
+            raise ValueError(f'{name}: mean-risk controls require real variance/auxiliary heads')
+        beta = values.get('beta_nll_beta')
+        if values.get('loss') == 'beta_nll':
+            if (isinstance(beta, bool) or not isinstance(beta, (int, float))
+                    or not math.isfinite(beta) or not 0 <= beta <= 1):
+                raise ValueError(f'{name}: beta_nll requires explicit beta in [0,1]')
+        elif beta is not None:
+            raise ValueError(f'{name}: beta_nll_beta applies only to beta_nll')
+        auxiliary = values.get('auxiliary_nll_weight')
+        if risk:
+            if (isinstance(auxiliary, bool) or not isinstance(auxiliary, (int, float))
+                    or not math.isfinite(auxiliary) or auxiliary < 0):
+                raise ValueError(f'{name}: explicit nonnegative auxiliary_nll_weight required')
+        elif auxiliary is not None:
+            raise ValueError(f'{name}: auxiliary_nll_weight applies only to mean-risk controls')
         value = values.get('ema_start')
         if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
             raise ValueError(f'{name}: ema_start must be a nonnegative integer')
@@ -346,6 +367,10 @@ def training_source_hashes(trainer, workspace=WORKSPACE, jobs=()):
             # The trainer may import this only inside its optimizer factory;
             # still pin the selected optimizer in every job-owned snapshot.
             paths.add(workspace / 'src/nfl_muon.py')
+        if job.loss in ('beta_nll', 'physical_mse_aux'):
+            paths.add(workspace / 'src/nfl_mean_risk.py')
+        if job.model in ('probabilistic', 'path') and (job.controls or {}).get('encoder_kind') == 'champion':
+            paths.add(workspace / 'src/nfl_champion_context.py')
     pending = list(paths)
     inspected = set()
 

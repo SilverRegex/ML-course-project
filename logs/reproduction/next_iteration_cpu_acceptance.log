@@ -1,0 +1,19 @@
+{"event": "cli_check_finished", "name": "parallel_dynamic", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/parallel_dynamic.log"}
+{"event": "cli_check_finished", "name": "parallel_frozen", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/parallel_frozen.log"}
+{"event": "cli_check_finished", "name": "parallel_no_correction", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/parallel_no_correction.log"}
+{"event": "cli_check_finished", "name": "parallel_no_player", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/parallel_no_player.log"}
+{"event": "cli_check_finished", "name": "champion_probability_low_rank_gaussian", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_probability_low_rank_gaussian.log"}
+{"event": "cli_check_finished", "name": "champion_probability_diagonal_gaussian", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_probability_diagonal_gaussian.log"}
+{"event": "cli_check_finished", "name": "champion_probability_student_t", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_probability_student_t.log"}
+{"event": "cli_check_finished", "name": "champion_probability_mixture", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_probability_mixture.log"}
+{"event": "cli_check_finished", "name": "champion_path_bspline", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_path_bspline.log"}
+{"event": "cli_check_finished", "name": "champion_path_direct", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_path_direct.log"}
+{"event": "cli_check_finished", "name": "champion_path_endpoint_bridge", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_path_endpoint_bridge.log"}
+{"event": "cli_check_finished", "name": "champion_beta_0_0", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_beta_0_0.log"}
+{"event": "cli_check_finished", "name": "champion_beta_1_0", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_beta_1_0.log"}
+{"event": "cli_check_finished", "name": "champion_beta_0_5", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_beta_0_5.log"}
+{"event": "cli_check_finished", "name": "champion_mean_mse_0_0", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_mean_mse_0_0.log"}
+{"event": "cli_check_finished", "name": "champion_mean_mse_0_1", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/champion_mean_mse_0_1.log"}
+{"event": "cli_check_finished", "name": "parallel_dynamic_resumed", "resume": false, "log": "out/neural/next_iteration_cpu_acceptance/logs/parallel_dynamic_resumed.log"}
+{"event": "cli_check_finished", "name": "parallel_dynamic_resumed", "resume": true, "log": "out/neural/next_iteration_cpu_acceptance/logs/parallel_dynamic_resumed_resume.log"}
+{"event": "acceptance_finished", "runs": 16, "result": "out/neural/next_iteration_cpu_acceptance/acceptance.json"}

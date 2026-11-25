@@ -1,0 +1,188 @@
+{
+  "purpose": "Bounded next-iteration CPU CLI/mask/optimizer/EMA/source/checkpoint acceptance; no score evidence",
+  "common": {
+    "seed": 541,
+    "epochs": 2,
+    "batch_size": 2,
+    "hidden_dim": 16,
+    "threads": 1,
+    "workers": 0,
+    "limit_train_plays": 2,
+    "limit_val_plays": 2,
+    "ema_start": 0,
+    "ema_decay": 0.9,
+    "precision": "float32"
+  },
+  "jobs": [
+    {
+      "name": "parallel_dynamic",
+      "model": "parallel_relations",
+      "loss": "temporal_huber",
+      "controls": {
+        "feature_multiplier": 2,
+        "layers": 1,
+        "heads": 4,
+        "relation_dim": 8,
+        "score_dim": 4,
+        "relation_mode": "dynamic"
+      }
+    },
+    {
+      "name": "parallel_frozen",
+      "model": "parallel_relations",
+      "loss": "temporal_huber",
+      "controls": {
+        "feature_multiplier": 2,
+        "layers": 1,
+        "heads": 4,
+        "relation_dim": 8,
+        "score_dim": 4,
+        "relation_mode": "frozen"
+      }
+    },
+    {
+      "name": "parallel_no_player",
+      "model": "parallel_relations",
+      "loss": "temporal_huber",
+      "controls": {
+        "feature_multiplier": 2,
+        "layers": 1,
+        "heads": 4,
+        "relation_dim": 8,
+        "score_dim": 4,
+        "relation_mode": "no_player"
+      }
+    },
+    {
+      "name": "parallel_no_correction",
+      "model": "parallel_relations",
+      "loss": "temporal_huber",
+      "controls": {
+        "feature_multiplier": 2,
+        "layers": 1,
+        "heads": 4,
+        "relation_dim": 8,
+        "score_dim": 4,
+        "relation_mode": "no_correction"
+      }
+    },
+    {
+      "name": "champion_probability_diagonal_gaussian",
+      "model": "probabilistic",
+      "loss": "probabilistic",
+      "controls": {
+        "encoder_kind": "champion",
+        "distribution": "diagonal_gaussian"
+      },
+      "mean_mse_weight": 0.1
+    },
+    {
+      "name": "champion_probability_low_rank_gaussian",
+      "model": "probabilistic",
+      "loss": "probabilistic",
+      "controls": {
+        "encoder_kind": "champion",
+        "distribution": "low_rank_gaussian"
+      },
+      "mean_mse_weight": 0.1
+    },
+    {
+      "name": "champion_probability_student_t",
+      "model": "probabilistic",
+      "loss": "probabilistic",
+      "controls": {
+        "encoder_kind": "champion",
+        "distribution": "student_t"
+      },
+      "mean_mse_weight": 0.1
+    },
+    {
+      "name": "champion_probability_mixture",
+      "model": "probabilistic",
+      "loss": "probabilistic",
+      "controls": {
+        "encoder_kind": "champion",
+        "distribution": "mixture"
+      },
+      "mean_mse_weight": 0.1
+    },
+    {
+      "name": "champion_path_direct",
+      "model": "path",
+      "loss": "physical_mse",
+      "controls": {
+        "encoder_kind": "champion",
+        "representation": "direct",
+        "known_forecast_horizon": true,
+        "phase": "arrival_progress"
+      }
+    },
+    {
+      "name": "champion_path_bspline",
+      "model": "path",
+      "loss": "physical_mse",
+      "controls": {
+        "encoder_kind": "champion",
+        "representation": "bspline",
+        "known_forecast_horizon": true,
+        "phase": "arrival_progress"
+      }
+    },
+    {
+      "name": "champion_path_endpoint_bridge",
+      "model": "path",
+      "loss": "physical_mse",
+      "controls": {
+        "encoder_kind": "champion",
+        "representation": "endpoint_bridge",
+        "known_forecast_horizon": true,
+        "phase": "arrival_progress"
+      }
+    },
+    {
+      "name": "champion_beta_0_0",
+      "model": "champion",
+      "loss": "beta_nll",
+      "controls": {},
+      "beta_nll_beta": 0.0,
+      "auxiliary_nll_weight": 0.8,
+      "time_decay": 0.0
+    },
+    {
+      "name": "champion_beta_0_5",
+      "model": "champion",
+      "loss": "beta_nll",
+      "controls": {},
+      "beta_nll_beta": 0.5,
+      "auxiliary_nll_weight": 0.8,
+      "time_decay": 0.0
+    },
+    {
+      "name": "champion_beta_1_0",
+      "model": "champion",
+      "loss": "beta_nll",
+      "controls": {},
+      "beta_nll_beta": 1.0,
+      "auxiliary_nll_weight": 0.8,
+      "time_decay": 0.0
+    },
+    {
+      "name": "champion_mean_mse_0_0",
+      "model": "champion",
+      "loss": "physical_mse_aux",
+      "controls": {},
+      "auxiliary_nll_weight": 0.0,
+      "time_decay": 0.0
+    },
+    {
+      "name": "champion_mean_mse_0_1",
+      "model": "champion",
+      "loss": "physical_mse_aux",
+      "controls": {},
+      "auxiliary_nll_weight": 0.1,
+      "time_decay": 0.0
+    }
+  ],
+  "continuation_job": "parallel_dynamic",
+  "limits": "Two cached training and validation plays, two passes; no GPU, accuracy selection or full training. Champion probability/path stems retain source multiplier64 with hidden16. Champion baseline width fixed256 by factory. Exact replay concerns CPU only."
+}

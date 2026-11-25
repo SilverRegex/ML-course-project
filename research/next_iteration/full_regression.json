@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "suite": {
+    "passed": 1808,
+    "skipped": 45,
+    "warnings": 4,
+    "seconds": 33.33
+  },
+  "conditions": {
+    "python": "3.13.11",
+    "torch": "2.6.0+cu124",
+    "execution": "CPU only, CUDA_VISIBLE_DEVICES empty, CPU math one thread"
+  },
+  "source_sha256": {
+    "src/nfl_champion_context.py": "ceea2a1e3033420c96378705d69c7547ada88256babb3c89c282eda105060b23",
+    "src/nfl_parallel_relations.py": "200cbb62d8b241736687d08752cdaafc93c7ac289f6dd940c6e4964d85cbcd4a",
+    "src/nfl_mean_risk.py": "0d57943a43b90d74cf5823627fd5a68a83601a7dfb28cb64b1f8919c33d61283",
+    "src/nfl_probabilistic.py": "6b44cb34736057f84d04a4135c70fc9c99d0582168d278b3a1fb4dc7b4f6e1f3",
+    "src/nfl_path_models.py": "4a266cd14955c0deb33b932b4c6e50b16f81735e3dac416436f3cda5429deea1",
+    "scripts/train_leading.py": "5f47b45eaf747ab76806d66b61623344da6ce521fb177c5076aa1499afe0c261",
+    "scripts/run_leading_experiments.py": "da902f5c039a15cf66aab6217336800c1822cead34fae63fff407f73b4f0dcab",
+    "scripts/check_exploration_training.py": "f70192637c97cc196e14998c73731c7deeb4e459caba19d3df33ba3c02a5111c",
+    "scripts/analyze_leading.py": "a29b8b3486cfec61b9607869a66b9f4527f9176790bb1806a020b5fc5fbe8b9a",
+    "scripts/audit_generative_mean.py": "cd06e4d7953875d3fa35923321ec54d7230f15ff39e4c004624f24d511f3a61b"
+  },
+  "log": "logs/reproduction/next_iteration_full_regression.log",
+  "limits": "Skipped checks include opt-in CUDA/cache tests. This certifies implementation regression, not CUDA continuation or forecasting accuracy."
+}

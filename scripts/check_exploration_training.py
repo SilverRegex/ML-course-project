@@ -32,6 +32,7 @@ from nfl_reference_predict import _load_reference
 from nfl_sequence import sha256
 from nfl_training_state import load_training_state
 from train_leading import evaluate, make_model
+from run_leading_experiments import OPTIONAL_TRAINING_FIELDS
 
 
 def tree_equal(first, second):
@@ -91,9 +92,13 @@ def main():
                    '--model', job['model'], '--loss', job['loss'], '--device', 'cpu',
                    '--controls', json.dumps(job['controls'])]
         for field, value in common.items():
+            value = job.get(field, value)
             command += ['--' + field.replace('_', '-'), str(value)]
-        if 'mean_mse_weight' in job:
-            command += ['--mean-mse-weight', str(job['mean_mse_weight'])]
+        for field in OPTIONAL_TRAINING_FIELDS:
+            if field in job and field not in common:
+                value = job[field]
+                encoded = json.dumps(value) if field == 'adamw_module_names' else str(value)
+                command += ['--' + field.replace('_', '-'), encoded]
         command += list(extra)
         log = root / 'logs' / (name + ('_resume' if '--resume' in extra else '') + '.log')
         (log.with_suffix('.command.json')).write_text(json.dumps({'command': command,
@@ -108,9 +113,11 @@ def main():
 
     with ThreadPoolExecutor(max_workers=args.parallel) as pool:
         list(pool.map(run, plan['jobs']))
-    flow = next(job for job in plan['jobs'] if job['name'] == 'flow_matching')
-    run(flow, 'flow_matching_resumed', ('--stop-after-pass', '1'))
-    run(flow, 'flow_matching_resumed', ('--resume',))
+    replay_name = plan.get('continuation_job', 'flow_matching')
+    replay = next(job for job in plan['jobs'] if job['name'] == replay_name)
+    resumed_name = replay_name + '_resumed'
+    run(replay, resumed_name, ('--stop-after-pass', '1'))
+    run(replay, resumed_name, ('--resume',))
     torch.set_num_threads(1)
     manifest = json.loads((args.cache / 'manifest.json').read_text())
     if sha256(args.cache / 'data.pkl') != manifest['cache_sha256']:
@@ -135,7 +142,7 @@ def main():
         if any(record['peak_gpu_memory_bytes'] is not None for record in epochs):
             raise ValueError('CPU acceptance unexpectedly recorded GPU allocation')
         checkpoint = torch.load(output / 'best.pt', map_location='cpu', weights_only=True)
-        model = make_model(job['model'], hidden_dim=common['hidden_dim'], **job['controls']).cpu()
+        model = make_model(job['model'], hidden_dim=job.get('hidden_dim', common['hidden_dim']), **job['controls']).cpu()
         model.load_state_dict(checkpoint['state_dict'], strict=True)
         _, restored = evaluate(model, loader, dataset, torch.device('cpu'))
         saved = pd.read_parquet(output / 'validation_predictions.parquet')
@@ -155,20 +162,20 @@ def main():
             'prediction_sha256': sha256(output / 'validation_predictions.parquet'),
             'training_identity': conditions['training_identity']})
     live_states = []
-    for name in ('flow_matching', 'flow_matching_resumed'):
+    for name in (replay_name, resumed_name):
         conditions = json.loads((root / name / 'conditions.json').read_text())
         live_states.append(load_training_state(root / name / 'training_state/latest.json', conditions['training_identity']))
     for name in ('model_state', 'optimizer_state', 'scheduler_state', 'scaler_state', 'ema', 'rng',
                  'completed_pass', 'best_pass', 'best_score'):
         tree_equal(live_states[0][name], live_states[1][name])
-    first = pd.read_parquet(root / 'flow_matching/validation_predictions.parquet')
-    second = pd.read_parquet(root / 'flow_matching_resumed/validation_predictions.parquet')
+    first = pd.read_parquet(root / replay_name / 'validation_predictions.parquet')
+    second = pd.read_parquet(root / resumed_name / 'validation_predictions.parquet')
     pd.testing.assert_frame_equal(first, second, check_exact=True)
     if torch.cuda.is_initialized():
         raise ValueError('CPU acceptance unexpectedly initialized CUDA')
     result = {'status': 'passed', 'purpose': plan['purpose'], 'plan_sha256': sha256(args.plan),
         'cache_sha256': manifest['cache_sha256'], 'conditions': common, 'runs': records,
-        'flow_matching_continuation': 'Bitwise equal live model/optimizer/EMA/RNG and saved predictions after pass-1 interruption',
+        'continuation': {'job': replay_name, 'result': 'Bitwise equal live model/optimizer/EMA/RNG and saved predictions after pass-1 interruption'},
         'cuda_initialized': False, 'elapsed_seconds': time.monotonic() - started,
         'limitations': plan['limits'], 'artifacts': str(root.relative_to(ROOT))}
     (root / 'acceptance.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
