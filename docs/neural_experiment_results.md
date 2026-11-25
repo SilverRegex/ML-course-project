@@ -3,7 +3,8 @@
 The public-source study reproduces the champion's temporal convolutions and
 player attention and compares them with a recurrent encoder. The original
 correctness fixes and full XGBoost result remain in
-`docs/correctness_fixes.md`. No official Kaggle score has been obtained.
+`docs/correctness_fixes.md`. The final single-model submission has an official
+private RMSE of 0.47854 yards; its conditions and receipt are recorded below.
 
 ## Completed temporal validation
 
@@ -145,3 +146,43 @@ public mock requests and agreed with verified local coordinates within
 CUDA training build; library versions, source digest, Notebook/dataset versions
 and the complete official receipt are archived under
 `research/kaggle_submission/20261125_final_seed0/`.
+
+## Comparison with the final leaderboard
+
+The authenticated Kaggle leaderboard endpoint was queried on November 25,
+2026 using its default final-private leaderboard. The first 50 returned rows
+are archived in `research/kaggle_submission/20261125_final_seed0/leaderboard_top50.json`.
+The final top-five scores were 0.46340 (ohkawa3), 0.46475, 0.46575
+(NoFreeLunch), 0.47627 (Takoi), and 0.47687 (T0m). The sixth score was
+0.47858. Our late-submission score of 0.47854 is numerically between the
+historical fifth and sixth entries, but does not confer a competition placing.
+The gap to the winner is 0.01514 yards, or 3.27% higher RMSE. Historical public
+scores such as the third-place writeup's 0.456 must not be compared as if they
+were these final private results.
+
+The submitted model reproduces one published configuration, not the winner's
+final pipeline. The training source explicitly describes itself as a subset.
+The writeup reports over 100 ensemble members. The archived inference source
+loads three feature configurations and averages original and vertically
+reflected predictions. Our submission uses one seed, one feature configuration,
+and no inference augmentation. These are verified implementation differences;
+their individual effects on our private score have not been measured. The
+winner uses only current competition data, so missing external data cannot
+explain our gap to that particular solution. Other winners use historical data.
+
+Our budget was selected on weeks 17–18 and then fixed for an all-label fit;
+the original pipeline selects models across game-grouped folds and multiple
+split seeds. This changes selection and model diversity. More training is not
+an established remedy: the reference temporal run achieved its best 0.480041
+at pass 97 and worsened to 0.496720 at pass 210. The remote CPU mock predictions
+agree with local GPU serving within 0.000007614 yards, so the observed serving
+precision difference is far smaller than the 0.01514 leaderboard gap. This
+mock check does not prove agreement on every hidden example.
+
+The next justified comparison is a small ensemble of separately seeded
+models, evaluated using their complete out-of-fold predictions, followed by
+an independently measured reflection control and feature-diversity control.
+Ensemble benefit depends on complementary errors; adding models is not a
+guarantee of reaching the winner's score. The seven existing controlled
+experiments have worse validation results than the reference pipeline and
+should not be averaged into it without measuring their contribution.

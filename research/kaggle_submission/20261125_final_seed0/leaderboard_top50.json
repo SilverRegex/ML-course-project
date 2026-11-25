@@ -1,0 +1,309 @@
+{
+  "retrieved_at_utc": "2026-11-25T07:28:06.245951+00:00",
+  "competition": "nfl-big-data-bowl-2026-prediction",
+  "requested_public_override": false,
+  "api_default": "private leaderboard if available, otherwise public",
+  "submissions": [
+    {
+      "teamId": 14516482,
+      "teamName": "ohkawa3",
+      "submissionDate": "2025-12-03T21:19:51.056Z",
+      "score": "0.46340"
+    },
+    {
+      "teamId": 14540878,
+      "teamName": "\u8db3\u7403\u5c0f\u5c06",
+      "submissionDate": "2025-12-03T20:40:12.413Z",
+      "score": "0.46475"
+    },
+    {
+      "teamId": 14437191,
+      "teamName": "NoFreeLunch",
+      "submissionDate": "2025-12-03T21:49:03.406Z",
+      "score": "0.46575"
+    },
+    {
+      "teamId": 14436887,
+      "teamName": "Takoi",
+      "submissionDate": "2025-12-02T10:50:06.923Z",
+      "score": "0.47627"
+    },
+    {
+      "teamId": 14462182,
+      "teamName": "T0m",
+      "submissionDate": "2025-12-02T17:11:33.486Z",
+      "score": "0.47687"
+    },
+    {
+      "teamId": 14796863,
+      "teamName": "LOI",
+      "submissionDate": "2025-12-03T15:23:04.696Z",
+      "score": "0.47858"
+    },
+    {
+      "teamId": 14435105,
+      "teamName": "hyd",
+      "submissionDate": "2025-12-03T14:41:02.926Z",
+      "score": "0.48038"
+    },
+    {
+      "teamId": 14597449,
+      "teamName": "tk",
+      "submissionDate": "2025-12-03T14:38:47.556Z",
+      "score": "0.48063"
+    },
+    {
+      "teamId": 14461864,
+      "teamName": "e-toppo",
+      "submissionDate": "2025-12-03T14:31:37.130Z",
+      "score": "0.48069"
+    },
+    {
+      "teamId": 14590792,
+      "teamName": "snehal X guo",
+      "submissionDate": "2025-12-03T10:38:31.186Z",
+      "score": "0.48140"
+    },
+    {
+      "teamId": 14437510,
+      "teamName": "vogel",
+      "submissionDate": "2025-12-02T23:47:51.330Z",
+      "score": "0.48234"
+    },
+    {
+      "teamId": 14468405,
+      "teamName": "fighting",
+      "submissionDate": "2025-12-03T17:15:22.676Z",
+      "score": "0.48353"
+    },
+    {
+      "teamId": 14435099,
+      "teamName": "Good luck",
+      "submissionDate": "2025-12-03T10:06:11.040Z",
+      "score": "0.48384"
+    },
+    {
+      "teamId": 14575548,
+      "teamName": "kambehmw",
+      "submissionDate": "2025-12-03T10:14:41.403Z",
+      "score": "0.48484"
+    },
+    {
+      "teamId": 14436812,
+      "teamName": "takai380",
+      "submissionDate": "2025-12-02T04:27:22.116Z",
+      "score": "0.48752"
+    },
+    {
+      "teamId": 14435230,
+      "teamName": "The Zoo",
+      "submissionDate": "2025-12-03T21:01:24.233Z",
+      "score": "0.49651"
+    },
+    {
+      "teamId": 14551388,
+      "teamName": "Dieter",
+      "submissionDate": "2025-12-02T23:27:15.770Z",
+      "score": "0.49670"
+    },
+    {
+      "teamId": 14493210,
+      "teamName": "Gold Chick",
+      "submissionDate": "2025-11-30T06:22:56.280Z",
+      "score": "0.50182"
+    },
+    {
+      "teamId": 14437243,
+      "teamName": "epsilon",
+      "submissionDate": "2025-12-03T11:57:01.726Z",
+      "score": "0.50408"
+    },
+    {
+      "teamId": 14435877,
+      "teamName": "NFLxD",
+      "submissionDate": "2025-12-03T03:32:46.353Z",
+      "score": "0.50460"
+    },
+    {
+      "teamId": 14507724,
+      "teamName": "\u94f6\u724c\u518d\u7ed9\u6211\u4e00\u6b21",
+      "submissionDate": "2025-12-03T15:18:15.790Z",
+      "score": "0.50477"
+    },
+    {
+      "teamId": 14436543,
+      "teamName": "M",
+      "submissionDate": "2025-12-01T21:58:30.290Z",
+      "score": "0.50480"
+    },
+    {
+      "teamId": 14671607,
+      "teamName": "WOOSUNG YOON",
+      "submissionDate": "2025-12-03T21:48:29.763Z",
+      "score": "0.50912"
+    },
+    {
+      "teamId": 14589976,
+      "teamName": "Yannan Chen",
+      "submissionDate": "2025-12-03T21:35:39.106Z",
+      "score": "0.50920"
+    },
+    {
+      "teamId": 14574268,
+      "teamName": "NeverSurrender",
+      "submissionDate": "2025-12-03T04:53:26.440Z",
+      "score": "0.51116"
+    },
+    {
+      "teamId": 14436945,
+      "teamName": "IrresistibleForce",
+      "submissionDate": "2025-12-03T16:35:12.590Z",
+      "score": "0.51174"
+    },
+    {
+      "teamId": 14596507,
+      "teamName": "Sankurero",
+      "submissionDate": "2025-12-03T15:44:41.843Z",
+      "score": "0.51186"
+    },
+    {
+      "teamId": 14485234,
+      "teamName": "Team DIC",
+      "submissionDate": "2025-12-03T06:19:16.546Z",
+      "score": "0.51209"
+    },
+    {
+      "teamId": 14438205,
+      "teamName": "P | C | S | M",
+      "submissionDate": "2025-12-03T10:54:37.243Z",
+      "score": "0.51220"
+    },
+    {
+      "teamId": 14568944,
+      "teamName": "zihan",
+      "submissionDate": "2025-12-03T22:05:05.640Z",
+      "score": "0.51290"
+    },
+    {
+      "teamId": 14481296,
+      "teamName": "FFGMLKL",
+      "submissionDate": "2025-12-03T13:25:59.946Z",
+      "score": "0.51304"
+    },
+    {
+      "teamId": 14539267,
+      "teamName": "pay",
+      "submissionDate": "2025-12-03T21:26:56.366Z",
+      "score": "0.51381"
+    },
+    {
+      "teamId": 14490886,
+      "teamName": "\u6d3b\u4e86\u6d3b\u4e86",
+      "submissionDate": "2025-12-03T11:40:35.563Z",
+      "score": "0.51426"
+    },
+    {
+      "teamId": 14435651,
+      "teamName": "AA",
+      "submissionDate": "2025-11-20T01:59:10.790Z",
+      "score": "0.51435"
+    },
+    {
+      "teamId": 14438084,
+      "teamName": "A.T. x XS330 x tueno",
+      "submissionDate": "2025-12-03T15:49:31.670Z",
+      "score": "0.51451"
+    },
+    {
+      "teamId": 14444555,
+      "teamName": "PaulG",
+      "submissionDate": "2025-12-02T23:28:41.116Z",
+      "score": "0.51546"
+    },
+    {
+      "teamId": 14447101,
+      "teamName": "Jett",
+      "submissionDate": "2025-12-03T07:14:11.683Z",
+      "score": "0.51590"
+    },
+    {
+      "teamId": 14448747,
+      "teamName": "SCUBA",
+      "submissionDate": "2025-12-03T22:48:47.783Z",
+      "score": "0.51778"
+    },
+    {
+      "teamId": 14552881,
+      "teamName": "Eusebius",
+      "submissionDate": "2025-12-03T20:17:17.976Z",
+      "score": "0.51816"
+    },
+    {
+      "teamId": 14563803,
+      "teamName": "Luck is all you need",
+      "submissionDate": "2025-11-28T09:09:29.003Z",
+      "score": "0.51871"
+    },
+    {
+      "teamId": 14438552,
+      "teamName": "\u5317\u5b87\u6cbb\u5439\u594f\u90e8",
+      "submissionDate": "2025-12-03T10:29:37.386Z",
+      "score": "0.51913"
+    },
+    {
+      "teamId": 14547067,
+      "teamName": "sorawww31 + hinapontaro",
+      "submissionDate": "2025-12-02T23:43:44.860Z",
+      "score": "0.52309"
+    },
+    {
+      "teamId": 14616162,
+      "teamName": "zhudong1949",
+      "submissionDate": "2025-12-03T22:49:46.483Z",
+      "score": "0.52349"
+    },
+    {
+      "teamId": 14524030,
+      "teamName": "notxjl",
+      "submissionDate": "2025-11-19T14:18:42.740Z",
+      "score": "0.52376"
+    },
+    {
+      "teamId": 14441548,
+      "teamName": "tereka",
+      "submissionDate": "2025-11-21T23:22:47.353Z",
+      "score": "0.52561"
+    },
+    {
+      "teamId": 14435301,
+      "teamName": "Less submissions",
+      "submissionDate": "2025-12-03T14:22:52.403Z",
+      "score": "0.52619"
+    },
+    {
+      "teamId": 14442926,
+      "teamName": "\u53f3\u4e0a\u89d2\u7eff\u8272\u798f\u888b\u53c2\u4e0e\u4e00\u4e0b",
+      "submissionDate": "2025-12-03T10:18:00.886Z",
+      "score": "0.52651"
+    },
+    {
+      "teamId": 14442398,
+      "teamName": "xuwuu",
+      "submissionDate": "2025-12-03T23:02:49.350Z",
+      "score": "0.52746"
+    },
+    {
+      "teamId": 14539151,
+      "teamName": "atl132",
+      "submissionDate": "2025-12-03T05:51:14.260Z",
+      "score": "0.52773"
+    },
+    {
+      "teamId": 14470909,
+      "teamName": "Emir Akdogan",
+      "submissionDate": "2025-12-01T10:19:41.003Z",
+      "score": "0.52811"
+    }
+  ],
+  "next_page_token": "CfDJ8DXPm6Y-hepMoQLWDOQfJclTGxQkQ3sWdo5-y00tkqc-KUCWkqkel4Krx2ooKi3UF8oPIeRl66O95nLmn0lDIIk"
+}
