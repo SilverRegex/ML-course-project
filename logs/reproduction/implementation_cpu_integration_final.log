@@ -1,0 +1,10 @@
+{"event": "cli_check_finished", "name": "geometric", "resume": false, "log": "out/neural/exploration_cpu_acceptance_final_20261125/logs/geometric.log"}
+{"event": "cli_check_finished", "name": "dynamic_relations", "resume": false, "log": "out/neural/exploration_cpu_acceptance_final_20261125/logs/dynamic_relations.log"}
+{"event": "cli_check_finished", "name": "probabilistic", "resume": false, "log": "out/neural/exploration_cpu_acceptance_final_20261125/logs/probabilistic.log"}
+{"event": "cli_check_finished", "name": "flow_matching", "resume": false, "log": "out/neural/exploration_cpu_acceptance_final_20261125/logs/flow_matching.log"}
+{"event": "cli_check_finished", "name": "diffusion", "resume": false, "log": "out/neural/exploration_cpu_acceptance_final_20261125/logs/diffusion.log"}
+{"event": "cli_check_finished", "name": "path", "resume": false, "log": "out/neural/exploration_cpu_acceptance_final_20261125/logs/path.log"}
+{"event": "cli_check_finished", "name": "engineered", "resume": false, "log": "out/neural/exploration_cpu_acceptance_final_20261125/logs/engineered.log"}
+{"event": "cli_check_finished", "name": "flow_matching_resumed", "resume": false, "log": "out/neural/exploration_cpu_acceptance_final_20261125/logs/flow_matching_resumed.log"}
+{"event": "cli_check_finished", "name": "flow_matching_resumed", "resume": true, "log": "out/neural/exploration_cpu_acceptance_final_20261125/logs/flow_matching_resumed_resume.log"}
+{"event": "acceptance_finished", "runs": 7, "result": "out/neural/exploration_cpu_acceptance_final_20261125/acceptance.json"}

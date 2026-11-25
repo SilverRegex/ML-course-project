@@ -3,41 +3,48 @@
   "threads": [
     {
       "direction": "dynamic_relations",
-      "title": "NFL dynamic player correspondence — CPU implementation review",
-      "thread_id": "01a21269-2165-7e81-9fdf-e033f5cec79e"
+      "title": "NFL dynamic player correspondence \u2014 CPU implementation review",
+      "thread_id": "01a21269-2165-7e81-9fdf-e033f5cec79e",
+      "status": "Implementation handoff completed; integrated by coordinator; no GPU work"
     },
     {
       "direction": "geometric",
-      "title": "NFL geometric interaction — CPU implementation",
+      "title": "NFL geometric interaction \u2014 CPU implementation",
       "thread_id": "01a2126a-e030-7340-ba8c-b3d0abb7d2e6",
-      "prompt": "Work in /DATA/disk0/zuocy/workspace/ml/ML-course-project, continuing 1f9de80. Read docs/research_priorities.md, docs/exploration_implementation_contract.md, research/implementation_phase/ui_handoff/geometric.json and its original_prompt. CPU-only implementation; CUDA_VISIBLE_DEVICES=''; no GPU, large training, submissions, downloads, CLI workers or subagents. Only coordinator commits; no git mutations. Own only src/nfl_geometric.py, tests/test_geometric.py, docs/geometric_interaction.md and geometric_acceptance.json. Verify exact physical O(2)/translation claims, masks and direct/recursive controls. Finish CPU tests and bounded existing-cache optimizer checks using .venv-neural/bin/python and workspace-local logs/temp. Preserve existing work and report shared-interface needs; do not edit shared files."
+      "prompt": "Work in /DATA/disk0/zuocy/workspace/ml/ML-course-project, continuing 1f9de80. Read docs/research_priorities.md, docs/exploration_implementation_contract.md, research/implementation_phase/ui_handoff/geometric.json and its original_prompt. CPU-only implementation; CUDA_VISIBLE_DEVICES=''; no GPU, large training, submissions, downloads, CLI workers or subagents. Only coordinator commits; no git mutations. Own only src/nfl_geometric.py, tests/test_geometric.py, docs/geometric_interaction.md and geometric_acceptance.json. Verify exact physical O(2)/translation claims, masks and direct/recursive controls. Finish CPU tests and bounded existing-cache optimizer checks using .venv-neural/bin/python and workspace-local logs/temp. Preserve existing work and report shared-interface needs; do not edit shared files.",
+      "status": "Implementation handoff completed; integrated by coordinator; no GPU work"
     },
     {
       "direction": "probabilistic",
-      "title": "NFL uncertainty models — CPU implementation",
+      "title": "NFL uncertainty models \u2014 CPU implementation",
       "thread_id": "01a2126a-e062-7c01-af42-0da21169b957",
-      "prompt": "Work in /DATA/disk0/zuocy/workspace/ml/ML-course-project, continuing 1f9de80. Read docs/research_priorities.md, docs/exploration_implementation_contract.md, research/implementation_phase/ui_handoff/probabilistic.json and its original_prompt. CPU-only implementation; CUDA_VISIBLE_DEVICES=''; no GPU, large training, submissions, downloads, CLI workers or subagents. Only coordinator commits; no git mutations. Own only src/nfl_probabilistic.py, tests/test_probabilistic.py, docs/probabilistic_controls.md and probabilistic_acceptance.json. Verify likelihoods, physical-density Jacobian, conditional means and all distributions. Finish CPU tests and bounded existing-cache optimizer checks using .venv-neural/bin/python and workspace-local logs/temp. Preserve existing work and report shared-interface needs; do not edit shared files."
+      "prompt": "Work in /DATA/disk0/zuocy/workspace/ml/ML-course-project, continuing 1f9de80. Read docs/research_priorities.md, docs/exploration_implementation_contract.md, research/implementation_phase/ui_handoff/probabilistic.json and its original_prompt. CPU-only implementation; CUDA_VISIBLE_DEVICES=''; no GPU, large training, submissions, downloads, CLI workers or subagents. Only coordinator commits; no git mutations. Own only src/nfl_probabilistic.py, tests/test_probabilistic.py, docs/probabilistic_controls.md and probabilistic_acceptance.json. Verify likelihoods, physical-density Jacobian, conditional means and all distributions. Finish CPU tests and bounded existing-cache optimizer checks using .venv-neural/bin/python and workspace-local logs/temp. Preserve existing work and report shared-interface needs; do not edit shared files.",
+      "status": "Implementation handoff completed; integrated by coordinator; no GPU work"
     },
     {
       "direction": "generative",
-      "title": "NFL flow matching and diffusion — CPU implementation",
+      "title": "NFL flow matching and diffusion \u2014 CPU implementation",
       "thread_id": "01a2126a-e092-7930-8260-4a3c180cfceb",
-      "prompt": "Work in /DATA/disk0/zuocy/workspace/ml/ML-course-project, continuing 1f9de80. Read docs/research_priorities.md, docs/exploration_implementation_contract.md, research/implementation_phase/ui_handoff/generative.json and its original_prompt. CPU-only implementation; CUDA_VISIBLE_DEVICES=''; no GPU, large training, submissions, downloads, CLI workers or subagents. Only coordinator commits; no git mutations. Own only src/nfl_generative.py, tests/test_generative.py, docs/generative_trajectory.md and generative_acceptance.json. Fix tmp-path-specific tests; preserve sampler roundtrip. Coordinator fixes EMA extra_state. Finish CPU tests and bounded existing-cache optimizer checks using .venv-neural/bin/python and workspace-local logs/temp. Preserve existing work and report shared-interface needs; do not edit shared files."
+      "prompt": "Work in /DATA/disk0/zuocy/workspace/ml/ML-course-project, continuing 1f9de80. Read docs/research_priorities.md, docs/exploration_implementation_contract.md, research/implementation_phase/ui_handoff/generative.json and its original_prompt. CPU-only implementation; CUDA_VISIBLE_DEVICES=''; no GPU, large training, submissions, downloads, CLI workers or subagents. Only coordinator commits; no git mutations. Own only src/nfl_generative.py, tests/test_generative.py, docs/generative_trajectory.md and generative_acceptance.json. Fix tmp-path-specific tests; preserve sampler roundtrip. Coordinator fixes EMA extra_state. Finish CPU tests and bounded existing-cache optimizer checks using .venv-neural/bin/python and workspace-local logs/temp. Preserve existing work and report shared-interface needs; do not edit shared files.",
+      "status": "Implementation handoff completed; integrated by coordinator; no GPU work"
     },
     {
       "direction": "path_models",
-      "title": "NFL trajectory functions and switching dynamics — CPU implementation",
+      "title": "NFL trajectory functions and switching dynamics \u2014 CPU implementation",
       "thread_id": "01a2126a-e0c0-7682-b465-685ebe439906",
-      "prompt": "Work in /DATA/disk0/zuocy/workspace/ml/ML-course-project, continuing 1f9de80. Read docs/research_priorities.md, docs/exploration_implementation_contract.md, research/implementation_phase/ui_handoff/path_models.json and its original_prompt. CPU-only implementation; CUDA_VISIBLE_DEVICES=''; no GPU, large training, submissions, downloads, CLI workers or subagents. Only coordinator commits; no git mutations. Own only src/nfl_path_models.py, tests/test_path_models.py, docs/path_representation.md, scripts/audit_path_representation.py and path_models_acceptance.json. Reuse completed oracle audit; verify clocks, basis, anchors and switching. Finish CPU tests and bounded existing-cache optimizer checks using .venv-neural/bin/python and workspace-local logs/temp. Preserve existing work and report shared-interface needs; do not edit shared files."
+      "prompt": "Work in /DATA/disk0/zuocy/workspace/ml/ML-course-project, continuing 1f9de80. Read docs/research_priorities.md, docs/exploration_implementation_contract.md, research/implementation_phase/ui_handoff/path_models.json and its original_prompt. CPU-only implementation; CUDA_VISIBLE_DEVICES=''; no GPU, large training, submissions, downloads, CLI workers or subagents. Only coordinator commits; no git mutations. Own only src/nfl_path_models.py, tests/test_path_models.py, docs/path_representation.md, scripts/audit_path_representation.py and path_models_acceptance.json. Reuse completed oracle audit; verify clocks, basis, anchors and switching. Finish CPU tests and bounded existing-cache optimizer checks using .venv-neural/bin/python and workspace-local logs/temp. Preserve existing work and report shared-interface needs; do not edit shared files.",
+      "status": "Implementation handoff completed; integrated by coordinator; no GPU work"
     },
     {
       "direction": "engineering",
-      "title": "NFL champion architecture integration — CPU implementation",
+      "title": "NFL champion architecture integration \u2014 CPU implementation",
       "thread_id": "01a2126a-e0f0-72a2-beee-60d765ad6f0b",
-      "prompt": "Work in /DATA/disk0/zuocy/workspace/ml/ML-course-project, continuing 1f9de80. Read docs/research_priorities.md, docs/exploration_implementation_contract.md, research/implementation_phase/ui_handoff/engineering.json and its original_prompt. CPU-only implementation; CUDA_VISIBLE_DEVICES=''; no GPU, large training, submissions, downloads, CLI workers or subagents. Only coordinator commits; no git mutations. Own only src/nfl_engineered.py, tests/test_engineered.py, docs/engineering_combinations.md and engineering_acceptance.json. Complete missing acceptance; verify champion parity, ball/null/gate and Entmax. Finish CPU tests and bounded existing-cache optimizer checks using .venv-neural/bin/python and workspace-local logs/temp. Preserve existing work and report shared-interface needs; do not edit shared files."
+      "prompt": "Work in /DATA/disk0/zuocy/workspace/ml/ML-course-project, continuing 1f9de80. Read docs/research_priorities.md, docs/exploration_implementation_contract.md, research/implementation_phase/ui_handoff/engineering.json and its original_prompt. CPU-only implementation; CUDA_VISIBLE_DEVICES=''; no GPU, large training, submissions, downloads, CLI workers or subagents. Only coordinator commits; no git mutations. Own only src/nfl_engineered.py, tests/test_engineered.py, docs/engineering_combinations.md and engineering_acceptance.json. Complete missing acceptance; verify champion parity, ball/null/gate and Entmax. Finish CPU tests and bounded existing-cache optimizer checks using .venv-neural/bin/python and workspace-local logs/temp. Preserve existing work and report shared-interface needs; do not edit shared files.",
+      "status": "Implementation handoff completed; integrated by coordinator; no GPU work"
     }
   ],
   "gpu_policy": "No GPU work until explicit user approval",
   "git_ownership": "Only coordinator commits, no remote push before credential notification",
-  "shared_workspace": "/DATA/disk0/zuocy/workspace/ml/ML-course-project"
+  "shared_workspace": "/DATA/disk0/zuocy/workspace/ml/ML-course-project",
+  "current_status": "All six visible tasks completed their bounded code/CPU handoffs"
 }

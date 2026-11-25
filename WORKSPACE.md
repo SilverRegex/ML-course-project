@@ -3,11 +3,18 @@
 Latest execution state: all six requested visible Codex independent tasks were
 created successfully after the thread-tool retry. Task IDs and bounded write
 scopes are in `research/implementation_phase/visible_threads.json`; the earlier
-transport failure is preserved separately. They continue existing dynamic,
-geometric, probabilistic, generative, path and engineering implementations,
-with only the coordinator committing shared integration. CPU implementation
-and bounded checks are authorized; no GPU work or Kaggle submission is
-authorized in this phase. Read `docs/implementation_phase.md` for acceptance.
+transport failure is preserved separately. All six completed their dynamic,
+geometric, probabilistic, generative, path and engineering code/CPU handoffs.
+The coordinator integrated the changes with coherent per-direction commits.
+Final regression: 1,513 passed, 39 opt-in checks skipped, 4 existing fork warnings,
+30.27 seconds with empty CUDA visibility and one CPU math thread. Seven reduced
+configurations passed end-to-end checks with seed541, two training/two validation
+plays, two passes, batch2, hidden16 and EMA0.9. Flow interruption after pass1 and
+resume to pass2 is bitwise equal in model/optimizer/EMA/RNG/predictions. Final
+evidence is `research/implementation_phase/cpu_integration_acceptance.json`.
+No model accuracy improvement is claimed. CPU code and bounded checks are
+authorized; no GPU work or Kaggle submission is authorized in this phase.
+Read `docs/implementation_phase.md` for commands and limitations.
 
 Read `docs/research_priorities.md` before assigning new research work. The user
 explicitly gives equal standing to the original dynamic-correspondence,

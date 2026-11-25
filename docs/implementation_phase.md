@@ -57,6 +57,69 @@ dispatch and compatible model factories, then rerun regression checks and
 record parameter counts. New loss families must be labelled, and compatibility
 variance/auxiliary placeholders cannot be misreported as trained uncertainty.
 
+Shared integration now has one observation-only model-forward route and a
+separate supervised objective dispatch. Every exploration family verifies exact
+request/supervision masks; probabilistic training explicitly uses physical-yard
+conditional-mean MSE when its optional weight is nonzero. Placeholder heads
+cannot accidentally use the Gaussian auxiliary objective, and incompatible
+recipes fail before the run directory is allocated. Conditional flow/diffusion
+remains explicitly CPU-only; CUDA support is not certified by this phase.
+
+EMA supports root/nested module extra state, preserving sampler configuration
+without treating it as a tensor or averaging metadata. Invalid structural
+metadata is checked before averaged tensor mutation. End-of-pass states include
+live model, optimizer, EMA, scheduler, scaler and all data/transport RNG state.
+Source snapshots now include the selected execution dependency closure,
+reference notebook, EMA/checkpoint helpers and the existing source-wide review
+snapshot. Earlier snapshots and selected results remain unchanged.
+
+`research/implementation_phase/cpu_integration_plan.json` fixes a bounded
+end-to-end protocol: seed541, two training/two validation plays, two passes,
+batch2, hidden16, one CPU thread, no loader workers, EMA0.9 from the first pass.
+It covers seven configurations (flow and diffusion are separate), and repeats
+flow with a pass-one interruption to verify exact continuation. The reduced
+champion combination uses feature multiplier4 and one Transformer layer only
+for this execution check; it is not the source-capacity comparison.
+
+Run from the repository root, with a fresh output directory:
+
+```bash
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv-neural/bin/python scripts/check_exploration_training.py \
+  --output out/neural/exploration_cpu_acceptance --parallel 2
+```
+
+Per-run command/environment JSON, logs, selected/live states and source bytes
+remain under that output. The small tracked acceptance records omit smoke RMSE
+values: neither two-play inference nor per-path oracle reconstruction measures
+generalization. Worker acceptance JSONs retain each actual test's conditions,
+source hashes, bounded steps and scientific limitations. The initial combined
+acceptance was superseded when independent review corrected known pass timing.
+An earlier-boundary shift S locates the original pass S frames after the new
+prediction origin; displacement time is frame*0.1, pass-relative time is
+(frame-S)*0.1. The common adapter preserves this known metadata without changing
+source augmentation or RNG. Neither decoder adds S to displacement time.
+
+Final CPU acceptance completed all seven reduced configurations, each with
+two successful optimizer/EMA updates and 33 requested validation rows across
+two plays. Every selected checkpoint reproduces its stored coordinates exactly.
+Flow interruption after pass1 and resume to pass2 is bitwise equal in live
+model, optimizer, scheduler, scaler, EMA, RNG, and selected predictions. The
+acceptance process never initialized CUDA. Final full regression: 1,513 passed,
+39 opt-in checks skipped, four existing adapter fork warnings, 30.27 seconds,
+with empty CUDA visibility and one CPU math thread. Individual real-cache
+checks ran separately under their recorded opt-in settings; the skip count
+does not substitute for those results. Their conditions are not identical to
+the reduced CLI protocol and must not be combined into an accuracy claim.
+
+The durable record is `research/implementation_phase/cpu_integration_acceptance.json`;
+logs are `logs/reproduction/implementation_cpu_integration_final.log` and
+`implementation_final_full_regression.log`. Initial combined evidence is
+retained separately and explicitly superseded by the corrected pass timing.
+All six independent visible tasks completed their bounded handoffs. Further
+CPU implementation is possible, but full neural accuracy comparisons and GPU
+execution remain outside this completed implementation phase.
+
 The user reaffirmed the original code implementation plan and CPU-only work.
 The six visible independent tasks now take over their saved disjoint modules;
 the coordinator owns common contracts, EMA/checkpoint integration and uniform
