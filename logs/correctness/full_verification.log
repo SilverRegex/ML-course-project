@@ -1,0 +1,84 @@
+Full-season future coverage {'pred_frames_total': 562936, 'pred_frames_unmatched': 0, 'out_rows_unrequested': 0, 'out_rows_beyond_nfo': 0}
+Training vocabulary reused for all validation categories
+Full-data coordinate models reloaded
+All saved validation predictions match reloaded-model serving exactly
+Sample validation metrics {'rmse_cv_yards': 1.6453457982455577, 'rmse_xgb_yards': 0.7397150337635766, 'relative_rmse_reduction': 0.5504197144744045, 'best_iteration': {'x': 860, 'y': 1192}}
+All mock-test rows agree between whole-set and per-play inference
+{
+  "coverage": {
+    "pred_frames_total": 562936,
+    "pred_frames_unmatched": 0,
+    "out_rows_unrequested": 0,
+    "out_rows_beyond_nfo": 0
+  },
+  "conditions": {
+    "git_commit": "ed24244df17465bd0f75b80d379f48d8d0793694",
+    "parameters": {
+      "max_depth": 8,
+      "eta": 0.08,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 32,
+      "objective": "reg:squarederror",
+      "tree_method": "hist",
+      "nthread": 120,
+      "max_bin": 128,
+      "seed": 0
+    },
+    "train_fraction": 1.0,
+    "train_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "validation_weeks": [
+      17,
+      18
+    ],
+    "max_rounds": 1200,
+    "early_stopping_rounds": 60,
+    "source_sha256": {
+      "scripts/baseline_xgb.py": "3ea61025e906f331af6c3438621e3517d9376dccfa3e45c9f8e5c024409737ba",
+      "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+      "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+      "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+      "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+      "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+    },
+    "cache_sha256": {
+      "train": "6251e855e1aaebb2188b4d6739f60cd9ce86e7ec2d76003c28a2144ebd71a4a4",
+      "val": "8182ee5c59515b4ce56900afa5c21ac6890e098a091980c6b2c3a75ae58670f8"
+    },
+    "train_plays": 12549,
+    "validation_plays": 1559
+  },
+  "full_validation_metrics": {
+    "rmse_cv_yards": 1.6453457982455577,
+    "rmse_xgb_yards": 0.7397150337635766,
+    "relative_rmse_reduction": 0.5504197144744045,
+    "best_iteration": {
+      "x": 860,
+      "y": 1192
+    }
+  },
+  "mock_test": {
+    "rows": 5837,
+    "plays": 143,
+    "finite": true,
+    "whole_set_equals_per_play": true
+  },
+  "elapsed_time_rows": 62758
+}

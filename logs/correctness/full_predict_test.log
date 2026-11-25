@@ -1,0 +1,12 @@
+test plays 143 requested rows 5837
+cv submission ok (5837, 2) -> gate format (x,y) only
+xgb submission ok (5837, 2) -> gate format (x,y) only
+                 x            y
+count  5837.000000  5837.000000
+mean     59.932629    27.223595
+std      24.402689    13.002787
+min       1.725814     0.966777
+25%      43.435596    15.956455
+50%      61.805058    27.564587
+75%      76.082054    38.712917
+max     118.444916    53.030811

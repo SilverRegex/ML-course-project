@@ -1,0 +1,118 @@
+{
+  "git_commit": "ed24244df17465bd0f75b80d379f48d8d0793694",
+  "source_sha256": {
+    "scripts/ablation_xgb.py": "d7203e49e3e27d7ed0035a8ad7aae63fe6e85f6bbb1212811e1a60e29047e183",
+    "scripts/audit_stats.py": "2013d8228eda02deaf7861c87446f1e3b8b86dc95e3385cb76cbabca483d691c",
+    "scripts/baseline_cv.py": "2d39f70d438f79bf2fde5a6492b5882c572824bf187d5b57474e2dc7fa19250d",
+    "scripts/baseline_xgb.py": "3ea61025e906f331af6c3438621e3517d9376dccfa3e45c9f8e5c024409737ba",
+    "scripts/build_cache.py": "c9be7a3c36e7460e5d9c8c0f29ec45654b1d147d6810d188116ca1e448025846",
+    "scripts/build_parquet.py": "96a8a657f080ac90b56d970b72805beabeecf85c18ba69020c5100c375abce25",
+    "scripts/check_correctness.py": "06a40e12666e0334d66741da25ce318729c512f4408d0e6de23b9db66a14e93c",
+    "scripts/error_analysis.py": "b13ab5a5a4296edb6555ac907dac93d2ff3f5c14bc569a4782a5abb454a0974c",
+    "scripts/make_figs.py": "03f995f4b8129e479a5211b2e96f6f4f1ed76574a501211d5a2bb219db5066db",
+    "scripts/make_report.py": "f01dfccb78082745fd7407a030356b03727eade1aab4402fe9b7aef237c8e807",
+    "scripts/predict_test.py": "191971d1fdda486fc451fea05f0b94c0484c7c41d2e626a2a0c45263707b5ff6",
+    "scripts/seed_variation.py": "1d519027866428ee2db590ca209a5003915b97f4e85dda8124067d4de0005412",
+    "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+    "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+    "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+    "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+    "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+  },
+  "input_parquet_sha256": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+  "output_parquet_sha256": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf",
+  "source_manifest_sha256": "1a5ef71b8b4bf9a426200fe3e0c5e44a043adf302ab6ec3def0e2ab832e4c32c",
+  "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0",
+    "xgboost-cpu": "2.1.4"
+  },
+  "feature_version": 2,
+  "coverage": {
+    "pred_frames_total": 562936,
+    "pred_frames_unmatched": 0,
+    "out_rows_unrequested": 0,
+    "out_rows_beyond_nfo": 0
+  },
+  "train_rows": 500178,
+  "validation_rows": 62758,
+  "conditions": {
+    "git_commit": "ed24244df17465bd0f75b80d379f48d8d0793694",
+    "parameters": {
+      "max_depth": 8,
+      "eta": 0.08,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 32,
+      "objective": "reg:squarederror",
+      "tree_method": "hist",
+      "nthread": 120,
+      "max_bin": 128,
+      "seed": 0
+    },
+    "train_fraction": 1.0,
+    "train_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "validation_weeks": [
+      17,
+      18
+    ],
+    "max_rounds": 1200,
+    "early_stopping_rounds": 60,
+    "source_sha256": {
+      "scripts/baseline_xgb.py": "3ea61025e906f331af6c3438621e3517d9376dccfa3e45c9f8e5c024409737ba",
+      "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+      "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+      "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+      "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+      "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+    },
+    "cache_sha256": {
+      "train": "6251e855e1aaebb2188b4d6739f60cd9ce86e7ec2d76003c28a2144ebd71a4a4",
+      "val": "8182ee5c59515b4ce56900afa5c21ac6890e098a091980c6b2c3a75ae58670f8"
+    },
+    "train_plays": 12549,
+    "validation_plays": 1559
+  },
+  "model_sha256": {
+    "x": "05f414edfb38b401b6ac40c66afd9cdc11cc7762779055fdd04213b62d94c235",
+    "y": "82b5f5a37bf6e67384962f8db1658adc6285c6e80477618b8dec47d79b85e4a9"
+  },
+  "training_serving_predictions_identical": true,
+  "serialization_predictions_identical": true,
+  "mock_test": {
+    "rows": 5837,
+    "plays": 143,
+    "finite": true,
+    "whole_set_equals_per_play": true
+  },
+  "elapsed_time_rows": 62758,
+  "full_validation_metrics": {
+    "rmse_cv_yards": 1.6453457982455577,
+    "rmse_xgb_yards": 0.7397150337635766,
+    "relative_rmse_reduction": 0.5504197144744045,
+    "best_iteration": {
+      "x": 860,
+      "y": 1192
+    }
+  },
+  "validation_prediction_sha256": "ababd6132a1a94dc3898de57413a3425f46460dfda965b6673b91ab22dad4709"
+}

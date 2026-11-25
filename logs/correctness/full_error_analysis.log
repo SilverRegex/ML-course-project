@@ -1,0 +1,16 @@
+/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/error_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  pl = out.groupby(['game_id','play_id']).apply(
+role   {'Defensive Coverage': 0.8194, 'Targeted Receiver': 0.4872}
+side   {'Defense': 0.8194, 'Offense': 0.4872}
+horizon {'(-0.001, 2.0]': 0.0605, '(2.0, 4.0]': 0.0906, '(4.0, 6.0]': 0.182, '(6.0, 8.0]': 0.3229, '(8.0, 10.0]': 0.5113, '(10.0, 15.0]': 0.9016, '(15.0, 20.0]': 1.4816, '(20.0, 200.0]': 2.3242}
+elapsed {'(-0.001, 0.5]': 0.0962, '(0.5, 1.0]': 0.3753, '(1.0, 1.5]': 0.9016, '(1.5, 2.0]': 1.4816, '(2.0, 3.0]': 2.2603, '(3.0, 4.0]': 5.1004}
+nfo     {'(-0.001, 7.0]': 0.1409, '(7.0, 10.0]': 0.2437, '(10.0, 13.0]': 0.4109, '(13.0, 20.0]': 0.7152, '(20.0, 100.0]': 1.2767}
+speed   {'(-0.011, 1.0]': 0.691, '(1.0, 2.0]': 0.6867, '(2.0, 3.0]': 0.6203, '(3.0, 4.0]': 0.7149, '(4.0, 5.0]': 0.739, '(5.0, 6.0]': 0.809, '(6.0, 20.0]': 0.7735}
+b_dist  {'(-0.001, 2.0]': 0.3636, '(2.0, 5.0]': 0.3205, '(5.0, 10.0]': 0.3514, '(10.0, 15.0]': 0.6443, '(15.0, 20.0]': 0.8821, '(20.0, 30.0]': 1.2481, '(30.0, 120.0]': 1.7163}
+dirchg  {'(-0.001, 10.0]': 0.9041, '(10.0, 30.0]': 0.8558, '(30.0, 60.0]': 0.7395, '(60.0, 90.0]': 0.7406, '(90.0, 180.0]': 0.6548}
+straight {'(-0.001, 0.3]': 0.368, '(0.3, 0.6]': 0.3817, '(0.6, 0.8]': 0.8457, '(0.8, 0.95]': 0.7088, '(0.95, 1.01]': 0.7433}
+n_hist  {'(10.0, 15.0]': 0.3326, '(15.0, 20.0]': 0.3413, '(20.0, 25.0]': 0.642, '(25.0, 30.0]': 0.7422, '(30.0, 40.0]': 0.9161, '(40.0, 100.0]': 0.7613}
+along/across {'rmse_along': 0.7726, 'rmse_across': 0.7053, 'mean_along': -0.0048, 'mean_across': 0.0162}
+play level {'n_plays': 1559, 'median_play_rmse_xgb': 0.2467980005161182, 'median_play_rmse_cv': 0.7045840405330764, 'p90_xgb': 0.8292748914766321, 'frac_plays_xgb_better': 0.9730596536241181}
+concentration {'top5pct_rows_share': 0.6818571090698242, 'top1pct_rows_share': 0.36605140566825867}
+worst plays [(2023123110, 3507, 4.62, 160.0), (2023123114, 931, 2.3, 100.0), (2024010711, 124, 2.24, 124.0), (2024010700, 2516, 1.95, 189.0), (2024010600, 808, 1.94, 145.0)]
