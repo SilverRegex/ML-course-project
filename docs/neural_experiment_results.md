@@ -76,15 +76,19 @@ separately if a submission is later scored.
 
 The environment uses Python 3.13.11, PyTorch 2.6.0 with CUDA 12.4, and A800 GPUs.
 Data, source, model, split and dependency hashes are recorded per run.
-314 regression checks pass after adding final training and reference serving.
+321 regression checks pass after adding final training, reference serving and
+the checksum-verified upload bundle.
 The champion network matches the archived reference's output after weights
 are copied. A repeated seed-zero GPU smoke run saves identical predictions.
 
 Restored checkpoints are independently checked on CPU. The completed Huber
-run reproduces all 62,758 validation predictions. The original reference
-checkpoint reproduces its RMSE as 0.480041331 yards on CPU, within 0.000000067
-of its training-time score; the largest CPU-versus-CUDA coordinate difference
-is 0.000088322 yards. The tolerance is explicitly 0.0001 yards.
+run reproduces all 62,758 validation predictions. With original raw historical
+CSV inputs, the reference checkpoint reproduces RMSE 0.480041274 yards on CPU,
+within 0.000000009 of its training-time score; its maximum coordinate difference
+is 0.000008566 yards. Feeding consolidated float32 historical coordinates gives
+RMSE 0.480041331 and a maximum difference of 0.000088322 yards. The latter
+comparison includes input storage precision as well as CPU/CUDA arithmetic.
+The acceptance tolerance is explicitly 0.0001 yards.
 
 Raw-history serving uses exactly the validated preprocessing and preserves
 request keys/order. The full mock input has 143 plays and 5,837 requests.

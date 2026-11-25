@@ -1,0 +1,11 @@
+{
+  "rows": 62758,
+  "finite": true,
+  "rmse_yards": 0.48004127352716064,
+  "recorded_rmse_yards": 0.48004126497989125,
+  "checkpoint_reload_maxdiff_yards": 8.565416266037573e-06,
+  "device": "cpu",
+  "historical_input": "Original raw CSV float64 parsing, identical to reference training preprocessing",
+  "checkpoint_sha256": "933ec6edacc7e7ae4d22f87337110d2dffb6c86eed4c26a11879091dfb46bc56",
+  "elapsed_seconds": 23.509101282805204
+}

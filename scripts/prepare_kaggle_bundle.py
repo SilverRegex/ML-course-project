@@ -40,6 +40,10 @@ def main():
         raise ValueError('Expected all-data final.pt; use explicit flag for validation-model smoke testing')
     if final:
         result = json.loads((run / 'result.json').read_text())
+        if result.get('conditions') != conditions:
+            raise ValueError('Final result and training conditions disagree')
+        if result.get('checkpoint_sha256') != sha256(run / 'final.pt'):
+            raise ValueError('Final checkpoint checksum differs from the completed run')
         if result.get('smoke_only'):
             raise ValueError('A smoke-only model cannot be staged as a final submission')
         if conditions.get('training_weeks') != list(range(1, 19)) or conditions['validation_plays'] != 0:

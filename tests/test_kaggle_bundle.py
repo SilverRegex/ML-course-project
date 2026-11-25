@@ -16,8 +16,10 @@ def final_run(tmp_path):
     run.mkdir()
     conditions = {'training_weeks': list(range(1, 19)), 'validation_plays': 0}
     (run / 'conditions.json').write_text(json.dumps(conditions))
-    (run / 'result.json').write_text(json.dumps({'smoke_only': False}))
     (run / 'final.pt').write_bytes(b'locally generated test checkpoint')
+    (run / 'result.json').write_text(json.dumps({
+        'smoke_only': False, 'conditions': conditions,
+        'checkpoint_sha256': hashlib.sha256((run / 'final.pt').read_bytes()).hexdigest()}))
     return run
 
 
@@ -63,7 +65,9 @@ def test_model_archive_is_deterministic(final_run, tmp_path, monkeypatch):
 @pytest.mark.parametrize('invalid', ['smoke', 'missing_week', 'validation'])
 def test_final_bundle_refuses_unqualified_models(final_run, tmp_path, monkeypatch, invalid):
     if invalid == 'smoke':
-        (final_run / 'result.json').write_text(json.dumps({'smoke_only': True}))
+        result = json.loads((final_run / 'result.json').read_text())
+        result['smoke_only'] = True
+        (final_run / 'result.json').write_text(json.dumps(result))
     else:
         conditions = json.loads((final_run / 'conditions.json').read_text())
         if invalid == 'missing_week':
@@ -74,6 +78,12 @@ def test_final_bundle_refuses_unqualified_models(final_run, tmp_path, monkeypatc
     with pytest.raises(ValueError):
         invoke(monkeypatch, final_run, tmp_path / 'refused')
     assert not (tmp_path / 'refused').exists()
+
+
+def test_final_bundle_rejects_checkpoint_modified_after_completion(final_run, tmp_path, monkeypatch):
+    (final_run / 'final.pt').write_bytes(b'changed checkpoint')
+    with pytest.raises(ValueError, match='checksum'):
+        invoke(monkeypatch, final_run, tmp_path / 'refused')
 
 
 def test_validation_checkpoint_requires_explicit_verification_flag(final_run, tmp_path, monkeypatch):
