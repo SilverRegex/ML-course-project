@@ -17,11 +17,13 @@ PathTrajectoryModel(
     hidden_dim=128, horizon=48, representation='direct',
     num_controls=10, num_modes=3, phase='physical_time',
     known_forecast_horizon=False, local_residual=0.,
-    max_acceleration=12., spatial=True, heads=4,
+    max_acceleration=12., spatial=True, heads=4, encoder_kind='gru',
 )
+model.parameter_counts()  # encoder, conditioner, head, optional residual, total
 path_objective(output, batch)  # {'loss', 'position_mse_yards2'}
 cubic_bspline_basis(time, num_controls, duration=4.8, derivative=0)
 decode_bspline(controls, basis)
+decode_endpoint_bridge(endpoint, shape_controls, time, duration)
 integrate_accelerations(initial_velocity, accelerations, dt=0.1)
 ```
 
@@ -263,5 +265,121 @@ artifacts; `audit.log` preserves progress. No large cache is created.
 
 Observation-conditioned training, seed/game variation, matched encoder and
 head-capacity controls, realistic velocity/turn behavior, computational cost,
-and eventual physical forecast RMSE remain untested. All GPU use remains
-forbidden pending explicit approval.
+and eventual physical forecast RMSE remain untested for these path candidates.
+Local implementation work is CPU-only; authorized first-round remote jobs are
+owned by the coordinator and remain active/pending under their existing release.
+
+## Endpoint bridge and paired encoder iteration
+
+This extension follows `docs/research_iteration_protocol.md`. Defaults remain
+the original direct head, GRU encoder, unknown-horizon conditioning disabled,
+physical-time phase and no local residual. Existing first-round jobs are not
+modified. No validation labels, oracle fit, hyperparameter selection, cache
+experiment or trained checkpoint was used in this extension.
+
+`encoder_kind='gru'|'champion'` selects the shared observation encoder.
+`'gru'` retains `ObservedPlayEncoder`. `'champion'` constructs coordinator-owned
+`ChampionObservationEncoder(hidden_dim=hidden_dim, spatial=spatial, heads=heads)`.
+The latter retains the source CNN, static/merge blocks and optional player
+attention; its forecast heads are not registered. Path heads consume only its
+`context` and `active` fields. `history=None` is respected: the compressed
+Champion representation supplies no causal per-frame history, and this module
+adds no second spatial layer. Finite masked source padding remains numerically
+present with detached gradients; nonfinite padding is sanitized. Training
+BatchNorm can depend on finite padding/slot layout, so paired runs must keep
+the same 22-player layout and augmentation. Permutation checks use evaluation
+mode. `copy_champion_encoder_state` from `nfl_champion_context` supports strict
+transfer from a live `ChampionModel`; this thread loads no checkpoint.
+
+`representation='endpoint_bridge'` requires `known_forecast_horizon=True`,
+regardless of the phase setting. At known arrival duration `T`, it predicts
+one physical displacement endpoint `e` and `K-2` interior shape controls:
+
+```text
+u = clip(t/T, 0, 1)
+shape_controls = [exact_zero, predicted_interior_controls, exact_zero]
+displacement(t) = u * e + cubic_spline(shape_controls, t, duration=T)
+```
+
+Thus `displacement(0)=0` and `displacement(T)=e` exactly, for all shape controls.
+The endpoint is learned from observation context and request metadata, never
+forced to the ball landing point. Values beyond arrival hold `e` in the decoder
+and are excluded by the request mask in forward. `phase_values` still reports
+the selected physical-time/arrival-progress phase; separate `arrival_progress`
+always describes bridge decoding. Diagnostics expose `endpoint_physical`,
+`shape_controls_physical`, `shape_displacement`, `basis`, `arrival_duration`
+and `arrival_progress`. Endpoint and shape controls are zero for inactive
+players, while valid unrequested players may retain observation-derived
+diagnostics; scoring uses `forecast_mask`.
+
+The new origin is always the last supplied input, including source boundary
+augmentation. Frame `j` has physical elapsed time `0.1*j`; optional integer
+`forecast_shift` gives `time_relative_to_pass=0.1*(j-forecast_shift)` and is
+validated, but is never added to elapsed time or endpoint duration. This first
+bridge does not condition its parameters on shift. Direct/spline/bridge paired
+controls therefore share the same horizon conditioner without extra bridge
+metadata features. Physical clock, basis and bridge decoding retain float32
+under encoder autocast and float64 for double callers. This is CPU precision
+evidence; CUDA preflight belongs to the coordinator before a new remote release.
+
+`local_residual>0` is an explicitly enlarged bridge variant. A full direct
+residual head adds `local_residual * 4*u*(1-u) * residual_frame`; the envelope
+preserves both anchors and peaks at the midpoint. Its implicit origin residual
+is zero, and the arrival residual is zero. `direct_residual_physical` exposes
+the requested contribution. It is not the base bridge and must be listed
+separately with its added parameters. The existing spline residual semantics
+remain unchanged.
+
+The matched representation comparison should use identical encoder states,
+known-horizon conditioning, `phase='arrival_progress'`, controls, observations,
+objective, augmentation, precision, optimizer and initialization rules. For
+`K=10`, spline and bridge both predict 18 scalars through an identically shaped
+linear `path_head`, while direct predicts 96. Their endpoint/ramp decomposition
+is a change of coordinates in the same anchored cubic function space: subtract
+the endpoint times each control's Greville progress from spline interior
+controls to obtain bridge shape controls. An analytic test proves equality.
+There is no increased smooth-path expressiveness from the base bridge alone;
+the hypothesis is whether separating endpoint and shape improves estimation or
+optimization. Equal head shapes alone do not make randomly copied head values
+equivalent functions, so report the initialization rule.
+
+Actual parameter counts for horizon 48, `K=10`, known horizon, arrival progress,
+no residual and spatial attention enabled:
+
+| Encoder configuration | Encoder | Horizon conditioner | Direct head / total | Spline or bridge head / total |
+|---|---:|---:|---:|---:|
+| GRU width 128, heads 4 | 168,576 | 16,640 | 12,384 / 197,600 | 2,322 / 187,538 |
+| Champion width 256, heads 8 | 4,597,760 | 66,048 | 24,672 / 4,688,480 | 4,626 / 4,668,434 |
+
+The Champion row uses coordinator encoder defaults for feature multiplier,
+layers and dropout. Width 256/heads 8 are explicit controls; selecting Champion
+alone does not change `PathTrajectoryModel`'s width-128/heads-4 defaults.
+`parameter_counts()` reports each live configuration. A positive local residual
+adds `(hidden_dim+1)*2*H` parameters. Direct is a larger head; same-encoder
+comparisons must not claim fully matched head capacity.
+
+CPU acceptance for this extension: **76 tests passed in 3.69 seconds**, comprising
+70 path tests and six shared Champion encoder tests. Conditions: torch
+2.6.0+cu124 package, CPU tensors only, path tests use one torch thread, empty
+CUDA visibility, four OpenMP threads, one OpenBLAS thread, disabled bytecode.
+Four new bridge variants (GRU/Champion, residual 0/0.2) each take one synthetic
+SGD step at learning rate 0.0001, in addition to the five retained prior synthetic
+steps. Checks prove origin/arrival/held endpoints at 1/7/12/48 frames, endpoint
+gradients and zero arrival shape gradients, spline-space equality, strict live
+encoder copy, no fabricated history, matched shared encoder states and head
+capacity, poisoned masks/zero padding gradients, permutation, forward label
+independence, shift clocks, both head branches' nonzero gradients, finite
+updates, and float32 bridge anchors under CPU bfloat16 autocast.
+
+Exact command (stdout retained by the Codex tool transcript; ownership permits
+only this document, model and tests, so prior acceptance/log files are untouched):
+
+```bash
+CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B -m pytest -q -o addopts= -p no:cacheprovider --basetemp=tests/.tmp/implementation_path_models_bridge tests/test_path_models.py tests/test_champion_context.py
+```
+
+Temporary pytest files stay in the project. Prior acceptance JSON and oracle
+artifacts describe their original source snapshot and are not rewritten for
+this extension. The coordinator owns persistent integrated acceptance, trainer
+controls, future CUDA preflight and Git; no Git operation, SSH, agent, GPU query,
+job launch/cancellation or package install occurs in this worker task.

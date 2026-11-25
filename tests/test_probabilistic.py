@@ -97,6 +97,105 @@ def compare_outputs(left, right):
             assert value == right[name]
 
 
+@pytest.mark.parametrize('distribution', DISTRIBUTIONS)
+def test_default_encoder_is_explicit_gru_with_identical_initialization_and_outputs(distribution):
+    model = small_model(distribution).eval()
+    torch.random.default_generator.manual_seed(731)
+    explicit = ProbabilisticTrajectoryModel(hidden_dim=8, horizon=4, heads=2,
+                                            distribution=distribution, rank=2, components=2,
+                                            encoder_kind='gru').eval()
+    assert model.encoder_kind == explicit.encoder_kind == 'gru'
+    assert model.state_dict().keys() == explicit.state_dict().keys()
+    for name, value in model.state_dict().items():
+        torch.testing.assert_close(value, explicit.state_dict()[name], rtol=0, atol=0)
+    compare_outputs(model(observations(b=1)), explicit(observations(b=1)))
+
+
+@pytest.mark.parametrize('encoder_kind', ['gru', 'champion'])
+def test_copied_common_encoder_and_mean_parameters_match_across_distribution_heads(encoder_kind):
+    dimensions = {'hidden_dim': 256, 'heads': 8} if encoder_kind == 'champion' else {'hidden_dim': 8, 'heads': 2}
+    model_kwargs = dict(dimensions, horizon=3, encoder_kind=encoder_kind, rank=2, components=2)
+    reference = ProbabilisticTrajectoryModel(distribution='diagonal_gaussian', **model_kwargs).eval()
+    batch = observations(b=1, p=3, horizon=3)
+    batch['requested_player_mask'][0, 1] = False
+    batch['forecast_horizon'][0] = 2
+    with torch.no_grad():
+        expected = reference(batch)
+    for distribution in DISTRIBUTIONS:
+        model = ProbabilisticTrajectoryModel(distribution=distribution, **model_kwargs).eval()
+        for name in ('encoder', 'decoder', 'mean_head'):
+            getattr(model, name).load_state_dict(getattr(reference, name).state_dict(), strict=True)
+        with torch.no_grad():
+            if distribution == 'mixture':
+                model.component_delta_head.weight.zero_()
+                model.component_delta_head.bias.copy_(torch.tensor([-4., -2., 8., 6.]))
+                model.component_logits_head.weight.zero_()
+                model.component_logits_head.bias.copy_(torch.tensor([math.log(.25), math.log(.75)]))
+            output = model(batch)
+        if distribution == 'mixture':
+            # Only the explicit component-mean addition changes the expectation.
+            addition = (torch.tensor([5., 4.]) / batch['target_std']).expand_as(expected['mean'])
+            addition = addition.masked_fill(~expected['forecast_mask'][..., None], 0)
+            torch.testing.assert_close(output['mean'], expected['mean'] + addition)
+            with torch.no_grad():
+                model.component_delta_head.bias.zero_()
+                zero_addition = model(batch)
+            torch.testing.assert_close(zero_addition['mean'], expected['mean'])
+        else:
+            torch.testing.assert_close(output['mean'], expected['mean'], rtol=0, atol=0)
+        assert torch.equal(output['forecast_mask'], expected['forecast_mask'])
+        counts = model.parameter_counts()
+        assert counts['encoder'] + counts['mean'] + counts['distribution'] == counts['total']
+        assert counts['encoder'] == reference.parameter_counts()['encoder']
+        assert counts['mean_decoder'] == reference.parameter_counts()['mean_decoder']
+        assert counts['base_mean_head'] == reference.parameter_counts()['base_mean_head']
+        assert counts['component_mean_head'] > 0 if distribution == 'mixture' else counts['component_mean_head'] == 0
+
+
+@pytest.mark.parametrize('distribution', DISTRIBUTIONS)
+def test_champion_encoder_keeps_source_modules_and_forward_reads_no_labels(distribution):
+    from nfl_champion_context import ChampionObservationEncoder
+
+    model = ProbabilisticTrajectoryModel(hidden_dim=256, heads=8, horizon=2,
+                                         distribution=distribution, encoder_kind='champion').eval()
+    assert isinstance(model.encoder, ChampionObservationEncoder)
+    assert set(dict(model.encoder.named_children())) == {'sequence_stem', 'feature_stem', 'merge_layer', 'encoder'}
+    assert len(model.encoder.encoder.layers) == 3
+    assert model.encoder.sequence_stem.stem.out_channels == 640
+    assert not any(isinstance(module, torch.nn.MultiheadAttention) for module in model.decoder.modules())
+    batch = observations(b=1, p=2, horizon=2)
+    class GuardedBatch(dict):
+        def __getitem__(self, key):
+            if key in ('target', 'target_mask', 'auxiliary_target', 'auxiliary_mask'):
+                raise AssertionError(f'Forward read future field {key}')
+            return super().__getitem__(key)
+    with torch.no_grad():
+        clean = model(batch)
+        guarded = model(GuardedBatch(batch, target=object(), target_mask=object(), auxiliary_target=object()))
+    compare_outputs(clean, guarded)
+    assert clean['mean'].shape == (1, 2, 2, 2)
+    assert clean['mean'].device.type == 'cpu'
+    assert (clean['variance'] > 0).all()
+
+
+@pytest.mark.parametrize('distribution', DISTRIBUTIONS)
+def test_champion_distribution_tiny_cpu_optimizer_step(distribution):
+    batch = observations(b=1, p=2, horizon=2)
+    model = ProbabilisticTrajectoryModel(hidden_dim=256, heads=8, horizon=2,
+                                         distribution=distribution, encoder_kind='champion').train()
+    optimizer = torch.optim.SGD(model.parameters(), lr=1e-4)
+    output = model(batch)
+    batch.update(target=torch.full_like(output['mean'], .35), target_mask=output['forecast_mask'])
+    loss = probabilistic_objective(output, batch)['loss']
+    loss.backward()
+    assert all(parameter.grad is not None and torch.isfinite(parameter.grad).all()
+               for parameter in model.parameters())
+    before = model.mean_head.weight.detach().clone()
+    optimizer.step()  # Exactly one synthetic step per family at B=1,P=2,H=2.
+    assert not torch.equal(before, model.mean_head.weight)
+    assert all(torch.isfinite(parameter).all() for parameter in model.parameters())
+
+
 @pytest.mark.parametrize('rank', [1, 2, 4])
 @pytest.mark.parametrize('selection', [[True, False, True, True, False, True],
                                      [False, True, False, False, False, False]])
@@ -691,7 +790,7 @@ def test_bounded_existing_cache_optimizer_step_all_distributions(distribution, e
 
 @pytest.mark.parametrize('kwargs', [{'rank': 5}, {'rank': 0}, {'components': 0}, {'horizon': 0},
                                    {'min_variance': 0}, {'student_df_margin': 0},
-                                   {'distribution': 'unsupported'}])
+                                   {'distribution': 'unsupported'}, {'encoder_kind': 'unsupported'}])
 def test_invalid_model_configuration_fails_fast(kwargs):
     with pytest.raises(ValueError):
         ProbabilisticTrajectoryModel(**kwargs)

@@ -8,7 +8,7 @@ import torch
 
 from nfl_path_models import (
     PathTrajectoryModel, cubic_bspline_basis, decode_bspline,
-    integrate_accelerations, path_objective,
+    decode_endpoint_bridge, integrate_accelerations, path_objective,
 )
 
 
@@ -398,3 +398,227 @@ def test_oracle_labels_rebase_raw_float64_not_float32_storage():
     broken = dict(item, o_df=rows.assign(frame_id=[1, 1]))
     with pytest.raises(ValueError, match='clock'):
         physical_paths(broken, '1_2', 17)
+
+
+@pytest.mark.parametrize('length', [1, 7, 12, 48])
+def test_bridge_analytic_anchors_shape_and_held_endpoint(length):
+    time = torch.arange(0, 50, dtype=torch.float64)[None] * .1
+    endpoint = torch.tensor([[[5., -3.]]], dtype=torch.float64, requires_grad=True)
+    shape = torch.randn(1, 1, 8, 2, dtype=torch.float64, requires_grad=True)
+    result = decode_endpoint_bridge(endpoint, shape, time, torch.tensor([[length*.1]], dtype=torch.float64))
+    assert torch.equal(result['physical_displacement'][0, 0, 0], torch.zeros(2, dtype=torch.float64))
+    torch.testing.assert_close(result['physical_displacement'][0, 0, length:], endpoint[0, 0].expand(50-length, 2), atol=0, rtol=0)
+    assert torch.count_nonzero(result['shape_displacement'][0, 0, [0, length]]) == 0
+    assert torch.count_nonzero(result['shape_controls_physical'][..., [0, -1], :]) == 0
+    result['physical_displacement'][..., length, :].sum().backward()
+    torch.testing.assert_close(endpoint.grad, torch.ones_like(endpoint), atol=0, rtol=0)
+    assert torch.count_nonzero(shape.grad) == 0
+
+
+def test_bridge_linear_path_and_same_cubic_space_as_arrival_spline():
+    k, duration = 10, 1.2
+    time = torch.arange(0, 13, dtype=torch.float64)[None] * .1
+    endpoint = torch.tensor([[[3., -2.]]], dtype=torch.float64)
+    zero_shape = torch.zeros(1, 1, k-2, 2, dtype=torch.float64)
+    ramp = decode_endpoint_bridge(endpoint, zero_shape, time, torch.tensor([[duration]], dtype=torch.float64))
+    torch.testing.assert_close(ramp['physical_displacement'], endpoint[:, :, None] * (time / duration)[:, None, :, None])
+    spline_controls = torch.randn(1, 1, k, 2, dtype=torch.float64)
+    spline_controls[..., 0, :] = 0
+    endpoint = spline_controls[..., -1, :]
+    knots = np.r_[np.zeros(4), np.arange(1, k-3)/(k-3), np.ones(4)]
+    greville = torch.tensor([knots[i+1:i+4].mean() for i in range(k)], dtype=torch.float64)
+    shape = spline_controls[..., 1:-1, :] - greville[1:-1, None] * endpoint[..., None, :]
+    bridge = decode_endpoint_bridge(endpoint, shape, time, torch.tensor([[duration]], dtype=torch.float64))
+    expected = decode_bspline(spline_controls, cubic_bspline_basis(time, k, duration))
+    torch.testing.assert_close(bridge['physical_displacement'], expected, atol=1e-14, rtol=0)
+
+
+def test_bridge_requires_known_request_and_rejects_invalid_shift():
+    with pytest.raises(ValueError, match='explicitly known'):
+        model('endpoint_bridge')
+    with pytest.raises(ValueError, match='encoder_kind'):
+        model('direct', encoder_kind='unknown')
+    m = model('endpoint_bridge', known_forecast_horizon=True)
+    observations = batch()
+    absent = dict(observations)
+    del absent['forecast_horizon']
+    with pytest.raises(KeyError, match='forecast_horizon'):
+        m(absent)
+    for shift in (torch.tensor([-1, 0]), torch.tensor([1., 0.]), torch.tensor([1])):
+        with pytest.raises(ValueError, match='forecast_shift'):
+            m(dict(observations, forecast_shift=shift))
+
+
+@pytest.mark.parametrize('residual', [0., .2])
+def test_bridge_forward_endpoint_masks_shift_and_label_independence(residual):
+    observations = batch()
+    m = model('endpoint_bridge', known_forecast_horizon=True, local_residual=residual)
+    with torch.no_grad():
+        m.path_head.weight.zero_()
+        m.path_head.bias[:2].copy_(torch.tensor([5., -3.]))
+        if residual:
+            m.residual_head.weight.zero_()
+            m.residual_head.bias.fill_(2.)
+    output = m(observations)
+    for i, player, length in [(0, 0, 12), (0, 2, 12), (1, 1, 8)]:
+        torch.testing.assert_close(output['physical_displacement'][i, player, length-1], torch.tensor([5., -3.]), atol=0, rtol=0)
+        assert torch.count_nonzero(output['shape_displacement'][i, player, length-1]) == 0
+        if residual:
+            assert torch.count_nonzero(output['direct_residual_physical'][i, player, length-1]) == 0
+    assert torch.count_nonzero(output['physical_displacement'][~output['forecast_mask']]) == 0
+    decoded = output['mean'] * observations['target_std'] + observations['target_mean']
+    torch.testing.assert_close(decoded, output['physical_displacement'], atol=1e-6, rtol=1e-5)
+    changed = dict(observations, target=object(), target_mask=object(), forecast_shift=torch.tensor([3, 2]),
+                   ball=torch.full_like(observations['ball'], 200.))
+    after = m(changed)
+    # Ball is legitimate context, but the head fixture proves no forced ball endpoint.
+    torch.testing.assert_close(after['physical_displacement'], output['physical_displacement'], atol=0, rtol=0)
+    torch.testing.assert_close(after['physical_time'], output['physical_time'], atol=0, rtol=0)
+    torch.testing.assert_close(after['time_relative_to_pass'], after['physical_time'] - torch.tensor([[.3], [.2]]))
+
+
+@pytest.mark.parametrize('encoder_kind', ['gru', 'champion'])
+def test_bridge_paired_encoder_state_and_matched_spline_head_capacity(encoder_kind):
+    options = dict(known_forecast_horizon=True, phase='arrival_progress', encoder_kind=encoder_kind)
+    direct, spline, bridge = [model(name, **options).eval() for name in ('direct', 'bspline', 'endpoint_bridge')]
+    for m in (spline, bridge):
+        m.encoder.load_state_dict(direct.encoder.state_dict(), strict=True)
+        m.horizon_conditioner.load_state_dict(direct.horizon_conditioner.state_dict(), strict=True)
+    assert sum(p.numel() for p in spline.parameters()) == sum(p.numel() for p in bridge.parameters())
+    observations = batch()
+    expected = direct.encoder(observations)
+    for m in (spline, bridge):
+        actual = m.encoder(observations)
+        for name in ('context', 'active', 'history', 'observed'):
+            if name == 'history' and encoder_kind == 'champion':
+                assert actual[name] is expected[name] is None
+            else:
+                torch.testing.assert_close(actual[name], expected[name], atol=0, rtol=0)
+    assert direct.path_head.out_features == 96
+    assert spline.path_head.out_features == bridge.path_head.out_features == 18
+    assert spline.parameter_counts() == bridge.parameter_counts()
+    cloned = model('endpoint_bridge', **options).eval()
+    cloned.load_state_dict(bridge.state_dict(), strict=True)
+    torch.testing.assert_close(cloned(observations)['mean'], bridge(observations)['mean'], atol=0, rtol=0)
+
+
+def test_champion_live_source_state_copy_context_and_no_second_spatial_layer():
+    from nfl_champion import ChampionModel
+    from nfl_champion_context import ChampionObservationEncoder, copy_champion_encoder_state
+    m = model('endpoint_bridge', encoder_kind='champion', known_forecast_horizon=True).eval()
+    source = ChampionModel(hidden_dim=16, heads=4).eval()
+    report = copy_champion_encoder_state(m.encoder, source)
+    assert isinstance(m.encoder, ChampionObservationEncoder)
+    assert report['checkpoint_loaded'] is False
+    expected_keys = set(source.state_dict()) - {
+        key for key in source.state_dict() if key.startswith(('pred_sequence_layer.', 'head.'))}
+    assert set(m.encoder.state_dict()) == expected_keys
+    assert not any(name.startswith(('attention', 'context_norm')) for name in m._modules)
+    for name, value in m.encoder.state_dict().items():
+        torch.testing.assert_close(value, source.state_dict()[name], atol=0, rtol=0)
+    observations = batch()
+    result = m.encoder(observations)
+    assert result['history'] is None
+    observed = observations['player_mask'][..., None] & observations['history_mask'][:, None]
+    dynamic = m.encoder._source_padding(observations['dynamic'], observed)
+    static = m.encoder._source_padding(observations['static'], observations['player_mask'])
+    b, p = observations['player_mask'].shape
+    temporal = source.sequence_stem(dynamic.permute(0, 1, 3, 2).reshape(b*p, 10, 20))
+    feature = source.feature_stem(static.reshape(b*p, 12, 1))
+    context = source.merge_layer(torch.cat((temporal[..., -1:], feature), 1)).reshape(b, p, 16)
+    context = source.encoder(context, key_padding_mask=~observations['player_mask'])
+    context = context.masked_fill(~observations['player_mask'][..., None], 0)
+    torch.testing.assert_close(result['context'], context, atol=0, rtol=0)
+
+
+@pytest.mark.parametrize('encoder_kind', ['gru', 'champion'])
+@pytest.mark.parametrize('representation', ['direct', 'bspline', 'endpoint_bridge'])
+def test_matched_control_head_gradients_with_shared_encoder_options(encoder_kind, representation):
+    observations = batch()
+    m = model(representation, encoder_kind=encoder_kind, known_forecast_horizon=True,
+              phase='arrival_progress')
+    output = m(observations)
+    observations.update(target=torch.randn_like(output['mean']), target_mask=output['forecast_mask'])
+    path_objective(output, observations)['loss'].backward()
+    assert m.path_head.weight.grad.abs().sum() > 0
+    assert all(torch.isfinite(p.grad).all() for p in m.parameters() if p.grad is not None)
+    assert m.parameter_counts()['representation_head'] == (16+1) * (96 if representation == 'direct' else 18)
+
+
+@pytest.mark.parametrize('length', [1, 7, 12, 48])
+def test_bridge_cpu_autocast_keeps_physical_clock_and_anchors_float32(length):
+    observations = batch()
+    observations['forecast_horizon'] = torch.tensor([length, length])
+    m = model('endpoint_bridge', known_forecast_horizon=True, phase='arrival_progress', local_residual=.2).eval()
+    with torch.no_grad(), torch.autocast('cpu', dtype=torch.bfloat16):
+        output = m(observations)
+    assert output['physical_time'].dtype == output['basis'].dtype == torch.float32
+    assert output['physical_displacement'].dtype == torch.float32
+    assert output['phase_values'][0, length-1].item() == 1.
+    torch.testing.assert_close(output['physical_time'][0], torch.arange(1, 49).float()*.1, atol=0, rtol=0)
+    torch.testing.assert_close(output['physical_displacement'][0, 0, length-1], output['endpoint_physical'][0, 0], atol=0, rtol=0)
+    assert torch.count_nonzero(output['direct_residual_physical'][0, 0, length-1]) == 0
+
+
+@pytest.mark.parametrize('encoder_kind', ['gru', 'champion'])
+@pytest.mark.parametrize('residual', [0., .2])
+def test_bridge_tiny_cpu_step_and_masked_input_gradients(encoder_kind, residual):
+    observations = batch()
+    observations['dynamic'].requires_grad_()
+    observations['static'].requires_grad_()
+    m = model('endpoint_bridge', encoder_kind=encoder_kind, known_forecast_horizon=True,
+              local_residual=residual)
+    output = m(observations)
+    mask = output['forecast_mask'].clone()
+    mask[0, 0, 3] = False
+    target = torch.randn_like(output['mean']).masked_fill(~mask[..., None], float('nan')).requires_grad_()
+    observations.update(target=target, target_mask=mask)
+    optimizer = torch.optim.SGD(m.parameters(), lr=1e-4)
+    before = m.path_head.weight.detach().clone()
+    path_objective(output, observations)['loss'].backward()
+    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in m.parameters() if p.requires_grad)
+    observed = observations['player_mask'][..., None] & observations['history_mask'][:, None]
+    for name, valid in [('dynamic', observed), ('static', observations['player_mask']), ('target', mask)]:
+        grad = observations[name].grad
+        assert torch.isfinite(grad).all() and torch.count_nonzero(grad[~valid]) == 0
+    assert m.path_head.weight.grad[:2].abs().sum() > 0
+    assert m.path_head.weight.grad[2:].abs().sum() > 0
+    optimizer.step()
+    assert not torch.equal(before, m.path_head.weight)
+    assert all(torch.isfinite(p).all() for p in m.parameters())
+
+
+@pytest.mark.parametrize('encoder_kind', ['gru', 'champion'])
+def test_bridge_poison_padding_permutation_and_conditioned_request(encoder_kind):
+    observations = batch()
+    m = model('endpoint_bridge', known_forecast_horizon=True, encoder_kind=encoder_kind).eval()
+    result = m(observations)
+    trapped = dict(observations, target=object(), target_mask=object(), auxiliary_target=object())
+    torch.testing.assert_close(m(trapped)['mean'], result['mean'], atol=0, rtol=0)
+    order = torch.tensor([2, 0, 3, 1])
+    player_fields = ('dynamic', 'static', 'player_mask', 'positions', 'velocities', 'orientation', 'raw_motion', 'requested_player_mask')
+    permuted = {key: value[:, order] if key in player_fields else value for key, value in observations.items()}
+    torch.testing.assert_close(m(permuted)['mean'], result['mean'][:, order], atol=4e-6, rtol=2e-5)
+    clean = {key: value.clone() for key, value in observations.items()}
+    observed = observations['player_mask'][..., None] & observations['history_mask'][:, None]
+    for key in ('dynamic', 'positions', 'velocities', 'orientation', 'raw_motion'):
+        clean[key][~observed] = 0
+    clean['static'][~observations['player_mask']] = 0
+    torch.testing.assert_close(m(clean)['mean'], result['mean'], atol=0, rtol=0)
+    short = m(dict(observations, forecast_horizon=torch.tensor([6, 4])))
+    for i, player, length in [(0, 0, 6), (1, 1, 4)]:
+        torch.testing.assert_close(short['physical_displacement'][i, player, length-1], short['endpoint_physical'][i, player], atol=0, rtol=0)
+
+
+def test_default_remains_unconditioned_gru_direct_and_identical_explicit_state():
+    torch.random.default_generator.manual_seed(531)
+    default = model('direct')
+    torch.random.default_generator.manual_seed(531)
+    explicit = model('direct', encoder_kind='gru', known_forecast_horizon=False,
+                     phase='physical_time', local_residual=0.)
+    assert default.encoder_kind == 'gru' and default.horizon_conditioner is None
+    assert default.representation == 'direct' and default.local_residual == 0
+    for name, value in default.state_dict().items():
+        torch.testing.assert_close(value, explicit.state_dict()[name], atol=0, rtol=0)
+    observations = batch()
+    torch.testing.assert_close(default(observations)['mean'], explicit(observations)['mean'], atol=0, rtol=0)

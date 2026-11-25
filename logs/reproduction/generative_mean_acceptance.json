@@ -1,0 +1,32 @@
+{
+  "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp_generative_mean /DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python -m pytest -q -ra --tb=short -p no:cacheprovider --basetemp=tests/.tmp_generative_mean/pytest --junitxml=tests/.tmp_generative_mean/junit.xml tests/test_generative_mean.py",
+  "exit_code": 0,
+  "tests": {
+    "tests": 46,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 46
+  },
+  "process_seconds": 1.068,
+  "python": "3.13.11",
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "CUDA_VISIBLE_DEVICES": "",
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "source_sha256": {
+    "scripts/audit_generative_mean.py": "cd06e4d7953875d3fa35923321ec54d7230f15ff39e4c004624f24d511f3a61b",
+    "tests/test_generative_mean.py": "1a7476c6a4182edd4e384444b7105fbd4763317033dcbe78bac951691c9703e9",
+    "docs/generative_mean_diagnostics.md": "a53a6bb1786ad1ae7eadef89fb444aac21ccd51e97d2912665f3e9259142833c"
+  },
+  "log": "logs/reproduction/generative_mean_tests.log",
+  "scope": "Synthetic CPU arithmetic/manifest/CLI checks only; no model score evidence",
+  "earlier_evidence": "46 passed in 1.096s; shared pytest base cleanup removed temporary evidence",
+  "review": {
+    "owned_text_no_trailing_whitespace": true,
+    "sampler_modified": false,
+    "git_used": false,
+    "gpu_or_ssh_used": false
+  }
+}

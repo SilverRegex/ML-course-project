@@ -1,0 +1,4 @@
+
+COMMAND: CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp_generative_mean /DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python -m pytest -q -ra --tb=short -p no:cacheprovider --basetemp=tests/.tmp_generative_mean/pytest --junitxml=tests/.tmp_generative_mean/junit.xml tests/test_generative_mean.py
+..............................................                           [100%]
+46 passed in 0.84s

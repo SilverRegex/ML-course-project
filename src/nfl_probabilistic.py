@@ -58,12 +58,17 @@ class ProbabilisticTrajectoryModel(nn.Module):
     Four-channel auxiliary outputs are untrained zero compatibility placeholders.
     Optional inference requests restrict returned coordinates; forward never
     accesses target/target_mask. Missing requests mean all active players/full H.
+    ``encoder_kind='gru'`` preserves the compact scaffold. ``'champion'`` uses
+    the shared source CNN/player Transformer without an extra attention block;
+    paired champion runs explicitly set hidden_dim=256 and heads=8.
     """
 
     def __init__(self, hidden_dim=128, horizon=48, distribution='diagonal_gaussian',
                  *, rank=4, components=3, min_variance=DEFAULT_MIN_VARIANCE,
-                 student_df_margin=0.01, heads=4, spatial=True):
+                 student_df_margin=0.01, heads=4, spatial=True, encoder_kind='gru'):
         super().__init__()
+        if encoder_kind not in ('gru', 'champion'):
+            raise ValueError("encoder_kind must be 'gru' or 'champion'")
         if distribution not in DISTRIBUTIONS:
             raise ValueError(f'Unknown distribution: {distribution!r}')
         if type(horizon) is not int or horizon < 1:
@@ -79,7 +84,12 @@ class ProbabilisticTrajectoryModel(nn.Module):
         self.horizon, self.distribution = horizon, distribution
         self.rank, self.components = rank, components
         self.min_variance, self.student_df_margin = min_variance, student_df_margin
-        self.encoder = ObservedPlayEncoder(hidden_dim, spatial=spatial, heads=heads)
+        self.encoder_kind = encoder_kind
+        if encoder_kind == 'gru':
+            self.encoder = ObservedPlayEncoder(hidden_dim, spatial=spatial, heads=heads)
+        else:
+            from nfl_champion_context import ChampionObservationEncoder
+            self.encoder = ChampionObservationEncoder(hidden_dim, spatial=spatial, heads=heads)
         # Same physical future clock, decoder and base mean capacity in every family.
         self.decoder = nn.Sequential(nn.Linear(hidden_dim + 1, hidden_dim), nn.SiLU(),
                                      nn.Linear(hidden_dim, hidden_dim), nn.SiLU())
@@ -97,11 +107,24 @@ class ProbabilisticTrajectoryModel(nn.Module):
             self.component_logits_head = nn.Linear(hidden_dim, components)
 
     def parameter_counts(self):
-        """Actual trainable capacities; mixture mean heads are an unmatched addition."""
-        common = sum(p.numel() for module in (self.encoder, self.decoder, self.mean_head)
-                     for p in module.parameters())
+        """Disjoint encoder/mean/distribution counts plus retained legacy totals.
+
+        ``mean`` includes the decoder, base mean and mixture mean offsets.
+        ``distribution`` includes variance/scale/factor/df/mixture-weight heads.
+        Legacy ``distribution_heads`` also includes the mixture mean offsets.
+        """
+        encoder = sum(p.numel() for p in self.encoder.parameters())
+        decoder = sum(p.numel() for p in self.decoder.parameters())
+        base_mean = sum(p.numel() for p in self.mean_head.parameters())
+        component_mean = (sum(p.numel() for p in self.component_delta_head.parameters())
+                          if self.distribution == 'mixture' else 0)
+        common = encoder + decoder + base_mean
         total = sum(p.numel() for p in self.parameters())
-        return {'common_encoder_decoder_mean': common, 'distribution_heads': total - common,
+        return {'encoder': encoder, 'mean_decoder': decoder, 'base_mean_head': base_mean,
+                'component_mean_head': component_mean,
+                'mean': decoder + base_mean + component_mean,
+                'distribution': total - common - component_mean,
+                'common_encoder_decoder_mean': common, 'distribution_heads': total - common,
                 'total': total}
 
     def forward(self, batch: Mapping[str, Tensor]):
