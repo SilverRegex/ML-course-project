@@ -256,3 +256,10 @@ FAILED tests/test_probabilistic.py::test_student_t_rejects_invalid_or_nonfinite_
 ........................................................................ [ 90%]
 ........                                                                 [100%]
 80 passed in 2.82s
+........................................................................ [ 80%]
+..................                                                       [100%]
+90 passed in 6.93s
+
+Continuation acceptance: 90 passed, 0 failures/errors/skips; 6.935 s, CPU torch threads=1.
+Cached checks: 2 sorted training plays, source augmentation seed=731/epoch=0; B=2/P=22/history=20/H=48/hidden=128; one AdamW(lr=1e-4,weight_decay=0) physical-likelihood step per distribution.
+No full training, validation/calibration result, GPU work, shared edits or Git mutation.

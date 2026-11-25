@@ -1,8 +1,9 @@
 # Conditional distribution controls
 
 Scientific status: these files implement four research hypotheses and bounded
-CPU correctness checks. No dataset training, validation RMSE, held-out
-likelihood, calibration measurement or improvement result exists for them. They
+CPU correctness checks, including one optimizer update per family on two cached
+training plays. No full training, validation RMSE, held-out likelihood,
+calibration measurement or improvement result exists for them. They
 do not establish a novel method. Their role is to test distribution assumptions
 under the uncertainty research direction without displacing the dynamic,
 geometric or engineering directions in `research_priorities.md`.
@@ -11,8 +12,9 @@ geometric or engineering directions in `research_priorities.md`.
 
 - `src/nfl_probabilistic.py`: `ProbabilisticTrajectoryModel`,
   `probabilistic_objective`, and analytic low-rank/mixture likelihood helpers.
-- `tests/test_probabilistic.py`: synthetic CPU implementation checks and one
-  tiny optimizer step. These are mathematical and software evidence only.
+- `tests/test_probabilistic.py`: synthetic CPU implementation checks, one tiny
+  synthetic optimizer step, and opt-in existing-cache checks for all four heads.
+  These are mathematical and software evidence only.
 - `research/implementation_phase/probabilistic_acceptance.json`: commands,
   outcomes, source SHA-256 hashes, environment and parameter counts.
 - `logs/reproduction/implementation_probabilistic_tests.log`: all test attempts.
@@ -74,9 +76,17 @@ forward mask; sparse or inconsistent supervision fails immediately. Such
 layouts require a coordinator-owned request/API change, not silent worker
 inference from targets.
 
-Integration is available through these interfaces; shared adapters, runner,
-launcher and registry files were not changed. A shared Gaussian/Huber objective
-does not replace the separate probabilistic objective for structured heads.
+The existing shared dataset supplies a compatible explicit request layout,
+including coherent source training augmentation. This worker changed no shared
+adapter, runner, launcher or registry. Coordinator integration must dispatch to
+`probabilistic_objective` for every distribution; a shared Gaussian/Huber
+objective does not implement the structured likelihoods. The observed shared
+runner passes only `mean_mse_weight`, leaving both likelihood and MSE in their
+normalized defaults. To use its described physical conditional-mean MSE, pass
+`mean_mse_space='physical'` explicitly (and record the choice in run conditions).
+Similarly expose `likelihood_space` if physical density should drive training;
+the fixed Jacobian already remains available in diagnostics. Neither extension
+blocks the completed worker acceptance.
 
 ## Matched scaffold and conditional means
 
@@ -139,12 +149,19 @@ but players' residual trajectories factorize given that context.
 For each valid player trajectory, valid coordinates are selected from `D`, `U`,
 mean and target **before** forming `I + U^T D^-1 U`. This computes the marginal
 distribution of the observed subvector. Keeping the full capacitance matrix,
-or conditioning on unobserved coordinates, yields a different density. An
-R-by-R Cholesky provides the exact determinant lemma log determinant. The
-Woodbury quadratic is evaluated as
+or conditioning on unobserved coordinates, yields a different density.
+Thin QR of the augmented matrix `[D^-1/2 U; I]` produces a rank-sized triangular
+factor whose Gram matrix is `I + U^T D^-1 U`. This supplies the same Cholesky
+determinant algebra without directly forming that Gram matrix: large redundant
+columns otherwise erase its identity term in floating point and can make a
+mathematically positive-definite Cholesky fail. The augmented least-squares
+solve through QR computes the Woodbury latent variable. The quadratic is
+evaluated as
 `sum((error-U*latent)^2/D) + sum(latent^2)` with
 `latent=(I+U^T D^-1 U)^-1 U^T D^-1 error`, avoiding subtractive cancellation.
-This is exact algebra without an added jitter approximation. Total joint
+This is exact algebra without an added jitter approximation or a dense
+`2H`-by-`2H` covariance. Analytic compound-symmetry tests check values and
+gradients for rank 2/4 redundant columns of magnitude `1e8`. Total joint
 negative log likelihood is divided by the **coordinate count**, separately
 recorded from the number of player trajectories.
 
@@ -216,15 +233,49 @@ valid df, heavy tails, large-df limit and scale/variance distinction; prior
 GNLL floor/constant parity; direct physical density transforms; finite positive
 variance transforms; poisoned padding with zero gradients; source scale and
 request mismatch errors; player permutation; label-access rejection; unchanged
-CPU RNG on forward; and deterministic repeated outputs.
+CPU RNG on forward; deterministic repeated outputs; redundant large low-rank
+factors; and identical physical/normalized density gradients for all families.
 
 One synthetic optimizer step per suite invocation uses SGD at `lr=1e-3` with
 `B=1,P=2,history=20,H=2,hidden=8,components=2`, mixture likelihood only, and
 one CPU torch thread. It checks finite autograd and a changed mean parameter;
 it is not an accuracy or convergence experiment. The acceptance record reports
-suite reruns and their aggregate step count. No dataset, checkpoints,
-training jobs, GPU queries, CUDA initialization, package installation,
-submission, shared-file integration or Git commit were performed.
+suite reruns and their aggregate step count.
+
+The final opt-in suite passed **90 tests, zero failures/skips**, in 6.935 seconds
+with one CPU torch thread. Existing-cache checks use exactly the first two
+lexicographically sorted training play IDs, `2023090700_1001` and
+`2023090700_101`, from checksum-pinned `data/cache/leading_reference/data.pkl`.
+The cache checksum is verified before deserialization and the archived source
+and configuration are also checked. The shared source augmentation runs with
+`train=True, seed=731, epoch=0`, yielding horizons 24/29, requested player counts
+5/3, and 414 valid x/y coordinates across eight player trajectories. Every
+family uses default hidden width 128, capacity 48, rank 4 or three components
+where applicable, and one AdamW step at `lr=1e-4, weight_decay=0`. Physical
+likelihood only is used, with explicit zero optional MSE weight. All model
+gradients, parameters, and subsequent likelihoods are finite; both mean and
+distribution heads update. Before/after likelihood diagnostics are retained
+in acceptance JSON and are not a model ranking or generalization measurement.
+
+Run that bounded acceptance from the repository root:
+
+```bash
+CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 \
+OPENBLAS_NUM_THREADS=1 TMPDIR="$PWD/tests/.tmp/implementation_probabilistic" \
+NFL_PROBABILISTIC_CACHE_CHECKS=1 .venv-neural/bin/python -m pytest \
+  tests/test_probabilistic.py -q \
+  --override-ini cache_dir=tests/.tmp/implementation_probabilistic/pytest_cache \
+  --override-ini junit_family=legacy \
+  --basetemp=tests/.tmp/implementation_probabilistic/pytest_temp \
+  --junitxml=tests/.tmp/implementation_probabilistic/continuation_junit.xml \
+  >> logs/reproduction/implementation_probabilistic_tests.log 2>&1
+```
+
+Without `NFL_PROBABILISTIC_CACHE_CHECKS=1`, four cache checks are skipped and the
+remaining suite uses synthetic data only. No cache rebuild, new data, checkpoint
+changes, full training jobs, GPU queries, CUDA initialization, package
+installation, submission, shared-file integration or Git mutations were
+performed by this continuation.
 
 The acceptance JSON is the authoritative record of exact commands, test
 counts/failures, durations, tested source hashes and CPU environment. Initial

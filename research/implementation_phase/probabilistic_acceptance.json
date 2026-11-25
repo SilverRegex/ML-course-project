@@ -1,5 +1,5 @@
 {
-  "scope": "CPU implementation acceptance only; no dataset score or calibration evidence",
+  "scope": "CPU implementation acceptance and four bounded existing-cache optimizer updates only; no validation score, generalization or calibration evidence",
   "cpu_environment": {
     "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
     "python_command": ".venv-neural/bin/python",
@@ -59,8 +59,429 @@
       "failed_cases": [],
       "source_hash_note": "Historical test hash reconstructed in memory by reversing the exact subsequent metadata-snapshot and two-frame-fixture patch.",
       "synthetic_optimizer_steps": 1
+    },
+    {
+      "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -m pytest tests/test_probabilistic.py -q --override-ini cache_dir=tests/.tmp/implementation_probabilistic/pytest_cache --override-ini junit_family=legacy --basetemp=tests/.tmp/implementation_probabilistic/pytest_temp --junitxml=tests/.tmp/implementation_probabilistic/junit.xml >> logs/reproduction/implementation_probabilistic_tests.log 2>&1",
+      "exit_code": 0,
+      "tests": 80,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 80,
+      "duration_seconds": 2.825,
+      "timestamp": "2026-11-25T18:53:11.879983+08:00",
+      "source_sha256": {
+        "src/nfl_probabilistic.py": "8d20fed2c40c31837fd063581286f136a695e7c0f654f4f705dd18681c3c3c96",
+        "tests/test_probabilistic.py": "08c4ea726f9a3f44945ee6cfb42f3383a9d31660d784d0a6d996b8146374ec2a",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d"
+      },
+      "failed_cases": [],
+      "synthetic_optimizer_steps": 1,
+      "junit_report": "tests/.tmp/implementation_probabilistic/junit.xml",
+      "junit_sha256": "01faf6c9066d30c4f6408caa8b4eacfd6ee424ad9cdcba6d7a68d32c1c6b956b",
+      "command_reconstructed": true,
+      "recovery_note": "Pre-handoff 80-pass attempt absent from old JSON; recovered from preserved JUnit and ordinary log. Command reconstructed from preceding invocation and report path; exact original shell text was not retained. Source hashes are preserved checkpoint 1f9de80 bytes, matching files at handoff."
+    },
+    {
+      "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=\"$PWD/tests/.tmp/implementation_probabilistic\" NFL_PROBABILISTIC_CACHE_CHECKS=1 .venv-neural/bin/python -m pytest tests/test_probabilistic.py -q --override-ini cache_dir=tests/.tmp/implementation_probabilistic/pytest_cache --override-ini junit_family=legacy --basetemp=tests/.tmp/implementation_probabilistic/pytest_temp --junitxml=tests/.tmp/implementation_probabilistic/continuation_junit.xml >> logs/reproduction/implementation_probabilistic_tests.log 2>&1",
+      "exit_code": 0,
+      "tests": 90,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 90,
+      "duration_seconds": 6.935,
+      "timestamp": "2026-11-25T19:21:21.806277+08:00",
+      "source_sha256": {
+        "src/nfl_probabilistic.py": "3e62b5e7e3a227b9d34a668a5852d7549bd133a92dd68d18116df3f328d458e5",
+        "tests/test_probabilistic.py": "b8a621512f1498c45d82825a8b2b75ef9fd7d08785ee776254dc1c9eb18165c6",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+        "src/nfl_leading_dataset.py": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+        "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+        "src/nfl_neural_predict.py": "8bfa0c140fec8ce7e2866916b6855f606f164d5f59d2786e075170c174c92f18",
+        "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+        "pytest.ini": "f56be7546a2a729c56b8e4b8148d2871d41dedb16a5a0a3b677979cd7698c808",
+        "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2"
+      },
+      "failed_cases": [],
+      "synthetic_optimizer_steps": 1,
+      "junit_report": "tests/.tmp/implementation_probabilistic/continuation_junit.xml",
+      "junit_sha256": "ea0d50170a14784a7f6807d41a7d95b2c9f42bd3133bd91610f394c8679f4590",
+      "existing_cache_optimizer_steps": 4,
+      "command_reconstructed": false,
+      "existing_cache_optimizer_evidence": [
+        {
+          "augmentation": "pinned source train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "cache_bytes": 199476094,
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "changed_parameter_tensors": 22,
+          "components": 3,
+          "distribution": "diagonal_gaussian",
+          "forecast_capacity": 48,
+          "forecast_horizon": [
+            24,
+            29
+          ],
+          "gradient_norm": 0.8838939666748047,
+          "hidden_dim": 128,
+          "history_capacity": 20,
+          "history_frames": [
+            20,
+            18
+          ],
+          "learning_rate": 0.0001,
+          "likelihood_after": 3.1345424713066468,
+          "likelihood_before": 3.1467241536073622,
+          "likelihood_space": "physical",
+          "log_jacobian": 1.3501058822933105,
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "mean_mse_weight": 0,
+          "observed_players": [
+            13,
+            9
+          ],
+          "optimizer": "AdamW",
+          "optimizer_steps": 1,
+          "parameter_counts": {
+            "common_encoder_decoder_mean": 201986,
+            "distribution_heads": 258,
+            "total": 202244
+          },
+          "play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "players": 22,
+          "rank": 4,
+          "requested_players": [
+            5,
+            3
+          ],
+          "scope": "finite autograd/update on two training plays; no generalization or calibration evidence",
+          "seed": 731,
+          "selection": "first two lexicographically sorted game_play_id values",
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "source_version": 13,
+          "split": "training",
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "torch_threads": 1,
+          "valid_coordinate_count": 414.0,
+          "valid_player_trajectory_count": 8.0,
+          "weight_decay": 0
+        },
+        {
+          "augmentation": "pinned source train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "cache_bytes": 199476094,
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "changed_parameter_tensors": 24,
+          "components": 3,
+          "distribution": "low_rank_gaussian",
+          "forecast_capacity": 48,
+          "forecast_horizon": [
+            24,
+            29
+          ],
+          "gradient_norm": 5.910714149475098,
+          "hidden_dim": 128,
+          "history_capacity": 20,
+          "history_frames": [
+            20,
+            18
+          ],
+          "learning_rate": 0.0001,
+          "likelihood_after": 2.8178000879286937,
+          "likelihood_before": 2.9071927591770272,
+          "likelihood_space": "physical",
+          "log_jacobian": 1.3501058822933105,
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "mean_mse_weight": 0,
+          "observed_players": [
+            13,
+            9
+          ],
+          "optimizer": "AdamW",
+          "optimizer_steps": 1,
+          "parameter_counts": {
+            "common_encoder_decoder_mean": 201986,
+            "distribution_heads": 1290,
+            "total": 203276
+          },
+          "play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "players": 22,
+          "rank": 4,
+          "requested_players": [
+            5,
+            3
+          ],
+          "scope": "finite autograd/update on two training plays; no generalization or calibration evidence",
+          "seed": 731,
+          "selection": "first two lexicographically sorted game_play_id values",
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "source_version": 13,
+          "split": "training",
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "torch_threads": 1,
+          "valid_coordinate_count": 414.0,
+          "valid_player_trajectory_count": 8.0,
+          "weight_decay": 0
+        },
+        {
+          "augmentation": "pinned source train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "cache_bytes": 199476094,
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "changed_parameter_tensors": 24,
+          "components": 3,
+          "distribution": "student_t",
+          "forecast_capacity": 48,
+          "forecast_horizon": [
+            24,
+            29
+          ],
+          "gradient_norm": 0.24424797296524048,
+          "hidden_dim": 128,
+          "history_capacity": 20,
+          "history_frames": [
+            20,
+            18
+          ],
+          "learning_rate": 0.0001,
+          "likelihood_after": 2.8535904375851873,
+          "likelihood_before": 2.857764134091721,
+          "likelihood_space": "physical",
+          "log_jacobian": 1.3501058822933105,
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "mean_mse_weight": 0,
+          "observed_players": [
+            13,
+            9
+          ],
+          "optimizer": "AdamW",
+          "optimizer_steps": 1,
+          "parameter_counts": {
+            "common_encoder_decoder_mean": 201986,
+            "distribution_heads": 516,
+            "total": 202502
+          },
+          "play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "players": 22,
+          "rank": 4,
+          "requested_players": [
+            5,
+            3
+          ],
+          "scope": "finite autograd/update on two training plays; no generalization or calibration evidence",
+          "seed": 731,
+          "selection": "first two lexicographically sorted game_play_id values",
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "source_version": 13,
+          "split": "training",
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "torch_threads": 1,
+          "valid_coordinate_count": 414.0,
+          "valid_player_trajectory_count": 8.0,
+          "weight_decay": 0
+        },
+        {
+          "augmentation": "pinned source train=True, seed=731, epoch=0",
+          "batch_size": 2,
+          "cache_bytes": 199476094,
+          "cache_path": "data/cache/leading_reference/data.pkl",
+          "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+          "changed_parameter_tensors": 26,
+          "components": 3,
+          "distribution": "mixture",
+          "forecast_capacity": 48,
+          "forecast_horizon": [
+            24,
+            29
+          ],
+          "gradient_norm": 0.9037483930587769,
+          "hidden_dim": 128,
+          "history_capacity": 20,
+          "history_frames": [
+            20,
+            18
+          ],
+          "learning_rate": 0.0001,
+          "likelihood_after": 3.1044902902622997,
+          "likelihood_before": 3.119445372491503,
+          "likelihood_space": "physical",
+          "log_jacobian": 1.3501058822933105,
+          "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+          "mean_mse_weight": 0,
+          "observed_players": [
+            13,
+            9
+          ],
+          "optimizer": "AdamW",
+          "optimizer_steps": 1,
+          "parameter_counts": {
+            "common_encoder_decoder_mean": 201986,
+            "distribution_heads": 1935,
+            "total": 203921
+          },
+          "play_ids": [
+            "2023090700_1001",
+            "2023090700_101"
+          ],
+          "players": 22,
+          "rank": 4,
+          "requested_players": [
+            5,
+            3
+          ],
+          "scope": "finite autograd/update on two training plays; no generalization or calibration evidence",
+          "seed": 731,
+          "selection": "first two lexicographically sorted game_play_id values",
+          "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+          "source_version": 13,
+          "split": "training",
+          "target_mean": [
+            2.486388921737671,
+            -0.00033380347304046154
+          ],
+          "target_std": [
+            3.9917733669281006,
+            3.728388786315918
+          ],
+          "torch_threads": 1,
+          "valid_coordinate_count": 414.0,
+          "valid_player_trajectory_count": 8.0,
+          "weight_decay": 0
+        }
+      ]
     }
   ],
   "logs": "logs/reproduction/implementation_probabilistic_tests.log",
-  "temporary_artifacts": "tests/.tmp/implementation_probabilistic"
+  "temporary_artifacts": "tests/.tmp/implementation_probabilistic",
+  "continuation_cpu_environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+    "python_command": ".venv-neural/bin/python",
+    "torch": "2.6.0+cu124",
+    "platform": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
+    "execution_device": "cpu",
+    "torch_threads": 1,
+    "cuda_visible_devices": "",
+    "pythondontwritebytecode": "1",
+    "omp_num_threads": "4",
+    "openblas_num_threads": "1",
+    "tmpdir": "tests/.tmp/implementation_probabilistic",
+    "cuda_apis_queried": false
+  },
+  "continuation_status": "complete",
+  "continuation_completed_at_utc": "2026-11-25T11:24:25.796510+00:00",
+  "baseline_commit": "1f9de80",
+  "changes": [
+    "Low-rank square-root Woodbury solve via augmented thin QR preserves identity for large redundant factors.",
+    "Added rank 2/4 compound-symmetry likelihood/gradient counterexamples and physical Jacobian gradient parity.",
+    "Added explicitly opt-in checksum-pinned two-training-play optimizer checks for every distribution.",
+    "Updated control note and restored missing historical 80-test evidence without replacing prior attempts."
+  ],
+  "pretest_diagnostics": [
+    {
+      "result": "One malformed inline cache-inspection command raised SyntaxError before execution; corrected immediately.",
+      "optimizer_steps": 0,
+      "cuda_initialized": false
+    },
+    {
+      "result": "Checksum-pinned cache inspection succeeded with two training plays and no augmentation/optimization.",
+      "optimizer_steps": 0
+    },
+    {
+      "result": "Baseline compound-symmetry diagnostic: rank 1 finite; ranks 2 and 4 raised LinAlgError at factor magnitude 1e8.",
+      "source_sha256": "8d20fed2c40c31837fd063581286f136a695e7c0f654f4f705dd18681c3c3c96",
+      "optimizer_steps": 0,
+      "resolution": "Augmented QR; rank 2/4 analytic value and gradient regressions passed in final suite."
+    }
+  ],
+  "optimizer_steps_total": {
+    "historical_and_continuation_synthetic": 4,
+    "existing_cache": 4,
+    "continuation_only": 5
+  },
+  "parameter_counts_default": {
+    "diagonal_gaussian": {
+      "common_encoder_decoder_mean": 201986,
+      "distribution_heads": 258,
+      "total": 202244
+    },
+    "low_rank_gaussian": {
+      "common_encoder_decoder_mean": 201986,
+      "distribution_heads": 1290,
+      "total": 203276
+    },
+    "student_t": {
+      "common_encoder_decoder_mean": 201986,
+      "distribution_heads": 516,
+      "total": 202502
+    },
+    "mixture": {
+      "common_encoder_decoder_mean": 201986,
+      "distribution_heads": 1935,
+      "total": 203921
+    }
+  },
+  "shared_interface_needs": [
+    {
+      "priority": "nonblocking",
+      "file": "scripts/train_leading.py",
+      "detail": "When a run is described as physical conditional-mean MSE, pass mean_mse_space='physical' to probabilistic_objective; current worker default is normalized. Record objective spaces."
+    },
+    {
+      "priority": "nonblocking",
+      "file": "scripts/train_leading.py",
+      "detail": "Expose likelihood_space when physical-density optimization is desired; fixed Jacobian gives identical model gradients in either space and is already reported."
+    }
+  ],
+  "shared_api_blockers": [],
+  "limitations": [
+    "CPU-only acceptance; no GPU initialization, queries, tests or training.",
+    "One optimizer update per distribution on two training plays does not establish accuracy or calibration.",
+    "Low-rank covariance and mixture assignments are per player; no cross-player joint residual covariance.",
+    "Mixture adds mean capacity and can collapse; common scaffold is not equal total parameter capacity.",
+    "Auxiliary four-channel tensors remain declared untrained compatibility placeholders.",
+    "No broad training, downloads, submissions, CLI workers, subagents, shared file edits or Git mutations."
+  ],
+  "final_owned_source_sha256": {
+    "src/nfl_probabilistic.py": "3e62b5e7e3a227b9d34a668a5852d7549bd133a92dd68d18116df3f328d458e5",
+    "tests/test_probabilistic.py": "b8a621512f1498c45d82825a8b2b75ef9fd7d08785ee776254dc1c9eb18165c6",
+    "docs/probabilistic_controls.md": "d9b17efef87b55549b280c6f5c1dbcd1bb10bd76d61a66dd692226e6ff82b140"
+  },
+  "evidence_script": "tests/.tmp/implementation_probabilistic/finalize_acceptance.py",
+  "logs_sha256": "0d75a1e1a976c8571d70e623b569fb6082467bc7f0049ab584ea693c3b366862"
 }

@@ -197,8 +197,9 @@ def low_rank_gaussian_nll(mean, target, diagonal_variance, covariance_factor,
     Select coordinates BEFORE forming the capacitance matrix. This is a marginal
     density of the observed subvector, never conditioning on padded coordinates.
     The caller divides by the separate valid coordinate count, not player count.
-    Float64 algebra and a residual-form Woodbury quadratic avoid subtracting
-    nearly equal large terms. Only R-by-R Cholesky systems are constructed.
+    Float64 square-root Woodbury algebra avoids subtracting nearly equal large
+    terms or losing the identity in I + U^T D^-1 U. Thin QR of [D^-1/2 U; I]
+    supplies a rank-sized Cholesky factor without constructing a dense covariance.
     """
     _coordinate_fixture(mean, target, coordinate_mask)
     if diagonal_variance.shape != mean.shape or diagonal_variance.device != mean.device:
@@ -217,13 +218,17 @@ def low_rank_gaussian_nll(mean, target, diagonal_variance, covariance_factor,
         error = target[bi, pi, valid].double() - mean[bi, pi, valid].double()
         diagonal = diagonal_variance[bi, pi, valid].double()
         factor = covariance_factor[bi, pi, valid].double()
-        capacitance = torch.eye(rank, dtype=torch.float64, device=mean.device) + (
-            factor.T @ (factor / diagonal[:, None]))
-        chol = torch.linalg.cholesky(capacitance)
-        rhs = factor.T @ (error / diagonal)
-        latent = torch.cholesky_solve(rhs[:, None], chol).squeeze(-1)
+        sqrt_diagonal = diagonal.sqrt()
+        augmented_factor = torch.cat((factor / sqrt_diagonal[:, None],
+                                      torch.eye(rank, dtype=torch.float64, device=mean.device)))
+        q, triangular = torch.linalg.qr(augmented_factor, mode='reduced')
+        # R^T R = I + U^T D^-1 U, including the identity when U has huge
+        # collinear columns. Solve the equivalent augmented least-squares
+        # problem through Q instead of forming a cancellation-prone RHS.
+        rhs = q[:error.numel()].T @ (error / sqrt_diagonal)
+        latent = torch.linalg.solve_triangular(triangular, rhs[:, None], upper=True).squeeze(-1)
         quadratic = ((error - factor @ latent).square() / diagonal).sum() + latent.square().sum()
-        logdet = diagonal.log().sum() + 2 * chol.diagonal().log().sum()
+        logdet = diagonal.log().sum() + 2 * triangular.diagonal().abs().log().sum()
         constant = error.numel() * LOG_TWO_PI if include_normalizing_constant else 0
         totals.append(0.5 * (quadratic + logdet + constant))
     return torch.stack(totals).sum()

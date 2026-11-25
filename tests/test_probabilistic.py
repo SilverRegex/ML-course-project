@@ -1,7 +1,12 @@
 """Bounded CPU implementation checks, never forecasting/calibration evidence."""
 
 import math
+import hashlib
+import json
+import os
+import pickle
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 import torch
@@ -148,6 +153,26 @@ def test_low_rank_woodbury_residual_form_stable_under_large_correlations():
     assert actual.item() == pytest.approx(expected, rel=1e-13)
     actual.backward()
     assert torch.isfinite(factor.grad).all() and torch.isfinite(mean.grad).all()
+
+
+@pytest.mark.parametrize('rank', [2, 4])
+def test_low_rank_collinear_large_factors_preserve_identity_and_analytic_gradient(rank):
+    magnitude = torch.tensor(1e8, dtype=torch.float64, requires_grad=True)
+    factor = magnitude.expand(1, 1, 4, rank)
+    mean = torch.zeros(1, 1, 4, dtype=torch.float64, requires_grad=True)
+    target = torch.full_like(mean, 1e8)
+    actual = low_rank_gaussian_nll(mean, target, torch.ones_like(mean), factor,
+                                   torch.ones_like(mean, dtype=torch.bool))
+    # Compound symmetry: covariance I + rank*u^2*11^T has one eigenvalue
+    # 1+4*rank*u^2 and three unit eigenvalues, even with redundant columns.
+    eigenvalue = 1 + 4 * rank * magnitude.square()
+    expected = .5 * (eigenvalue.log() + 4e16 / eigenvalue + 4 * math.log(2 * math.pi))
+    torch.testing.assert_close(actual, expected, rtol=2e-12, atol=2e-12)
+    actual_gradient, = torch.autograd.grad(actual, magnitude, retain_graph=True)
+    expected_gradient, = torch.autograd.grad(expected, magnitude)
+    torch.testing.assert_close(actual_gradient, expected_gradient, rtol=2e-6, atol=1e-14)
+    mean_gradient, = torch.autograd.grad(actual, mean)
+    assert torch.isfinite(mean_gradient).all()
 
 
 def test_mixture_joint_likelihood_matches_analytic_fixture_not_framewise_modes():
@@ -324,6 +349,22 @@ def test_forward_snapshots_fixed_scale_metadata_and_rejects_inplace_changes(dist
     batch['target_std'].mul_(2)
     with pytest.raises(ValueError, match='changed between'):
         probabilistic_objective(output, batch)
+
+
+@pytest.mark.parametrize('distribution', DISTRIBUTIONS)
+def test_physical_density_jacobian_does_not_change_parameter_gradients(distribution):
+    output, batch = objective_fixture(distribution)
+    names = {'diagonal_gaussian': ('mean', 'raw_variance'),
+             'low_rank_gaussian': ('mean', 'diagonal_raw_variance', 'covariance_factor'),
+             'student_t': ('mean', 'raw_scale_squared', 'degrees_of_freedom'),
+             'mixture': ('component_mean', 'component_raw_variance', 'component_logits')}[distribution]
+    parameters = tuple(output[name].requires_grad_() for name in names)
+    normalized = probabilistic_objective(output, batch)['loss']
+    physical = probabilistic_objective(output, batch, likelihood_space='physical')['loss']
+    normalized_gradients = torch.autograd.grad(normalized, parameters)
+    physical_gradients = torch.autograd.grad(physical, parameters)
+    for normalized_gradient, physical_gradient in zip(normalized_gradients, physical_gradients):
+        torch.testing.assert_close(normalized_gradient, physical_gradient, rtol=0, atol=0)
 
 
 def test_strict_request_layout_rejects_supervision_of_context_only_player():
@@ -564,6 +605,88 @@ def test_tiny_synthetic_optimizer_step_and_comparison_capacity(record_property):
     counts = {distribution: small_model(distribution).parameter_counts() for distribution in DISTRIBUTIONS}
     assert len({count['common_encoder_decoder_mean'] for count in counts.values()}) == 1
     assert counts['mixture']['total'] > counts['diagonal_gaussian']['total']
+
+
+@pytest.fixture(scope='module')
+def existing_cache_batch():
+    """Exactly two sorted training plays, pinned cache, deterministic source augmentation."""
+    if os.environ.get('NFL_PROBABILISTIC_CACHE_CHECKS') != '1':
+        pytest.skip('Opt in to bounded existing-cache checks with NFL_PROBABILISTIC_CACHE_CHECKS=1')
+    from nfl_leading_dataset import LeadingPlayDataset, leading_collate
+    from nfl_reference_predict import SOURCE, SOURCE_SHA256, _load_reference
+
+    root = Path(__file__).resolve().parents[1]
+    cache_path = root / 'data/cache/leading_reference/data.pkl'
+    manifest_path = cache_path.with_name('manifest.json')
+    manifest = json.loads(manifest_path.read_text())
+    with cache_path.open('rb') as stream:
+        checksum = hashlib.file_digest(stream, 'sha256').hexdigest()
+    assert checksum == manifest['cache_sha256'] == '755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd'
+    assert cache_path.stat().st_size == manifest['cache_bytes']
+    with cache_path.open('rb') as stream:
+        cache = pickle.load(stream)  # Trusted local bytes, checked before deserialization.
+    reference, configuration = _load_reference(SOURCE)
+    assert cache['source_sha256'] == manifest['source_sha256'] == SOURCE_SHA256
+    assert cache['source_version'] == 13
+    assert cache['source_configuration'] == json.loads(json.dumps(dict(configuration)))
+    frame = cache['training'].sort_values('game_play_id').head(2).reset_index(drop=True)
+    assert len(frame) == 2 and set(frame.game_play_id).isdisjoint(cache['validation'].game_play_id)
+    data = {key: cache['data'][key] for key in frame.game_play_id}
+    dataset = LeadingPlayDataset(reference, configuration, frame, data, train=True, seed=731)
+    batch = leading_collate([dataset[index] for index in range(2)])
+    provenance = {'cache_path': str(cache_path.relative_to(root)), 'cache_sha256': checksum,
+                  'cache_bytes': cache_path.stat().st_size,
+                  'manifest_sha256': hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+                  'source_sha256': SOURCE_SHA256, 'source_version': 13,
+                  'split': 'training', 'play_ids': frame.game_play_id.tolist(),
+                  'selection': 'first two lexicographically sorted game_play_id values',
+                  'augmentation': 'pinned source train=True, seed=731, epoch=0',
+                  'forecast_horizon': batch['forecast_horizon'].tolist(),
+                  'requested_players': batch['requested_player_mask'].sum(1).tolist(),
+                  'observed_players': batch['player_mask'].sum(1).tolist(),
+                  'history_frames': batch['history_mask'].sum(1).tolist(),
+                  'target_mean': batch['target_mean'].tolist(), 'target_std': batch['target_std'].tolist()}
+    return batch, provenance
+
+
+@pytest.mark.parametrize('distribution', DISTRIBUTIONS)
+def test_bounded_existing_cache_optimizer_step_all_distributions(distribution, existing_cache_batch, record_property):
+    from nfl_exploration_common import observation_inputs
+
+    batch, provenance = existing_cache_batch
+    model = ProbabilisticTrajectoryModel(distribution=distribution).train()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=0)
+    observations_only = observation_inputs(batch)
+    output = model(observations_only)
+    assert torch.equal(output['forecast_mask'], batch['target_mask'])
+    losses = probabilistic_objective(output, batch, likelihood_space='physical')
+    assert losses['valid_coordinate_count'].item() == 2 * batch['target_mask'].sum().item()
+    optimizer.zero_grad(set_to_none=True)
+    losses['loss'].backward()
+    assert all(parameter.grad is not None and torch.isfinite(parameter.grad).all()
+               for parameter in model.parameters())
+    gradient_norm = torch.linalg.vector_norm(torch.cat([parameter.grad.flatten() for parameter in model.parameters()]))
+    assert torch.isfinite(gradient_norm) and gradient_norm > 0
+    before = {name: parameter.detach().clone() for name, parameter in model.named_parameters()}
+    optimizer.step()  # One step per family, no passes, validation or checkpoint selection.
+    assert all(torch.isfinite(parameter).all() for parameter in model.parameters())
+    changed = [name for name, parameter in model.named_parameters() if not torch.equal(before[name], parameter)]
+    assert 'mean_head.weight' in changed
+    assert any(name.endswith('head.weight') and name != 'mean_head.weight' for name in changed)
+    with torch.no_grad():
+        after = probabilistic_objective(model(observations_only), batch, likelihood_space='physical')
+    evidence = dict(provenance, distribution=distribution, parameter_counts=model.parameter_counts(),
+                    batch_size=2, players=22, history_capacity=20, forecast_capacity=48, hidden_dim=128,
+                    rank=4, components=3, optimizer='AdamW', learning_rate=1e-4, weight_decay=0,
+                    optimizer_steps=1, torch_threads=torch.get_num_threads(), seed=731,
+                    likelihood_space='physical', mean_mse_weight=0,
+                    valid_coordinate_count=losses['valid_coordinate_count'].item(),
+                    valid_player_trajectory_count=losses['valid_player_trajectory_count'].item(),
+                    gradient_norm=gradient_norm.item(), changed_parameter_tensors=len(changed),
+                    likelihood_before=losses['likelihood_nll'].item(), likelihood_after=after['likelihood_nll'].item(),
+                    log_jacobian=losses['log_jacobian'].item(),
+                    scope='finite autograd/update on two training plays; no generalization or calibration evidence')
+    record_property('existing_cache_optimizer_evidence', json.dumps(evidence, sort_keys=True))
 
 
 @pytest.mark.parametrize('kwargs', [{'rank': 5}, {'rank': 0}, {'components': 0}, {'horizon': 0},
