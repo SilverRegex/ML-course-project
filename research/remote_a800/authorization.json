@@ -1,0 +1,16 @@
+{
+  "authorized_by_user": "Use t_a800 GPUs with remaining memory; place needed files in appropriate zcy-data directory; execute paused/deferred and current candidate GPU tasks",
+  "scope": "All remote t_a800 GPU indices with sufficient profiled free memory; no local GPU launch",
+  "remote_alias": "t_a800",
+  "remote_storage": "/AIRvePFS/dair/zcy-data/nfl-trajectory",
+  "transfer_policy": "Copy checksum-pinned cache, reproducible environment and Git bundle; retain original local files",
+  "interrupted_state": "Six earlier runs contain best-only states; restart them in new directories, not exact continuation",
+  "completed_preserved": [
+    "champion_physical_huber_seed0",
+    "second_recurrent_huber_seed0"
+  ],
+  "previous_gpu_pause": "Superseded only for remote t_a800 GPUs by this explicit authorization",
+  "secrets": "No credential files copied",
+  "logs": "logs/reproduction/remote_a800_*.log and remote storage logs",
+  "external_data": "No new historical download or Kaggle submission in this launch"
+}

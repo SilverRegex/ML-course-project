@@ -14,7 +14,7 @@ from train_leading import compute_training_objective, validate_training_family
     ('champion', 'probabilistic', 0., 'cpu'),
     ('champion', 'physical_mse', .1, 'cpu'),
     ('probabilistic', 'probabilistic', float('nan'), 'cpu'),
-    ('generative', 'generative', 0., 'cuda:0'),
+    ('generative', 'generative', 0., 'meta'),
 ])
 def test_unsupported_training_recipe_fails_without_cuda_access(model, loss, weight, device, monkeypatch):
     def forbidden(*args, **kwargs):

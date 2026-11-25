@@ -55,7 +55,10 @@ OPTIONAL_TRAINING_FIELDS = (
     'weight_decay', 'clip_norm', 'scheduler', 'minimum_learning_rate',
     'huber_delta_yards', 'time_decay', 'ema_start',
     'mean_mse_weight',
+    'precision', 'muon_learning_rate', 'adamw_module_names', 'ns_dtype',
 )
+OPTIONAL_SCHEDULING_FIELDS = ('min_free_mib',)
+OPTIONAL_JOB_FIELDS = OPTIONAL_TRAINING_FIELDS + OPTIONAL_SCHEDULING_FIELDS
 SNAPSHOT_SECONDS = 15.0
 TRAINING_ENVIRONMENT = (
     'CUDA_VISIBLE_DEVICES', 'PYTHONHASHSEED', 'CUBLAS_WORKSPACE_CONFIG',
@@ -86,6 +89,11 @@ class Job:
     time_decay: float = None
     ema_start: int = None
     mean_mse_weight: float = None
+    precision: str = None
+    muon_learning_rate: float = None
+    adamw_module_names: list[str] = None
+    ns_dtype: str = None
+    min_free_mib: int = None
 
 
 @dataclass(frozen=True)
@@ -142,12 +150,12 @@ def write_json(path, value, immutable=False):
 def job_spec(job):
     """Omit new unset fields so pre-extension plans/commands stay compatible."""
     return {name: value for name, value in asdict(job).items()
-            if name not in OPTIONAL_TRAINING_FIELDS or value is not None}
+            if name not in OPTIONAL_JOB_FIELDS or value is not None}
 
 
 def normalized_job_spec(value):
     return {name: item for name, item in value.items()
-            if name not in OPTIONAL_TRAINING_FIELDS or item is not None}
+            if name not in OPTIONAL_JOB_FIELDS or item is not None}
 
 
 def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=None):
@@ -187,14 +195,16 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
             raise ValueError(f'{name}: controls must contain finite JSON values') from error
         for field, choices in [('loss', ('gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary',
                                          'probabilistic', 'generative')),
-                               ('optimizer', ('radam', 'adamw')),
+                               ('optimizer', ('radam', 'adamw', 'muon_adamw')),
+                               ('precision', ('float16', 'bfloat16', 'float32')),
+                               ('ns_dtype', ('float32', 'bfloat16')),
                                ('scheduler', ('constant', 'cosine'))]:
             value = values.get(field)
             if value is not None and value not in choices:
                 raise ValueError(f'{name}: {field} must be one of {choices}')
         for field in ('ema_decay', 'learning_rate', 'transformer_learning_rate',
                       'weight_decay', 'clip_norm', 'minimum_learning_rate',
-                      'huber_delta_yards', 'time_decay'):
+                      'huber_delta_yards', 'time_decay', 'muon_learning_rate'):
             value = values.get(field)
             if value is None:
                 continue
@@ -205,6 +215,24 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
                     or field in ('weight_decay', 'time_decay') and value < 0
                     or field not in ('ema_decay', 'weight_decay', 'time_decay') and value <= 0):
                 raise ValueError(f'{name}: invalid {field} range')
+        modules = values.get('adamw_module_names')
+        if modules is not None and (
+                not isinstance(modules, list) or not modules
+                or any(not isinstance(module, str) or not module or module.strip() != module
+                       for module in modules)
+                or len(set(modules)) != len(modules)):
+            raise ValueError(f'{name}: adamw_module_names must be a nonempty JSON list of distinct module-name strings')
+        muon_fields = ('muon_learning_rate', 'adamw_module_names', 'ns_dtype')
+        if values.get('optimizer') == 'muon_adamw':
+            if values.get('muon_learning_rate') is None or modules is None:
+                raise ValueError(f'{name}: muon_adamw requires explicit muon_learning_rate and adamw_module_names')
+            if values.get('transformer_learning_rate') is not None:
+                raise ValueError(f'{name}: transformer_learning_rate is unsupported with muon_adamw')
+        elif any(values.get(field) is not None for field in muon_fields):
+            raise ValueError(f'{name}: Muon settings require optimizer=muon_adamw')
+        minimum = values.get('min_free_mib')
+        if minimum is not None and (type(minimum) is not int or minimum < 0):
+            raise ValueError(f'{name}: min_free_mib must be a nonnegative integer')
         if values.get('mean_mse_weight') is not None:
             value = values['mean_mse_weight']
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
@@ -225,7 +253,7 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
         if values.get('loss') == 'dual_auxiliary' and model != 'dual_auxiliary':
             raise ValueError(f'{name}: dual_auxiliary loss requires the matching model')
         floor = values.get('minimum_learning_rate')
-        rates = [values.get(field) for field in ('learning_rate', 'transformer_learning_rate')]
+        rates = [values.get(field) for field in ('learning_rate', 'transformer_learning_rate', 'muon_learning_rate')]
         if values.get('scheduler') == 'cosine' and floor is not None and any(
                 rate is not None and floor > rate for rate in rates):
             raise ValueError(f'{name}: cosine minimum_learning_rate exceeds a configured learning rate')
@@ -314,6 +342,10 @@ def training_source_hashes(trainer, workspace=WORKSPACE, jobs=()):
     for job in jobs:
         filename, _ = model_definition(job.model, trainer)
         paths.add(workspace / 'src' / filename)
+        if job.optimizer == 'muon_adamw':
+            # The trainer may import this only inside its optimizer factory;
+            # still pin the selected optimizer in every job-owned snapshot.
+            paths.add(workspace / 'src/nfl_muon.py')
     pending = list(paths)
     inspected = set()
 
@@ -420,6 +452,22 @@ def idle_gpu_candidates(devices, selected, reserved, idle_since, idle_seconds, n
             del idle_since[identifier]
     return {gpu.index for gpu in devices if gpu.uuid in eligible
             and now - idle_since[gpu.uuid] >= idle_seconds}
+
+
+def job_gpu_candidates(job, devices, selected, reserved, idle_by_threshold, *,
+                       default_min_free_mib, idle_seconds, now,
+                       memory_limit=None, utilization_limit=10):
+    """Independent qualification windows for each effective VRAM threshold.
+
+    Explicit per-job minima override the launcher default. A large waiting job
+    must not reset a smaller job's window, and unmeasured free VRAM cannot admit
+    a job requiring positive free memory. Reserved devices remain excluded.
+    """
+    minimum = default_min_free_mib if job.min_free_mib is None else job.min_free_mib
+    idle_since = idle_by_threshold.setdefault(minimum, {})
+    candidates = idle_gpu_candidates(devices, selected, reserved, idle_since,
+                                     idle_seconds, now, memory_limit, utilization_limit, minimum)
+    return available_gpu(devices, candidates, reserved, memory_limit, utilization_limit, minimum)
 
 
 def process_inventory():
@@ -609,7 +657,9 @@ def build_command(job, settings, gpu):
             command.extend(['--' + field.replace('_', '-'), str(getattr(job, field))])
     for field in OPTIONAL_TRAINING_FIELDS:
         if getattr(job, field) is not None:
-            command.extend(['--' + field.replace('_', '-'), str(getattr(job, field))])
+            value = getattr(job, field)
+            encoded = json.dumps(value, allow_nan=False) if field == 'adamw_module_names' else str(value)
+            command.extend(['--' + field.replace('_', '-'), encoded])
     return command
 
 
@@ -749,7 +799,7 @@ def run(args):
             elif state == 'failed':
                 states[job.name]['error'] = 'Existing incomplete job has no matching live child; not restarted'
         last_snapshot = last_assignment = 0.0
-        idle_since = {}
+        idle_by_threshold = {}
         gpu_error = None
         while True:
             now = time.monotonic()
@@ -794,16 +844,16 @@ def run(args):
                         if not allowed <= {gpu.index for gpu in devices}:
                             raise ValueError('Selected GPU is absent from the current inventory')
                         reserved = {records[name]['gpu'] for name in active}
-                        idle = idle_gpu_candidates(devices, allowed, reserved, idle_since, args.idle_seconds,
-                                                   time.monotonic(), args.max_memory_mib, args.max_utilization,
-                                                   args.min_free_mib)
-                        gpu = available_gpu(devices, idle, reserved, args.max_memory_mib,
-                                            args.max_utilization, args.min_free_mib)
+                        gpu = job_gpu_candidates(job, devices, allowed, reserved, idle_by_threshold,
+                                                 default_min_free_mib=args.min_free_mib,
+                                                 idle_seconds=args.idle_seconds, now=time.monotonic(),
+                                                 memory_limit=args.max_memory_mib,
+                                                 utilization_limit=args.max_utilization)
                     except (OSError, ValueError, subprocess.SubprocessError) as error:
                         gpu_error = str(error)
                         break
                     if gpu is None:
-                        break
+                        continue  # A later profiled small job may fit this inventory.
                     output = workspace_path(root / 'runs' / job.name)
                     record_path = root / 'jobs' / (job.name + '.json')
                     try:
@@ -830,6 +880,12 @@ def run(args):
                                       created=time.time(), created_at=utc_now(), cwd=str(WORKSPACE))
                         if source_hashes is not None:
                             record.update(training_source_sha256=source_hashes, source_snapshot=str(snapshot))
+                        if job.min_free_mib is not None:
+                            record['gpu_admission'] = dict(min_free_mib=job.min_free_mib,
+                                                           free_mib=gpu.free_mib,
+                                                           utilization=gpu.utilization,
+                                                           max_utilization=args.max_utilization,
+                                                           idle_seconds=args.idle_seconds)
                         write_json(record_path, record, immutable=True)
                         records[job.name] = record
                         if source_hashes is not None and any(
@@ -881,6 +937,9 @@ def run(args):
                                                      max_memory_mib=args.max_memory_mib,
                                                      max_utilization=args.max_utilization,
                                                      idle_seconds=args.idle_seconds))
+                overrides = {job.name: job.min_free_mib for job in jobs if job.min_free_mib is not None}
+                if overrides:
+                    snapshot['resource_policy']['job_min_free_mib'] = overrides
                 with (root / 'monitor.jsonl').open('a') as stream:
                     stream.write(json.dumps(snapshot, allow_nan=False) + '\n')
                 write_json(root / 'state.json', snapshot)

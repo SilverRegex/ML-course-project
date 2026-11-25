@@ -408,7 +408,8 @@ def test_optional_training_settings_validate_and_reach_command(job, launch_recor
     assert launcher.job_spec(method)['loss'] == 'temporal_huber'
     command = launcher.build_command(method, launch_record[0]['settings'], 2)
     for field in launcher.OPTIONAL_TRAINING_FIELDS:
-        assert launcher.command_option(command, '--' + field.replace('_', '-')) == str(settings[field])
+        expected = str(settings[field]) if field in settings else None
+        assert launcher.command_option(command, '--' + field.replace('_', '-')) == expected
     old_command = launcher.build_command(job, launch_record[0]['settings'], 2)
     assert old_command == record['command']
     assert not any(field in launcher.job_spec(job) for field in launcher.OPTIONAL_TRAINING_FIELDS)
@@ -563,3 +564,258 @@ def test_requested_sharing_cli_settings_are_supported():
     assert args.parallel == 2 and args.gpus == ['4', '5']
     assert args.max_memory_mib == 45000 and args.min_free_mib == 20000
     assert args.max_utilization == 10 and args.idle_seconds == 30
+
+
+@pytest.mark.parametrize('precision', ['float16', 'bfloat16', 'float32'])
+@pytest.mark.parametrize('ns_dtype', [None, 'float32', 'bfloat16'])
+def test_precision_muon_and_module_names_are_explicit_trainer_arguments(launch_record, precision, ns_dtype):
+    settings = launch_record[0]['settings']
+    row = dict(name='hybrid', model='champion', optimizer='muon_adamw', precision=precision,
+               learning_rate=0.0003, muon_learning_rate=0.02,
+               adamw_module_names=['head.head_mu', 'head.head_var'],
+               ns_dtype=ns_dtype, min_free_mib=4096)
+    hybrid = launcher.validate_jobs([row])[0]
+    command = launcher.build_command(hybrid, settings, 2)
+    assert launcher.command_option(command, '--precision') == precision
+    assert launcher.command_option(command, '--optimizer') == 'muon_adamw'
+    assert launcher.command_option(command, '--muon-learning-rate') == '0.02'
+    assert json.loads(launcher.command_option(command, '--adamw-module-names')) == row['adamw_module_names']
+    assert launcher.command_option(command, '--ns-dtype') == ns_dtype
+    assert '--min-free-mib' not in command
+    assert launcher.job_spec(hybrid)['min_free_mib'] == 4096
+    assert launcher.job_spec(hybrid)['adamw_module_names'] == row['adamw_module_names']
+
+
+@pytest.mark.parametrize('field,value', [
+    ('precision', 'fp16'), ('precision', True), ('precision', []),
+    ('ns_dtype', 'float16'), ('ns_dtype', True),
+    ('muon_learning_rate', 0), ('muon_learning_rate', -0.01),
+    ('muon_learning_rate', float('nan')), ('muon_learning_rate', float('inf')),
+    ('muon_learning_rate', True), ('muon_learning_rate', '0.02'),
+    ('adamw_module_names', '["head"]'), ('adamw_module_names', []),
+    ('adamw_module_names', ['']), ('adamw_module_names', [' head']),
+    ('adamw_module_names', [7]), ('adamw_module_names', [{}]),
+    ('adamw_module_names', ['head', 'head']), ('adamw_module_names', {'head': True}),
+    ('min_free_mib', -1), ('min_free_mib', True), ('min_free_mib', 1.5),
+    ('min_free_mib', '4096'), ('min_free_mib', float('inf')),
+])
+def test_new_job_options_fail_fast(field, value):
+    row = dict(name='invalid', model='champion', optimizer='muon_adamw',
+               muon_learning_rate=0.02, adamw_module_names=['head'])
+    row[field] = value
+    with pytest.raises(ValueError, match=field):
+        launcher.validate_jobs([row])
+
+
+@pytest.mark.parametrize('override', [
+    {'muon_learning_rate': None}, {'adamw_module_names': None},
+    {'transformer_learning_rate': 5e-5}, {'optimizer': 'adamw'}, {'optimizer': None},
+    {'scheduler': 'cosine', 'minimum_learning_rate': 0.03},
+])
+def test_muon_requires_compatible_explicit_options(override):
+    row = dict(name='invalid', model='champion', optimizer='muon_adamw',
+               muon_learning_rate=0.02, adamw_module_names=['head'])
+    row.update(override)
+    with pytest.raises(ValueError):
+        launcher.validate_jobs([row])
+
+
+@pytest.mark.parametrize('field,value', [
+    ('precision', 'bfloat16'), ('muon_learning_rate', 0.02),
+    ('adamw_module_names', ['head']), ('ns_dtype', 'bfloat16'),
+])
+def test_new_trainer_flags_must_exist_before_allocation(tmp_path, field, value):
+    trainer = tmp_path / 'trainer.py'
+    job = launcher.Job(name='explicit', model='champion', **{field: value})
+    trainer.write_text('raise AssertionError("Trainer must not execute")\n')
+    flag = '--' + field.replace('_', '-')
+    with pytest.raises(ValueError, match=flag):
+        launcher.validate_trainer_options([job], trainer)
+    trainer.write_text(f'raise AssertionError("Trainer must not execute")\nparser.add_argument("{flag}")\n')
+    launcher.validate_trainer_options([job], trainer)
+
+
+def test_per_job_threshold_never_requires_a_trainer_flag(tmp_path):
+    trainer = tmp_path / 'trainer.py'
+    trainer.write_text('raise AssertionError("Trainer must not execute")\n')
+    job = launcher.validate_jobs([dict(name='small', model='champion', min_free_mib=4096)])[0]
+    launcher.validate_trainer_options([job], trainer)
+    assert launcher.OPTIONAL_SCHEDULING_FIELDS == ('min_free_mib',)
+    assert 'min_free_mib' not in launcher.OPTIONAL_TRAINING_FIELDS
+
+
+def test_legacy_unset_options_preserve_exact_command_and_resume(job, launch_record):
+    plan, record = launch_record
+    settings = plan['settings']
+    expected = [settings['python'], '-u', settings['trainer'], '--model', 'champion',
+                '--output', record['output'], '--cache', settings['cache'], '--epochs', '120',
+                '--seed', '3', '--batch-size', '64', '--device', 'cuda:0', '--workers', '2',
+                '--threads', '4', '--hidden-dim', '128', '--controls', '{}', '--progress-seconds', '15']
+    assert launcher.build_command(job, settings, 2) == expected
+    assert not set(launcher.OPTIONAL_JOB_FIELDS) & launcher.job_spec(job).keys()
+    legacy = {key: value for key, value in asdict(job).items() if key not in launcher.OPTIONAL_JOB_FIELDS}
+    assert launcher.normalized_job_spec({**legacy, 'precision': None, 'min_free_mib': None}) == legacy
+    plan.update(jobs=[legacy], gpus=[2], cache_sha256='cache')
+    record['job'] = legacy
+    before = json.dumps(plan, sort_keys=True)
+    launcher.validate_resume_plan(plan, [job], settings, 'cache', [2])
+    launcher.validate_record(record, plan, job, Path(record['output']))
+    assert json.dumps(plan, sort_keys=True) == before
+    profiled = launcher.validate_jobs([{**legacy, 'min_free_mib': 4096}])[0]
+    with pytest.raises(ValueError, match='Resume jobs'):
+        launcher.validate_resume_plan(plan, [profiled], settings, 'cache', [2])
+
+
+@pytest.mark.parametrize('field,value', [('precision', 'bfloat16'), ('muon_learning_rate', 0.02),
+                                       ('adamw_module_names', ['head']), ('ns_dtype', 'float32')])
+def test_completed_result_verifies_new_trainer_options(launch_record, field, value):
+    _, record = launch_record
+    job = launcher.Job(name='champion_seed3', model='champion', seed=3, controls={}, **{field: value})
+    output = Path(record['output'])
+    _completed(output, job, record)
+    assert launcher.completion(output, job, record)
+    result = launcher.read_json(output / 'result.json')
+    result['conditions']['arguments'].pop(field)
+    launcher.write_json(output / 'result.json', result)
+    with pytest.raises(ValueError, match='field ' + field):
+        launcher.completion(output, job, record)
+
+
+def test_profiled_thresholds_have_independent_windows_and_allow_busy_compute():
+    large, small, fallback = launcher.validate_jobs([
+        dict(name='large', model='champion', min_free_mib=20000),
+        dict(name='small', model='champion', min_free_mib=4096),
+        dict(name='default', model='champion'),
+    ])
+    devices = [launcher.GPU(0, 'gpu0', 75920, 100, 6000, 81920)]
+    windows = {}
+    def choose(job, now, devices=devices, reserved=set()):
+        return launcher.job_gpu_candidates(job, devices, {0}, reserved, windows,
+                                            default_min_free_mib=16384, idle_seconds=30, now=now,
+                                            utilization_limit=100)
+    assert choose(large, 100) is None
+    assert choose(small, 100) is None
+    assert choose(large, 129) is None
+    assert choose(fallback, 129) is None
+    assert choose(small, 130).index == 0
+    assert choose(small, 131, reserved={0}) is None
+    assert choose(small, 132) is None
+    assert choose(small, 162).index == 0
+    # Sudden free-memory depletion resets only the applicable threshold window.
+    assert choose(small, 163, [launcher.GPU(0, 'gpu0', 78920, 99, 3000, 81920)]) is None
+    assert choose(small, 164) is None
+    assert choose(small, 194).index == 0
+    unknown = [launcher.GPU(0, 'gpu0', 75920, 100)]
+    assert choose(small, 200, unknown) is None
+    # The original utilization default continues to exclude this busy GPU.
+    assert launcher.job_gpu_candidates(small, devices, {0}, set(), {}, default_min_free_mib=16384,
+                                        idle_seconds=0, now=200) is None
+    # Threshold zero is an explicit override, not a fallback to the global value.
+    zero = launcher.validate_jobs([dict(name='zero', model='champion', min_free_mib=0)])[0]
+    assert launcher.job_gpu_candidates(zero, unknown, {0}, set(), {}, default_min_free_mib=16384,
+                                        idle_seconds=0, now=200, utilization_limit=100).index == 0
+
+
+def test_busy_sharing_loop_skips_large_waiter_refreshes_and_reserves_one_job_per_gpu(tmp_path, monkeypatch):
+    workspace = tmp_path
+    (workspace / 'scripts').mkdir()
+    (workspace / 'scripts/train_leading.py').write_text('pass\n')
+    (workspace / '.venv-neural/bin').mkdir(parents=True)
+    (workspace / '.venv-neural/bin/python').write_text('fake interpreter')
+    rows = [dict(name='large', model='champion', min_free_mib=20000),
+            dict(name='small', model='champion', min_free_mib=4096),
+            dict(name='next', model='champion', min_free_mib=4096)]
+    plan_path = workspace / 'input.json'
+    launcher.write_json(plan_path, rows)
+    jobs = {job.name: job for job in launcher.validate_jobs(rows)}
+    root = workspace / 'launcher'
+    original_path = launcher.workspace_path
+    original_hashes = launcher.training_source_hashes
+    original_snapshot = launcher.create_source_snapshot
+    monkeypatch.setattr(launcher, 'WORKSPACE', workspace)
+    monkeypatch.setattr(launcher, 'workspace_path', lambda path, workspace=workspace: original_path(path, workspace))
+    monkeypatch.setattr(launcher, 'validate_assets', lambda *args: 'cache-hash')
+    monkeypatch.setattr(launcher, 'model_source_hashes', lambda *args: {'src/nfl_champion.py': 'hash'})
+    monkeypatch.setattr(launcher, 'training_source_hashes',
+                        lambda trainer, jobs=(): original_hashes(trainer, workspace))
+    monkeypatch.setattr(launcher, 'create_source_snapshot',
+                        lambda directory, hashes: original_snapshot(directory, hashes, workspace))
+    monkeypatch.setattr(launcher, 'process_inventory', lambda: [])
+    monkeypatch.setattr(launcher.psutil, 'Process',
+                        lambda pid: type('Identity', (), {'create_time': lambda self: 1000.0})())
+    ticks = iter(range(1000, 10000))
+    monkeypatch.setattr(launcher.time, 'monotonic', lambda: next(ticks))
+    monkeypatch.setattr(launcher.time, 'sleep', lambda seconds: None)
+    events, active = [], {}
+    completed = set()
+
+    def inventory():
+        events.append('query')
+        if 'small' in completed:
+            free = (6000, 24000)
+        elif 'small' in active:
+            free = (2000, 3000)  # Another user's allocation changed since first admission.
+        else:
+            free = (6000, 3000)
+        return [launcher.GPU(index, 'gpu' + str(index), 81920 - memory, 100, memory, 81920)
+                for index, memory in enumerate(free)]
+
+    class Child:
+        def __init__(self, command, **kwargs):
+            self.output = Path(launcher.command_option(command, '--output'))
+            self.name, self.pid, self.polls = self.output.name, 100 + len(events), 0
+            self.gpu = int(kwargs['env']['CUDA_VISIBLE_DEVICES'])
+            assert events[-1] == 'query'
+            assert self.gpu not in active.values()
+            assert '--min-free-mib' not in command
+            active[self.name] = self.gpu
+            events.append(self.name)
+
+        def poll(self):
+            self.polls += 1
+            if self.name == 'small' and self.polls == 1:
+                return None
+            record = launcher.read_json(root / 'jobs' / (self.name + '.json'))
+            _completed(self.output, jobs[self.name], record)
+            completed.add(self.name)
+            del active[self.name]
+            return 0
+
+    monkeypatch.setattr(launcher, 'query_gpus', inventory)
+    monkeypatch.setattr(launcher.subprocess, 'Popen', Child)
+    args = launcher.parser().parse_args([
+        '--plan', str(plan_path), '--root', str(root), '--gpus', '0', '1', '--parallel', '2',
+        '--min-free-mib', '16384', '--max-utilization', '100', '--idle-seconds', '0',
+        '--poll-interval', '0.001',
+    ])
+    assert launcher.run(args) == 0
+    assert [event for event in events if event != 'query'] == ['small', 'large', 'next']
+    records = {name: launcher.read_json(root / 'jobs' / (name + '.json')) for name in jobs}
+    assert records['small']['gpu'] == records['next']['gpu'] == 0
+    assert records['large']['gpu'] == 1
+    assert records['small']['gpu_admission']['free_mib'] == 6000
+    assert records['large']['gpu_admission']['min_free_mib'] == 20000
+    state = launcher.read_json(root / 'state.json')
+    assert all(value['state'] == 'complete' for value in state['jobs'].values())
+    assert state['resource_policy']['job_min_free_mib'] == {'large': 20000, 'small': 4096, 'next': 4096}
+
+
+def test_muon_source_is_pinned_even_when_trainer_import_is_inside_optimizer_factory(tmp_path):
+    trainer = tmp_path / 'scripts/train_leading.py'
+    trainer.parent.mkdir()
+    trainer.write_text('def make_optimizer():\n    from nfl_muon import MuonAdamW\n    return MuonAdamW()\n')
+    source = tmp_path / 'src'
+    source.mkdir()
+    (source / 'nfl_champion.py').write_text('class ChampionModel:\n    pass\n')
+    muon = source / 'nfl_muon.py'
+    muon.write_text('class MuonAdamW:\n    pass\n')
+    ordinary = launcher.validate_jobs([dict(name='ordinary', model='champion')])[0]
+    hybrid = launcher.validate_jobs([dict(name='hybrid', model='champion', optimizer='muon_adamw',
+                                         muon_learning_rate=0.02, adamw_module_names=['head'])])[0]
+    ordinary_hashes = launcher.training_source_hashes(trainer, tmp_path, [ordinary])
+    hybrid_hashes = launcher.training_source_hashes(trainer, tmp_path, [hybrid])
+    assert 'src/nfl_muon.py' not in ordinary_hashes
+    assert hybrid_hashes['src/nfl_muon.py'] == launcher.digest(muon)
+    muon.write_text('class MuonAdamW:\n    changed = True\n')
+    assert launcher.training_source_hashes(trainer, tmp_path, [ordinary]) == ordinary_hashes
+    assert launcher.training_source_hashes(trainer, tmp_path, [hybrid]) != hybrid_hashes

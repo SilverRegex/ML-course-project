@@ -95,12 +95,13 @@ def validate_training_family(model, loss, mean_mse_weight, device):
         raise ValueError('mean-mse-weight must be finite and nonnegative')
     if mean_mse_weight and loss != 'probabilistic':
         raise ValueError('mean-mse-weight applies only to the probabilistic objective')
-    if model == 'generative' and torch.device(device).type != 'cpu':
-        raise ValueError('GenerativeTrajectoryModel currently supports CPU execution only')
+    if torch.device(device).type not in ('cpu', 'cuda'):
+        raise ValueError('Trajectory training supports CPU or CUDA devices')
 
 
 def compute_training_objective(model, data, *, family, kind, mean_mse_weight=0.,
-                               delta_yards=.5, time_decay=.03, noise_generator=None):
+                               delta_yards=.5, time_decay=.03, noise_generator=None,
+                               precision='float16'):
     """Keep model observations separate from supervised loss and request checks."""
     if family in ('dynamic_relations', 'geometric', 'probabilistic', 'generative', 'path', 'engineered'):
         expected = request_mask(observation_inputs(data), model.horizon)
@@ -108,7 +109,11 @@ def compute_training_objective(model, data, *, family, kind, mean_mse_weight=0.,
         if mask.shape != expected.shape or mask.dtype != torch.bool or mask.device != expected.device or not torch.equal(mask, expected):
             raise ValueError('target_mask must exactly match the explicit forecast request')
     device_type = data['dynamic'].device.type
-    with torch.autocast(device_type=device_type, dtype=torch.float16, enabled=device_type == 'cuda'):
+    if precision not in ('float16', 'bfloat16', 'float32'):
+        raise ValueError('Unknown forward precision')
+    autocast_dtype = torch.bfloat16 if precision == 'bfloat16' else torch.float16
+    with torch.autocast(device_type=device_type, dtype=autocast_dtype,
+                        enabled=device_type == 'cuda' and precision != 'float32'):
         if kind == 'generative':
             components = model.training_objective(data, generator=noise_generator)
         else:
@@ -176,7 +181,11 @@ def main():
     parser.add_argument('--mean-mse-weight', type=float, default=0., help='Explicit point-mean MSE weight for probability-distribution training')
     parser.add_argument('--huber-delta-yards', type=float, default=0.5)
     parser.add_argument('--time-decay', type=float, default=0.03)
-    parser.add_argument('--optimizer', choices=['radam', 'adamw'], default='radam')
+    parser.add_argument('--optimizer', choices=['radam', 'adamw', 'muon_adamw'], default='radam')
+    parser.add_argument('--precision', choices=['float16', 'bfloat16', 'float32'], default='float16')
+    parser.add_argument('--muon-learning-rate', type=float)
+    parser.add_argument('--adamw-module-names', type=json.loads)
+    parser.add_argument('--ns-dtype', choices=['float32', 'bfloat16'], default='float32')
     parser.add_argument('--learning-rate', type=float, default=5e-4)
     parser.add_argument('--transformer-learning-rate', type=float)
     parser.add_argument('--weight-decay', type=float, default=1e-4)
@@ -201,6 +210,16 @@ def main():
     if any(not math.isfinite(value) or value < 0 for value in (args.weight_decay, args.time_decay)):
         raise ValueError('Weight/time decay must be nonnegative and finite')
     validate_training_family(args.model, args.loss, args.mean_mse_weight, args.device)
+    if args.optimizer == 'muon_adamw':
+        if args.muon_learning_rate is None or not math.isfinite(args.muon_learning_rate) or args.muon_learning_rate <= 0:
+            raise ValueError('Muon requires an explicit positive muon-learning-rate')
+        if (not isinstance(args.adamw_module_names, list) or not args.adamw_module_names
+                or any(not isinstance(name, str) or not name for name in args.adamw_module_names)):
+            raise ValueError('Muon requires an explicit nonempty JSON list of AdamW output modules')
+        if args.transformer_learning_rate is not None:
+            raise ValueError('Muon grouping and separate Transformer learning rate are independent recipes')
+    elif args.muon_learning_rate is not None or args.adamw_module_names is not None:
+        raise ValueError('Muon options require the muon_adamw optimizer')
     if args.stop_after_pass is not None and not 1 <= args.stop_after_pass <= args.epochs:
         raise ValueError('stop-after-pass must lie within the training budget')
     output = args.output.resolve()
@@ -263,10 +282,17 @@ def main():
         ]
         parameter_groups = [group for group in parameter_groups if group['params']]
     optimizer_parameters = parameters if parameter_groups is None else parameter_groups
-    optimizer_class = torch.optim.RAdam if args.optimizer == 'radam' else torch.optim.AdamW
-    optimizer_options = {'decoupled_weight_decay': True} if args.optimizer == 'radam' else {}
-    optimizer = optimizer_class(optimizer_parameters, lr=args.learning_rate,
-                                weight_decay=args.weight_decay, **optimizer_options)
+    if args.optimizer == 'muon_adamw':
+        from nfl_muon import MuonAdamW, make_muon_groups
+        groups = make_muon_groups(model, muon_lr=args.muon_learning_rate, adamw_lr=args.learning_rate,
+                                  muon_weight_decay=args.weight_decay, adamw_weight_decay=args.weight_decay,
+                                  adamw_module_names=args.adamw_module_names)
+        optimizer = MuonAdamW(groups, ns_dtype=args.ns_dtype)
+    else:
+        optimizer_class = torch.optim.RAdam if args.optimizer == 'radam' else torch.optim.AdamW
+        optimizer_options = {'decoupled_weight_decay': True} if args.optimizer == 'radam' else {}
+        optimizer = optimizer_class(optimizer_parameters, lr=args.learning_rate,
+                                    weight_decay=args.weight_decay, **optimizer_options)
     if args.scheduler == 'cosine' and args.minimum_learning_rate > min(group['lr'] for group in optimizer.param_groups):
         raise ValueError('Minimum cosine rate exceeds an initial parameter-group rate')
     scheduler = (torch.optim.lr_scheduler.CosineAnnealingLR(
@@ -299,7 +325,7 @@ def main():
                   'gpu_name': torch.cuda.get_device_name(device) if device.type == 'cuda' else 'CPU',
                   'cuda_visible_devices': os.environ.get('CUDA_VISIBLE_DEVICES'),
                   'dependencies': {name: importlib.metadata.version(name) for name in ['torch', 'numpy', 'pandas']},
-                  'precision': ('FP16 CUDA autocast, FP32 validation; TF32 disabled; deterministic math attention'
+                  'precision': (f'{args.precision} CUDA forward, FP32 validation; TF32 disabled; deterministic math attention'
                                 if device.type == 'cuda' else 'FP32 CPU training/validation; deterministic algorithms'),
                   'training_identity': training_identity,
                   'loss': {'gaussian': '0.2 masked coordinate-mean Gaussian NLL + 0.8 masked auxiliary-coordinate-mean Gaussian NLL',
@@ -310,6 +336,8 @@ def main():
                            'dual_auxiliary': 'Physical position Huber plus masked input-pair/endpoint/dense correspondence terms, weights 1/1/0.1/0.1'}[args.loss],
                   'augmentation': 'Source numerics; index/pass-seeded frame shift, rotation, reflection, translation',
                   'optimizer': {'name': args.optimizer, 'learning_rate': args.learning_rate,
+                                'muon_learning_rate': args.muon_learning_rate,
+                                'adamw_module_names': args.adamw_module_names, 'ns_dtype': args.ns_dtype,
                                 'transformer_learning_rate': args.transformer_learning_rate,
                                 'weight_decay': args.weight_decay, 'clip_norm': args.clip_norm,
                                 'scheduler': args.scheduler, 'minimum_learning_rate': args.minimum_learning_rate,
@@ -317,6 +345,9 @@ def main():
                                                       'parameter_count': sum(item.numel() for item in group['params'])}
                                                      for group in optimizer.param_groups]},
                   'selection': f'Best pooled raw-coordinate temporal validation RMSE; EMA decay {args.ema_decay} after {args.ema_start} passes',
+                  'optimizer_skip_policy': ('Reference-compatible FP16 GradScaler: skipped steps counted; EMA still updates each batch'
+                                            if args.precision == 'float16' else
+                                            'No scaling; nonfinite gradients fail before optimizer update'),
                   'smoke_only': bool(args.limit_train_plays or args.limit_val_plays)}
     payload = None
     if args.resume:
@@ -346,7 +377,7 @@ def main():
             if not path.is_relative_to((output / 'training_state').resolve()) or sha256(path) != record['sha256']:
                 raise ValueError('Selected training-state artifact checksum/path mismatch')
         best, best_pass, prior_elapsed = payload['best_score'], payload['best_pass'], payload['elapsed_seconds']
-        scaler_for_restore = torch.amp.GradScaler('cuda', init_scale=1024., enabled=device.type == 'cuda')
+        scaler_for_restore = torch.amp.GradScaler('cuda', init_scale=1024., enabled=device.type == 'cuda' and args.precision == 'float16')
         ema = restore_training_state(payload, model=model, optimizer=optimizer, scheduler=scheduler,
                                      scaler=scaler_for_restore, ema_factory=ReferenceEma,
                                      generator=generator, include_cuda=device.type == 'cuda')
@@ -374,7 +405,7 @@ def main():
         loss_sum, batches, skipped = 0., 0, 0
         component_sums = {}
         pass_started = last_report = time.monotonic()
-        scaler = torch.amp.GradScaler('cuda', init_scale=1024., enabled=device.type == 'cuda')
+        scaler = torch.amp.GradScaler('cuda', init_scale=1024., enabled=device.type == 'cuda' and args.precision == 'float16')
         for batch in train_loader:
             data = {key: value.to(device, non_blocking=True) for key, value in batch.items()}
             optimizer.zero_grad(set_to_none=True)
@@ -385,15 +416,15 @@ def main():
             components = compute_training_objective(
                 model, data, family=args.model, kind=args.loss,
                 mean_mse_weight=args.mean_mse_weight, delta_yards=args.huber_delta_yards,
-                time_decay=args.time_decay, noise_generator=noise_generator)
+                time_decay=args.time_decay, noise_generator=noise_generator, precision=args.precision)
             loss = components['loss']
             if not torch.isfinite(loss):
                 raise FloatingPointError(f'Nonfinite loss pass={epoch} batch={batches}')
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
             norm = torch.nn.utils.clip_grad_norm_(model.parameters(), args.clip_norm)
-            if device.type == 'cpu' and not torch.isfinite(norm):
-                raise FloatingPointError('Nonfinite CPU gradients')
+            if (device.type == 'cpu' or args.precision != 'float16') and not torch.isfinite(norm):
+                raise FloatingPointError('Nonfinite unscaled gradients')
             previous_scale = scaler.get_scale()
             scaler.step(optimizer)
             scaler.update()

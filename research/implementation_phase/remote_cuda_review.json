@@ -1,0 +1,262 @@
+{
+  "status": "review_complete_remote_cuda_not_executed",
+  "scientific_scope": "Source/device/precision/mask review plus CPU-only analytic probes; not CUDA certification or forecasting evidence",
+  "authorization": "Coordinator experiments on t_a800 authorized; reviewer must not use local GPU or launch training",
+  "write_ownership": [
+    "docs/remote_cuda_review.md",
+    "research/implementation_phase/remote_cuda_review.json"
+  ],
+  "report": "docs/remote_cuda_review.md",
+  "execution": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "python": ".venv-neural/bin/python",
+    "torch": "2.6.0+cu124",
+    "torch_threads": 1,
+    "device": "cpu",
+    "cuda_queries": 0,
+    "gpu_operations": 0,
+    "optimizer_steps": 0,
+    "training_jobs": 0,
+    "workers_spawned": 0,
+    "package_installations": 0,
+    "downloads": 0,
+    "git_mutations": 0,
+    "existing_files_edited": 0
+  },
+  "findings": [
+    {
+      "topic": "geometric autocast dtype mismatch",
+      "classification": "blocking mixed-dtype failure reproduced on CPU; CUDA kernel path untested",
+      "sources": [
+        "src/nfl_geometric.py:28",
+        "src/nfl_geometric.py:133",
+        "src/nfl_geometric.py:253",
+        "src/nfl_geometric.py:279",
+        "scripts/train_leading.py:111"
+      ],
+      "evidence": "FP32 geometry with autocast context fails _clean_tensor dtype check under CPU float16/bfloat16, temporal True/False",
+      "requirement": "Coordinator use --precision float32 for initial remote geometric runs; internal precision boundary required only to enable mixed precision",
+      "owner": "coordinator precision wrapper or geometric owner"
+    },
+    {
+      "topic": "generative stale CPU trainer guard",
+      "classification": "resolved in concurrent coordinator source update; remote execution untested",
+      "sources": [
+        "scripts/train_leading.py:98",
+        "src/nfl_generative.py:186",
+        "src/nfl_generative.py:215"
+      ],
+      "evidence": "validate_training_family('generative','generative',0.,'cuda:0') raises CPU-only ValueError; current model accepts cpu/cuda with internal autocast disabled",
+      "requirement": "Keep removed guard in final deployment after generative owner acceptance; retain CPU generator and effective FP32 transport metadata",
+      "owner": "coordinator with generative owner",
+      "followup": "Current validate_training_family accepts generative cuda:0 string without allocation; earlier rejection probe is historical"
+    },
+    {
+      "topic": "path spline and switching forward precision",
+      "classification": "precision risk; half spline basis rounding measured on CPU",
+      "sources": [
+        "src/nfl_path_models.py:156",
+        "src/nfl_path_models.py:172",
+        "src/nfl_path_models.py:182",
+        "src/nfl_path_models.py:90"
+      ],
+      "evidence": "Physical clock/basis inherit context dtype; acceleration cumsum runs before FP32 velocity addition. Basis error vs FP64 up to 0.0030803915895060707 for K10 fixtures",
+      "requirement": "Use --precision float32 initially; clock/basis/linear decoder/acceleration integration FP32 boundaries required for later autocast runs",
+      "owner": "coordinator wrapper or path owner"
+    },
+    {
+      "topic": "low-rank marginal variance forward overflow",
+      "classification": "analytic half overflow reproduced; structured NLL can remain finite independently",
+      "sources": [
+        "src/nfl_probabilistic.py:125",
+        "src/nfl_probabilistic.py:192",
+        "src/nfl_probabilistic.py:291"
+      ],
+      "evidence": "Finite float16 factor=300 squared produces inf; objective uses direct factor/diagonal in FP64 rather than marginal logits",
+      "requirement": "Promote factor before square/marginal variance/inverse softplus; keep QR likelihood FP64",
+      "owner": "probabilistic owner or coordinator precision wrapper"
+    },
+    {
+      "topic": "probabilistic expectation/head transform precision",
+      "classification": "remote validation required; ordinary CPU FP16 probes finite",
+      "sources": [
+        "src/nfl_probabilistic.py:132",
+        "src/nfl_probabilistic.py:145",
+        "src/nfl_probabilistic.py:291"
+      ],
+      "evidence": "Loss uses valid-only FP64 transforms; mixture addition/logits/weights and raw-scale softplus originate in head dtype; Student df constraint FP64",
+      "requirement": "Preserve FP64 df and likelihood; FP32/FP64 expectation and diagnostic transforms; test four heads backward and loss scaling",
+      "owner": "probabilistic owner/coordinator"
+    },
+    {
+      "topic": "pool score overflow before entmax promotion",
+      "classification": "analytic infinite-logit failure reproduced; actual remote frequency unknown",
+      "sources": [
+        "src/nfl_dynamic_relations.py:237",
+        "src/nfl_engineered.py:59",
+        "src/nfl_target_interaction.py:20"
+      ],
+      "evidence": "Entmax thresholds/gradient moments promote finite half inputs to FP32 but [inf,0] yields nonfinite probabilities",
+      "requirement": "If remote score tests fail, protect query/key products, score combination and pooling in FP32; no silent arbitrary clipping",
+      "owner": "corresponding model owners/coordinator"
+    },
+    {
+      "topic": "shared device and host synchronization",
+      "classification": "device factories reviewed; CUDA execution untested",
+      "sources": [
+        "src/nfl_exploration_common.py:26",
+        "src/nfl_exploration_common.py:120",
+        "src/nfl_geometric.py:263",
+        "src/nfl_probabilistic.py:216",
+        "src/nfl_probabilistic.py:253"
+      ],
+      "evidence": "Tensor factories/device buffers local; CPU packed lengths intentional; per-player .tolist and finite checks synchronize host",
+      "requirement": "Move every metadata tensor and model buffer to selected remote device; retain CPU packed lengths and profile synchronization overhead",
+      "owner": "coordinator"
+    },
+    {
+      "topic": "mask and padding policies",
+      "classification": "source contracts reviewed; CUDA poison-gradient test required",
+      "sources": [
+        "scripts/train_leading.py:105",
+        "src/nfl_exploration_common.py:133",
+        "src/nfl_generative.py:60",
+        "src/nfl_dynamic_relations.py:292",
+        "src/nfl_engineered.py:142"
+      ],
+      "evidence": "Exact request supervision enforced; attention empty support sanitized; dynamic/engineered output unrequested active players; engineered retains detached finite source padding",
+      "requirement": "Remote singleton, mixed suffix, poisoned padding and context-player gradient checks; keep P22 source BatchNorm layout; no blanket requested-output zeroing",
+      "owner": "coordinator"
+    },
+    {
+      "topic": "generative CPU RNG and schedule state",
+      "classification": "intentional host policy; remote consistency and memory untested",
+      "sources": [
+        "src/nfl_generative.py:158",
+        "src/nfl_generative.py:228",
+        "src/nfl_generative.py:284",
+        "src/nfl_generative.py:348"
+      ],
+      "evidence": "CPU isolated noise/times then transfer; FP64 registered schedule; default K8 steps8 evaluation; .float() converts schedule buffers",
+      "requirement": "Use default FP32 model .to(device) without whole-module .float(); keep CPU noise generator; preserve extra state and generator continuation; test paired noise and memory",
+      "owner": "generative owner/coordinator"
+    },
+    {
+      "topic": "GradScaler skip and EMA policy",
+      "classification": "shared runtime behavior requiring explicit coordinator decision",
+      "sources": [
+        "scripts/train_leading.py:377",
+        "scripts/train_leading.py:394",
+        "scripts/train_leading.py:400"
+      ],
+      "evidence": "Scale1024 in FP16 CUDA only; updated trainer rejects nonfinite norm for CPU/bfloat16/float32; FP16 scale drops counted; EMA remains unconditional",
+      "requirement": "Inspect unscaled gradients, sustained skip count and actual updates before scientific runs; define fail-fast skip policy and successful-step EMA update policy",
+      "owner": "coordinator"
+    }
+  ],
+  "family_summary": [
+    {
+      "family": "dynamic_relations",
+      "cuda_status": "not executed; device-local source",
+      "precision": "FP32 physical accumulation; half recurrent/pool heads need remote backward"
+    },
+    {
+      "family": "geometric",
+      "cuda_status": "not executed; mixed-dtype autocast failure demonstrated on CPU",
+      "precision": "FP32 forward mitigation required"
+    },
+    {
+      "family": "probabilistic",
+      "cuda_status": "not executed; FP64 objective source is device-local",
+      "precision": "Protect low-rank diagnostics/expectations and measure per-player FP64 cost"
+    },
+    {
+      "family": "generative",
+      "cuda_status": "current owner model accepts cpu/cuda; coordinator trainer guard removed during review; CUDA not executed",
+      "precision": "Internally autocast disabled; model/input FP32 or FP64 only; CPU isolated RNG"
+    },
+    {
+      "family": "path",
+      "cuda_status": "not executed; factories/buffer device-local",
+      "precision": "Protect physical clock/basis/decode/acceleration sums in FP32"
+    },
+    {
+      "family": "engineered",
+      "cuda_status": "not executed; device-local source",
+      "precision": "FP32 increments/loss; score product/BatchNorm remote checks"
+    }
+  ],
+  "probes": [
+    {
+      "kind": "CPU autocast geometric and probabilistic ordinary values plus trainer policy",
+      "exact_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport sys\nsys.path[:0] = [str(Path.cwd() / name) for name in ('src','tests','scripts')]\nimport torch\nfrom test_geometric import fixture_batch\nfrom nfl_geometric import GeometricTrajectoryModel\nfrom test_probabilistic import observations, small_model\nfrom nfl_probabilistic import probabilistic_objective\nfrom train_leading import validate_training_family\ntorch.set_num_threads(1)\ntorch.random.default_generator.manual_seed(531)\nfor temporal in (True,False):\n    m=GeometricTrajectoryModel(hidden_dim=12,horizon=2,temporal=temporal).float().eval()\n    try:\n        with torch.no_grad(),torch.autocast('cpu',dtype=torch.float16):\n            o=m(fixture_batch(horizon=2,dtype=torch.float32))\n        print({'probe':'geometric_cpu_float16_autocast','temporal':temporal,'result':'finite','dtype':str(o['mean'].dtype)})\n    except Exception as e:\n        print({'probe':'geometric_cpu_float16_autocast','temporal':temporal,'exception':type(e).__name__,'message':str(e)})\nfor d in ('diagonal_gaussian','low_rank_gaussian','student_t','mixture'):\n    m=small_model(d).float().eval(); b=observations()\n    try:\n        with torch.no_grad(),torch.autocast('cpu',dtype=torch.float16):\n            o=m(b)\n        b.update(target=torch.zeros_like(o['mean']),target_mask=o['forecast_mask'])\n        loss=probabilistic_objective(o,b)['loss']\n        print({'probe':'probabilistic_cpu_float16_autocast','distribution':d,'mean_dtype':str(o['mean'].dtype),'variance_dtype':str(o['variance'].dtype),'variance_finite':bool(torch.isfinite(o['variance']).all()),'loss_dtype':str(loss.dtype),'loss_finite':bool(torch.isfinite(loss))})\n    except Exception as e:\n        print({'probe':'probabilistic_cpu_float16_autocast','distribution':d,'exception':type(e).__name__,'message':str(e)})\ntry:\n    validate_training_family('generative','generative',0.,'cuda:0')\nexcept Exception as e:\n    print({'probe':'trainer_cuda_policy_no_allocation','exception':type(e).__name__,'message':str(e)})\nprint({'gpu_operations':0,'optimizer_steps':0,'torch_threads':torch.get_num_threads(),'torch':torch.__version__})\nPY",
+      "stdout": "{'probe': 'geometric_cpu_float16_autocast', 'temporal': True, 'exception': 'ValueError', 'message': 'positions must be floating (2, 4, 2) with the observation dtype/device'}\n{'probe': 'geometric_cpu_float16_autocast', 'temporal': False, 'exception': 'ValueError', 'message': 'positions must be floating (2, 4, 2) with the observation dtype/device'}\n{'probe': 'probabilistic_cpu_float16_autocast', 'distribution': 'diagonal_gaussian', 'mean_dtype': 'torch.float32', 'variance_dtype': 'torch.float16', 'variance_finite': True, 'loss_dtype': 'torch.float64', 'loss_finite': True}\n{'probe': 'probabilistic_cpu_float16_autocast', 'distribution': 'low_rank_gaussian', 'mean_dtype': 'torch.float32', 'variance_dtype': 'torch.float16', 'variance_finite': True, 'loss_dtype': 'torch.float64', 'loss_finite': True}\n{'probe': 'probabilistic_cpu_float16_autocast', 'distribution': 'student_t', 'mean_dtype': 'torch.float32', 'variance_dtype': 'torch.float64', 'variance_finite': True, 'loss_dtype': 'torch.float64', 'loss_finite': True}\n{'probe': 'probabilistic_cpu_float16_autocast', 'distribution': 'mixture', 'mean_dtype': 'torch.float32', 'variance_dtype': 'torch.float32', 'variance_finite': True, 'loss_dtype': 'torch.float64', 'loss_finite': True}\n{'probe': 'trainer_cuda_policy_no_allocation', 'exception': 'ValueError', 'message': 'GenerativeTrajectoryModel currently supports CPU execution only'}\n{'gpu_operations': 0, 'optimizer_steps': 0, 'torch_threads': 1, 'torch': '2.6.0+cu124'}\n",
+      "optimizer_steps": 0
+    },
+    {
+      "kind": "CPU half analytic spline/factor/entmax fixtures",
+      "exact_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport sys\nsys.path.insert(0, str(Path.cwd() / 'src'))\nimport torch\nfrom nfl_path_models import cubic_bspline_basis\nfrom nfl_probabilistic import _inverse_softplus\nfrom nfl_target_interaction import entmax15\ntorch.set_num_threads(1)\nfor length in (7, 12, 48):\n    frames = torch.arange(1, 49)\n    time = frames.half() * .1\n    basis = cubic_bspline_basis(time, 10, torch.tensor(length, dtype=torch.float16)*.1)\n    reference = cubic_bspline_basis(frames.double()*.1, 10, length*.1)\n    print({'probe':'half_spline_clock','frames':length,'endpoint_time':float(time[length-1]),\n           'max_partition_error':float((basis.sum(-1)-1).abs().max()),\n           'max_basis_error_vs_float64':float((basis.double()-reference).abs().max())})\nfactor = torch.tensor([300.],dtype=torch.float16)\nprint({'probe':'half_low_rank_marginal','factor':float(factor[0]),\n       'squared':float(factor.square()[0]),'raw_variance':float(_inverse_softplus(factor.square())[0])})\nprint({'probe':'entmax_infinite_upstream_score',\n       'output_finite':bool(torch.isfinite(entmax15(torch.tensor([[float('inf'),0.]],dtype=torch.float16))).all())})\nPY",
+      "stdout": "{'probe': 'geometric_cpu_bfloat16_autocast', 'temporal': True, 'exception': 'ValueError', 'message': 'positions must be floating (2, 4, 2) with the observation dtype/device'}\n{'probe': 'geometric_cpu_bfloat16_autocast', 'temporal': False, 'exception': 'ValueError', 'message': 'positions must be floating (2, 4, 2) with the observation dtype/device'}\n{'probe': 'half_spline_clock', 'frames': 7, 'endpoint_time': 0.7001953125, 'max_partition_error': 0.00048828125, 'max_basis_error_vs_float64': 0.0012613932291663799}\n{'probe': 'half_spline_clock', 'frames': 12, 'endpoint_time': 1.2001953125, 'max_partition_error': 0.0009765625, 'max_basis_error_vs_float64': 0.0030803915895060707}\n{'probe': 'half_spline_clock', 'frames': 48, 'endpoint_time': 4.80078125, 'max_partition_error': 0.0009765625, 'max_basis_error_vs_float64': 0.0030803915895060707}\n{'probe': 'half_low_rank_marginal', 'factor': 300.0, 'squared': inf, 'raw_variance': inf}\n{'probe': 'entmax_infinite_upstream_score', 'output_finite': False}\n{'gpu_operations': 0, 'optimizer_steps': 0, 'device': 'cpu', 'torch_threads': 1, 'torch': '2.6.0+cu124'}\n",
+      "note": "Captured initial output also includes geometric bfloat16 temporal True/False probes; analytic command reproduces numerical subset",
+      "optimizer_steps": 0
+    }
+  ],
+  "prior_probe_failure": {
+    "cause": "Read-only probe import omitted scripts directory, causing ModuleNotFoundError for run_leading_experiments before any probe executed",
+    "resolution": "Added src/tests/scripts to sys.path and reran; no files or model code changed"
+  },
+  "remote_acceptance_requirements": [
+    "Freeze deployment source hashes after concurrent owner changes",
+    "Use new --precision float32 for geometric/path/probabilistic initial checks; preserve removed generative guard and internal FP32 transport",
+    "All six: remote shared-objective forward/backward/update with FP32 and declared autocast policy",
+    "P22 H48 plus mixed short requests, poison masks, anisotropic normalization and forecast_shift",
+    "All four probability heads; flow and diffusion with paired-noise RNG checks",
+    "Verify unscaled gradients and optimizer/EMA skip behavior",
+    "Record source/runtime versions and actual precision; measure memory/latency including evaluation sampling",
+    "Keep remote evidence separate from completed CPU/oracle records"
+  ],
+  "reviewed_source_sha256": {
+    "src/nfl_dynamic_relations.py": "b9320f7b1ea1e30e8b3f06ce23a2f85836619e06db8f280d4798988abe99d5be",
+    "src/nfl_geometric.py": "a83c19a8f3e620d433794064c38972fdfa2872a20179cf4cdb0261c7caada6d1",
+    "src/nfl_probabilistic.py": "3e62b5e7e3a227b9d34a668a5852d7549bd133a92dd68d18116df3f328d458e5",
+    "src/nfl_generative.py": "8bc30daabc5986bbb0d693c09469a7355388f4a88b712393c25eeddaff1851bd",
+    "src/nfl_path_models.py": "60205862b589a15a19fbcf03b82a275298d9dc8254407a9df4c8d993200b404e",
+    "src/nfl_engineered.py": "6795ff8945c23a7ec4b408745cc6e07716001b1455d9702cacefa7826008b8b8",
+    "src/nfl_exploration_common.py": "a266a6eb1993171a5b6903952797050abab1159374ec01bc99a09f648a72a2ef",
+    "src/nfl_target_interaction.py": "3b879c3b22ba350312b78348aefb2ffeae973f320dc43d09fe0218436b67df16",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+    "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+    "scripts/train_leading.py": "2f4af13c07267b689f3fb4ac7f6a918fb61961fc846c2dfa18560046dffa6564",
+    "scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+    "src/nfl_leading_dataset.py": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe"
+  },
+  "source_snapshot_at_utc": "2026-11-25T11:49:13.201717+00:00",
+  "base_head_at_completion": "9ac4b830352498b0836a8a6f636dd739b2b92052",
+  "concurrent_change_notice": "Generative owner is editing src/nfl_generative.py and tests/docs during review. Model snapshot includes CPU/CUDA acceptance and disabled internal autocast. Coordinator must rehash final deployment; this record does not certify future changes.",
+  "preserved_cpu_evidence_sha256": {
+    "research/implementation_phase/path_models_acceptance.json": "8b0c55f2b06a96a75f6513b7f9cad19b16ec1fb1f44d0ea572357321ec7dd191",
+    "research/implementation_phase/dynamic_relations_acceptance.json": "e661b50e3c26d44a8344519db489e92480644f860419b2d42c69dbe11f4e28f0",
+    "research/implementation_phase/geometric_acceptance.json": "50d65a99cb3256959b7769b92d259240993749fd3e42dc9e96b3938c2145d3f3",
+    "research/implementation_phase/probabilistic_acceptance.json": "23615ff16379b9e6dec2c2d6dff9250d68772afe5e8250122c95737af8bdac54",
+    "research/implementation_phase/generative_acceptance.json": "ae777580c0f486cc269720d78bd36676f8e26ce0e72db55c7d625740605caae6",
+    "research/implementation_phase/path_representation_audit/result.json": "e581bb7dab0e40e85f506af96ea2a2b719aece1e7aa4cb95b4919564e2ad3ea1",
+    "research/implementation_phase/path_representation_audit/artifacts.json": "8e69e17a910c39be91c282af253e6a5c44121585cb35f1aefbd44a1ca92e81d9"
+  },
+  "report_sha256": "2f531351ddc70c5334bbec0be0f265b851a0b227872750ba9368e273453313f1",
+  "coordinator_updates_observed": {
+    "precision_flag": "--precision float16|bfloat16|float32, default float16; float32 disables CUDA forward autocast",
+    "generative_cpu_guard": "removed; CPU-only function call with cuda:0 accepted without allocation",
+    "gradient_policy": "nonfinite norm rejection extended to non-FP16 modes; FP16 skipped-step EMA requirement remains",
+    "observed_at_utc": "2026-11-25T11:49:13.201708+00:00"
+  },
+  "followup_policy_probe": {
+    "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B -c \"import sys; sys.path[:0]=['src','scripts']; from train_leading import validate_training_family; validate_training_family('generative','generative',0.,'cuda:0')\"",
+    "result": "accepted with no CUDA allocation",
+    "gpu_operations": 0
+  },
+  "external_cpu_evidence_changes_during_review": {}
+}
