@@ -1,0 +1,23 @@
+{
+  "id": 95292951,
+  "ref": "aaronfalloon/nfl-lstm-seq2seq",
+  "title": "nfl_lstm_seq2seq",
+  "author": "Aaron Falloon",
+  "slug": "nfl-lstm-seq2seq",
+  "lastRunTime": "2026-11-22T09:07:19.313Z",
+  "language": "python",
+  "kernelType": "notebook",
+  "isPrivate": false,
+  "enableGpu": true,
+  "enableInternet": false,
+  "categoryIds": [
+    "gpu"
+  ],
+  "competitionDataSources": [
+    "nfl-big-data-bowl-2026-prediction"
+  ],
+  "enableTpu": false,
+  "currentVersionNumber": 45,
+  "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:320043e14c68293f1c946585b9257123385205a58af4b94b17d31868cae4e868",
+  "machineShape": "Gpu"
+}

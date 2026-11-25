@@ -1,0 +1,72 @@
+{
+  "label": "competition_title_3rd",
+  "started_at_utc": "2026-11-25T09:04:20.180167+00:00",
+  "arguments": {
+    "competition": "nfl-big-data-bowl-2026-prediction",
+    "search": "3rd",
+    "page": 1,
+    "page_size": 100
+  },
+  "operation": "authenticated kaggle.api.kernels_list",
+  "response_sha256": "8cf81e6a0afc16b85468a41ac3b9ec2d7b5b9ae4b4b2526e83de68c8c5b9ea8c",
+  "request_succeeded": true,
+  "count": 4,
+  "kernels": [
+    {
+      "ref": "yunsuxiaozi/nfl2026-public-3rd-inference",
+      "title": "NFL2026_Public_3rd inference",
+      "author": "yunsuxiaozi",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2026-01-19 11:34:30.960000",
+      "total_votes": 12,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    },
+    {
+      "ref": "yunsuxiaozi/nfl2026-public-3rd-train-6",
+      "title": "NFL2026_Public_3rd Train*6",
+      "author": "yunsuxiaozi",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2026-01-16 10:09:36.467000",
+      "total_votes": 5,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    },
+    {
+      "ref": "johnmorgan11/bdb-26-v2-simple-mlp",
+      "title": "BDB'26 V2 - Simple MLP",
+      "author": "John Morgan",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2025-10-16 16:56:11.027000",
+      "total_votes": 4,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    },
+    {
+      "ref": "johnmorgan11/bdb-26-v1-simple-rf",
+      "title": "BDB'26 V1 - Simple RF ",
+      "author": "John Morgan",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2025-10-12 19:52:54.633000",
+      "total_votes": 3,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    }
+  ]
+}

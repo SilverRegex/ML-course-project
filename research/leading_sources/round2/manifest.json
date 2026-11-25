@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "completed_at_utc": "2026-11-25T09:11:08.015432+00:00",
+  "status": "bounded round two complete; no complete original source for final 2nd\u20135th verified",
+  "author_queries_without_text_filter": [
+    {
+      "label": "author_wisley1024",
+      "count": 0
+    },
+    {
+      "label": "author_quincyqiang",
+      "count": 25
+    },
+    {
+      "label": "author_sayoulala",
+      "count": 8
+    },
+    {
+      "label": "author_hengzheng",
+      "count": 69
+    },
+    {
+      "label": "author_tomyanabe",
+      "count": 7
+    },
+    {
+      "label": "author_yuanzhezhou",
+      "count": 16
+    },
+    {
+      "label": "positive_control_chack3",
+      "count": 8
+    },
+    {
+      "label": "author_takoihiraokazu",
+      "count": 66
+    }
+  ],
+  "competition_queries": [
+    {
+      "label": "competition_title_nofreelunch",
+      "count": 0
+    },
+    {
+      "label": "competition_title_5th",
+      "count": 1
+    },
+    {
+      "label": "competition_title_t0m",
+      "count": 0
+    },
+    {
+      "label": "competition_title_4th",
+      "count": 0
+    },
+    {
+      "label": "competition_title_muon",
+      "count": 0
+    },
+    {
+      "label": "competition_title_rope",
+      "count": 1
+    },
+    {
+      "label": "competition_title_2nd",
+      "count": 11
+    },
+    {
+      "label": "competition_unfiltered",
+      "count": 100
+    },
+    {
+      "label": "competition_title_3rd",
+      "count": 4
+    },
+    {
+      "label": "competition_title_decoder",
+      "count": 19
+    }
+  ],
+  "candidate_sources": [
+    {
+      "ref": "aaronfalloon/nfl-lstm-seq2seq",
+      "url": "https://www.kaggle.com/code/aaronfalloon/nfl-lstm-seq2seq",
+      "version": 45,
+      "source_bytes": 32404,
+      "source_sha256": "4a0eded2ef824c4ec50de0cf3ded580bdde96653df30f0a52d6c2ac93ef5f76e",
+      "license": "unknown; absent from SDK metadata",
+      "classification": "community NFL source; not verified top-five author pipeline",
+      "verified_original_top_five_source": false
+    },
+    {
+      "ref": "atl132/nfl26-sttransformer-pipeline",
+      "url": "https://www.kaggle.com/code/atl132/nfl26-sttransformer-pipeline",
+      "version": 1,
+      "source_bytes": 56063,
+      "source_sha256": "f2aa6cfba7a959d155c80940b26a1707c803169fd345a93e8b9a720d0bf497a0",
+      "license": "unknown; absent from SDK metadata",
+      "classification": "community NFL source; not verified top-five author pipeline",
+      "verified_original_top_five_source": false
+    },
+    {
+      "ref": "hengzheng/ntl-684-fork-native-0-45",
+      "url": "https://www.kaggle.com/code/hengzheng/ntl-684-fork-native-0-45",
+      "version": 1,
+      "source_bytes": 182518,
+      "source_sha256": "070da95b980ad5ced6cbdc779d6086792c2db4fd953c5aadcdd6f7174acc16c6",
+      "license": "unknown; absent from SDK metadata",
+      "classification": "unrelated_author_source; Name That LLM",
+      "verified_original_top_five_source": false
+    },
+    {
+      "ref": "hengzheng/ntl-684-fork-native-cent-0",
+      "url": "https://www.kaggle.com/code/hengzheng/ntl-684-fork-native-cent-0",
+      "version": 1,
+      "source_bytes": 182518,
+      "source_sha256": "d1065bf439cedb7376da01376f3d02750f45aaf9e69031e46c639e04ebb137ca",
+      "license": "unknown; absent from SDK metadata",
+      "classification": "unrelated_author_source; Name That LLM",
+      "verified_original_top_five_source": false
+    }
+  ],
+  "champion_source_reused_not_downloaded": {
+    "ref": "chack3/nfl2026-1st-place-train",
+    "version": 13,
+    "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2"
+  },
+  "source_executed": false,
+  "request_deadlines": "SDK requests in subprocesses with 35-second wall timeout; GitHub/profile requests 15 seconds",
+  "remaining_limitations": [
+    "No exhaustive competition pagination; unfiltered page capped at 100.",
+    "No private sources or alternate accounts established.",
+    "Source licenses absent from obtained metadata remain unknown."
+  ]
+}

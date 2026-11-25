@@ -1,0 +1,24 @@
+{
+  "id": 98725187,
+  "ref": "atl132/nfl26-sttransformer-pipeline",
+  "title": "NFL26 - STTransformer - pipeline",
+  "author": "atl132",
+  "slug": "nfl26-sttransformer-pipeline",
+  "lastRunTime": "2026-11-22T09:07:19.669Z",
+  "language": "python",
+  "kernelType": "notebook",
+  "isPrivate": false,
+  "enableGpu": true,
+  "enableInternet": true,
+  "categoryIds": [
+    "gpu"
+  ],
+  "competitionDataSources": [
+    "nfl-big-data-bowl-2026-prediction"
+  ],
+  "totalVotes": 33,
+  "enableTpu": false,
+  "currentVersionNumber": 1,
+  "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:7a9d2a6b13b3566aa6cc5a22447f3b3f99acf55dce44408deb90584b6d4b0dde",
+  "machineShape": "Gpu"
+}

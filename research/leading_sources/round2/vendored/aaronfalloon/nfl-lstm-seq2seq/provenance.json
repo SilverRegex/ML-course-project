@@ -1,0 +1,56 @@
+{
+  "ref": "aaronfalloon/nfl-lstm-seq2seq",
+  "url": "https://www.kaggle.com/code/aaronfalloon/nfl-lstm-seq2seq",
+  "version": 45,
+  "kernel_id": 95292951,
+  "retrieved_at_utc": "2026-11-25T09:07:19.883714+00:00",
+  "operation": "authenticated read-only get_kernel, the SDK operation used by kernels_pull",
+  "source_file": "vendored/aaronfalloon/nfl-lstm-seq2seq/source.ipynb.gz",
+  "source_bytes": 32404,
+  "source_sha256": "4a0eded2ef824c4ec50de0cf3ded580bdde96653df30f0a52d6c2ac93ef5f76e",
+  "archive_sha256": "9be45b8a67ed15f0e5762885f35a0d59322fbdb4841a0a36fe19848102ebd6e6",
+  "metadata_file": "vendored/aaronfalloon/nfl-lstm-seq2seq/metadata.json",
+  "metadata_sha256": "1f20fdaf10d115da952eb39b41e178fdb2129f6d0ce05056ebf594da80893c0c",
+  "source_executed": false,
+  "license": "unknown; absent from SDK metadata",
+  "competition_sources": [
+    "nfl-big-data-bowl-2026-prediction"
+  ],
+  "snippets": [
+    {
+      "line": 47,
+      "text": "dir_path = Path(\"/kaggle/input/nfl-big-data-bowl-2026-prediction/train\")"
+    },
+    {
+      "line": 76,
+      "text": "    dir_path = Path(\"/kaggle/input/nfl-big-data-bowl-2026-prediction/train\")"
+    },
+    {
+      "line": 107,
+      "text": "    input_ = pd.read_csv(\"/kaggle/input/nfl-big-data-bowl-2026-prediction/train/input_2023_w01.csv\")"
+    },
+    {
+      "line": 248,
+      "text": "input_ = pd.read_csv(\"/kaggle/input/nfl-big-data-bowl-2026-prediction/train/input_2023_w01.csv\")"
+    },
+    {
+      "line": 334,
+      "text": "    decoder_outputs = tf.keras.layers.TimeDistributed(tf.keras.layers.Dense(2, activation=\"linear\"))(d)"
+    },
+    {
+      "line": 336,
+      "text": "    model = tf.keras.Model(inputs=encoder_inputs, outputs=decoder_outputs)"
+    },
+    {
+      "line": 556,
+      "text": "if os.getenv(\"KAGGLE_IS_COMPETITION_RERUN\"):"
+    },
+    {
+      "line": 559,
+      "text": "    inference_server.run_local_gateway((\"/kaggle/input/nfl-big-data-bowl-2026-prediction/\",))"
+    }
+  ],
+  "classification": "community NFL source; not verified top-five author pipeline",
+  "verified_original_top_five_source": false,
+  "code_extract_sha256": "298e661a19a619681e06721f068c607c1f96b61dbe2477c3dc72e1023751bf81"
+}

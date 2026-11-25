@@ -1,0 +1,264 @@
+{
+  "identity_evidence": {
+    "kaggle_handle": "sayoulala",
+    "github_handle": "shyoulala",
+    "url": "https://www.kaggle.com/c/wsdm-cup-multilingual-chatbot-arena/discussion/554766",
+    "author_link": "https://github.com/shyoulala/LMSYS_BlackPearl",
+    "basis": "Author-posted source link in a public Kaggle discussion for a different competition; identity clue, not NFL source."
+  },
+  "requests": [
+    {
+      "label": "sayoulala_confirmed_github",
+      "url": "https://api.github.com/users/shyoulala/repos?per_page=100&type=owner",
+      "retrieved_at_utc": "2026-11-25T09:09:01.068886+00:00",
+      "http_status": 200,
+      "response_sha256": "abbe3913959851f96f0ee1b40fdb2ecf1108aa6f0cfe08eedb3f3094afaa90ee",
+      "repositories": [
+        {
+          "full_name": "shyoulala/amuse",
+          "html_url": "https://github.com/shyoulala/amuse",
+          "description": "AMUSE optimizer implementation",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "spdx_id": "Apache-2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          }
+        },
+        {
+          "full_name": "shyoulala/Awesome-Audio-LLM",
+          "html_url": "https://github.com/shyoulala/Awesome-Audio-LLM",
+          "description": "Audio Large Language Models",
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/CCF_BDCI_2020_DIDI_rank1_solution",
+          "html_url": "https://github.com/shyoulala/CCF_BDCI_2020_DIDI_rank1_solution",
+          "description": "2020 CCF BDCI \u7ebf\u4e0a\u7b2c\u4e00 \u89e3\u51b3\u65b9\u6848\u4ee3\u7801",
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/Chinese-NER-",
+          "html_url": "https://github.com/shyoulala/Chinese-NER-",
+          "description": null,
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/chinese-poetry",
+          "html_url": "https://github.com/shyoulala/chinese-poetry",
+          "description": "The most comprehensive database of Chinese poetry \ud83e\uddf6\u6700\u5168\u4e2d\u534e\u53e4\u8bd7\u8bcd\u6570\u636e\u5e93,  \u5510\u5b8b\u4e24\u671d\u8fd1\u4e00\u4e07\u56db\u5343\u53e4\u8bd7\u4eba,  \u63a5\u8fd15.5\u4e07\u9996\u5510\u8bd7\u52a026\u4e07\u5b8b\u8bd7.  \u4e24\u5b8b\u65f6\u671f1564\u4f4d\u8bcd\u4eba\uff0c21050\u9996\u8bcd\u3002",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "shyoulala/Claude-to-IM-skill",
+          "html_url": "https://github.com/shyoulala/Claude-to-IM-skill",
+          "description": "Bridge Claude Code / Codex to IM platforms \u2014 chat with AI coding agents from Telegram, Discord, or Feishu/Lark.",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "shyoulala/DeepCTR-Torch",
+          "html_url": "https://github.com/shyoulala/DeepCTR-Torch",
+          "description": "\u3010PyTorch\u3011Easy-to-use,Modular and Extendible package of deep-learning based CTR models.",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "spdx_id": "Apache-2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          }
+        },
+        {
+          "full_name": "shyoulala/DeepIE",
+          "html_url": "https://github.com/shyoulala/DeepIE",
+          "description": "DeepIE: Deep Learning for Information Extraction",
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/dinov3-finetune",
+          "html_url": "https://github.com/shyoulala/dinov3-finetune",
+          "description": "Testing adaptation of the DINOv2/3 encoders for vision tasks with Low-Rank Adaptation (LoRA) ",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "shyoulala/GPT2-Chinese",
+          "html_url": "https://github.com/shyoulala/GPT2-Chinese",
+          "description": "Chinese version of GPT2 training code, using BERT tokenizer.",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "shyoulala/JDComment_Spider",
+          "html_url": "https://github.com/shyoulala/JDComment_Spider",
+          "description": "\u4eac\u4e1c\u8bc4\u8bba\u722c\u866b\uff0c\u5305\u542b\u5bf9\u6570\u636e\u7684\u91c7\u96c6\u3001\u6e05\u6d17\u3001\u53ef\u89c6\u5316\u3001\u5206\u6790\u7b49\u8fc7\u7a0b\uff0c\u4f5c\u4e3a\u6570\u636e\u5e93\u8bfe\u7a0b\u8bbe\u8ba1\u9879\u76ee",
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/Kaggle_Competition_Treasure",
+          "html_url": "https://github.com/shyoulala/Kaggle_Competition_Treasure",
+          "description": "Describe past Kaggle solutions",
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/Kaggle_Eedi_2024_sayoulala",
+          "html_url": "https://github.com/shyoulala/Kaggle_Eedi_2024_sayoulala",
+          "description": "kaggle 2024 Eedi \u7b2c10\u540d \u91d1\u724c\u65b9\u6848",
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/llm_interview_note",
+          "html_url": "https://github.com/shyoulala/llm_interview_note",
+          "description": "\u4e3b\u8981\u8bb0\u5f55\u5927\u8bed\u8a00\u5927\u6a21\u578b\uff08LLMs\uff09 \u7b97\u6cd5\uff08\u5e94\u7528\uff09\u5de5\u7a0b\u5e08\u76f8\u5173\u7684\u77e5\u8bc6\u53ca\u9762\u8bd5\u9898",
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/LMSYS_BlackPearl",
+          "html_url": "https://github.com/shyoulala/LMSYS_BlackPearl",
+          "description": null,
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/Mynews",
+          "html_url": "https://github.com/shyoulala/Mynews",
+          "description": null,
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "spdx_id": "Apache-2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          }
+        },
+        {
+          "full_name": "shyoulala/python-Machine-learning",
+          "html_url": "https://github.com/shyoulala/python-Machine-learning",
+          "description": "\u673a\u5668\u5b66\u4e60\u7b97\u6cd5\u7684\u4e00\u4e9b\u7b80\u5355\u7528\u4f8b",
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/r1-aqa",
+          "html_url": "https://github.com/shyoulala/r1-aqa",
+          "description": "\ud83e\udd17 R1-AQA Model: mispeech/r1-aqa",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "spdx_id": "Apache-2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          }
+        },
+        {
+          "full_name": "shyoulala/sohu2021-baseline",
+          "html_url": "https://github.com/shyoulala/sohu2021-baseline",
+          "description": null,
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/TAAC-2026",
+          "html_url": "https://github.com/shyoulala/TAAC-2026",
+          "description": "\u817e\u8baf\u5e7f\u544a\u7b97\u6cd5\u5927\u8d5b TAAC 2026 \u5b66\u672f\u8d5b\u9053 \u5206\u65700.831538",
+          "license": null
+        },
+        {
+          "full_name": "shyoulala/transformer-xl-chinese",
+          "html_url": "https://github.com/shyoulala/transformer-xl-chinese",
+          "description": "transformer xl\u5728\u4e2d\u6587\u6587\u672c\u751f\u6210\u4e0a\u7684\u5c1d\u8bd5\uff08\u53ef\u5199\u5c0f\u8bf4\u3001\u53e4\u8bd7\uff09\uff08transformer xl for text generation of chinese\uff09",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "spdx_id": "Apache-2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          }
+        },
+        {
+          "full_name": "shyoulala/transformers",
+          "html_url": "https://github.com/shyoulala/transformers",
+          "description": "\ud83e\udd17 Transformers: State-of-the-art Machine Learning for Pytorch, TensorFlow, and JAX.",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "spdx_id": "Apache-2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          }
+        },
+        {
+          "full_name": "shyoulala/transpeeder",
+          "html_url": "https://github.com/shyoulala/transpeeder",
+          "description": "train llama on a single A100 80G node using \ud83e\udd17\u200atransformers and \ud83d\ude80\u200aDeepspeed Pipeline Parallelism",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "spdx_id": "Apache-2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          }
+        },
+        {
+          "full_name": "shyoulala/unsloth",
+          "html_url": "https://github.com/shyoulala/unsloth",
+          "description": "Fine-tuning & Reinforcement Learning for LLMs. \ud83e\udda5 Train OpenAI gpt-oss, DeepSeek-R1, Qwen3, Gemma 3, TTS 2x faster with 70% less VRAM.",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "spdx_id": "Apache-2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          }
+        }
+      ],
+      "matching_nfl_repositories": []
+    },
+    {
+      "label": "quincyqiang_profile",
+      "url": "https://www.kaggle.com/quincyqiang",
+      "retrieved_at_utc": "2026-11-25T09:09:01.069521+00:00",
+      "http_status": 200,
+      "response_sha256": "a1278332682048a7eea61fc3343fb2bc982b897733078d70722a0a185d9ccdb2",
+      "github_links": [],
+      "interpretation": "Direct HTML is a React shell; no identity inference if no GitHub link is visible."
+    },
+    {
+      "label": "hengzheng_profile",
+      "url": "https://www.kaggle.com/hengzheng",
+      "retrieved_at_utc": "2026-11-25T09:09:01.069935+00:00",
+      "http_status": 200,
+      "response_sha256": "e5184b203eec3783c3c2569cd15cf027ccffb3529ce3ad809df0db7feee0fc19",
+      "github_links": [],
+      "interpretation": "Direct HTML is a React shell; no identity inference if no GitHub link is visible."
+    },
+    {
+      "label": "wisley1024_profile",
+      "url": "https://www.kaggle.com/wisley1024",
+      "retrieved_at_utc": "2026-11-25T09:09:01.070334+00:00",
+      "http_status": 200,
+      "response_sha256": "9ee4b25e4c402d4f40c5b673545fd34906e253f0b2b9c8ddd8247c5ace0cfb12",
+      "github_links": [],
+      "interpretation": "Direct HTML is a React shell; no identity inference if no GitHub link is visible."
+    }
+  ]
+}

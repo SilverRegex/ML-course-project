@@ -1,0 +1,357 @@
+author_wisley1024: success=True, count=0
+author_quincyqiang: success=True, count=25
+  quincyqiang/mscapital-real-financial-market-forecasting-eda: MSCapital – Real Financial Market Forecasting EDA
+  quincyqiang/how-to-reverse-bio-tags-to-entities: How to reverse BIO tags to entities
+  quincyqiang/basic-text-eda: Basic Text EDA
+  quincyqiang/read-train-files-faster: Read Train Files Faster
+  quincyqiang/sti-baseline: STI比赛任务一：【智能问答baseline】
+  quincyqiang/rsna-breastcancer-whls: rsna-breastcancer-whls
+  quincyqiang/fppea-exploratory-data-analysis: FPPEA-Exploratory Data Analysis
+  quincyqiang/feedback-meanpoolingv2-inference: FeedBack MeanPoolingV2 Inference
+  quincyqiang/pppm-deberta-v3-large-baseline-5cv-cls: PPPM / Deberta-v3-large baseline 5cv CLS 
+  quincyqiang/maskedlm-pretrain-for-deberat-v3-large: MaskedLM Pretrain For Deberat-V3-Large
+  quincyqiang/pppm-useful-resources: PPPM Useful Resources
+  quincyqiang/download-huggingface-pretrain-for-kaggle: download_huggingface_pretrain_for_kaggle
+  quincyqiang/csiro-ensemble-models-v16: CSIRO-Ensemble-Models-V16
+  quincyqiang/csiro-ensemble-models-v12: CSIRO-Ensemble-Models-V12
+  quincyqiang/pdata1-lgb-inference: pdata1-lgb-inference
+  quincyqiang/pdata1-lgb-train: pdata1-lgb-train
+  quincyqiang/pdata1-features1: pdata1_features1
+  quincyqiang/signal-search-exploratory-data-analysis: 🛸 Signal Search 👽 - Exploratory Data Analysis
+  quincyqiang/tps-apr-2021-pseudo-labeling-voting-ensemble: TPS Apr 2021 pseudo labeling/voting ensemble
+  quincyqiang/local-unsupervised-baseline-arcface: Local Unsupervised Baseline ArcFace
+  quincyqiang/tensorflow-resnet-inference: TensorFlow-ResNet-Inference
+  quincyqiang/tensorflow-resnet-training: TensorFlow-ResNet-Training
+  quincyqiang/step01-csv-parquet: Step01-转换数据将csv转为parquet
+  quincyqiang/01-tfidf-lr-0-89259: 01-TFIDF-LR-0.89259
+  quincyqiang/multi-class-lgbm-cv-and-seed-diversificatio-7c6a8d: Multi-Class LGBM CV and Seed Diversificatio 7c6a8d
+author_sayoulala: success=True, count=8
+  sayoulala/use-llm-embedding-recall-infer: Use LLM Embedding Recall Infer 
+  sayoulala/v7-gemma-gptq: v7_gemma_gptq
+  sayoulala/merge-gemma-model-step1: merge gemma model step1
+  sayoulala/ccks42-crf2: ccks42_crf2
+  sayoulala/bd-ee: bd_ee
+  sayoulala/baidu-ee-qa: baidu_ee_qa
+  sayoulala/2020-emotion-baseline-9ca789-e00b1f: 2020_Emotion_baseline 9ca789 e00b1f
+  sayoulala/2020-emotion-baseline-9ca789: 2020_Emotion_baseline 9ca789
+author_hengzheng: success=True, count=69
+  hengzheng/ntl-684-fork-native-0-45: NTL 684 fork native 0.45
+  hengzheng/ntl-684-fork-native-cent-0: NTL 684 fork native_cent 0
+  hengzheng/datacastle-1013-baseline: datacastle-1013-baseline
+  hengzheng/baseline-for-xiaomei-pl-version: Baseline_for_XiaoMei_pl_version
+  hengzheng/baseline-for-xiaomei: Baseline_for_XiaoMei
+  hengzheng/pauns-lgb-base: PAUNS-lgb-base
+  hengzheng/gemma-2-9b-it-bnb-4bit: gemma-2-9b-it-bnb-4bit
+  hengzheng/isic-extract-image-feature: isic_extract_image_feature
+  hengzheng/b-dcic2024-photovoltaics-lightgbm: B-dcic2024-photovoltaics-lightgbm
+  hengzheng/openmeteo-historical-data-download4: openmeteo-historical-data-download4
+  hengzheng/pii-annotation-entities: PII: annotation entities
+  hengzheng/link-writing-simple-lgbm-baseline: Link Writing Simple LGBM baseline
+  hengzheng/text2vec-large-chinese-download: text2vec-large-chinese-download
+  hengzheng/m3e-large-download: m3e-large-download
+  hengzheng/mmorpg-user-pay-prediction-lgbm-baseline: MMORPG User Pay Prediction LGBM baseline
+  hengzheng/user-pay-prediction-rule-base: user pay prediction rule base
+  hengzheng/lecr-sbert-recall-on-language: LECR: sbert recall on language
+  hengzheng/stable-diffusion-demo-2: stable diffusion demo 2
+  hengzheng/ddgun-predictions: ddgun predictions
+  hengzheng/nesp-tfidf-ridge-baseline: NESP: TFIDF+Ridge baseline
+  hengzheng/waifu-diffusion-demo-2: waifu diffusion demo 2
+  hengzheng/waifu-diffusion-demo: waifu diffusion demo
+  hengzheng/stable-diffusion-demo: stable diffusion demo
+  hengzheng/reverse-geocoder-pip-download: reverse-geocoder pip download 
+  hengzheng/distance-and-category-hard-match-baseline: distance and category hard match baseline
+  hengzheng/pickle5-pip-download: pickle5 pip download 
+  hengzheng/simpletransformers-kfolds-starter: simpletransformers kfolds starter
+  hengzheng/simpletransformers-pip-download: simpletransformers pip download 
+  hengzheng/time-is-our-best-friend: time is our best friend
+  hengzheng/nbme-bert-for-beginners: [NBME]BERT_for_beginners
+  hengzheng/training-qa-roberta-base-5-folds: [Training] QA RoBERTa-base 5 Folds
+  hengzheng/infer-qa-roberta-base-5-folds: [Infer] QA RoBERTa-base 5 folds
+  hengzheng/gkp-lightgbm-5folds-infer: gkp lightgbm 5folds infer
+  hengzheng/lightgbm-5folds-infer: lightgbm 5folds infer
+  hengzheng/nn-mlp-5folds-training: NN_MLP_5folds_training
+  hengzheng/lightgbm-5folds-baseline: lightgbm 5folds baseline
+  hengzheng/nn-mlp-5folds: NN_MLP_5folds
+  hengzheng/time-is-our-best-friend-v2: time is our best friend v2
+  hengzheng/foursquare-catboost-lightgbm-blend-0617v5: Foursquare - catboost lightgbm blend 0617v5
+  hengzheng/simpletransformers-regression-starter-less-code: simpletransformers regression starter (less code)
+  hengzheng/efficientnets-berts2la-tfidf-arcface-full-vote: EfficientNets_BERTs2la_TFIDF_ArcFace_Full Vote
+  hengzheng/gpu-split-neural-network-approach-tf-keras-v2: [GPU] Split Neural Network Approach (TF Keras) v2
+  hengzheng/gpu-split-neural-network-approach-tf-keras: [GPU] Split Neural Network Approach (TF Keras)
+  hengzheng/yanxishe-car-fastai-densenet121: yanxishe_car_fastai_densenet121
+  hengzheng/an-embarrassingly-simple-baseline-0-961-lb: An embarrassingly simple baseline [0.961 LB]
+  hengzheng/santa-s-seed-seeker: Santa's Seed Seeker
+  hengzheng/bayesian-optimization-seed-blending: Bayesian Optimization Seed Blending
+  hengzheng/bayesian-optimization-optimizedrounder: Bayesian Optimization OptimizedRounder
+  hengzheng/890-feature-bayesian-optimization-params: 890 Feature - Bayesian Optimization params
+  hengzheng/ccf-zgyd-eda-and-baseline: CCF zgyd EDA and baseline
+  hengzheng/simple-autoencoder-keras-and-kmean-cluster: Simple Autoencoder [Keras] and KMean Cluster 
+  hengzheng/natural-images-classification-fastai: Natural Images Classification (FastAI)
+  hengzheng/inter-image-classification-fastai: Inter Image Classification (FastAI)
+  hengzheng/33rd-solution: 33rd solution
+  hengzheng/imet-densenet-and-two-weighted-outputs-model: iMet densenet and two weighted outputs model
+  hengzheng/imet-first-try: iMet First Try
+  hengzheng/dog-breeds-classifier: dog breeds classifier
+  hengzheng/vsb-attention-capsule-cnn: VSB attention + capsule + cnn 
+  hengzheng/lgb-bayesian-parameters-finding: LGB Bayesian Parameters finding
+  hengzheng/densenet-pretrain-with-internet-blocked: densenet pretrain with internet blocked
+  hengzheng/extra-data-with-pos-tag-v3: extra data with pos_tag v3
+  hengzheng/pytorch-kflod: PyTorch KFlod
+  hengzheng/pytorch-starter: PyTorch starter
+  hengzheng/attention-capsule-why-not-both-lb-0-694: Attention? Capsule? Why not both! [LB:0.694]
+  hengzheng/autoencoder-and-classification: Autoencoder and Classification
+  hengzheng/no-dropout-vs-dropout-vs-dropconnect-on-cnn: no dropout vs dropout vs dropconnect on CNN
+  hengzheng/no-dropout-vs-dropout-vs-dropconnect: no dropout vs dropout vs dropconnect
+  hengzheng/a-test-on-tf-idf-with-mlp-and-textcnn: A Test on TF-IDF with MLP and TextCNN
+  hengzheng/news-category-classifier-val-acc-0-65: News Category Classifier (val_acc ~ 0.65)
+author_tomyanabe: success=True, count=7
+  tomyanabe/ds-expert-bert: DS合宿 ※ Expert以下用 BERTベースライン
+  tomyanabe/ds-expert-xgboost: DS合宿 ※ Expert以下用 Xgboostベースライン
+  tomyanabe/mecab-sample-code: MeCab sample code
+  tomyanabe/pointselectionoptimize-with-radians-and-order: PointSelectionOptimize with radians and order
+  tomyanabe/4sq-ctr2idx: 4sq_ctr2idx
+  tomyanabe/ensemble-xgb-c-bert-c-lb0-941-r-exp053fixthresh: Ensemble xgb(c) bert(c) LB0.941(r) exp053fixthresh
+  tomyanabe/cassava-leaf-disease-classification: cassava-leaf-disease-classification
+author_yuanzhezhou: success=True, count=16
+  yuanzhezhou/final-sub-cmi3: final sub cmi3
+  yuanzhezhou/mitsui-co-baseline-train-infer: 🥇🥇MITSUI&CO baseline train&infer🥇🥇
+  yuanzhezhou/jane-street-baseline-lgb-xgb-and-catboost: 🥇🥇Jane Street Baseline lgb, xgb and catboost🥇🥇
+  yuanzhezhou/baseline-lgb-xgb-and-catboost: 🥇🥇baseline lgb, xgb and catboost🥇🥇
+  yuanzhezhou/official-baseline-combined: official baseline combined
+  yuanzhezhou/correlation-team-name-and-score: correlation team name and score
+  yuanzhezhou/ubiquant-nature-of-features: Ubiquant - Nature of features
+  yuanzhezhou/ai4code-pairwise-bertsmall-training: AI4Code Pairwise BertSmall Training
+  yuanzhezhou/ai4code-pairwise-bertsmall-inference: AI4Code Pairwise BertSmall inference
+  yuanzhezhou/rogii-lb-0-7295-public-rebuild: rogii-lb-0.7295-public-rebuild
+  yuanzhezhou/tflite-ensemble: TFLite  Ensemble 
+  yuanzhezhou/pretr: pretr
+  yuanzhezhou/ai4code-distilbert-training-777: AI4Code DistilBert training 777
+  yuanzhezhou/ai4code-distilbert-inference-777: AI4Code DistilBert inference 777
+  yuanzhezhou/simple-post-process: Simple post process
+  yuanzhezhou/inference-ump-pca-prediction: [Inference]UMP PCA prediction
+positive_control_chack3: success=True, count=8
+  chack3/nfl2026-1st-place-train: NFL2026 1st Place Train
+  chack3/possible-inconsistencies-in-the-train-labels-csv: Possible Inconsistencies in the train_labels.csv
+  chack3/pytorch-simple-model: Pytorch simple model
+  chack3/sequence-id-435344989-is-not-found: sequence_id 435344989 is not found
+  chack3/asl-4th-place-training: ASL 4th place training
+  chack3/asl-4th-place-inference: ASL 4th place inference
+  chack3/fastlcs: FastLCS
+  chack3/nfl2026-1st-place-inference: NFL2026 1st Place Inference
+author_takoihiraokazu: success=True, count=66
+  takoihiraokazu/exp348-349-lora-merge: exp348_349_lora_merge
+  takoihiraokazu/gte-large-en-v15-save: gte-large-en-v15-save
+  takoihiraokazu/exp341-347-lora-merge: exp341_347_lora_merge
+  takoihiraokazu/qwen-qwen2-5-32b-instruct-gptq-int4: Qwen/Qwen2.5-32B-Instruct-GPTQ-Int4
+  takoihiraokazu/baai-bge-large-en-v15-save: BAAI-bge-large-en-v15-save
+  takoihiraokazu/exp105-qwen-2-5-32b-awq-make-answer-83bdc7: exp105_Qwen-2.5 32B AWQ make_answer 83bdc7
+  takoihiraokazu/sub-ex263-seq4200: sub_ex263_seq4200
+  takoihiraokazu/cv-ensemble-sub-0607-1: [cv]ensemble_sub_0607_1
+  takoihiraokazu/mdeberta-base: mdeberta-base
+  takoihiraokazu/xlm-roberta-large: xlm-roberta-large
+  takoihiraokazu/bert-base-multilingual: bert-base-multilingual
+  takoihiraokazu/xlm-roberta-base: xlm-roberta-base
+  takoihiraokazu/deberta-v3-large-model: deberta-v3-large-model
+  takoihiraokazu/ex038-save: ex038_save
+  takoihiraokazu/ex041-save: ex041_save
+  takoihiraokazu/deberta-large-tokenizer: deberta-large-tokenizer
+  takoihiraokazu/distilbart-tokenizer: distilbart-tokenizer
+  takoihiraokazu/roberta-large-tokenizer: roberta-large-tokenizer
+  takoihiraokazu/bart-large-tokenizer: bart-large-tokenizer
+  takoihiraokazu/funnel-large-tokenizer: funnel-large-tokenizer
+  takoihiraokazu/longformer-large-4096-tokenizer: longformer-large-4096-tokenizer
+  takoihiraokazu/salesforce-sfr-embedding-2-r: Salesforce/SFR-Embedding-2_R
+  takoihiraokazu/baai-bge-base-en-v15-save: BAAI-bge-base-en-v15-save
+  takoihiraokazu/sub-ex73-74-75-ex104-115-90-101-merge-train3: sub_ex73_74_75_ex104_115_90_101_merge_train3
+  takoihiraokazu/exp038-ex059-sub-fold2-all-distance-miss-gb-debug: exp038_ex059_sub_fold2_all_distance_miss_GB_debug
+  takoihiraokazu/ex001-make-embedding: ex001_make_embedding
+  takoihiraokazu/fe001-make-melspectrogram: fe001_make_melspectrogram
+  takoihiraokazu/duration: Durationの加工
+  takoihiraokazu/final-sub1: final_sub1
+  takoihiraokazu/lb-ensemble-add-electra-base-bert-base2-t5-diba2: [lb]_ensemble_add_electra_base_bert_base2_t5_diba2
+  takoihiraokazu/distilbart-save: distilbart_save
+  takoihiraokazu/t5-large-save: t5_large_save
+  takoihiraokazu/bert-uncased-base-save: bert_uncased_base_save
+  takoihiraokazu/xlnet-base-save: xlnet_base_save
+  takoihiraokazu/xlnet-large-save: xlnet_large_save
+  takoihiraokazu/ex450-448-albert-v2-xxlarge: ex450_448_albert_v2_xxlarge
+  takoihiraokazu/albert-xxlarge-v2-save: albert_xxlarge_v2_save
+  takoihiraokazu/gpt-large-save: gpt_large_save
+  takoihiraokazu/ex216-inference-save-2: ex216_inference_save_2
+  takoihiraokazu/ex423-funnel-medium: ex423_funnel_medium
+  takoihiraokazu/gpt-medium-save: gpt_medium_save
+  takoihiraokazu/funnel-medium-save: funnel_medium_save
+  takoihiraokazu/ex216-inference-save-1: ex216_inference_save_1
+  takoihiraokazu/funnel-large-save: funnel_large_save
+  takoihiraokazu/muppet-roberta-large: muppet_roberta_large
+  takoihiraokazu/ex298-inference-save: ex298_inference_save
+  takoihiraokazu/funel-257-inference-save: funel_257_inference_save
+  takoihiraokazu/funnel-large-base-save: funnel_large_base_save
+  takoihiraokazu/deberta-v2-xlarge-194-save: deberta_v2_xlarge_194_save
+  takoihiraokazu/ex237-roberta: ex237_roberta
+  takoihiraokazu/clrp-pytorch-roberta-pretrain-fold0: CLRP: Pytorch Roberta Pretrain fold0
+  takoihiraokazu/ex003-wavenet: ex003_wavenet
+  takoihiraokazu/ex040-svr: ex040_svr
+  takoihiraokazu/ex015-lgb: ex015_lgb
+  takoihiraokazu/ex014-roberta: ex014_roberta
+  takoihiraokazu/fe001-step-1-create-folds: fe001_Step 1: Create Folds
+  takoihiraokazu/ex002-transformer: ex002_transformer
+  takoihiraokazu/ex001-lstm: ex001_LSTM
+  takoihiraokazu/fe001-make-feature: fe001_make_feature
+  takoihiraokazu/feature-engineering-sample: feature_engineering_sample
+  takoihiraokazu/bert-text: BERTを使ったtextの処理方法
+  takoihiraokazu/predict-review-rating-and-make-feature: predict_review_rating_and_make_feature
+  takoihiraokazu/review-data-tfidf: review_data_tfidf
+  takoihiraokazu/review-data-fasttext: review_data_fasttext
+  takoihiraokazu/bert-pretrained-model: BERTのpretrained modelを使って、文章をベクトル化
+  takoihiraokazu/pretrained-model: pretrained modelを使って画像から特徴量を抽出する方法
+competition_title_nofreelunch: success=True, count=0
+competition_title_5th: success=True, count=1
+  aaronfalloon/nfl-lstm-seq2seq: nfl_lstm_seq2seq
+competition_title_t0m: success=True, count=0
+competition_title_4th: success=True, count=0
+competition_title_muon: success=True, count=0
+competition_title_rope: success=True, count=1
+  epsilonnnnnnn/nfl-final: nfl_final
+competition_title_2nd: success=True, count=11
+  danpietrow/nfl-play-animation-player-movement: NFL Play Animation — Player Movement
+  chengzhijiang/nfl2026-prediction-lb0-584-before-adding-eval-api: NFL2026 Prediction|LB0.584(Before adding eval API)
+  zhanhuang522/nfl2026-prediction: NFL2026 Prediction
+  pankajiitr/nfl-2026-3-models: NFL 2026 3 Models
+  marwanashref/nfl2026-prediction-lb-0-584: NFL2026 Prediction LB[0.584]
+  mpwolke/nfl-touchdown-rio-de-janeiro-2026: NFL Touchdown Rio de Janeiro 2026
+  mdferozahmedafm/performance-tuned-6-model-ensemble: Performance-Tuned 6-Model Ensemble
+  ll11pp/nfl-2026-3-models: NFL 2026 3 Models
+  betmyex/esemble-6-model: esemble 6 model
+  gauravparkhedkar/notebook23c4aa0375: notebook23c4aa0375
+  bachaboos/fork-of-fork-of-nfl-big-data-0-24rmse-f5d50a: Fork of Fork of nfl-big-data-0.24rmse f5d50a
+competition_unfiltered: success=True, count=100
+  sohier/nfl-2026-demo-submission: NFL 2026 Demo Submission
+  hiwe0305/nfl-big-data-baseline: NFL Big Data - Baseline
+  pankajiitr/nfl-big-data-bowl-2026-geometry-gnn: NFL Big Data Bowl 2026 - Geometry GNN
+  ryanadamsai/nfl-big-data-bowl-geometric-gnn-lb-586: 🏈NFL Big Data Bowl - Geometric GNN [LB .586]
+  pankajiitr/ensemble-nfl-big-data-bowl-2026-v1: Ensemble NFL Big Data Bowl 2026 V1
+  mango789/nfl2026-submission: NFL2026 | Submission
+  chengzhijiang/nfl2026-prediction-lb0-584-before-adding-eval-api: NFL2026 Prediction|LB0.584(Before adding eval API)
+  pankajiitr/nfl-2026-3-models: NFL 2026 3 Models
+  llkh0a/nfl-big-data-bowl-2026-bigru: NFL Big Data Bowl 2026| biGru
+  pepushi/nfl2026-geometry-gnn: [NFL2026] Geometry GNN
+  yusufsertkayaysk/nfl-26-gru-conv1d-attention-lb-0-6: 🏈 NFL 26 (GRU + Conv1D + Attention)[LB: 0.6]
+  danpietrow/nfl-play-animation-player-movement: NFL Play Animation — Player Movement
+  tasmim/nfl-bdb-26-feature-rich-gru-predictor-lb-0-61:  NFL BDB 26: Feature-Rich GRU Predictor [LB: 0.61]
+  taylorsamarel/hybrid-solution-nfl-big-data: HYBRID SOLUTION: NFL BIG DATA
+  llkh0a/nfl-big-data-bowl-2026-lstm: NFL Big Data Bowl 2026| LSTM
+  llkh0a/nfl-big-data-bowl-2026-dynamic-specs-nn: NFL Big Data Bowl 2026|Dynamic Specs NN
+  analyticaobscura/nfl-motion-prediction-2026: 🏈 NFL Motion Prediction 2026 🔮
+  fresnellll/api-ell-trans: api_Ell_trans
+  zhanhuang522/nfl2026-prediction: NFL2026 Prediction
+  yunsuxiaozi/nfl2026-nn-inference-final-ensemble-open: NFL2026 NN inference final(ensemble open)
+  taylorsamarel/v2-hybrid-solution-nfl-big-data: V2 HYBRID SOLUTION: NFL BIG DATA
+  mks2192/nfl-2026-big-data-bowl: NFL 2026 - Big Data Bowl
+  chack3/nfl2026-1st-place-train: NFL2026 1st Place Train
+  yusufsertkayaysk/nfl-big-data-bowl-2026-lb-0-604: NFL Big Data Bowl 2026|LB 0.604
+  wguesdon/nfl-eda-baseline: NFL | EDA - Baseline 
+  fresnellll/morelosstest: MoreLossTest
+  jezzlin/easytrans-with-teamfeature: EasyTrans With TeamFeature
+  danpietrow/lgbm-baseline-1-00-lb-beginner-friendly-starter: LGBM Baseline [1.00 LB] Beginner Friendly Starter
+  samithsachidanandan/nfl-bdb-2026-xgboost: NFL BDB 2026 -XGBoost
+  tasmim/nfl-26-lb-0-62-gru-attention-with-lag-ema: 🏈NFL 26[LB:0.62]: GRU +Attention with Lag & EMA 
+  mathieuduverne/nfl-2026-simple-lightgbm: NFL-2026-simple-LightGBM
+  epsilonnnnnnn/nfl-final: nfl_final
+  mathieuduverne/nfl-2026-simple-ensemble: NFL-2026-simple-ensemble
+  ajaysamp/nfl-big-data-bowl-2026-eda-upgraded: 🏈 NFL Big Data Bowl 2026: EDA Upgraded 
+  yusufsertkayaysk/nfl-big-data-bowl-2026-lb-0-604-pipeline: NFL Big Data Bowl 2026 - LB 0.604 Pipeline
+  ryanadamsai/nfl-big-data-bowl-catboost-baseline-608: 🏈NFL Big Data Bowl - CATBOOST Baseline [.608]
+  marwanashref/nfl2026-prediction-lb-0-584: NFL2026 Prediction LB[0.584]
+  haroldmei/nfl-big-data-bowl-2026-lightgbm: NFL Big Data Bowl 2026 - LightGBM
+  mpwolke/nfl-touchdown-rio-de-janeiro-2026: NFL Touchdown Rio de Janeiro 2026
+  xiaoz259/nfl-2026-gbdts-inference: NFL 2026 - gbdts [Inference]
+  atl132/nfl26-sttransformer-pipeline: NFL26 - STTransformer - pipeline
+  yunsuxiaozi/nfl2026-nn-inference1127-4models: NFL2026 NN inference1127  4models
+  ravi20076/nfl2025-baseline-v2: NFL2025|Baseline|V2
+  hsiaosuan/highest-gru: highest-gru
+  vietngogm/nfl-bigdata-2026-bowl-pipeline: NFL BigData 2026 BOWL Pipeline
+  anthonytherrien/nfl-26-gru-attention-w-lag-ema-format: 🏈NFL 26 - GRU + Attention w/ Lag & EMA | Format
+  stpeteishii/nfl-2026-track-animator: NFL 2026 Track Animator
+  chack3/nfl2026-1st-place-inference: NFL2026 1st Place Inference
+  hidebu/my-eda-for-nfl-big-data-bowl-2026: My EDA for NFL Big Data Bowl 2026
+  ajaysamp/physics-football-features-eda-updated: 🛠️  Physics - Football - Features - EDA - Updated
+  chengzhijiang/nfl-transformer0-595lb-before-adding-eval-api: NFL|Transformer0.595LB(before adding eval_API)
+  hirotoshisaito/nfl-2026-big-data-bowl-hs: NFL 2026 - Big Data Bowl_HS
+  andrefizulin/ensemble-mymodell: Ensemble mymodell
+  yasunorim/geometric-rules-baseline-2-921-rmse-no-ml: Geometric Rules Baseline - 2.921 RMSE (No ML)
+  snnguynvnk19hl/nfl-2026-baseline: NFL 2026 Baseline
+  samibadidi/nfl-2026-analytics: NFL_2026_analytics
+  yusufsertkayaysk/train-vs-test: Train vs Test
+  mango789/nfl2026-submission-private: NFL2026 | Submission (Private)
+  tasmim/nfl-26-math-behind-feature-extraction: [NFL 26]: 🔥🔥Math behind Feature Extraction 
+  ravi20076/nfl2025-baseline-v3: NFL2025|Baseline|V3
+  lauvfpitipak/nfl-big-data-bowl-2026: NFL BIG DATA BOWL 2026
+  ryanadamsai/nfl-big-data-bowl-eda-train-vs-test: 🏈NFL Big Data Bowl - EDA: Train vs Test
+  hsiaosuan/train-gru-and-sub-with-best-params: train GRU and sub with best params
+  tasmim/nfl-big-data-bowl-complete-enhanced-pipeline: NFL Big Data Bowl - COMPLETE ENHANCED PIPELINE
+  kitoryyeah/spatio-temporal-gnn-st-gnn: Spatio‑Temporal GNN (ST‑GNN)
+  andrefizulin/not-the-best-but-smart: not the best_but smart
+  certifiedsurvey/nfl-big-data-bowl-2026-motion-aware-v2-lite: NFL Big Data Bowl 2026 — Motion-Aware V2-Lite
+  taylorsamarel/starter-beautiful-eda-model: STARTER: BEAUTIFUL EDA + MODEL
+  yunsuxiaozi/nfl2026-public-3rd-inference: NFL2026_Public_3rd inference
+  hsiaosuan/nfl2026-lastshot: NFL2026|LastShot
+  ryanadamsai/nfl-bdb2026-zero-ball-features-lb-833: NFL - BDB2026 - Zero Ball Features [LB .833]
+  tobimichigan/ml-pipeline-for-nfl-big-data-bowl-2026: ML pipeline for NFL Big Data Bowl 2026
+  simonrba/nfl-bdb-2026-delta-training-v3: NFL BDB 2026 Delta Training V3
+  daniyalatta/nfl-test-discussion-code-enhancements: NFL Test Discussion Code Enhancements
+  andrefizulin/nfl-2026-3-models: NFL 2026 3 Models
+  adrienthomas/the-antichrist: The Antichrist
+  ryanadamsai/nfl-dejean-geometric-gnn-final-lb-577: 🏈NFL Dejean - Geometric GNN FINAL [LB .577]
+  olaflundstrom/nfl-big-data-bowl-2026-player-movement-prediction: NFL Big Data Bowl 2026/Player Movement Prediction
+  ravi20076/nfl2025-baseline-v1: NFL2025|Baseline|V1
+  mdferozahmedafm/performance-tuned-6-model-ensemble: Performance-Tuned 6-Model Ensemble
+  sardaralimaqsood/gnn-lstm: GNN +   LSTM
+  srigan02/nfl-big-data-bowl-2026-prediction: NFL Big Data Bowl 2026 - Prediction
+  llkh0a/tree-stack: tree stack
+  likithagedipudi/nfl-bdb-2026-prediction: nfl_bdb_2026_prediction
+  mvakhil941/nfl-final-submission: nfl_final_submission
+  girrajjangid/nfl-big-data-bowl-2026-prediction: NFL Big Data Bowl 2026 - Prediction 
+  hsiaosuan/ensemble-new-api: Ensemble_new_api
+  ryanadamsai/nfl-big-data-bowl-routes-cb-mirroring-615: 🏈NFL Big Data Bowl - Routes + CB Mirroring [.615]
+  ryanadamsai/nfl-bdb26-analytics-player-visualizations: NFL - BDB26 Analytics Player Visualizations
+  mattflaherty97/bigdatabowl2026-xgboost: BigDataBowl2026-xgBoost
+  atikmahabub/cgan-bigru-cnn: cGAN+BiGRU+CNN
+  danigarci1/nfl-big-data-bowl-lightgbm: NFL Big Data Bowl - LightGBM
+  kaba777/random-forest-model-lb-5-66: Random Forest Model (LB: 5.66)
+  taylorsamarel/v3-temporal-graph-transformer-solution: V3 TEMPORAL GRAPH TRANSFORMER SOLUTION
+  mabelhsu/nfl-big-data-bowl-2026-eda-fast: NFL Big Data Bowl 2026_EDA_Fast
+  zui0711/nfl2026-lstm-exp170-latesub: nfl2026-lstm-exp170-latesub
+  parthasamal/nfl-2026-hybrid-physics-ml-prediction: NFL 2026 Hybrid Physics-ML Prediction
+  lauvfpitipak/nfl-big-data-bowl-2026-v-2-0: NFL BIG DATA BOWL 2026 V 2.0
+  kotarojp/simple-play-visualizer: Simple Play Visualizer
+  tygryskuyato/nfl-big-data-bowl-2026-prediction: nfl big data bowl 2026 - prediction
+competition_title_3rd: success=True, count=4
+  yunsuxiaozi/nfl2026-public-3rd-inference: NFL2026_Public_3rd inference
+  yunsuxiaozi/nfl2026-public-3rd-train-6: NFL2026_Public_3rd Train*6
+  johnmorgan11/bdb-26-v2-simple-mlp: BDB'26 V2 - Simple MLP
+  johnmorgan11/bdb-26-v1-simple-rf: BDB'26 V1 - Simple RF 
+competition_title_decoder: success=True, count=19
+  epsilonnnnnnn/nfl-final: nfl_final
+  atl132/nfl26-sttransformer-pipeline: NFL26 - STTransformer - pipeline
+  kitoryyeah/spatio-temporal-gnn-st-gnn: Spatio‑Temporal GNN (ST‑GNN)
+  daehyunlee123123/nfl-prediction-seq2seq: NFL prediction Seq2Seq
+  simonrba/nfl-bdb-2026-autoregressive-training: NFL BDB 2026 Autoregressive Training
+  simonrba/nfl-bdb-2026-continuity-fix: NFL BDB 2026 Continuity Fix
+  taylorsamarel/v2-new-architecture-test: V2 NEW ARCHITECTURE TEST
+  edwingarcia48/nfl-big-data-bowl-2026-analysis-prediction-3ea6f5: NFL_Big_Data_Bowl_2026_Analysis_Prediction 3ea6f5
+  aaronfalloon/nfl-lstm-seq2seq: nfl_lstm_seq2seq
+  marcosperezesteban/nfl-final: NFL_FINAL
+  yanpapadakis/multiinputtransformer: MultiInputTransformer
+  simonrba/nfl-bdb-2026-autoregressive-inference: NFL BDB 2026 Autoregressive Inference
+  suryajrrafl/stt-nfl-player-prediction: stt_nfl_player_prediction
+  benjaminhaddad1/rnn-submission: RNN-Submission
+  simonrba/nfl-bdb-2026-coverage-v8-training: NFL BDB 2026 - Coverage v8 Training
+  samerattrah/nfl-manual-training: nfl_manual_training
+  zacharymcollins/a-oof-gnnbasicv2-fev10-50ep-42sd: A OOF GNNBasicV2-FEV10-50ep-42sd
+  simonrba/nfl-physics-transformer-inference: NFL Physics Transformer Inference
+  simonrba/nfl-bdb-2026-baseline-trajectory-predictor: NFL BDB 2026 - Baseline Trajectory Predictor
+{'succeeded': True, 'ref': 'aaronfalloon/nfl-lstm-seq2seq', 'bytes': 32404, 'version': 45}
+{'succeeded': True, 'ref': 'atl132/nfl26-sttransformer-pipeline', 'bytes': 56063, 'version': 1}
+{'succeeded': True, 'ref': 'hengzheng/ntl-684-fork-native-cent-0', 'bytes': 182518, 'version': 1}
+{'succeeded': True, 'ref': 'hengzheng/ntl-684-fork-native-0-45', 'bytes': 182518, 'version': 1}

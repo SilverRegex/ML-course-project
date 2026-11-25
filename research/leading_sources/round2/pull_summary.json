@@ -1,0 +1,26 @@
+[
+  {
+    "succeeded": true,
+    "ref": "aaronfalloon/nfl-lstm-seq2seq",
+    "bytes": 32404,
+    "version": 45
+  },
+  {
+    "succeeded": true,
+    "ref": "atl132/nfl26-sttransformer-pipeline",
+    "bytes": 56063,
+    "version": 1
+  },
+  {
+    "succeeded": true,
+    "ref": "hengzheng/ntl-684-fork-native-cent-0",
+    "bytes": 182518,
+    "version": 1
+  },
+  {
+    "succeeded": true,
+    "ref": "hengzheng/ntl-684-fork-native-0-45",
+    "bytes": 182518,
+    "version": 1
+  }
+]

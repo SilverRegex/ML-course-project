@@ -1,0 +1,30 @@
+{
+  "label": "competition_title_5th",
+  "started_at_utc": "2026-11-25T09:04:20.180966+00:00",
+  "arguments": {
+    "competition": "nfl-big-data-bowl-2026-prediction",
+    "search": "5th",
+    "page": 1,
+    "page_size": 100
+  },
+  "operation": "authenticated kaggle.api.kernels_list",
+  "response_sha256": "387f77d7d18ad7a082bca246bf423029663e08cf18fcb4291ce05e911737fa1c",
+  "request_succeeded": true,
+  "count": 1,
+  "kernels": [
+    {
+      "ref": "aaronfalloon/nfl-lstm-seq2seq",
+      "title": "nfl_lstm_seq2seq",
+      "author": "Aaron Falloon",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2025-12-03 18:55:17.383000",
+      "total_votes": 0,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    }
+  ]
+}

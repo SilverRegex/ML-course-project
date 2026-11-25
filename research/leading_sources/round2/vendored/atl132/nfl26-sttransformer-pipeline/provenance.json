@@ -1,0 +1,60 @@
+{
+  "ref": "atl132/nfl26-sttransformer-pipeline",
+  "url": "https://www.kaggle.com/code/atl132/nfl26-sttransformer-pipeline",
+  "version": 1,
+  "kernel_id": 98725187,
+  "retrieved_at_utc": "2026-11-25T09:07:20.174588+00:00",
+  "operation": "authenticated read-only get_kernel, the SDK operation used by kernels_pull",
+  "source_file": "vendored/atl132/nfl26-sttransformer-pipeline/source.ipynb.gz",
+  "source_bytes": 56063,
+  "source_sha256": "f2aa6cfba7a959d155c80940b26a1707c803169fd345a93e8b9a720d0bf497a0",
+  "archive_sha256": "5e282c6d4e3dceb66382bd7cdaeb8efa9aea3f3ce96b9527e119423ecc93cfef",
+  "metadata_file": "vendored/atl132/nfl26-sttransformer-pipeline/metadata.json",
+  "metadata_sha256": "6ad19ffbc9ce94e3025dbbc08fc61362612c9da99df6288208ec98f9f888d0b2",
+  "source_executed": false,
+  "license": "unknown; absent from SDK metadata",
+  "competition_sources": [
+    "nfl-big-data-bowl-2026-prediction"
+  ],
+  "snippets": [
+    {
+      "line": 28,
+      "text": "    DATA_DIR = Path(\"/kaggle/input/nfl-big-data-bowl-2026-prediction/\")"
+    },
+    {
+      "line": 715,
+      "text": "class STSeqModel(nn.Module):"
+    },
+    {
+      "line": 833,
+      "text": "        num_decoder_layers: int = 2,  "
+    },
+    {
+      "line": 870,
+      "text": "        # ============  Decoder ============"
+    },
+    {
+      "line": 879,
+      "text": "        dec_layer = nn.TransformerDecoderLayer("
+    },
+    {
+      "line": 883,
+      "text": "        self.decoder = nn.TransformerDecoder(dec_layer, num_layers=num_decoder_layers)"
+    },
+    {
+      "line": 933,
+      "text": "        # 8. Transformer Decoder"
+    },
+    {
+      "line": 934,
+      "text": "        decoded = self.decoder("
+    },
+    {
+      "line": 1071,
+      "text": "def train_model(X_train, y_train_dx, y_train_dy,mask_tr, X_val, y_val_dx, y_val_dy, mask_va,"
+    }
+  ],
+  "classification": "community NFL source; not verified top-five author pipeline",
+  "verified_original_top_five_source": false,
+  "code_extract_sha256": "51684e48138c63091279a872e39cdff206193606b49d3a1f2f224c5c64eea64b"
+}

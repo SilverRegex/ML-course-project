@@ -1,0 +1,113 @@
+{
+  "label": "author_tomyanabe",
+  "started_at_utc": "2026-11-25T08:52:41.452536+00:00",
+  "arguments": {
+    "user": "tomyanabe",
+    "page": 1,
+    "page_size": 100
+  },
+  "operation": "authenticated kaggle.api.kernels_list",
+  "response_sha256": "b4824e258d6d1c9cc2cc43cf0f1b382cc59c6533ceea9ea5e603b14f016051de",
+  "request_succeeded": true,
+  "count": 7,
+  "kernels": [
+    {
+      "ref": "tomyanabe/ds-expert-bert",
+      "title": "DS\u5408\u5bbf \u203b Expert\u4ee5\u4e0b\u7528 BERT\u30d9\u30fc\u30b9\u30e9\u30a4\u30f3",
+      "author": "T0m",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2023-01-24 14:26:17.357000",
+      "total_votes": 10,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    },
+    {
+      "ref": "tomyanabe/ds-expert-xgboost",
+      "title": "DS\u5408\u5bbf \u203b Expert\u4ee5\u4e0b\u7528 Xgboost\u30d9\u30fc\u30b9\u30e9\u30a4\u30f3",
+      "author": "T0m",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2023-01-24 14:25:37.107000",
+      "total_votes": 5,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    },
+    {
+      "ref": "tomyanabe/mecab-sample-code",
+      "title": "MeCab sample code",
+      "author": "T0m",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2023-01-25 05:35:30.387000",
+      "total_votes": 3,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    },
+    {
+      "ref": "tomyanabe/pointselectionoptimize-with-radians-and-order",
+      "title": "PointSelectionOptimize with radians and order",
+      "author": "T0m",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2022-06-19 17:32:39.053000",
+      "total_votes": 1,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    },
+    {
+      "ref": "tomyanabe/4sq-ctr2idx",
+      "title": "4sq_ctr2idx",
+      "author": "T0m",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2022-06-12 16:03:27.310000",
+      "total_votes": 1,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    },
+    {
+      "ref": "tomyanabe/ensemble-xgb-c-bert-c-lb0-941-r-exp053fixthresh",
+      "title": "Ensemble xgb(c) bert(c) LB0.941(r) exp053fixthresh",
+      "author": "T0m",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2022-07-07 17:29:54.193000",
+      "total_votes": 55,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    },
+    {
+      "ref": "tomyanabe/cassava-leaf-disease-classification",
+      "title": "cassava-leaf-disease-classification",
+      "author": "T0m",
+      "id": 0,
+      "current_version_number": 0,
+      "last_run_time": "2021-02-21 14:50:27.697000",
+      "total_votes": 72,
+      "is_private": false,
+      "language": "",
+      "kernel_type": "",
+      "license_name": null,
+      "license": null
+    }
+  ]
+}

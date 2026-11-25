@@ -1,0 +1,224 @@
+{
+  "ref": "hengzheng/ntl-684-fork-native-cent-0",
+  "url": "https://www.kaggle.com/code/hengzheng/ntl-684-fork-native-cent-0",
+  "version": 1,
+  "kernel_id": 144408366,
+  "retrieved_at_utc": "2026-11-25T09:07:21.942616+00:00",
+  "operation": "authenticated read-only get_kernel, the SDK operation used by kernels_pull",
+  "source_file": "vendored/hengzheng/ntl-684-fork-native-cent-0/source.ipynb.gz",
+  "source_bytes": 182518,
+  "source_sha256": "d1065bf439cedb7376da01376f3d02750f45aaf9e69031e46c639e04ebb137ca",
+  "archive_sha256": "154a916144c0ff4baf8403bc744128b6fbeb90db404260dad7dd895f690fee5a",
+  "metadata_file": "vendored/hengzheng/ntl-684-fork-native-cent-0/metadata.json",
+  "metadata_sha256": "fab05343362ae1dcb506833e1e718e6298c0eb637b20a18835476c3b3aa15495",
+  "source_executed": false,
+  "license": "unknown; absent from SDK metadata",
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "snippets": [
+    {
+      "line": 17,
+      "text": "wheels = glob.glob('/kaggle/input/**/bitsandbytes-*.whl', recursive=True)"
+    },
+    {
+      "line": 21,
+      "text": "configs = sorted(glob.glob('/kaggle/input/**/config.json', recursive=True))"
+    },
+    {
+      "line": 31,
+      "text": "    hits = glob.glob(f'/kaggle/input/**/{name}/heads.pt', recursive=True)"
+    },
+    {
+      "line": 37,
+      "text": "    hits = glob.glob(f'/kaggle/input/**/{name}/meta.json', recursive=True)"
+    },
+    {
+      "line": 48,
+      "text": "DATA = next(p for p in ['/kaggle/input/competitions/name-that-llm', '/kaggle/input/name-that-llm'] if os.path.exists(p + '/train.csv'))"
+    },
+    {
+      "line": 52,
+      "text": "open_pool = pd.read_parquet(first('/kaggle/input/**/ntl_open_pool.parquet'), columns=['text', 'model', 'flag_train_prompt_regen', 'match_weight'])"
+    },
+    {
+      "line": 64,
+      "text": "matched_counts = pd.read_parquet(first('/kaggle/input/**/nlm_matched_clean.parquet'), columns=['model']).model.value_counts()"
+    },
+    {
+      "line": 87,
+      "text": "OQ1 = os.path.dirname(first('/kaggle/input/**/ntl-q14-lora/heads.safetensors'))"
+    },
+    {
+      "line": 88,
+      "text": "OQ4 = os.path.dirname(first('/kaggle/input/**/ntl-q14-lora-v4/heads.safetensors'))"
+    },
+    {
+      "line": 90,
+      "text": "NATIVE = os.path.dirname(first('/kaggle/input/**/ntl-native-q8-multidepth-fivefold-0679/manifest.json'))"
+    },
+    {
+      "line": 95,
+      "text": "LB_ROOT = os.path.dirname(first('/kaggle/input/**/ntl666-cache-parts.json'))"
+    },
+    {
+      "line": 131,
+      "text": "DEB = os.path.dirname(first('/kaggle/input/**/deberta_v3_large/meta.json'))"
+    },
+    {
+      "line": 435,
+      "text": "class AtlasModel(nn.Module):"
+    },
+    {
+      "line": 452,
+      "text": "    @property"
+    },
+    {
+      "line": 504,
+      "text": "    dm = {'model.embed_tokens': 0, 'model.rotary_emb': 0, 'model.norm': 1, 'lm_head': 1}"
+    },
+    {
+      "line": 797,
+      "text": "        place = {'embed_tokens': 0, 'norm': gpus - 1, 'rotary_emb': gpus - 1}"
+    },
+    {
+      "line": 1240,
+      "text": "        self.model.rotary_emb=qm.Qwen3_5TextRotaryEmbedding(cfg,device=\"cuda\")"
+    },
+    {
+      "line": 1262,
+      "text": "            all_decoder_layers=64,LoRA_target_layers=list(range(56,64)),"
+    },
+    {
+      "line": 1278,
+      "text": "            rope=self.model.rotary_emb(hidden,pos[None].expand(3,-1,-1))"
+    },
+    {
+      "line": 1282,
+      "text": "                    hidden=self.model.layers[index](hidden,position_embeddings=rope,"
+    },
+    {
+      "line": 1288,
+      "text": "            def apply(value,block=layer,rotary=rope,position=pos,attention_mask=masks[self.cfg.layer_types[index]]):"
+    },
+    {
+      "line": 1290,
+      "text": "                    return block(value,position_embeddings=rotary,attention_mask=attention_mask,"
+    },
+    {
+      "line": 1488,
+      "text": "    assert metadata[\"executed_decoder_layers\"] == 64 and metadata[\"text_truncation\"] is False"
+    },
+    {
+      "line": 1804,
+      "text": "    max_memory = {i: f'{int(torch.cuda.get_device_properties(i).total_memory * a.mem_frac / 2 ** 30)}GiB' for i in range(gpus)}"
+    },
+    {
+      "line": 2087,
+      "text": "                assert torch.cuda.max_memory_allocated(_d) < torch.cuda.get_device_properties(_d).total_memory - (1 << 30), 'under 1 GiB to spare'"
+    },
+    {
+      "line": 2562,
+      "text": "    DATA_DIR = next(p for p in [pathlib.Path('/kaggle/input/competitions/name-that-llm'), pathlib.Path('/kaggle/input/name-that-llm')]"
+    },
+    {
+      "line": 2714,
+      "text": "        for f in sorted(glob.glob('/kaggle/input/' + pattern, recursive=True)):"
+    },
+    {
+      "line": 2732,
+      "text": "    for f in sorted(glob.glob('/kaggle/input/**/ntl_open_pool.parquet', recursive=True))[:1]:"
+    },
+    {
+      "line": 2802,
+      "text": "api_claude = sorted(glob.glob('/kaggle/input/**/ntl_extra_passages_claude.csv', recursive=True))"
+    },
+    {
+      "line": 2989,
+      "text": "    pattern = f'/kaggle/input/**/{dir_name}/config.json' if dir_name else '/kaggle/input/**/config.json'"
+    },
+    {
+      "line": 3000,
+      "text": "def load_truncated_decoder(path, keep, dtype):"
+    },
+    {
+      "line": 3017,
+      "text": "def pooled_states(model, tok, texts, parts, decoder, bs, max_len=512):"
+    },
+    {
+      "line": 3027,
+      "text": "        if decoder:"
+    },
+    {
+      "line": 3034,
+      "text": "            if check and decoder and not all(torch.isfinite(hs[L]).all() for L, _ in parts):"
+    },
+    {
+      "line": 3056,
+      "text": "    if decoder and spans_devices(model):"
+    },
+    {
+      "line": 3079,
+      "text": "    model, tok, decoder, bs = loader()"
+    },
+    {
+      "line": 3080,
+      "text": "    tr, te = pooled_states(model, tok, TR, parts, decoder, bs), pooled_states(model, tok, TE, parts, decoder, bs)"
+    },
+    {
+      "line": 3088,
+      "text": "def decoder_loader(model_type, hidden, keep):"
+    },
+    {
+      "line": 3091,
+      "text": "        assert path, f'no {model_type} checkpoint with hidden size {hidden} under /kaggle/input'"
+    },
+    {
+      "line": 3096,
+      "text": "        return load_truncated_decoder(path, keep, torch.float16 if DEV == 'cuda' else torch.float32), tok, True, 8"
+    },
+    {
+      "line": 3103,
+      "text": "        assert path, f'encoder directory {dir_name} not found under /kaggle/input'"
+    },
+    {
+      "line": 3147,
+      "text": "    cache = extract_parts(key, parts + extra_parts, decoder_loader(model_type, hidden, max(L for L, _ in parts + extra_parts) + 1))"
+    },
+    {
+      "line": 3187,
+      "text": "    assert base, f'no {model_type} base checkpoint under /kaggle/input'"
+    },
+    {
+      "line": 3194,
+      "text": "        hits = sorted(glob.glob('/kaggle/input/' + marker, recursive=True))"
+    },
+    {
+      "line": 3278,
+      "text": "    hits = sorted(glob.glob('/kaggle/input/**/' + head_file, recursive=True))"
+    },
+    {
+      "line": 3282,
+      "text": "    decoder = d.get('decoder', True)"
+    },
+    {
+      "line": 3286,
+      "text": "    if decoder:"
+    },
+    {
+      "line": 3303,
+      "text": "    ids = tok(list(texts), add_special_tokens=not decoder, truncation=True, max_length=d['max_len'])['input_ids']"
+    },
+    {
+      "line": 3332,
+      "text": "    for root in glob.glob('/kaggle/input/**/ultrabert-380m-ntl', recursive=True):"
+    },
+    {
+      "line": 3359,
+      "text": "        _head_hits = glob.glob('/kaggle/input/**/' + _head_file, recursive=True)"
+    }
+  ],
+  "classification": "unrelated_author_source; Name That LLM",
+  "verified_original_top_five_source": false,
+  "code_extract_sha256": "4dc21718b945c143bce2f84b9a828265df03cc21e73164ccd8197964ecc14316"
+}
