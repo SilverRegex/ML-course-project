@@ -1,0 +1,165 @@
+{
+  "status": "passed",
+  "run": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/smoke_gru",
+  "batch_size": 64,
+  "checked_at_utc": "2026-11-25T05:39:41.159096+00:00",
+  "device": "cpu",
+  "threads": 4,
+  "interop_threads": 4,
+  "gpu_name": "CPU",
+  "torch_cuda": "12.4",
+  "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+  "dependencies": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  },
+  "precision": "float32; TF32 disabled",
+  "deterministic_algorithms": true,
+  "sha256": {
+    "checkpoint": "e944709edbffb3bd9f9911c9f2b138b56e9d5400e7bfa33adfb884e6aefc7122",
+    "split": "f2222667f0a2e2b6829a69dd6836e556e324da342e65bc44c27c95ec513aaef0",
+    "saved_predictions": "351bd4d60f0f36a516ae242928dee0d5127cfe6cd105955bed78230c2a751075",
+    "cache": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97"
+  },
+  "arguments": {
+    "output": "out/neural/smoke_gru",
+    "model": "gru",
+    "loss": "gnll",
+    "no_frame_shift": false,
+    "no_rotation": false,
+    "auxiliary_weight": 0.8,
+    "epochs": 2,
+    "seed": 0,
+    "batch_size": 8,
+    "threads": 6,
+    "train_through_week": 16,
+    "validation_weeks": [
+      17,
+      18
+    ],
+    "limit_train_plays": 32,
+    "limit_val_plays": 16,
+    "cache": "data/cache/sequences.pkl",
+    "learning_rate": 0.0005,
+    "ema_decay": 0.9995,
+    "device": "cuda:0"
+  },
+  "checkpoint_epoch": 1,
+  "checkpoint_rmse_yards": 2.1104649249027005,
+  "original_device": "cuda:0",
+  "original_gpu_name": "NVIDIA A800-SXM4-80GB",
+  "original_dependencies": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  },
+  "cache": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/cache/sequences.pkl",
+  "model": "GRUInteractionModel",
+  "model_options": {
+    "interaction": true
+  },
+  "validation_plays": 16,
+  "rows": 576,
+  "validation_keys": [
+    [
+      2023122800,
+      138
+    ],
+    [
+      2023122800,
+      209
+    ],
+    [
+      2023122800,
+      234
+    ],
+    [
+      2023122800,
+      320
+    ],
+    [
+      2023122800,
+      432
+    ],
+    [
+      2023122800,
+      501
+    ],
+    [
+      2023122800,
+      613
+    ],
+    [
+      2023122800,
+      638
+    ],
+    [
+      2023122800,
+      752
+    ],
+    [
+      2023122800,
+      858
+    ],
+    [
+      2023122800,
+      932
+    ],
+    [
+      2023122800,
+      1094
+    ],
+    [
+      2023122800,
+      1141
+    ],
+    [
+      2023122800,
+      1279
+    ],
+    [
+      2023122800,
+      1342
+    ],
+    [
+      2023122800,
+      1421
+    ]
+  ],
+  "source_sha256": {
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/check_neural_checkpoint.py": "d397e06103f3de59599948690f03e4726090bf38b40e300e9328f6a367c4df1e",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb"
+  },
+  "prediction_comparison": {
+    "rows": 576,
+    "exact_keys": true,
+    "exact_targets": true,
+    "finite": true,
+    "max_coordinate_difference_yards": 1.52587890625e-05,
+    "coordinate_tolerance_yards": 0.0001,
+    "allclose": true
+  },
+  "rmse_yards": 2.1104649892867444,
+  "saved_predictions_rmse_yards": 2.1104647961568226,
+  "max_rmse_difference_yards": 1.9312992183273536e-07,
+  "metric_tolerance_yards": 1e-05,
+  "finite": true,
+  "batch_invariance": {
+    "rows": 576,
+    "exact_keys": true,
+    "exact_targets": true,
+    "finite": true,
+    "max_coordinate_difference_yards": 0.0,
+    "coordinate_tolerance_yards": 1e-05,
+    "allclose": true,
+    "plays": 16,
+    "grouped_batch_size": 16,
+    "per_play_batch_size": 1
+  },
+  "elapsed_seconds": 0.9299482554197311
+}

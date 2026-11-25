@@ -1,0 +1,8 @@
+{
+  "actual_pass": 97,
+  "model_kind": "ema",
+  "rmse_yards": 0.48004126497989125,
+  "independent_original_coordinate_rmse_yards": 0.4800412649798913,
+  "saved_prediction_rmse_yards": 0.4800412649798913,
+  "validation_rows": 62758
+}

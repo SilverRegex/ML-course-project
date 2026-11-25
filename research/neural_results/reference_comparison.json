@@ -1,0 +1,1739 @@
+{
+  "created_at_utc": "2026-11-25T06:21:40.781739+00:00",
+  "source_sha256": "0c7f0cb8dff0beb6d70c91a5154a9e9be4f4d6ddadcd7fd4bdfddf37cba680ee",
+  "metric": "Pooled coordinate RMSE in yards against identical raw float64 labels",
+  "validation_rows": 62758,
+  "validation_games": 32,
+  "validation_plays": 1559,
+  "raw_target_sha256": {
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "bootstrap": {
+    "cluster": "game_id",
+    "seed": 0,
+    "resamples": 2000,
+    "method": "paired percentile 95% interval"
+  },
+  "limitations": [
+    "Validation selected checkpoints; intervals are not independent test results.",
+    "Reference and controlled pipelines differ in scaling, precision, loss weights and EMA timing.",
+    "Single training seed; game bootstrap does not quantify seed variability."
+  ],
+  "runs": {
+    "reference": {
+      "rmse_yards": 0.4800412649798913,
+      "recorded_rmse_yards": 0.48004126497989125,
+      "best_pass": 97,
+      "actual_passes": 210,
+      "source_conditions": {
+        "arguments": {
+          "output": "out/neural/reference_20261125",
+          "epochs": 210,
+          "batch_size": 64,
+          "seed": 0,
+          "device": "cuda:0",
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "ema_start_after_passes": 30,
+          "workers": 2,
+          "threads": 6,
+          "progress_seconds": 30.0
+        },
+        "source_version": 13,
+        "source_url": "https://www.kaggle.com/code/chack3/nfl2026-1st-place-train",
+        "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+        "runner_sha256": "01108501dd5cd02b5319ed555a40e876587a3851e4166d38e07ed2f3c537857d",
+        "started_at_utc": "2026-11-25T05:28:46.282680+00:00",
+        "extraction": {
+          "constants": [
+            "FIELD_WIDTH",
+            "FIELD_HEIGHT",
+            "MAX_PLAYER_NUM",
+            "MAX_IN_PLAYER_NUM",
+            "MAX_OUT_PLAYER_NUM",
+            "player_roles",
+            "src_feat_names",
+            "feature_mean",
+            "feature_std",
+            "target_mean",
+            "target_std"
+          ],
+          "derived_indexes": [
+            "player_role_to_idx",
+            "src_feat_idx"
+          ],
+          "definitions": {
+            "fix_seed": [
+              169,
+              181
+            ],
+            "calc_score": [
+              184,
+              187
+            ],
+            "unify_play_direction_input": [
+              193,
+              202
+            ],
+            "unify_play_direction_output": [
+              205,
+              210
+            ],
+            "read_csvs": [
+              213,
+              244
+            ],
+            "make_data_dict": [
+              276,
+              337
+            ],
+            "TrainDataset": [
+              346,
+              702
+            ],
+            "seed_worker": [
+              715,
+              718
+            ],
+            "Block": [
+              751,
+              764
+            ],
+            "ResBlock": [
+              767,
+              780
+            ],
+            "SequenceStem": [
+              783,
+              815
+            ],
+            "MyTransformerEncoderLayer": [
+              818,
+              899
+            ],
+            "MyTransformerEncoder": [
+              904,
+              912
+            ],
+            "Head": [
+              915,
+              957
+            ],
+            "Model": [
+              960,
+              1094
+            ],
+            "DictDotNotation": [
+              1203,
+              1207
+            ]
+          },
+          "configuration": "literal CFG keywords and active CFG.ext_feat_names only"
+        },
+        "source_configuration": {
+          "batchsize1": 64,
+          "batchsize2": 64,
+          "num_workers1": 2,
+          "num_workers2": 2,
+          "epoch": 35,
+          "train_data_repeat_factor": 6,
+          "start_valid_epoch": 8,
+          "n_fold": 5,
+          "seed": 0,
+          "device": "cuda:0",
+          "input_sequence_size": 20,
+          "output_sequence_size": 48,
+          "model_param": {
+            "dim1": 256,
+            "dim2": 32,
+            "dropout0": 0.0,
+            "dropout1": 0.0,
+            "dropout2": 0.0,
+            "input_dim_multiplier": 64,
+            "tfm_nhead": 8,
+            "tfm_dropout": 0.05,
+            "dim_feedforward": 1024,
+            "num_layers": 3,
+            "min_var": 0.001,
+            "aux_loss_weight": 0.8,
+            "aux_target_dim": 4,
+            "static_feature_dim": 12
+          },
+          "lr": 0.0005,
+          "weight_decay": 0.0001,
+          "grad_max_norm": 200.0,
+          "grad_max_value": null,
+          "ema_decay": 0.9995,
+          "ema_update_after_epoch": 5,
+          "angle_std_rate": 0.0,
+          "angle_uni_rate": 0.5,
+          "angle_std": 1.0,
+          "x_bias_std": 1.0,
+          "y_bias_std": 1.5,
+          "flipud_rate": 0.5,
+          "max_shift_size": 20,
+          "frame_shift_rate": 0.675,
+          "frame_scale_rate": 0.0,
+          "frame_scale_std": 0.0,
+          "persistent_workers": false,
+          "pin_memory": true,
+          "save_model": true,
+          "target_names": [
+            "dx",
+            "dy"
+          ],
+          "fold_seeds": [
+            0
+          ],
+          "ext_feat_names": [
+            "x",
+            "y",
+            "ori_sin",
+            "ori_cos",
+            "ball_land_x_dx",
+            "ball_land_y_dy",
+            "receiver_dx",
+            "receiver_dy",
+            "dir_sin_s",
+            "dir_cos_s"
+          ]
+        },
+        "dataset_files": [
+          {
+            "path": "data/raw/train/input_2023_w01.csv",
+            "bytes": 48950314,
+            "sha256": "68a13183084adf52eb8bba7980a4b57d4131b4178016fb0eb32d307cbd044dc5"
+          },
+          {
+            "path": "data/raw/train/input_2023_w02.csv",
+            "bytes": 49485029,
+            "sha256": "140eedd3bedc846918c92c934d47a02a49c5c3984bf325ddb9a607b7b4410d4e"
+          },
+          {
+            "path": "data/raw/train/input_2023_w03.csv",
+            "bytes": 51062128,
+            "sha256": "57c58758286b82f9a41d240d9bd09bce47417e9bc1a6f467b14d9c2c1ef04dc6"
+          },
+          {
+            "path": "data/raw/train/input_2023_w04.csv",
+            "bytes": 46685806,
+            "sha256": "915ca6f1524316d8cac84a4a8914b14c1221badb81e0dd1731b4d27106d3cdb5"
+          },
+          {
+            "path": "data/raw/train/input_2023_w05.csv",
+            "bytes": 43574971,
+            "sha256": "9c4c55b22caaa39657116c8029eba55096fe97b96263829d9e2caec6e9ee29a9"
+          },
+          {
+            "path": "data/raw/train/input_2023_w06.csv",
+            "bytes": 46320079,
+            "sha256": "87dd1ec5c2def42a1994ba51ffd9292b8b342784d2e2323278d5fe6a0d904f84"
+          },
+          {
+            "path": "data/raw/train/input_2023_w07.csv",
+            "bytes": 39972688,
+            "sha256": "e4e3f50735501114451c306744f7e0257f17b5b4ebe15b8405573084359ef38b"
+          },
+          {
+            "path": "data/raw/train/input_2023_w08.csv",
+            "bytes": 48114622,
+            "sha256": "b672e029414ad956cbdf937c58f7d9a3780e451815fd0e34162fd6605118b685"
+          },
+          {
+            "path": "data/raw/train/input_2023_w09.csv",
+            "bytes": 43224522,
+            "sha256": "bdf9d37757c0dd916abf18c4846c5c8f0642dad6f878ef202efacd96b9ae0044"
+          },
+          {
+            "path": "data/raw/train/input_2023_w10.csv",
+            "bytes": 44660215,
+            "sha256": "f06e97b348815c7712d49d9a25d3b529096698a4127f0fa6797ef4f257b9f7d6"
+          },
+          {
+            "path": "data/raw/train/input_2023_w11.csv",
+            "bytes": 41687928,
+            "sha256": "461f0f2cfb57eb58110f522a819c210db6441668a41476c430348d3fdfed8165"
+          },
+          {
+            "path": "data/raw/train/input_2023_w12.csv",
+            "bytes": 50591754,
+            "sha256": "cc2a6bfc4874b257117cbb54b30fcefca230e74301010d09f639ed40df1f3774"
+          },
+          {
+            "path": "data/raw/train/input_2023_w13.csv",
+            "bytes": 40083483,
+            "sha256": "494424cbb67da50cc126418fd8a76fc2db9c715f6ea1cd7f216eac02cc742b6a"
+          },
+          {
+            "path": "data/raw/train/input_2023_w14.csv",
+            "bytes": 48010868,
+            "sha256": "00f0284711f8f3b8a83309ba36622af4b8fa52486f989c615098bd618820a744"
+          },
+          {
+            "path": "data/raw/train/input_2023_w15.csv",
+            "bytes": 48234805,
+            "sha256": "28b50a8b52341296b58203767e392da33b6f3954c208e6194202f46443477f0e"
+          },
+          {
+            "path": "data/raw/train/input_2023_w16.csv",
+            "bytes": 54152852,
+            "sha256": "474ded452014b53cf0076c63787977ef1c08e62f065f2b9653e5cb37e3fee1ba"
+          },
+          {
+            "path": "data/raw/train/input_2023_w17.csv",
+            "bytes": 47524865,
+            "sha256": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da"
+          },
+          {
+            "path": "data/raw/train/input_2023_w18.csv",
+            "bytes": 43583927,
+            "sha256": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2"
+          },
+          {
+            "path": "data/raw/train/output_2023_w01.csv",
+            "bytes": 1149693,
+            "sha256": "b900eaf750f3189ea78b7785f317529fdb8e020ded614b8fc35d3b1d85de2136"
+          },
+          {
+            "path": "data/raw/train/output_2023_w02.csv",
+            "bytes": 1151878,
+            "sha256": "2e8700a0f301cc640882a2df46e814575bb2cdc7df8972a91e4205e4b6e5dbf9"
+          },
+          {
+            "path": "data/raw/train/output_2023_w03.csv",
+            "bytes": 1290818,
+            "sha256": "28f059362c11ff7ea91de7dd9961e7d2e1b573a0ab8f50609c08e2083daa17d3"
+          },
+          {
+            "path": "data/raw/train/output_2023_w04.csv",
+            "bytes": 1079548,
+            "sha256": "0c2936db9933c99268b0b68a1aaec07b848652c831436b4f39e278eb1852b6b9"
+          },
+          {
+            "path": "data/raw/train/output_2023_w05.csv",
+            "bytes": 1049295,
+            "sha256": "0db0024b360b1d104a95cef5ab18f4f9d10b8f7a9a1db11617a64751428bcdca"
+          },
+          {
+            "path": "data/raw/train/output_2023_w06.csv",
+            "bytes": 1115599,
+            "sha256": "4d3cf3f8be1585dd7a45d4c4e746ae65da7eaf826c408ee746bc61548402fd9f"
+          },
+          {
+            "path": "data/raw/train/output_2023_w07.csv",
+            "bytes": 982134,
+            "sha256": "16cd64258b6c31066ce98fa306232352e17cfd9cc523fc2ba0201f56a6c8c9ff"
+          },
+          {
+            "path": "data/raw/train/output_2023_w08.csv",
+            "bytes": 1182503,
+            "sha256": "81c67b0313a96e15a5e23d56e220c1fc2024c4f1d1188ef7eb4c3d06fe1ed73b"
+          },
+          {
+            "path": "data/raw/train/output_2023_w09.csv",
+            "bytes": 1013617,
+            "sha256": "a68b926f052251c66375f30bdc9893f8ed06664bea5197dc5d355d58793c10e7"
+          },
+          {
+            "path": "data/raw/train/output_2023_w10.csv",
+            "bytes": 1038748,
+            "sha256": "f682dac38f090e68c2b0a42f00e7f9235d54ce7743f4c1f6e8b3e4156055f7fc"
+          },
+          {
+            "path": "data/raw/train/output_2023_w11.csv",
+            "bytes": 988263,
+            "sha256": "4191bc1b041500bce6b49ff142f36592df157275990e216d305cf601fb6121a8"
+          },
+          {
+            "path": "data/raw/train/output_2023_w12.csv",
+            "bytes": 1149533,
+            "sha256": "cf1a84fe1dc273fd694c37dc2bbfaa1e466736a2ab9fa3c75eeb64ccfabeddc7"
+          },
+          {
+            "path": "data/raw/train/output_2023_w13.csv",
+            "bytes": 1058825,
+            "sha256": "df96f6c895a685c667a8ace0009d8a415b95b312b2534219e8c7eba93c0b69a7"
+          },
+          {
+            "path": "data/raw/train/output_2023_w14.csv",
+            "bytes": 1178663,
+            "sha256": "460942e93c90ece6e91f2d1ee65e5ae05c6a127df8fcf43be0e3027b1b8dc2e3"
+          },
+          {
+            "path": "data/raw/train/output_2023_w15.csv",
+            "bytes": 1172906,
+            "sha256": "69fa778947a9502d595dc67b5570c514a28ddeee9bd2d4572c4918a762ca72e1"
+          },
+          {
+            "path": "data/raw/train/output_2023_w16.csv",
+            "bytes": 1306552,
+            "sha256": "f121c33addf6b45a5bd39e7c95968200eddebf05a0a818caa3724cff4a149c64"
+          },
+          {
+            "path": "data/raw/train/output_2023_w17.csv",
+            "bytes": 1183218,
+            "sha256": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983"
+          },
+          {
+            "path": "data/raw/train/output_2023_w18.csv",
+            "bytes": 1061178,
+            "sha256": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+          }
+        ],
+        "training_plays": 12544,
+        "validation_plays": 1559,
+        "training_target_rows": 498849,
+        "validation_target_rows": 62758,
+        "batches_per_pass": 196,
+        "dropped_training_plays_per_pass": 0,
+        "parameter_count": 5005452,
+        "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.7.2"
+        },
+        "torch_cuda": "12.4",
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "cuda_visible_devices": "2",
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "git_status": [
+          " M scripts/summarize_neural.py",
+          "?? logs/build_parquet_review.log",
+          "?? logs/data_download.log",
+          "?? logs/data_download_api.log",
+          "?? logs/data_retry.log",
+          "?? logs/public_solutions/",
+          "?? logs/reproduction/analysis_commit.log",
+          "?? logs/reproduction/build_sequence_cache.log",
+          "?? logs/reproduction/controlled_launcher.log",
+          "?? logs/reproduction/cudnn_download.log",
+          "?? logs/reproduction/dependencies.log",
+          "?? logs/reproduction/implementation_commit.log",
+          "?? logs/reproduction/reference_commit.log",
+          "?? logs/reproduction/reference_full.log",
+          "?? logs/reproduction/reference_smoke.log",
+          "?? logs/reproduction/reference_smoke_fixed.log",
+          "?? logs/reproduction/smoke_champion.log",
+          "?? logs/reproduction/smoke_champion_repeat.log",
+          "?? logs/reproduction/smoke_ema.log",
+          "?? logs/reproduction/smoke_gru.log",
+          "?? logs/reproduction/torch_download.log",
+          "?? logs/reproduction/torch_install.log",
+          "?? logs/reproduction/torch_install_local.log",
+          "?? logs/reproduction/xgboost_install.log"
+        ],
+        "deterministic_algorithms": true,
+        "tf32": false,
+        "torch_compile": false,
+        "training_precision": "CUDA FP16 autocast + GradScaler(init_scale=1024), CPU FP32 smoke",
+        "validation_precision": "FP32; source statistics/coordinate decoding in NumPy float64",
+        "optimizer": "RAdam lr=0.0005 weight_decay=0.0001 decoupled_weight_decay=True; no scheduler",
+        "ema_policy": "Copy model after configured passes; then fixed decay 0.9995 each batch; average float parameters/buffers, copy integer buffers",
+        "evaluation_policy": "Each actual pass; live model before EMA, EMA thereafter; best overall pooled coordinate RMSE",
+        "budget": {
+          "actual_passes": 210,
+          "source_logical_epoch_equivalent": 35.0,
+          "source_original_actual_passes": 210,
+          "ema_start_after_actual_passes": 30
+        }
+      },
+      "prediction_sha256": "051e6d69e655bab97b06a9285d7b928c8ee5bdc1f536dcea53113a6aa3a4c66c",
+      "maximum_target_storage_difference_yards": 0.0,
+      "improvement_relative_to_reference": {
+        "improvement_yards": 0.0,
+        "ci95_yards": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "champion_full": {
+      "rmse_yards": 0.5177947033784498,
+      "recorded_rmse_yards": 0.5177947047184814,
+      "best_pass": 60,
+      "actual_passes": 60,
+      "source_conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/champion_full",
+          "model": "champion",
+          "loss": "gnll",
+          "no_frame_shift": false,
+          "no_rotation": false,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "started_at_utc": "2026-11-25T05:26:13.944083+00:00",
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "git_status": [
+          "?? logs/build_parquet_review.log",
+          "?? logs/data_download.log",
+          "?? logs/data_download_api.log",
+          "?? logs/data_retry.log",
+          "?? logs/public_solutions/",
+          "?? logs/reproduction/analysis_commit.log",
+          "?? logs/reproduction/build_sequence_cache.log",
+          "?? logs/reproduction/controlled_launcher.log",
+          "?? logs/reproduction/cudnn_download.log",
+          "?? logs/reproduction/dependencies.log",
+          "?? logs/reproduction/implementation_commit.log",
+          "?? logs/reproduction/reference_commit.log",
+          "?? logs/reproduction/reference_smoke.log",
+          "?? logs/reproduction/reference_smoke_fixed.log",
+          "?? logs/reproduction/smoke_champion.log",
+          "?? logs/reproduction/smoke_champion_repeat.log",
+          "?? logs/reproduction/smoke_ema.log",
+          "?? logs/reproduction/smoke_gru.log",
+          "?? logs/reproduction/torch_download.log",
+          "?? logs/reproduction/torch_install.log",
+          "?? logs/reproduction/torch_install_local.log",
+          "?? logs/reproduction/xgboost_install.log"
+        ],
+        "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "torch_cuda": "12.4",
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "cuda_visible_devices": "0",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "deterministic_algorithms": true,
+        "precision": "float32; TF32 disabled",
+        "optimizer": "RAdam; decoupled weight decay; constant learning rate",
+        "ema_start_epoch": 6,
+        "parameter_count": 5005452,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "cache_metadata": {
+          "format_version": 1,
+          "input_sha256": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output_sha256": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf",
+          "coverage_before_exclusions": {
+            "pred_frames_total": 562936,
+            "pred_frames_unmatched": 0,
+            "out_rows_unrequested": 0,
+            "out_rows_beyond_nfo": 0
+          },
+          "exclusions": [
+            {
+              "game_id": 2023091001,
+              "play_id": 3216,
+              "week": 1,
+              "horizon": 13
+            },
+            {
+              "game_id": 2023091100,
+              "play_id": 3167,
+              "week": 1,
+              "horizon": 94
+            },
+            {
+              "game_id": 2023112606,
+              "play_id": 4180,
+              "week": 12,
+              "horizon": 14
+            },
+            {
+              "game_id": 2023121009,
+              "play_id": 3594,
+              "week": 14,
+              "horizon": 15
+            },
+            {
+              "game_id": 2023122100,
+              "play_id": 1450,
+              "week": 16,
+              "horizon": 55
+            }
+          ],
+          "retained_plays": 14103,
+          "retained_target_rows": 561607,
+          "fixed_target_scale_yards": 4.0,
+          "dynamic_features": [
+            "x",
+            "y",
+            "orientation_y",
+            "orientation_x",
+            "ball_dx",
+            "ball_dy",
+            "receiver_dx",
+            "receiver_dy",
+            "velocity_y",
+            "velocity_x"
+          ]
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        }
+      },
+      "prediction_sha256": "4d1e0bcb3bad273d209d15e9cab0b4aaffdcda0483af2f535df08ec150ed5a8c",
+      "maximum_target_storage_difference_yards": 3.662109378410605e-06,
+      "improvement_relative_to_reference": {
+        "improvement_yards": -0.0377534383985586,
+        "ci95_yards": [
+          -0.04669033290557508,
+          -0.028551701260415317
+        ]
+      }
+    },
+    "champion_huber": {
+      "rmse_yards": 0.5068624618141092,
+      "recorded_rmse_yards": 0.5068624581100544,
+      "best_pass": 60,
+      "actual_passes": 60,
+      "source_conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/champion_huber",
+          "model": "champion",
+          "loss": "huber",
+          "no_frame_shift": false,
+          "no_rotation": false,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "started_at_utc": "2026-11-25T05:26:13.921530+00:00",
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "git_status": [
+          "?? logs/build_parquet_review.log",
+          "?? logs/data_download.log",
+          "?? logs/data_download_api.log",
+          "?? logs/data_retry.log",
+          "?? logs/public_solutions/",
+          "?? logs/reproduction/analysis_commit.log",
+          "?? logs/reproduction/build_sequence_cache.log",
+          "?? logs/reproduction/controlled_launcher.log",
+          "?? logs/reproduction/cudnn_download.log",
+          "?? logs/reproduction/dependencies.log",
+          "?? logs/reproduction/implementation_commit.log",
+          "?? logs/reproduction/reference_commit.log",
+          "?? logs/reproduction/reference_smoke.log",
+          "?? logs/reproduction/reference_smoke_fixed.log",
+          "?? logs/reproduction/smoke_champion.log",
+          "?? logs/reproduction/smoke_champion_repeat.log",
+          "?? logs/reproduction/smoke_ema.log",
+          "?? logs/reproduction/smoke_gru.log",
+          "?? logs/reproduction/torch_download.log",
+          "?? logs/reproduction/torch_install.log",
+          "?? logs/reproduction/torch_install_local.log",
+          "?? logs/reproduction/xgboost_install.log"
+        ],
+        "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "torch_cuda": "12.4",
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "cuda_visible_devices": "4",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "deterministic_algorithms": true,
+        "precision": "float32; TF32 disabled",
+        "optimizer": "RAdam; decoupled weight decay; constant learning rate",
+        "ema_start_epoch": 6,
+        "parameter_count": 5005452,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "cache_metadata": {
+          "format_version": 1,
+          "input_sha256": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output_sha256": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf",
+          "coverage_before_exclusions": {
+            "pred_frames_total": 562936,
+            "pred_frames_unmatched": 0,
+            "out_rows_unrequested": 0,
+            "out_rows_beyond_nfo": 0
+          },
+          "exclusions": [
+            {
+              "game_id": 2023091001,
+              "play_id": 3216,
+              "week": 1,
+              "horizon": 13
+            },
+            {
+              "game_id": 2023091100,
+              "play_id": 3167,
+              "week": 1,
+              "horizon": 94
+            },
+            {
+              "game_id": 2023112606,
+              "play_id": 4180,
+              "week": 12,
+              "horizon": 14
+            },
+            {
+              "game_id": 2023121009,
+              "play_id": 3594,
+              "week": 14,
+              "horizon": 15
+            },
+            {
+              "game_id": 2023122100,
+              "play_id": 1450,
+              "week": 16,
+              "horizon": 55
+            }
+          ],
+          "retained_plays": 14103,
+          "retained_target_rows": 561607,
+          "fixed_target_scale_yards": 4.0,
+          "dynamic_features": [
+            "x",
+            "y",
+            "orientation_y",
+            "orientation_x",
+            "ball_dx",
+            "ball_dy",
+            "receiver_dx",
+            "receiver_dy",
+            "velocity_y",
+            "velocity_x"
+          ]
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        }
+      },
+      "prediction_sha256": "bbef7345ceaa214c9917c6c0836d6b35d5b759067ba337a722977a7c69548547",
+      "maximum_target_storage_difference_yards": 3.662109378410605e-06,
+      "improvement_relative_to_reference": {
+        "improvement_yards": -0.02682119683421791,
+        "ci95_yards": [
+          -0.035880778378738355,
+          -0.01747837315808665
+        ]
+      }
+    },
+    "champion_no_auxiliary": {
+      "rmse_yards": 0.5708344815934735,
+      "recorded_rmse_yards": 0.5708344797713724,
+      "best_pass": 50,
+      "actual_passes": 60,
+      "source_conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/champion_no_auxiliary",
+          "model": "champion",
+          "loss": "gnll",
+          "no_frame_shift": false,
+          "no_rotation": false,
+          "auxiliary_weight": 0.0,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "started_at_utc": "2026-11-25T05:30:37.517497+00:00",
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "git_status": [
+          " M scripts/run_neural_experiments.py",
+          " M scripts/summarize_neural.py",
+          "?? logs/build_parquet_review.log",
+          "?? logs/data_download.log",
+          "?? logs/data_download_api.log",
+          "?? logs/data_retry.log",
+          "?? logs/public_solutions/",
+          "?? logs/reproduction/analysis_commit.log",
+          "?? logs/reproduction/build_sequence_cache.log",
+          "?? logs/reproduction/controlled_launcher.log",
+          "?? logs/reproduction/controlled_launcher_resume.log",
+          "?? logs/reproduction/cudnn_download.log",
+          "?? logs/reproduction/dependencies.log",
+          "?? logs/reproduction/implementation_commit.log",
+          "?? logs/reproduction/reference_commit.log",
+          "?? logs/reproduction/reference_full.log",
+          "?? logs/reproduction/reference_smoke.log",
+          "?? logs/reproduction/reference_smoke_fixed.log",
+          "?? logs/reproduction/smoke_champion.log",
+          "?? logs/reproduction/smoke_champion_repeat.log",
+          "?? logs/reproduction/smoke_ema.log",
+          "?? logs/reproduction/smoke_gru.log",
+          "?? logs/reproduction/torch_download.log",
+          "?? logs/reproduction/torch_install.log",
+          "?? logs/reproduction/torch_install_local.log",
+          "?? logs/reproduction/xgboost_install.log",
+          "?? research/neural_results/"
+        ],
+        "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "torch_cuda": "12.4",
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "cuda_visible_devices": "7",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "deterministic_algorithms": true,
+        "precision": "float32; TF32 disabled",
+        "optimizer": "RAdam; decoupled weight decay; constant learning rate",
+        "ema_start_epoch": 6,
+        "parameter_count": 5005452,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "cache_metadata": {
+          "format_version": 1,
+          "input_sha256": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output_sha256": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf",
+          "coverage_before_exclusions": {
+            "pred_frames_total": 562936,
+            "pred_frames_unmatched": 0,
+            "out_rows_unrequested": 0,
+            "out_rows_beyond_nfo": 0
+          },
+          "exclusions": [
+            {
+              "game_id": 2023091001,
+              "play_id": 3216,
+              "week": 1,
+              "horizon": 13
+            },
+            {
+              "game_id": 2023091100,
+              "play_id": 3167,
+              "week": 1,
+              "horizon": 94
+            },
+            {
+              "game_id": 2023112606,
+              "play_id": 4180,
+              "week": 12,
+              "horizon": 14
+            },
+            {
+              "game_id": 2023121009,
+              "play_id": 3594,
+              "week": 14,
+              "horizon": 15
+            },
+            {
+              "game_id": 2023122100,
+              "play_id": 1450,
+              "week": 16,
+              "horizon": 55
+            }
+          ],
+          "retained_plays": 14103,
+          "retained_target_rows": 561607,
+          "fixed_target_scale_yards": 4.0,
+          "dynamic_features": [
+            "x",
+            "y",
+            "orientation_y",
+            "orientation_x",
+            "ball_dx",
+            "ball_dy",
+            "receiver_dx",
+            "receiver_dy",
+            "velocity_y",
+            "velocity_x"
+          ]
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        }
+      },
+      "prediction_sha256": "c15ca16653dcdb05230348a1ec08d661053e5f48e3702e7026ba803d1166bb5e",
+      "maximum_target_storage_difference_yards": 3.662109378410605e-06,
+      "improvement_relative_to_reference": {
+        "improvement_yards": -0.0907932166135822,
+        "ci95_yards": [
+          -0.10466251155506212,
+          -0.07646082194495614
+        ]
+      }
+    },
+    "champion_no_frame_shift": {
+      "rmse_yards": 0.5166870831443375,
+      "recorded_rmse_yards": 0.5166870882016152,
+      "best_pass": 60,
+      "actual_passes": 60,
+      "source_conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/champion_no_frame_shift",
+          "model": "champion",
+          "loss": "gnll",
+          "no_frame_shift": true,
+          "no_rotation": false,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "started_at_utc": "2026-11-25T05:26:14.004851+00:00",
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "git_status": [
+          "?? logs/build_parquet_review.log",
+          "?? logs/data_download.log",
+          "?? logs/data_download_api.log",
+          "?? logs/data_retry.log",
+          "?? logs/public_solutions/",
+          "?? logs/reproduction/analysis_commit.log",
+          "?? logs/reproduction/build_sequence_cache.log",
+          "?? logs/reproduction/controlled_launcher.log",
+          "?? logs/reproduction/cudnn_download.log",
+          "?? logs/reproduction/dependencies.log",
+          "?? logs/reproduction/implementation_commit.log",
+          "?? logs/reproduction/reference_commit.log",
+          "?? logs/reproduction/reference_smoke.log",
+          "?? logs/reproduction/reference_smoke_fixed.log",
+          "?? logs/reproduction/smoke_champion.log",
+          "?? logs/reproduction/smoke_champion_repeat.log",
+          "?? logs/reproduction/smoke_ema.log",
+          "?? logs/reproduction/smoke_gru.log",
+          "?? logs/reproduction/torch_download.log",
+          "?? logs/reproduction/torch_install.log",
+          "?? logs/reproduction/torch_install_local.log",
+          "?? logs/reproduction/xgboost_install.log"
+        ],
+        "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "torch_cuda": "12.4",
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "cuda_visible_devices": "1",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "deterministic_algorithms": true,
+        "precision": "float32; TF32 disabled",
+        "optimizer": "RAdam; decoupled weight decay; constant learning rate",
+        "ema_start_epoch": 6,
+        "parameter_count": 5005452,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "cache_metadata": {
+          "format_version": 1,
+          "input_sha256": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output_sha256": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf",
+          "coverage_before_exclusions": {
+            "pred_frames_total": 562936,
+            "pred_frames_unmatched": 0,
+            "out_rows_unrequested": 0,
+            "out_rows_beyond_nfo": 0
+          },
+          "exclusions": [
+            {
+              "game_id": 2023091001,
+              "play_id": 3216,
+              "week": 1,
+              "horizon": 13
+            },
+            {
+              "game_id": 2023091100,
+              "play_id": 3167,
+              "week": 1,
+              "horizon": 94
+            },
+            {
+              "game_id": 2023112606,
+              "play_id": 4180,
+              "week": 12,
+              "horizon": 14
+            },
+            {
+              "game_id": 2023121009,
+              "play_id": 3594,
+              "week": 14,
+              "horizon": 15
+            },
+            {
+              "game_id": 2023122100,
+              "play_id": 1450,
+              "week": 16,
+              "horizon": 55
+            }
+          ],
+          "retained_plays": 14103,
+          "retained_target_rows": 561607,
+          "fixed_target_scale_yards": 4.0,
+          "dynamic_features": [
+            "x",
+            "y",
+            "orientation_y",
+            "orientation_x",
+            "ball_dx",
+            "ball_dy",
+            "receiver_dx",
+            "receiver_dy",
+            "velocity_y",
+            "velocity_x"
+          ]
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        }
+      },
+      "prediction_sha256": "a22b3ab8120e71fbcbe4fd8077c2f6a0158d45ca080dbb737c20a5510dc80782",
+      "maximum_target_storage_difference_yards": 3.662109378410605e-06,
+      "improvement_relative_to_reference": {
+        "improvement_yards": -0.03664581816444634,
+        "ci95_yards": [
+          -0.04842970471306594,
+          -0.02514915430640212
+        ]
+      }
+    },
+    "champion_no_rotation": {
+      "rmse_yards": 0.5157828802982457,
+      "recorded_rmse_yards": 0.5157828809907309,
+      "best_pass": 60,
+      "actual_passes": 60,
+      "source_conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/champion_no_rotation",
+          "model": "champion",
+          "loss": "gnll",
+          "no_frame_shift": false,
+          "no_rotation": true,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "started_at_utc": "2026-11-25T05:26:13.938872+00:00",
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "git_status": [
+          "?? logs/build_parquet_review.log",
+          "?? logs/data_download.log",
+          "?? logs/data_download_api.log",
+          "?? logs/data_retry.log",
+          "?? logs/public_solutions/",
+          "?? logs/reproduction/analysis_commit.log",
+          "?? logs/reproduction/build_sequence_cache.log",
+          "?? logs/reproduction/controlled_launcher.log",
+          "?? logs/reproduction/cudnn_download.log",
+          "?? logs/reproduction/dependencies.log",
+          "?? logs/reproduction/implementation_commit.log",
+          "?? logs/reproduction/reference_commit.log",
+          "?? logs/reproduction/reference_smoke.log",
+          "?? logs/reproduction/reference_smoke_fixed.log",
+          "?? logs/reproduction/smoke_champion.log",
+          "?? logs/reproduction/smoke_champion_repeat.log",
+          "?? logs/reproduction/smoke_ema.log",
+          "?? logs/reproduction/smoke_gru.log",
+          "?? logs/reproduction/torch_download.log",
+          "?? logs/reproduction/torch_install.log",
+          "?? logs/reproduction/torch_install_local.log",
+          "?? logs/reproduction/xgboost_install.log"
+        ],
+        "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "torch_cuda": "12.4",
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "cuda_visible_devices": "5",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "deterministic_algorithms": true,
+        "precision": "float32; TF32 disabled",
+        "optimizer": "RAdam; decoupled weight decay; constant learning rate",
+        "ema_start_epoch": 6,
+        "parameter_count": 5005452,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "cache_metadata": {
+          "format_version": 1,
+          "input_sha256": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output_sha256": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf",
+          "coverage_before_exclusions": {
+            "pred_frames_total": 562936,
+            "pred_frames_unmatched": 0,
+            "out_rows_unrequested": 0,
+            "out_rows_beyond_nfo": 0
+          },
+          "exclusions": [
+            {
+              "game_id": 2023091001,
+              "play_id": 3216,
+              "week": 1,
+              "horizon": 13
+            },
+            {
+              "game_id": 2023091100,
+              "play_id": 3167,
+              "week": 1,
+              "horizon": 94
+            },
+            {
+              "game_id": 2023112606,
+              "play_id": 4180,
+              "week": 12,
+              "horizon": 14
+            },
+            {
+              "game_id": 2023121009,
+              "play_id": 3594,
+              "week": 14,
+              "horizon": 15
+            },
+            {
+              "game_id": 2023122100,
+              "play_id": 1450,
+              "week": 16,
+              "horizon": 55
+            }
+          ],
+          "retained_plays": 14103,
+          "retained_target_rows": 561607,
+          "fixed_target_scale_yards": 4.0,
+          "dynamic_features": [
+            "x",
+            "y",
+            "orientation_y",
+            "orientation_x",
+            "ball_dx",
+            "ball_dy",
+            "receiver_dx",
+            "receiver_dy",
+            "velocity_y",
+            "velocity_x"
+          ]
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        }
+      },
+      "prediction_sha256": "59819160afe51cb1c816afd9159a144ec47de8c9d582f8e0cf0c716cfaa1e5ad",
+      "maximum_target_storage_difference_yards": 3.662109378410605e-06,
+      "improvement_relative_to_reference": {
+        "improvement_yards": -0.0357416153183544,
+        "ci95_yards": [
+          -0.04864615216031239,
+          -0.023024593293286717
+        ]
+      }
+    },
+    "gru_individual": {
+      "rmse_yards": 0.583164648947281,
+      "recorded_rmse_yards": 0.5831646459402241,
+      "best_pass": 60,
+      "actual_passes": 60,
+      "source_conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/gru_individual",
+          "model": "gru_individual",
+          "loss": "gnll",
+          "no_frame_shift": false,
+          "no_rotation": false,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "started_at_utc": "2026-11-25T05:26:28.786749+00:00",
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "git_status": [
+          "?? logs/build_parquet_review.log",
+          "?? logs/data_download.log",
+          "?? logs/data_download_api.log",
+          "?? logs/data_retry.log",
+          "?? logs/public_solutions/",
+          "?? logs/reproduction/analysis_commit.log",
+          "?? logs/reproduction/build_sequence_cache.log",
+          "?? logs/reproduction/controlled_launcher.log",
+          "?? logs/reproduction/cudnn_download.log",
+          "?? logs/reproduction/dependencies.log",
+          "?? logs/reproduction/implementation_commit.log",
+          "?? logs/reproduction/reference_commit.log",
+          "?? logs/reproduction/reference_smoke.log",
+          "?? logs/reproduction/reference_smoke_fixed.log",
+          "?? logs/reproduction/smoke_champion.log",
+          "?? logs/reproduction/smoke_champion_repeat.log",
+          "?? logs/reproduction/smoke_ema.log",
+          "?? logs/reproduction/smoke_gru.log",
+          "?? logs/reproduction/torch_download.log",
+          "?? logs/reproduction/torch_install.log",
+          "?? logs/reproduction/torch_install_local.log",
+          "?? logs/reproduction/xgboost_install.log"
+        ],
+        "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "torch_cuda": "12.4",
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "cuda_visible_devices": "3",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "deterministic_algorithms": true,
+        "precision": "float32; TF32 disabled",
+        "optimizer": "RAdam; decoupled weight decay; constant learning rate",
+        "ema_start_epoch": 6,
+        "parameter_count": 360332,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "cache_metadata": {
+          "format_version": 1,
+          "input_sha256": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output_sha256": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf",
+          "coverage_before_exclusions": {
+            "pred_frames_total": 562936,
+            "pred_frames_unmatched": 0,
+            "out_rows_unrequested": 0,
+            "out_rows_beyond_nfo": 0
+          },
+          "exclusions": [
+            {
+              "game_id": 2023091001,
+              "play_id": 3216,
+              "week": 1,
+              "horizon": 13
+            },
+            {
+              "game_id": 2023091100,
+              "play_id": 3167,
+              "week": 1,
+              "horizon": 94
+            },
+            {
+              "game_id": 2023112606,
+              "play_id": 4180,
+              "week": 12,
+              "horizon": 14
+            },
+            {
+              "game_id": 2023121009,
+              "play_id": 3594,
+              "week": 14,
+              "horizon": 15
+            },
+            {
+              "game_id": 2023122100,
+              "play_id": 1450,
+              "week": 16,
+              "horizon": 55
+            }
+          ],
+          "retained_plays": 14103,
+          "retained_target_rows": 561607,
+          "fixed_target_scale_yards": 4.0,
+          "dynamic_features": [
+            "x",
+            "y",
+            "orientation_y",
+            "orientation_x",
+            "ball_dx",
+            "ball_dy",
+            "receiver_dx",
+            "receiver_dy",
+            "velocity_y",
+            "velocity_x"
+          ]
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        }
+      },
+      "prediction_sha256": "2e748e11930e87554c432d80ed745bf85aed7ef87cad3f5c6391a81d57560f5c",
+      "maximum_target_storage_difference_yards": 3.662109378410605e-06,
+      "improvement_relative_to_reference": {
+        "improvement_yards": -0.10312338396738996,
+        "ci95_yards": [
+          -0.11938287697673144,
+          -0.08468006645968472
+        ]
+      }
+    },
+    "gru_interaction": {
+      "rmse_yards": 0.5602847282898555,
+      "recorded_rmse_yards": 0.5602847233419226,
+      "best_pass": 60,
+      "actual_passes": 60,
+      "source_conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/gru_interaction",
+          "model": "gru",
+          "loss": "gnll",
+          "no_frame_shift": false,
+          "no_rotation": false,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "started_at_utc": "2026-11-25T05:26:13.871934+00:00",
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "git_status": [
+          "?? logs/build_parquet_review.log",
+          "?? logs/data_download.log",
+          "?? logs/data_download_api.log",
+          "?? logs/data_retry.log",
+          "?? logs/public_solutions/",
+          "?? logs/reproduction/analysis_commit.log",
+          "?? logs/reproduction/build_sequence_cache.log",
+          "?? logs/reproduction/controlled_launcher.log",
+          "?? logs/reproduction/cudnn_download.log",
+          "?? logs/reproduction/dependencies.log",
+          "?? logs/reproduction/implementation_commit.log",
+          "?? logs/reproduction/reference_commit.log",
+          "?? logs/reproduction/reference_smoke.log",
+          "?? logs/reproduction/reference_smoke_fixed.log",
+          "?? logs/reproduction/smoke_champion.log",
+          "?? logs/reproduction/smoke_champion_repeat.log",
+          "?? logs/reproduction/smoke_ema.log",
+          "?? logs/reproduction/smoke_gru.log",
+          "?? logs/reproduction/torch_download.log",
+          "?? logs/reproduction/torch_install.log",
+          "?? logs/reproduction/torch_install_local.log",
+          "?? logs/reproduction/xgboost_install.log"
+        ],
+        "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "torch_cuda": "12.4",
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "cuda_visible_devices": "6",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "deterministic_algorithms": true,
+        "precision": "float32; TF32 disabled",
+        "optimizer": "RAdam; decoupled weight decay; constant learning rate",
+        "ema_start_epoch": 6,
+        "parameter_count": 426380,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "cache_metadata": {
+          "format_version": 1,
+          "input_sha256": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output_sha256": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf",
+          "coverage_before_exclusions": {
+            "pred_frames_total": 562936,
+            "pred_frames_unmatched": 0,
+            "out_rows_unrequested": 0,
+            "out_rows_beyond_nfo": 0
+          },
+          "exclusions": [
+            {
+              "game_id": 2023091001,
+              "play_id": 3216,
+              "week": 1,
+              "horizon": 13
+            },
+            {
+              "game_id": 2023091100,
+              "play_id": 3167,
+              "week": 1,
+              "horizon": 94
+            },
+            {
+              "game_id": 2023112606,
+              "play_id": 4180,
+              "week": 12,
+              "horizon": 14
+            },
+            {
+              "game_id": 2023121009,
+              "play_id": 3594,
+              "week": 14,
+              "horizon": 15
+            },
+            {
+              "game_id": 2023122100,
+              "play_id": 1450,
+              "week": 16,
+              "horizon": 55
+            }
+          ],
+          "retained_plays": 14103,
+          "retained_target_rows": 561607,
+          "fixed_target_scale_yards": 4.0,
+          "dynamic_features": [
+            "x",
+            "y",
+            "orientation_y",
+            "orientation_x",
+            "ball_dx",
+            "ball_dy",
+            "receiver_dx",
+            "receiver_dy",
+            "velocity_y",
+            "velocity_x"
+          ]
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        }
+      },
+      "prediction_sha256": "4ea75ce73334ac638e1be68596758e421dcb8128abc5fd497046d4ab1b3fc92e",
+      "maximum_target_storage_difference_yards": 3.662109378410605e-06,
+      "improvement_relative_to_reference": {
+        "improvement_yards": -0.08024346330996424,
+        "ci95_yards": [
+          -0.09247309582837736,
+          -0.0679360904086191
+        ]
+      }
+    },
+    "corrected_xgb": {
+      "rmse_yards": 0.739715035384009,
+      "source_conditions": {
+        "n_train": 500178,
+        "n_val": 62758,
+        "best_iter": {
+          "x": 860,
+          "y": 1192
+        },
+        "rmse_cv": 1.6453457982455577,
+        "rmse_xgb": 0.7397150337635766,
+        "training": {
+          "git_commit": "ed24244df17465bd0f75b80d379f48d8d0793694",
+          "parameters": {
+            "max_depth": 8,
+            "eta": 0.08,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "min_child_weight": 32,
+            "objective": "reg:squarederror",
+            "tree_method": "hist",
+            "nthread": 120,
+            "max_bin": 128,
+            "seed": 0
+          },
+          "train_fraction": 1.0,
+          "train_weeks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "max_rounds": 1200,
+          "early_stopping_rounds": 60,
+          "source_sha256": {
+            "scripts/baseline_xgb.py": "3ea61025e906f331af6c3438621e3517d9376dccfa3e45c9f8e5c024409737ba",
+            "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+            "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+            "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+            "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+            "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+          },
+          "cache_sha256": {
+            "train": "6251e855e1aaebb2188b4d6739f60cd9ce86e7ec2d76003c28a2144ebd71a4a4",
+            "val": "8182ee5c59515b4ce56900afa5c21ac6890e098a091980c6b2c3a75ae58670f8"
+          }
+        },
+        "by_role": {
+          "Defensive Coverage": [
+            0.819428849022377,
+            1.7533869485383133,
+            44792
+          ],
+          "Targeted Receiver": [
+            0.48715085216106596,
+            1.3385325084327824,
+            17966
+          ]
+        },
+        "by_horizon": {
+          "(0, 2]": [
+            0.060518104489238486,
+            0.05272023423762191,
+            10076
+          ],
+          "(2, 4]": [
+            0.09056338062756315,
+            0.21297655100100416,
+            10076
+          ],
+          "(4, 6]": [
+            0.1820437050928759,
+            0.48515472854898406,
+            10052
+          ],
+          "(6, 8]": [
+            0.3228866511335419,
+            0.8560669940343555,
+            9144
+          ],
+          "(8, 10]": [
+            0.5112608796444567,
+            1.313469508770919,
+            6812
+          ],
+          "(10, 15]": [
+            0.9016326767047508,
+            2.1533869807969657,
+            9617
+          ],
+          "(15, 20]": [
+            1.4816495127491829,
+            3.296466916725276,
+            4483
+          ],
+          "(20, 200]": [
+            2.324181197914187,
+            4.704293417909181,
+            2498
+          ]
+        },
+        "top_gain": {
+          "x": {
+            "dir_sign": 880.027099609375,
+            "dx_net_10": 543.9140625,
+            "b_ang_sin": 289.4441833496094,
+            "s_acc_5": 284.2147521972656,
+            "s": 162.52674865722656,
+            "t": 138.43014526367188,
+            "vx": 108.68412017822266,
+            "num_frames_output": 94.97520446777344,
+            "t_sq": 79.84762573242188,
+            "bx": 77.17618560791016,
+            "dt_x": 76.73540496826172,
+            "x_from_land": 76.349853515625,
+            "b_covers": 72.50849151611328,
+            "dx_net_20": 68.07911682128906,
+            "player_side": 59.90227508544922,
+            "a": 55.34738540649414,
+            "tm1_relx": 50.30757141113281,
+            "player_role": 49.372066497802734,
+            "closing": 48.19820022583008,
+            "o_sin": 46.2666015625,
+            "dx_net_5": 45.261085510253906,
+            "t_to_land": 44.81459045410156,
+            "reach_at_H": 43.63241958618164,
+            "dir_sin": 38.11919403076172,
+            "op1_rvx": 33.23974609375
+          },
+          "y": {
+            "b_ang_cos": 499.1278991699219,
+            "dy_net_10": 495.413818359375,
+            "y_from_land": 317.742919921875,
+            "by": 160.54193115234375,
+            "t": 159.8134002685547,
+            "dy_net_20": 145.3651885986328,
+            "player_side": 92.08857727050781,
+            "player_role": 88.18651580810547,
+            "num_frames_output": 87.23796844482422,
+            "t_sq": 80.25041961669922,
+            "depth_from_yardline": 74.79540252685547,
+            "vy": 68.73876190185547,
+            "s_acc_5": 65.21517181396484,
+            "op1_rvy": 57.980655670166016,
+            "op1_dist": 45.85115051269531,
+            "dy_net_5": 45.25714874267578,
+            "dir_cos": 44.01458740234375,
+            "x_from_land": 39.47746658325195,
+            "a": 39.259063720703125,
+            "dt_y": 35.495540618896484,
+            "player_position": 33.287601470947266,
+            "b_perp": 29.913829803466797,
+            "closing": 28.78644561767578,
+            "b_covers": 28.609228134155273,
+            "s_acc_10": 27.657888412475586
+          }
+        }
+      },
+      "prediction_sha256": "ababd6132a1a94dc3898de57413a3425f46460dfda965b6673b91ab22dad4709",
+      "maximum_target_storage_difference_yards": 3.662109378410605e-06,
+      "improvement_relative_to_reference": {
+        "improvement_yards": -0.25967377040411777,
+        "ci95_yards": [
+          -0.3062021315827732,
+          -0.21380385940619906
+        ]
+      }
+    }
+  }
+}

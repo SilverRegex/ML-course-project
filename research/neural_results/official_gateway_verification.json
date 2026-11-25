@@ -1,0 +1,12 @@
+{
+  "submission_rows": 5837,
+  "columns": [
+    "id",
+    "x",
+    "y"
+  ],
+  "request_ids_exact_set": true,
+  "finite": true,
+  "submission_sha256": "5c4dee5d66b6176b1a3961960b86c27da4d72df9e8793d0dbfc7cafef327565d",
+  "purpose": "Official local gateway format/coverage, smoke model; no public or private score"
+}

@@ -1,0 +1,14 @@
+{
+  "rows": 62758,
+  "validation_plays": 1559,
+  "finite": true,
+  "rmse_yards": 0.4800413312864109,
+  "recorded_rmse_yards": 0.48004126497989125,
+  "checkpoint_reload_maxdiff_yards": 8.832127900859632e-05,
+  "device": "cpu",
+  "mock_rows": 5837,
+  "mock_plays": 143,
+  "checkpoint_sha256": "933ec6edacc7e7ae4d22f87337110d2dffb6c86eed4c26a11879091dfb46bc56",
+  "saved_predictions_sha256": "051e6d69e655bab97b06a9285d7b928c8ee5bdc1f536dcea53113a6aa3a4c66c",
+  "elapsed_seconds": 25.53464564308524
+}

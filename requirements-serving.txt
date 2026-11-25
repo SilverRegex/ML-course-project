@@ -1,0 +1,6 @@
+-r requirements-neural.lock
+polars==1.36.1
+grpcio==1.76.0
+protobuf==6.33.2
+kaggle==2.2.5
+six==1.17.0

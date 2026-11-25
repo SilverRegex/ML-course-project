@@ -1,0 +1,116 @@
+{
+  "smoke_champion": {
+    "arguments": {
+      "output": "out/neural/smoke_champion",
+      "model": "champion",
+      "loss": "gnll",
+      "no_frame_shift": false,
+      "no_rotation": false,
+      "auxiliary_weight": 0.8,
+      "epochs": 2,
+      "seed": 0,
+      "batch_size": 8,
+      "threads": 6,
+      "train_through_week": 16,
+      "validation_weeks": [
+        17,
+        18
+      ],
+      "limit_train_plays": 32,
+      "limit_val_plays": 16,
+      "cache": "data/cache/sequences.pkl",
+      "learning_rate": 0.0005,
+      "ema_decay": 0.9995,
+      "device": "cuda:0"
+    },
+    "validation_rows": 576,
+    "best_rmse_yards": 3.1033834168131476,
+    "validation_prediction_sha256": "99a420aeeb578a78b5e07666d8e24260d09c548cb12f0efd3436c6e6054b7aad"
+  },
+  "smoke_champion_repeat": {
+    "arguments": {
+      "output": "out/neural/smoke_champion_repeat",
+      "model": "champion",
+      "loss": "gnll",
+      "no_frame_shift": false,
+      "no_rotation": false,
+      "auxiliary_weight": 0.8,
+      "epochs": 2,
+      "seed": 0,
+      "batch_size": 8,
+      "threads": 6,
+      "train_through_week": 16,
+      "validation_weeks": [
+        17,
+        18
+      ],
+      "limit_train_plays": 32,
+      "limit_val_plays": 16,
+      "cache": "data/cache/sequences.pkl",
+      "learning_rate": 0.0005,
+      "ema_decay": 0.9995,
+      "device": "cuda:0"
+    },
+    "validation_rows": 576,
+    "best_rmse_yards": 3.1033834168131476,
+    "validation_prediction_sha256": "99a420aeeb578a78b5e07666d8e24260d09c548cb12f0efd3436c6e6054b7aad"
+  },
+  "smoke_gru": {
+    "arguments": {
+      "output": "out/neural/smoke_gru",
+      "model": "gru",
+      "loss": "gnll",
+      "no_frame_shift": false,
+      "no_rotation": false,
+      "auxiliary_weight": 0.8,
+      "epochs": 2,
+      "seed": 0,
+      "batch_size": 8,
+      "threads": 6,
+      "train_through_week": 16,
+      "validation_weeks": [
+        17,
+        18
+      ],
+      "limit_train_plays": 32,
+      "limit_val_plays": 16,
+      "cache": "data/cache/sequences.pkl",
+      "learning_rate": 0.0005,
+      "ema_decay": 0.9995,
+      "device": "cuda:0"
+    },
+    "validation_rows": 576,
+    "best_rmse_yards": 2.1104649249027005,
+    "validation_prediction_sha256": "351bd4d60f0f36a516ae242928dee0d5127cfe6cd105955bed78230c2a751075"
+  },
+  "smoke_ema": {
+    "arguments": {
+      "output": "out/neural/smoke_ema",
+      "model": "champion",
+      "loss": "gnll",
+      "no_frame_shift": false,
+      "no_rotation": false,
+      "auxiliary_weight": 0.8,
+      "epochs": 8,
+      "seed": 0,
+      "batch_size": 8,
+      "threads": 6,
+      "train_through_week": 16,
+      "validation_weeks": [
+        17,
+        18
+      ],
+      "limit_train_plays": 32,
+      "limit_val_plays": 16,
+      "cache": "data/cache/sequences.pkl",
+      "learning_rate": 0.0005,
+      "ema_decay": 0.9995,
+      "device": "cuda:0"
+    },
+    "validation_rows": 576,
+    "best_rmse_yards": 3.0343507359019637,
+    "validation_prediction_sha256": "1bbca4f7c74ef768b63772682241817f1b90be0cc7fb4b1c77170e75324ce18a"
+  },
+  "same_gpu_repeat_predictions_identical": true,
+  "purpose": "Pipeline and determinism verification; tiny training subsets, not performance evidence."
+}

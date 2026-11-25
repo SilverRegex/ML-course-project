@@ -1,0 +1,700 @@
+{
+  "schema_version": 1,
+  "root": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/controlled_20261125",
+  "summary_source_sha256": "2eb00cd4140c3b91e994654815ced6f4fe710efb272bb67178b4a4b19c50d65a",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3"
+  },
+  "metric": "sqrt(sum((pred_x-x)^2 + (pred_y-y)^2) / (2*N)), yards",
+  "recorded_rmse_absolute_tolerance_yards": 2e-06,
+  "validation": {
+    "rows": 62758,
+    "games": 32,
+    "plays": 1559,
+    "key_columns": [
+      "game_id",
+      "play_id",
+      "nfl_id",
+      "frame_id"
+    ],
+    "target_columns": [
+      "x",
+      "y"
+    ],
+    "sort_order": [
+      "game_id",
+      "play_id",
+      "nfl_id",
+      "frame_id"
+    ],
+    "keys_sha256": "99c6965eb585a07ce401b2c4c56b20e6515c461172e60b9fd7147a7d9eb4d870",
+    "targets_sha256": "d5fc85fb1c5608b1fe735bf1ce3fb5e7c0fb784679c49c173d2446fc52f1a4a1",
+    "hash_encoding": "C-order little-endian int64 keys / float64 targets",
+    "target_source": "champion_full",
+    "target_check": "Exact equality after key merge for all neural runs and corrected XGBoost"
+  },
+  "bootstrap": {
+    "performed": true,
+    "reference": "champion_full",
+    "cluster": "game_id",
+    "generator": "numpy.random.default_rng",
+    "seed": 0,
+    "resamples": 2000,
+    "confidence": 0.95,
+    "interval": "paired percentile; numpy quantile method=linear",
+    "weighting": "Resample G whole games with replacement; pool all coordinates",
+    "improvement": "champion_full RMSE minus candidate RMSE; positive is better"
+  },
+  "limitations": [
+    "Validation selected checkpoints; these are not independent test intervals.",
+    "Game bootstrap does not measure training-seed variability."
+  ],
+  "runs": [
+    {
+      "name": "champion_full",
+      "directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/controlled_20261125/champion_full",
+      "rmse_yards": 0.5177947033796532,
+      "recorded_rmse_yards": 0.5177947047184814,
+      "saved_target_rmse_yards": 0.5177947033796532,
+      "best_epoch": 60,
+      "epochs": 60,
+      "elapsed_seconds": 1552.928687568754,
+      "conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/champion_full",
+          "model": "champion",
+          "loss": "gnll",
+          "no_frame_shift": false,
+          "no_rotation": false,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "precision": "float32; TF32 disabled",
+        "deterministic_algorithms": true,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "parameter_count": 5005452
+      },
+      "hashes": {
+        "artifacts_sha256": {
+          "result.json": "95623b38b956caa923b85444df1e4c6f51d2b7145d88cad5a3002101b01a16f0",
+          "conditions.json": "c7883b2fff647a6c5cfcad35a490d54ef45e8bf3ae2f493c08842e651613da10",
+          "validation_predictions.parquet": "4d1e0bcb3bad273d209d15e9cab0b4aaffdcda0483af2f535df08ec150ed5a8c"
+        },
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "data_sha256": {
+          "input": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf"
+        },
+        "model_sha256": "572ded0b3029122b4f8809dd33d075d54e2e8c2b75777c839fd402a75e4ff857"
+      },
+      "vs_champion_full": {
+        "improvement_yards": 0.0,
+        "ci95_yards": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "champion_huber",
+      "directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/controlled_20261125/champion_huber",
+      "rmse_yards": 0.506862463412498,
+      "recorded_rmse_yards": 0.5068624581100544,
+      "saved_target_rmse_yards": 0.506862463412498,
+      "best_epoch": 60,
+      "epochs": 60,
+      "elapsed_seconds": 1503.267752289772,
+      "conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/champion_huber",
+          "model": "champion",
+          "loss": "huber",
+          "no_frame_shift": false,
+          "no_rotation": false,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "precision": "float32; TF32 disabled",
+        "deterministic_algorithms": true,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "parameter_count": 5005452
+      },
+      "hashes": {
+        "artifacts_sha256": {
+          "result.json": "3dc270daee9613bde4e9907900654ed0a348811be967af635bbbf8e06676efed",
+          "conditions.json": "742050b83ac3900608d3af3fe94a171745142d46d166d452f4d573c181098650",
+          "validation_predictions.parquet": "bbef7345ceaa214c9917c6c0836d6b35d5b759067ba337a722977a7c69548547"
+        },
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "data_sha256": {
+          "input": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf"
+        },
+        "model_sha256": "30d2908e5d99e3654dd6655e7bc6cf01d8c47d794be112632f073970efd36e26"
+      },
+      "vs_champion_full": {
+        "improvement_yards": 0.010932239967155089,
+        "ci95_yards": [
+          -0.001523405292135034,
+          0.021405999470309325
+        ]
+      }
+    },
+    {
+      "name": "champion_no_auxiliary",
+      "directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/controlled_20261125/champion_no_auxiliary",
+      "rmse_yards": 0.5708344793829506,
+      "recorded_rmse_yards": 0.5708344797713724,
+      "saved_target_rmse_yards": 0.5708344793829506,
+      "best_epoch": 50,
+      "epochs": 60,
+      "elapsed_seconds": 1455.3700707666576,
+      "conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/champion_no_auxiliary",
+          "model": "champion",
+          "loss": "gnll",
+          "no_frame_shift": false,
+          "no_rotation": false,
+          "auxiliary_weight": 0.0,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "precision": "float32; TF32 disabled",
+        "deterministic_algorithms": true,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "parameter_count": 5005452
+      },
+      "hashes": {
+        "artifacts_sha256": {
+          "result.json": "3a22b37b96a323d49871a1f1bf2a7cf7e0ccb993d6ae11a2254937bd7b06a351",
+          "conditions.json": "3d22c98568fb3c560ae50930ca7500e3ece45228eaed1594ebe165b1c08bc381",
+          "validation_predictions.parquet": "c15ca16653dcdb05230348a1ec08d661053e5f48e3702e7026ba803d1166bb5e"
+        },
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "data_sha256": {
+          "input": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf"
+        },
+        "model_sha256": "568b460b00c52d4caa214b743b1dc9442385a3d26ea14ca611ceb56c81bf8f5c"
+      },
+      "vs_champion_full": {
+        "improvement_yards": -0.053039776003297456,
+        "ci95_yards": [
+          -0.061354206813364585,
+          -0.044546876144877234
+        ]
+      }
+    },
+    {
+      "name": "champion_no_frame_shift",
+      "directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/controlled_20261125/champion_no_frame_shift",
+      "rmse_yards": 0.5166870841462752,
+      "recorded_rmse_yards": 0.5166870882016152,
+      "saved_target_rmse_yards": 0.5166870841462752,
+      "best_epoch": 60,
+      "epochs": 60,
+      "elapsed_seconds": 1458.2214453034103,
+      "conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/champion_no_frame_shift",
+          "model": "champion",
+          "loss": "gnll",
+          "no_frame_shift": true,
+          "no_rotation": false,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "precision": "float32; TF32 disabled",
+        "deterministic_algorithms": true,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "parameter_count": 5005452
+      },
+      "hashes": {
+        "artifacts_sha256": {
+          "result.json": "1f1e2844af88dcd02ce0745f93e40dc5923d50500cf503cefa472c15c998c46a",
+          "conditions.json": "d845dd69ebaf2ef53ffb37c7002deb006fc9a9851b36d660c3490acd181f24cd",
+          "validation_predictions.parquet": "a22b3ab8120e71fbcbe4fd8077c2f6a0158d45ca080dbb737c20a5510dc80782"
+        },
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "data_sha256": {
+          "input": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf"
+        },
+        "model_sha256": "73521f14df2269538543e767b0ba9e031e361335a6cb2e23c9527f9ef21192fb"
+      },
+      "vs_champion_full": {
+        "improvement_yards": 0.0011076192333777657,
+        "ci95_yards": [
+          -0.005070219483178115,
+          0.0071410981710465045
+        ]
+      }
+    },
+    {
+      "name": "champion_no_rotation",
+      "directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/controlled_20261125/champion_no_rotation",
+      "rmse_yards": 0.5157828800723758,
+      "recorded_rmse_yards": 0.5157828809907309,
+      "saved_target_rmse_yards": 0.5157828800723758,
+      "best_epoch": 60,
+      "epochs": 60,
+      "elapsed_seconds": 1534.2652284540236,
+      "conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/champion_no_rotation",
+          "model": "champion",
+          "loss": "gnll",
+          "no_frame_shift": false,
+          "no_rotation": true,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "precision": "float32; TF32 disabled",
+        "deterministic_algorithms": true,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "parameter_count": 5005452
+      },
+      "hashes": {
+        "artifacts_sha256": {
+          "result.json": "62b81d8a25acdb84d1a7abd393cc2d103d4e7f479df0817357f6479d4469b110",
+          "conditions.json": "1fc754ae3a611c8e1e562cd6f6b557dc85769de50c29e35c240960379952bc9e",
+          "validation_predictions.parquet": "59819160afe51cb1c816afd9159a144ec47de8c9d582f8e0cf0c716cfaa1e5ad"
+        },
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "data_sha256": {
+          "input": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf"
+        },
+        "model_sha256": "a200448417597962589a850b1337ad8730fc5fbf8a035eb7a73d399e441df266"
+      },
+      "vs_champion_full": {
+        "improvement_yards": 0.0020118233072772274,
+        "ci95_yards": [
+          -0.0039166857125030085,
+          0.007933116503519218
+        ]
+      }
+    },
+    {
+      "name": "gru_individual",
+      "directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/controlled_20261125/gru_individual",
+      "rmse_yards": 0.5831646491273565,
+      "recorded_rmse_yards": 0.5831646459402241,
+      "saved_target_rmse_yards": 0.5831646491273565,
+      "best_epoch": 60,
+      "epochs": 60,
+      "elapsed_seconds": 2317.34837410599,
+      "conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/gru_individual",
+          "model": "gru_individual",
+          "loss": "gnll",
+          "no_frame_shift": false,
+          "no_rotation": false,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "precision": "float32; TF32 disabled",
+        "deterministic_algorithms": true,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "parameter_count": 360332
+      },
+      "hashes": {
+        "artifacts_sha256": {
+          "result.json": "3f4ad85a308c102df7fb8739c3c853b258bc60cbf31ee5e24221ccd18f139e53",
+          "conditions.json": "cb8d2df432c3811fa9c9bcfc3294da759d2f8cd1f9b8a74512fabd1fbdc74a91",
+          "validation_predictions.parquet": "2e748e11930e87554c432d80ed745bf85aed7ef87cad3f5c6391a81d57560f5c"
+        },
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "data_sha256": {
+          "input": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf"
+        },
+        "model_sha256": "4b33d69491d6508c9c8333c4fd7cddacef665ab39ac8ced8141ac2bafae65f7e"
+      },
+      "vs_champion_full": {
+        "improvement_yards": -0.06536994574770327,
+        "ci95_yards": [
+          -0.08080172816163624,
+          -0.05021380488988646
+        ]
+      }
+    },
+    {
+      "name": "gru_interaction",
+      "directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/controlled_20261125/gru_interaction",
+      "rmse_yards": 0.5602847280085392,
+      "recorded_rmse_yards": 0.5602847233419226,
+      "saved_target_rmse_yards": 0.5602847280085392,
+      "best_epoch": 60,
+      "epochs": 60,
+      "elapsed_seconds": 1971.454314790666,
+      "conditions": {
+        "arguments": {
+          "output": "out/neural/controlled_20261125/gru_interaction",
+          "model": "gru",
+          "loss": "gnll",
+          "no_frame_shift": false,
+          "no_rotation": false,
+          "auxiliary_weight": 0.8,
+          "epochs": 60,
+          "seed": 0,
+          "batch_size": 64,
+          "threads": 6,
+          "train_through_week": 16,
+          "validation_weeks": [
+            17,
+            18
+          ],
+          "limit_train_plays": null,
+          "limit_val_plays": null,
+          "cache": "data/cache/sequences.pkl",
+          "learning_rate": 0.0005,
+          "ema_decay": 0.9995,
+          "device": "cuda:0"
+        },
+        "git_commit": "07571f3f1cd518c12523d1f2dd31f194fbfd846b",
+        "dependencies": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0"
+        },
+        "gpu_name": "NVIDIA A800-SXM4-80GB",
+        "precision": "float32; TF32 disabled",
+        "deterministic_algorithms": true,
+        "training_plays": 12544,
+        "training_target_rows": 498849,
+        "validation_plays": 1559,
+        "validation_target_rows": 62758,
+        "parameter_count": 426380
+      },
+      "hashes": {
+        "artifacts_sha256": {
+          "result.json": "6e873e02713f7dc8483d54656eb2f073979da475598881c45e0ff76b139abe74",
+          "conditions.json": "21a68773a8cfb09fb11b84d7c3acb6d24583a91116ea678ba6a19821cfc791f6",
+          "validation_predictions.parquet": "4ea75ce73334ac638e1be68596758e421dcb8128abc5fd497046d4ab1b3fc92e"
+        },
+        "source_sha256": {
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+          "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+          "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+          "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+          "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+          "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+          "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+          "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+          "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+          "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+        },
+        "cache_sha256": "5abf02f8aaa0d59ac8e8069668b394b750ffa7dd85863cd51c0ffd5de8096c97",
+        "data_sha256": {
+          "input": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+          "output": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf"
+        },
+        "model_sha256": "364ef65e1e1b7b742bf4b066288f75f83f9460ce4b0e06c0f2ffe7f61f8dc06f"
+      },
+      "vs_champion_full": {
+        "improvement_yards": -0.04249002462888607,
+        "ci95_yards": [
+          -0.05727860120419861,
+          -0.027296419701909644
+        ]
+      }
+    }
+  ],
+  "corrected_xgb": {
+    "name": "corrected_xgb",
+    "path": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/xgb_val_preds.parquet",
+    "rmse_yards": 0.7397150337635766,
+    "recorded_rmse_yards": 0.7397150337635766,
+    "target_check": "Exact equality after key merge",
+    "conditions": {
+      "git_commit": "ed24244df17465bd0f75b80d379f48d8d0793694",
+      "parameters": {
+        "max_depth": 8,
+        "eta": 0.08,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 32,
+        "objective": "reg:squarederror",
+        "tree_method": "hist",
+        "nthread": 120,
+        "max_bin": 128,
+        "seed": 0
+      },
+      "train_fraction": 1.0,
+      "train_weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "validation_weeks": [
+        17,
+        18
+      ],
+      "max_rounds": 1200,
+      "early_stopping_rounds": 60
+    },
+    "hashes": {
+      "validation_predictions_sha256": "ababd6132a1a94dc3898de57413a3425f46460dfda965b6673b91ab22dad4709",
+      "result_sha256": "bc62e3b89de2b0d0f954b55c777e8086141a904d475f739ace8cf4577d368a57",
+      "source_sha256": {
+        "scripts/baseline_xgb.py": "3ea61025e906f331af6c3438621e3517d9376dccfa3e45c9f8e5c024409737ba",
+        "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+        "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+        "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+        "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+        "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+      },
+      "cache_sha256": {
+        "train": "6251e855e1aaebb2188b4d6739f60cd9ce86e7ec2d76003c28a2144ebd71a4a4",
+        "val": "8182ee5c59515b4ce56900afa5c21ac6890e098a091980c6b2c3a75ae58670f8"
+      }
+    },
+    "vs_champion_full": {
+      "improvement_yards": -0.22192033038392323,
+      "ci95_yards": [
+        -0.26850884598686103,
+        -0.17595436833353986
+      ]
+    }
+  },
+  "incomplete_runs_ignored": []
+}
