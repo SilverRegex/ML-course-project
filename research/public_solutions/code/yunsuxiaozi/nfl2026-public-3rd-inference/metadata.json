@@ -1,0 +1,48 @@
+{
+  "languageNullable": "python",
+  "kernelTypeNullable": "notebook",
+  "isPrivateNullable": false,
+  "enableGpuNullable": true,
+  "enableTpuNullable": false,
+  "enableInternetNullable": false,
+  "currentVersionNumberNullable": 1,
+  "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:536e3d9752ddf933ae83b0a0c3ea67d38e6236db11a1cd47d84927a0b8d2c440",
+  "machineShapeNullable": "NvidiaTeslaT4",
+  "id": 107347572,
+  "ref": "yunsuxiaozi/nfl2026-public-3rd-inference",
+  "title": "NFL2026_Public_3rd inference",
+  "author": "yunsuxiaozi",
+  "slug": "nfl2026-public-3rd-inference",
+  "lastRunTime": "2026-11-22T03:40:29.7251858Z",
+  "language": "python",
+  "hasLanguage": true,
+  "kernelType": "notebook",
+  "hasKernelType": true,
+  "isPrivate": false,
+  "hasIsPrivate": true,
+  "enableGpu": true,
+  "hasEnableGpu": true,
+  "enableTpu": false,
+  "hasEnableTpu": true,
+  "enableInternet": false,
+  "hasEnableInternet": true,
+  "categoryIds": [
+    "gpu"
+  ],
+  "datasetDataSources": [],
+  "kernelDataSources": [
+    "yunsuxiaozi/nfl2026-nn-inference-final",
+    "yunsuxiaozi/nfl2026-public-3rd-train-6"
+  ],
+  "competitionDataSources": [
+    "nfl-big-data-bowl-2026-prediction"
+  ],
+  "modelDataSources": [],
+  "totalVotes": 12,
+  "currentVersionNumber": 1,
+  "hasCurrentVersionNumber": true,
+  "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:536e3d9752ddf933ae83b0a0c3ea67d38e6236db11a1cd47d84927a0b8d2c440",
+  "hasDockerImage": true,
+  "machineShape": "NvidiaTeslaT4",
+  "hasMachineShape": true
+}

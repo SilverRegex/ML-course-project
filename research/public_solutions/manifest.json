@@ -1,0 +1,522 @@
+{
+  "notebooks": [
+    {
+      "ref": "adityal0/nfl-2026",
+      "url": "https://www.kaggle.com/code/adityal0/nfl-2026",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/adityal0/nfl-2026",
+      "retrieved_at_utc": "2026-11-25T03:36:08.314074+00:00",
+      "version": 1,
+      "kernel_id": 102884478,
+      "title": "nfl-2026",
+      "author": "Aditya Lakkum",
+      "kernel_type": "notebook",
+      "source_file": "code/adityal0/nfl-2026/source.ipynb.gz",
+      "source_sha256": "d52d368576790ddf55381b8b7a01ee6dcbca56ba76b18155f29a301dac23fbde",
+      "response_sha256": "372f5b05abf67c43d6d9b8bc24b36dcaba0c8aa236e728d0da214d3ac5cd64c9",
+      "source_bytes": 89026,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "amalsp220/nfl-big-data-bowl-2026-winning-solution",
+      "url": "https://www.kaggle.com/code/amalsp220/nfl-big-data-bowl-2026-winning-solution",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/amalsp220/nfl-big-data-bowl-2026-winning-solution",
+      "retrieved_at_utc": "2026-11-25T03:50:01.186913+00:00",
+      "version": 4,
+      "kernel_id": 96972811,
+      "title": "NFL Big Data Bowl 2026 - Winning Solution",
+      "author": "Amal S.P",
+      "kernel_type": "notebook",
+      "source_file": "code/amalsp220/nfl-big-data-bowl-2026-winning-solution/source.ipynb.gz",
+      "source_sha256": "40ed4116c38db45862fe4b56cd53fc0ef5df1f4c7b97cf4ff4762a28e1c218ec",
+      "response_sha256": "322dcb8a838f6057fa3361935eb99af58f69af527a3e2b04c7fbd6f7b44bcd8c",
+      "source_bytes": 15436,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "cebo26033/top-xgb-gradient-boosted-routes-mj23-edition",
+      "url": "https://www.kaggle.com/code/cebo26033/top-xgb-gradient-boosted-routes-mj23-edition",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/cebo26033/top-xgb-gradient-boosted-routes-mj23-edition",
+      "retrieved_at_utc": "2026-11-25T03:50:01.255783+00:00",
+      "version": 1,
+      "kernel_id": 102891050,
+      "title": "Top XGB: Gradient Boosted Routes - MJ23 Edition",
+      "author": "Cebo",
+      "kernel_type": "notebook",
+      "source_file": "code/cebo26033/top-xgb-gradient-boosted-routes-mj23-edition/source.ipynb.gz",
+      "source_sha256": "c3dc71fe981c43675e5d49543c355a04b49f0fd6c711e7fe0582e6540a8a495a",
+      "response_sha256": "20620047605f1b1cb372131498da99c3a66ecfd3843221f0d7ec1a438ae50794",
+      "source_bytes": 24493,
+      "dependencies": {
+        "datasetDataSources": [
+          "cebo26033/stanley-cup-rings-plugging-my-ears"
+        ],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "chack3/nfl2026-1st-place-inference",
+      "url": "https://www.kaggle.com/code/chack3/nfl2026-1st-place-inference",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/chack3/nfl2026-1st-place-inference",
+      "retrieved_at_utc": "2026-11-25T03:36:07.740912+00:00",
+      "version": 21,
+      "kernel_id": 107389116,
+      "title": "NFL2026 1st Place Inference",
+      "author": "ohkawa3",
+      "kernel_type": "notebook",
+      "source_file": "code/chack3/nfl2026-1st-place-inference/source.ipynb.gz",
+      "source_sha256": "8612683fce3f27eaaec7ffb7041a83916a8c3d3cc6693f0dd1678635fe8e538b",
+      "response_sha256": "4609743b6c79eae7480ae7c778f8e6bf47a601f2255675945269baeffbc0684d",
+      "source_bytes": 50474,
+      "dependencies": {
+        "datasetDataSources": [
+          "chack3/nfl2026-1st-place"
+        ],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "chack3/nfl2026-1st-place-train",
+      "url": "https://www.kaggle.com/code/chack3/nfl2026-1st-place-train",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/chack3/nfl2026-1st-place-train",
+      "retrieved_at_utc": "2026-11-25T03:36:08.355989+00:00",
+      "version": 13,
+      "kernel_id": 104432657,
+      "title": "NFL2026 1st Place Train",
+      "author": "ohkawa3",
+      "kernel_type": "script",
+      "source_file": "code/chack3/nfl2026-1st-place-train/source.py",
+      "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+      "response_sha256": "4f5f93da574143f906c51a05adb51b228cca4cc24716c2317ce1fc80113bb4e1",
+      "source_bytes": 59731,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      }
+    },
+    {
+      "ref": "daehyunlee123123/nfl-prediction-seq2seq",
+      "url": "https://www.kaggle.com/code/daehyunlee123123/nfl-prediction-seq2seq",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/daehyunlee123123/nfl-prediction-seq2seq",
+      "retrieved_at_utc": "2026-11-25T03:36:09.741935+00:00",
+      "version": 8,
+      "kernel_id": 102638453,
+      "title": "NFL prediction Seq2Seq",
+      "author": "Dae Hyun Lee123123",
+      "kernel_type": "notebook",
+      "source_file": "code/daehyunlee123123/nfl-prediction-seq2seq/source.ipynb.gz",
+      "source_sha256": "fc596ab0dfa56569fd983574a6b6a5803521a82502df6c88e49a92196fa1ff1a",
+      "response_sha256": "e0efd60eed35efeaf2ff23694fed909ec59a641ad072c059b836646de2022ec4",
+      "source_bytes": 26146,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "epsilonnnnnnn/nfl-final",
+      "url": "https://www.kaggle.com/code/epsilonnnnnnn/nfl-final",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/epsilonnnnnnn/nfl-final",
+      "retrieved_at_utc": "2026-11-25T03:36:10.607015+00:00",
+      "version": 5,
+      "kernel_id": 103230810,
+      "title": "nfl_final",
+      "author": "epsilon",
+      "kernel_type": "notebook",
+      "source_file": "code/epsilonnnnnnn/nfl-final/source.ipynb.gz",
+      "source_sha256": "982a745193b8b17222669bc70b069e2ce8a965fb31281b0f0ad114555d9a509f",
+      "response_sha256": "fb8dab9a288ae651b653c89a654920062f6075d191b256564388951628594fae",
+      "source_bytes": 362971,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "girrajjangid/nfl-big-data-bowl-2026-prediction",
+      "url": "https://www.kaggle.com/code/girrajjangid/nfl-big-data-bowl-2026-prediction",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/girrajjangid/nfl-big-data-bowl-2026-prediction",
+      "retrieved_at_utc": "2026-11-25T03:36:09.187331+00:00",
+      "version": 1,
+      "kernel_id": 102668084,
+      "title": "NFL Big Data Bowl 2026 - Prediction ",
+      "author": "Girraj Jangid",
+      "kernel_type": "notebook",
+      "source_file": "code/girrajjangid/nfl-big-data-bowl-2026-prediction/source.ipynb.gz",
+      "source_sha256": "0200fd20544443dfd0efba3f642917d99de72e047e0d6423f6bf1d1a252ff625",
+      "response_sha256": "4c3d72b3cdcbce42a8843dfcbf207c1da1bb83f02787a759e334b1f14753937d",
+      "source_bytes": 4246,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "huwahuwapancake/nfl-submission2",
+      "url": "https://www.kaggle.com/code/huwahuwapancake/nfl-submission2",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/huwahuwapancake/nfl-submission2",
+      "retrieved_at_utc": "2026-11-25T03:36:08.115793+00:00",
+      "version": 2,
+      "kernel_id": 103109690,
+      "title": "NFL-submission2",
+      "author": "huwahuwapancake",
+      "kernel_type": "notebook",
+      "source_file": "code/huwahuwapancake/nfl-submission2/source.ipynb.gz",
+      "source_sha256": "8403004fb50b2ebbe58ad4f36d4ff18a168b1e0dadaca4fdb86df0a4efb94102",
+      "response_sha256": "0a72c40f523320ce4fa0db45c6fabbb84ee44e9a6008e563402dfbf46be2867c",
+      "source_bytes": 30863,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "leonardspeiser/fast-at-what-combine-speed-on-the-play-clock",
+      "url": "https://www.kaggle.com/code/leonardspeiser/fast-at-what-combine-speed-on-the-play-clock",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/leonardspeiser/fast-at-what-combine-speed-on-the-play-clock",
+      "retrieved_at_utc": "2026-11-25T03:36:09.189892+00:00",
+      "version": 1,
+      "kernel_id": 144813562,
+      "title": "Fast at What? Combine Speed on the Play Clock",
+      "author": "Leonard Speiser",
+      "kernel_type": "notebook",
+      "source_file": "code/leonardspeiser/fast-at-what-combine-speed-on-the-play-clock/source.ipynb.gz",
+      "source_sha256": "c8758c24f13cc2fbf511d0b4234c02086a090bc26dc6801911baa72eca9801e8",
+      "response_sha256": "f78fbdaba8e4c2122c8bfea4cd3d85bad0ff54e88e33659aefbda14330f80eb4",
+      "source_bytes": 735610,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction",
+          "nfl-big-data-bowl-2027"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "mrrobot7777/nfl-movement-prediction-2026-eda-results",
+      "url": "https://www.kaggle.com/code/mrrobot7777/nfl-movement-prediction-2026-eda-results",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/mrrobot7777/nfl-movement-prediction-2026-eda-results",
+      "retrieved_at_utc": "2026-11-25T03:36:10.680440+00:00",
+      "version": 7,
+      "kernel_id": 103659067,
+      "title": "NFL Movement Prediction 2026 - EDA Results",
+      "author": "Saleh Abednezhad",
+      "kernel_type": "notebook",
+      "source_file": "code/mrrobot7777/nfl-movement-prediction-2026-eda-results/source.ipynb.gz",
+      "source_sha256": "1ee0e83d641a5cb45d96f4874840957a0d0b6e06ba43f56de477edd6e31db8c3",
+      "response_sha256": "10d71ca2d1648ae746dfd8d3e65d8ee68a504adadec301f92c643212ca937bab",
+      "source_bytes": 73131,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-analytics",
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "mvakhil941/nfl-final-submission",
+      "url": "https://www.kaggle.com/code/mvakhil941/nfl-final-submission",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/mvakhil941/nfl-final-submission",
+      "retrieved_at_utc": "2026-11-25T03:36:09.563538+00:00",
+      "version": 2,
+      "kernel_id": 102845993,
+      "title": "nfl_final_submission",
+      "author": "Venkata Akhil M",
+      "kernel_type": "notebook",
+      "source_file": "code/mvakhil941/nfl-final-submission/source.ipynb.gz",
+      "source_sha256": "2c9d6c1bd47a1d7f95875d2a07865067f4ed7eda2fede010f19bc13bd6ba5035",
+      "response_sha256": "96b125a347b8f3ec3ef85d51f66e44394603ad565e1fc8ca8e7dd0e3d7fcce9a",
+      "source_bytes": 3227,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "pankajiitr/nfl-2026-3-models",
+      "url": "https://www.kaggle.com/code/pankajiitr/nfl-2026-3-models",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/pankajiitr/nfl-2026-3-models",
+      "retrieved_at_utc": "2026-11-25T03:44:11.495267+00:00",
+      "version": 12,
+      "kernel_id": 96847291,
+      "title": "NFL 2026 3 Models",
+      "author": "Pankaj Gupta",
+      "kernel_type": "notebook",
+      "source_file": "code/pankajiitr/nfl-2026-3-models/source.ipynb.gz",
+      "source_sha256": "cfd5406ed7b4450e8e0e4f990815525d2e4cad80334bdb3d458ae3dfdfd171e9",
+      "response_sha256": "d6a06829e4f5a7a8c26de329392a93c30f4b5667a8ace88616d5157f44867dce",
+      "source_bytes": 182228,
+      "dependencies": {
+        "datasetDataSources": [
+          "chengzhijiang/hsiaosuan-sttn",
+          "pankajiitr/nfl-bdb-2026"
+        ],
+        "kernelDataSources": [
+          "yusufsertkayaysk/nfl-big-data-bowl-2026-lb-0-604"
+        ],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "porawatkatiya/lab-task-nfl-player-movement-prediction",
+      "url": "https://www.kaggle.com/code/porawatkatiya/lab-task-nfl-player-movement-prediction",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/porawatkatiya/lab-task-nfl-player-movement-prediction",
+      "retrieved_at_utc": "2026-11-25T03:36:08.775310+00:00",
+      "version": 1,
+      "kernel_id": 110719041,
+      "title": "Lab Task-NFL Player Movement Prediction",
+      "author": "Porawat Katiya",
+      "kernel_type": "notebook",
+      "source_file": "code/porawatkatiya/lab-task-nfl-player-movement-prediction/source.ipynb.gz",
+      "source_sha256": "ee564d3d9c6bfb4daf815cdff2e48f7601f1bc75bb2ff4cf841eb557afdb9632",
+      "response_sha256": "9e9949db5f6065e713eb45ccc33c9d90f3210243faff11a0123b15f8db0d247b",
+      "source_bytes": 21516,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "ryanadamsai/nfl-big-data-bowl-catboost-baseline-608",
+      "url": "https://www.kaggle.com/code/ryanadamsai/nfl-big-data-bowl-catboost-baseline-608",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/ryanadamsai/nfl-big-data-bowl-catboost-baseline-608",
+      "retrieved_at_utc": "2026-11-25T03:44:09.724538+00:00",
+      "version": 2,
+      "kernel_id": 94937356,
+      "title": "\ud83c\udfc8NFL Big Data Bowl - CATBOOST Baseline [.608]",
+      "author": "Ryan Adams",
+      "kernel_type": "notebook",
+      "source_file": "code/ryanadamsai/nfl-big-data-bowl-catboost-baseline-608/source.ipynb.gz",
+      "source_sha256": "7d51f5f0cb2fd61cd078fede6f2ef1c71bce3274a16a9d8a8b736495e698e066",
+      "response_sha256": "28ebb3062ea9bf7951924fa02b11c06df8c0f1433a865da26efaa3b5e42fd293",
+      "source_bytes": 30076,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "ryanadamsai/nfl-big-data-bowl-geometric-gnn-lb-586",
+      "url": "https://www.kaggle.com/code/ryanadamsai/nfl-big-data-bowl-geometric-gnn-lb-586",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/ryanadamsai/nfl-big-data-bowl-geometric-gnn-lb-586",
+      "retrieved_at_utc": "2026-11-25T03:36:12.199207+00:00",
+      "version": 1,
+      "kernel_id": 95660177,
+      "title": "\ud83c\udfc8NFL Big Data Bowl - Geometric GNN [LB .586]",
+      "author": "Ryan Adams",
+      "kernel_type": "notebook",
+      "source_file": "code/ryanadamsai/nfl-big-data-bowl-geometric-gnn-lb-586/source.ipynb.gz",
+      "source_sha256": "4515a4281a41c3e23c90713e87af171f6715f42ad8170093a0b314f5398d251b",
+      "response_sha256": "7a393341e457682ad8e8a22a3a5ebeae21cfe9539dc3189476f3405a2ca28cb0",
+      "source_bytes": 44548,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "sohier/nfl-2026-demo-submission",
+      "url": "https://www.kaggle.com/code/sohier/nfl-2026-demo-submission",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/sohier/nfl-2026-demo-submission",
+      "retrieved_at_utc": "2026-11-25T03:36:07.261207+00:00",
+      "version": 4,
+      "kernel_id": 96408380,
+      "title": "NFL 2026 Demo Submission",
+      "author": "Sohier Dane",
+      "kernel_type": "notebook",
+      "source_file": "code/sohier/nfl-2026-demo-submission/source.ipynb.gz",
+      "source_sha256": "aa77d62e1c9926583bf6f813d13c0f73f6b9642e8c7d7c8b2ab1423aebdf9866",
+      "response_sha256": "9ace7ec020f3e689f260080a52d14740784685417fa81e3f4a92243a865d59c5",
+      "source_bytes": 2606,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "yunsuxiaozi/nfl2026-nn-inference-final-ensemble-open",
+      "url": "https://www.kaggle.com/code/yunsuxiaozi/nfl2026-nn-inference-final-ensemble-open",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/yunsuxiaozi/nfl2026-nn-inference-final-ensemble-open",
+      "retrieved_at_utc": "2026-11-25T03:40:30.577743+00:00",
+      "version": 1,
+      "kernel_id": 103260785,
+      "title": "NFL2026 NN inference final(ensemble open)",
+      "author": "yunsuxiaozi",
+      "kernel_type": "notebook",
+      "source_file": "code/yunsuxiaozi/nfl2026-nn-inference-final-ensemble-open/source.ipynb.gz",
+      "source_sha256": "e1497ba4dd9566e03f95487c044ca771f1245cf78a3c547a28a3d0b8ac5ef6f2",
+      "response_sha256": "027fa08c7cc22150b3522bfc92e611021baba9ab3b60f8ccd20badec0bf90c21",
+      "source_bytes": 145268,
+      "dependencies": {
+        "datasetDataSources": [
+          "",
+          "",
+          ""
+        ],
+        "kernelDataSources": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": [
+          ""
+        ]
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "yunsuxiaozi/nfl2026-public-3rd-inference",
+      "url": "https://www.kaggle.com/code/yunsuxiaozi/nfl2026-public-3rd-inference",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/yunsuxiaozi/nfl2026-public-3rd-inference",
+      "retrieved_at_utc": "2026-11-25T03:40:30.540349+00:00",
+      "version": 1,
+      "kernel_id": 107347572,
+      "title": "NFL2026_Public_3rd inference",
+      "author": "yunsuxiaozi",
+      "kernel_type": "notebook",
+      "source_file": "code/yunsuxiaozi/nfl2026-public-3rd-inference/source.ipynb.gz",
+      "source_sha256": "6815cbe1712919f8a363f8707613ba5dd6f4d9b8b7100d7da36cd875200c218b",
+      "response_sha256": "76ac30fb1969bb5bb82bb96d6fd5024c9b4de377428809467438e9cdb6566bbb",
+      "source_bytes": 65447,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [
+          "yunsuxiaozi/nfl2026-nn-inference-final",
+          "yunsuxiaozi/nfl2026-public-3rd-train-6"
+        ],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    },
+    {
+      "ref": "yunsuxiaozi/nfl2026-public-3rd-train-6",
+      "url": "https://www.kaggle.com/code/yunsuxiaozi/nfl2026-public-3rd-train-6",
+      "endpoint": "https://www.kaggle.com/api/v1/kernels/pull/yunsuxiaozi/nfl2026-public-3rd-train-6",
+      "retrieved_at_utc": "2026-11-25T03:40:30.865274+00:00",
+      "version": 1,
+      "kernel_id": 107118377,
+      "title": "NFL2026_Public_3rd Train*6",
+      "author": "yunsuxiaozi",
+      "kernel_type": "notebook",
+      "source_file": "code/yunsuxiaozi/nfl2026-public-3rd-train-6/source.ipynb.gz",
+      "source_sha256": "2733ac5d7941417bb7062c14912c266887e17ffdae99310ae3712334660f26cb",
+      "response_sha256": "7cb6fb0c75246431743e32b35cf09047074d64a2d9a2d90c54f4509f47769ee6",
+      "source_bytes": 67069,
+      "dependencies": {
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "nfl-big-data-bowl-2026-prediction"
+        ],
+        "modelDataSources": []
+      },
+      "compression": "gzip"
+    }
+  ],
+  "failures": []
+}

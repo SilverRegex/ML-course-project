@@ -1,0 +1,98 @@
+{
+  "repository": "kaggler3000/nfl",
+  "commit": "1de4478e2c714d5a643e499422c20a35e4d8357c",
+  "files": [
+    {
+      "path": "LICENSE",
+      "blob_sha1": "88cf886556d1885803850a141c3b202fce4c1121",
+      "sha256": "b308a96f40c48f6d646686c3fe3bb3d0c619ca04a72fe71898b8fd915b9db0e0",
+      "bytes": 1067
+    },
+    {
+      "path": "README.md",
+      "blob_sha1": "bf6e9a340d04f5e4d365a2ab5913a6f0356bdfb6",
+      "sha256": "856f04ccfe2940892fc1015f91a820e20e8609c144e6c3f6721caeea5f97dd3d",
+      "bytes": 8661
+    },
+    {
+      "path": "notebooks/NFLPostCompetitionSubmissions.ipynb.gz",
+      "blob_sha1": "5996c137ed4bab9a7fc51e28be4162af754e4cb3",
+      "sha256": "f0cd65da98ba39dc4ca9842d45d65d4fc25a125dcabf0ce9732959eaed548083",
+      "bytes": 5498,
+      "compression": "gzip"
+    },
+    {
+      "path": "notebooks/train.ipynb.gz",
+      "blob_sha1": "63d4841f94d074f40d89ca73a3841bf45f0bf547",
+      "sha256": "0d75d3abe038e84105447a52a9a1fd79edc31085e5c83cb18a43d219d5a15fad",
+      "bytes": 3129410,
+      "compression": "gzip"
+    },
+    {
+      "path": "preprocess.py",
+      "blob_sha1": "d7a921d51dd60d2d5014a0694de5dfbb88bcd300",
+      "sha256": "e38ab19724833c1f2486e34ff0c6955168f751c8a574d8c688eadb23ba5721ae",
+      "bytes": 2528
+    },
+    {
+      "path": "requirements-lock.txt",
+      "blob_sha1": "c7f69343f49ed34e0547785e3bc540ac36480cbd",
+      "sha256": "5216dc9e5f61f3b7083caaba33a2c93b145abf6def52a1dd73498459bcaf67d0",
+      "bytes": 1459
+    },
+    {
+      "path": "requirements.txt",
+      "blob_sha1": "fbeeefc235c25f08cd38725c78df6eb668425fa5",
+      "sha256": "b9a18eca1299d170d45cff5ca07e7c0c88dd6b61356f4c9cb04a6c12a8499d41",
+      "bytes": 85
+    },
+    {
+      "path": "scripts/upload_to_kaggle.py",
+      "blob_sha1": "460e521d535e4df21c7ca33dd4221e06c591ed37",
+      "sha256": "a4ee8583ffcf6f9be274576677fee69eebeef635c89cd4f6f585d97ca0557094",
+      "bytes": 3071
+    },
+    {
+      "path": "src/__init__.py",
+      "blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "src/config.py",
+      "blob_sha1": "22d34f4b5cd6369236ea10b8e9854512a9c425f9",
+      "sha256": "562c2a58fda4c74a70e8fb28dc0e15f3e9cfa24a9e265769309d859190315ba7",
+      "bytes": 5701
+    },
+    {
+      "path": "src/model.py",
+      "blob_sha1": "da813c21a170d9e5c0a5ad957841c888f11313f6",
+      "sha256": "921abd031894cf90b566a6fb6dbdcafa4b0231c7a4692602dfb17784e3177620",
+      "bytes": 16430
+    },
+    {
+      "path": "src/predict.py",
+      "blob_sha1": "07ee54233e1823e57ed623cddd52a5ecf4dca279",
+      "sha256": "d814155e3c36b79a6cfd99795377621eeba76f3e04eece331de4ef68ffe9b063",
+      "bytes": 8115
+    },
+    {
+      "path": "src/preprocess.py",
+      "blob_sha1": "504c2ac0df085837189b1ab6d0ef305c45c6a841",
+      "sha256": "f6f541f9562b3b37ee957feec880463a4ba249ba134c167097a9b5dc36a32a99",
+      "bytes": 47409
+    },
+    {
+      "path": "src/utils.py",
+      "blob_sha1": "6bec628716d3a9f7f7cbe8ecdb401489ef4c79cc",
+      "sha256": "ef766251ccd93c0ed8a976834149139bd67f12ad7e8134235650bf7e68464982",
+      "bytes": 6533
+    },
+    {
+      "path": "train.py",
+      "blob_sha1": "edb6cf5d9183d0786ddf1265f913bcf85d75ba8d",
+      "sha256": "5204511ca38179c0436c38dbae7f3dc08c61f6fec791e1a04f36b6d3ffd6ff99",
+      "bytes": 4584
+    }
+  ]
+}

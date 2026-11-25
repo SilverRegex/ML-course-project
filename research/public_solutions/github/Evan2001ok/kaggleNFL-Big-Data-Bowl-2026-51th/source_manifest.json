@@ -1,0 +1,19 @@
+{
+  "repository": "Evan2001ok/kaggleNFL-Big-Data-Bowl-2026-51th",
+  "commit": "3324cf665d1f9901f4d14f12783b3bbb6f1f8365",
+  "files": [
+    {
+      "path": "README.md",
+      "blob_sha1": "ba5d14bb9a623076630c1ca04ea885b63d497b77",
+      "sha256": "5a46d4e06eb8a48308bcdf9cd5da6c5909967d5ffc57dee7bc7db079b494abb6",
+      "bytes": 62
+    },
+    {
+      "path": "nfl_modelset.ipynb.gz",
+      "blob_sha1": "9fd660908fc97e057de2957e428f6c384c9cea3d",
+      "sha256": "37be6e20864c4a5b008d77d3afff1e7f90b8ea8e89634ad8237b39d152239127",
+      "bytes": 849438,
+      "compression": "gzip"
+    }
+  ]
+}

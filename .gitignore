@@ -11,6 +11,14 @@ out/correctness/submission_*.csv
 out/correctness/full/submission_*.csv
 
 .venv/
+.venv-neural/
+runtime/
+out/neural/
+# Original notebook payloads are archived losslessly as .ipynb.gz.
+research/public_solutions/**/*.ipynb
+# Initial duplicate pulls are superseded by owner/slug archives in the manifest.
+research/public_solutions/code/nfl2026-1st-place-train/
+research/public_solutions/code/nfl2026-1st-place-inference/
 .pytest_cache/
 tests/.tmp/
 

@@ -1,0 +1,50 @@
+{
+  "languageNullable": "python",
+  "kernelTypeNullable": "notebook",
+  "isPrivateNullable": false,
+  "enableGpuNullable": true,
+  "enableTpuNullable": false,
+  "enableInternetNullable": false,
+  "currentVersionNumberNullable": 12,
+  "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:23c0e8309600afc19063b29d98f0f1e58dc32d03369b15ad204d43d90add6325",
+  "machineShapeNullable": "NvidiaTeslaT4",
+  "id": 96847291,
+  "ref": "pankajiitr/nfl-2026-3-models",
+  "title": "NFL 2026 3 Models",
+  "author": "Pankaj Gupta",
+  "slug": "nfl-2026-3-models",
+  "lastRunTime": "2026-11-22T03:44:10.4292025Z",
+  "language": "python",
+  "hasLanguage": true,
+  "kernelType": "notebook",
+  "hasKernelType": true,
+  "isPrivate": false,
+  "hasIsPrivate": true,
+  "enableGpu": true,
+  "hasEnableGpu": true,
+  "enableTpu": false,
+  "hasEnableTpu": true,
+  "enableInternet": false,
+  "hasEnableInternet": true,
+  "categoryIds": [
+    "gpu"
+  ],
+  "datasetDataSources": [
+    "chengzhijiang/hsiaosuan-sttn",
+    "pankajiitr/nfl-bdb-2026"
+  ],
+  "kernelDataSources": [
+    "yusufsertkayaysk/nfl-big-data-bowl-2026-lb-0-604"
+  ],
+  "competitionDataSources": [
+    "nfl-big-data-bowl-2026-prediction"
+  ],
+  "modelDataSources": [],
+  "totalVotes": 184,
+  "currentVersionNumber": 12,
+  "hasCurrentVersionNumber": true,
+  "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:23c0e8309600afc19063b29d98f0f1e58dc32d03369b15ad204d43d90add6325",
+  "hasDockerImage": true,
+  "machineShape": "NvidiaTeslaT4",
+  "hasMachineShape": true
+}
