@@ -1,0 +1,17 @@
+Completed the CPU/synthetic reconstruction and downloader audit. **126 tests passed in 3.04 seconds**, using `.venv-neural/bin/python`, GPUs disabled, `OMP_NUM_THREADS=4`, `OPENBLAS_NUM_THREADS=1`, and the requested workspace test directory. Syntax and acceptance-hash checks also passed.
+
+Concrete fixes include:
+
+- Strict validation IDs and deterministic generator handling across weeks; workspace containment now applies to library writes.
+- Canonical output rows now align with flattened arrays. Clocks, target flags, metadata and one-time heading conversion receive explicit checks.
+- Source hashes precede parsing; duplicate headers fail before pandas renames them. Split provenance is included in one completion-manifest write.
+- Streaming, range identity/length checks, strict CSV parsing, ZIP member/CRC checks and immutable existing CSVs are covered by local fixtures and mocks.
+
+Changed paths:
+
+- [src/nfl_historical.py](/DATA/disk0/zuocy/workspace/ml/ML-course-project/src/nfl_historical.py), [scripts/build_historical.py](/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/build_historical.py), [scripts/fetch_historical.py](/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/fetch_historical.py)
+- [tests/test_historical.py](/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/test_historical.py), [tests/test_historical_acquisition.py](/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/test_historical_acquisition.py)
+- [Reconstruction plan](/DATA/disk0/zuocy/workspace/ml/ML-course-project/docs/historical_data_reconstruction_plan.md), [acquisition documentation](/DATA/disk0/zuocy/workspace/ml/ML-course-project/docs/historical_acquisition.md)
+- [Acceptance JSON](/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/cpu_phase/historical_acceptance.json), [test log](/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/cpu_historical_tests.log)
+
+The acceptance JSON records exact verification commands, results and changed source hashes. **No real CSV was acquired or declared training-ready.** Authentic headers, official transport/compression behavior, source provenance and real play-retention/role audits still require historical-source access. The original HTTP 403 manifest remains unchanged; no requests were repeated or agreements accepted.

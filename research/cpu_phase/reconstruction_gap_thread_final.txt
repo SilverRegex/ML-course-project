@@ -1,0 +1,21 @@
+The local performance gap is verified, but we cannot quantify a gap to the original second-place author’s method: their full executable and a verified score on our exact split are unavailable.
+
+For the completed **seed-0, 120-pass runs**, trained on weeks 1–16 and validated on weeks 17–18, with batch64, physical Huber0.5 yards, time decay0.03, RAdam0.0005 and EMA0.9995 after pass30:
+
+- **Selected RMSE:** recurrent mechanism reconstruction **0.561027**, champion **0.477875** yards. Gap: **0.083152 yards**, or **17.40%**. Paired 95% interval: **0.066508–0.100228 yards**, using 2,000 whole-game resamples across 32 games.
+- **Coverage verified:** all **62,758 full-key raw labels** match both saved prediction files exactly.
+- **Broad deficit:** champion wins **31/32 games** and **1,217/1,559 plays**. Coverage defenders contribute **86.30%** of excess squared error; frames16–32 contribute **65.68%**.
+- **Learning trend:** over EMA passes101–120, recurrent validation slope is **−0.000209 yards/pass**. This supports a continuation control, but does not prove undertraining. The final-to-final gap remains **0.080839 yards**.
+
+Static inspection confirms equal-weight neighbor pooling before target-dependent fusion, with no learned target-specific neighbor selection. The physical cumulative decoder subtracts the target center once; no predictive-code defect was established. Capacity, features, normalization, interaction and decoding differ simultaneously, so optimizer, data and architectural causality remain unresolved.
+
+The five prioritized controls are: same-split source anchor; reuse fourth-model recurrent/spatial attention blocks; direct versus cumulative decoding; separate capacity and normalization controls; then a separate historical-data stage. These are specifications only.
+
+Saved files:
+
+- [Audit report](/DATA/disk0/zuocy/workspace/ml/ML-course-project/docs/reconstruction_gap_audit.md)
+- [Numeric evidence](/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/cpu_phase/reconstruction_gap/evidence.json) and [artifact guide](/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/cpu_phase/reconstruction_gap/README.md)
+- [Five-control plan](/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/cpu_phase/reconstruction_gap/control_plan.json)
+- [Hashes](/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/cpu_phase/reconstruction_gap/hashes.json) and [command log](/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/cpu_reconstruction_gap.log)
+
+CPU-only work completed within the authorized paths. No model evaluation, training, downloads, agents, shared-file edits or commits. Uncertainty remains conditional on selected single-seed checkpoints and reused temporal validation; no leaderboard equivalence is claimed.

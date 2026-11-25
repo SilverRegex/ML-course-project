@@ -1,0 +1,136 @@
+{
+  "recorded_at_utc": "2026-11-25T10:28:39.501311+00:00",
+  "release_at_utc": "2026-11-25T09:45:30.182030+00:00",
+  "reason": "User requested pause and GPU-memory release; all verified owned processes terminated",
+  "gpu_policy": "No GPU currently available; future work restricted to physical0/1",
+  "runs": [
+    {
+      "run": "champion_physical_huber_seed0",
+      "completed_passes": 120,
+      "requested_passes": 120,
+      "execution_state": "complete",
+      "selected_pass": 113,
+      "selected_rmse_yards": 0.4778751235568051,
+      "has_full_resume_state": false,
+      "artifact_sha256": {
+        "status.json": "9521dda6a21e141df3444ab867afc8606e3f74ce2f66af13962753479cfb18d2",
+        "best.pt": "1007d9e2aad1a0ccad18d41197d58d15ee03eb72317f18ec94480660f802bdbf",
+        "validation_predictions.parquet": "5590a5c7a13978b07e35a043d834beb163f72ea2292a30e65a5bb62066ae2e55",
+        "conditions.json": "5b7ffe2b03365547daa0df8e5f2a07792060cccdbd57d748ec8740f9d0579d9c",
+        "epochs.jsonl": "4f9cebdeca866251353dea4b1d3525befb8fbe28f1dcba3df7639de4bfef3d35"
+      }
+    },
+    {
+      "run": "fifth_no_rope_huber_seed0",
+      "completed_passes": 8,
+      "requested_passes": 120,
+      "execution_state": "terminated_at_user_request",
+      "selected_pass": 8,
+      "selected_rmse_yards": 0.8975162323699132,
+      "has_full_resume_state": false,
+      "artifact_sha256": {
+        "status.json": "dec6c345860f01e4490ae4d3acee8f0a99527e82500daa8816749708985f85e7",
+        "best.pt": "61d1c931c109dcc46b409424dd137046136114907946d32fc20c8e32de04ea5c",
+        "validation_predictions.parquet": "53ecd97f06c224380b08b87cb6cad35b493a3d8bbb6c364c52d4608b23b89b82",
+        "conditions.json": "5db5c9da9e2c7620a4a93dbb9404907d4202de728c31af9737566a535980908c",
+        "epochs.jsonl": "3bad121c2cbfdf875ec6e1a2ac4c9d552f4bd717e878e431daf99c007611b188"
+      }
+    },
+    {
+      "run": "fifth_rope_huber_seed0",
+      "completed_passes": 66,
+      "requested_passes": 120,
+      "execution_state": "terminated_at_user_request",
+      "selected_pass": 62,
+      "selected_rmse_yards": 0.531912382005425,
+      "has_full_resume_state": false,
+      "artifact_sha256": {
+        "status.json": "86524bb058a94b973c3d5de7d53aa52f381d2cc4c963cb73d7eee26458360fed",
+        "best.pt": "513d0f64be9ef5bf964841aa0428d3f924952360d5681749f2ffaf9b4dd8ff8a",
+        "validation_predictions.parquet": "34ad27c62b150d45250623da6ae6bbcbaaf74633f4ee4c913d97fae5c52c75dc",
+        "conditions.json": "80369014698054917fb17efc041b5850af09309e5ee57181b5721b5c9f608967",
+        "epochs.jsonl": "386b70e78e0331501b79351e5554fcb6796d6a2700c50f107e8738b76cd56c70"
+      }
+    },
+    {
+      "run": "fourth_horizon34_huber_seed0",
+      "completed_passes": 110,
+      "requested_passes": 120,
+      "execution_state": "terminated_at_user_request",
+      "selected_pass": 109,
+      "selected_rmse_yards": 0.5051555352798748,
+      "has_full_resume_state": false,
+      "artifact_sha256": {
+        "status.json": "f9f88e79fcf1425f5bacbe0922939ded3cb46b2499fcac150101953c6a37757c",
+        "best.pt": "f3664ff1b6c73857e620091481fbe3b99ad848ff332cbbb6c28d5b9521088bd0",
+        "validation_predictions.parquet": "b7b4ca501603b7bc622e58829d869060f39dfe0ab6def11322ef216143c03272",
+        "conditions.json": "2a04c983cc5939dceb3b147499525db4119969eded2eaa0451cd378211e96e60",
+        "epochs.jsonl": "5624599a04b08cd99eed8ef4fd8875bab90cd33ae41dc46eeeffb0c531b7a185"
+      }
+    },
+    {
+      "run": "second_recurrent_gaussian_seed0",
+      "completed_passes": 17,
+      "requested_passes": 120,
+      "execution_state": "terminated_at_user_request",
+      "selected_pass": 15,
+      "selected_rmse_yards": 0.6752275667841211,
+      "has_full_resume_state": false,
+      "artifact_sha256": {
+        "status.json": "cde21fcf871bf99e11320d386bacbc9bbf7532a2d5fd93b5bc093154c6101492",
+        "best.pt": "2b3bdb04e43b9ef0e6837e1ba23ffe0427e241b25322ac2f4b16612a27caa4e6",
+        "validation_predictions.parquet": "a0ad674f1234b4b60c82550d86451032add4326b6c71ddd23205bb8213cd58f5",
+        "conditions.json": "0390f0cd482236f94b32498e4d65ead1131d263e016544d1ee2257b17c710e8a",
+        "epochs.jsonl": "f9c9e03f5a778720d2c782729696f2359f87aae61dde9136505f56f028bb7199"
+      }
+    },
+    {
+      "run": "second_recurrent_huber_seed0",
+      "completed_passes": 120,
+      "requested_passes": 120,
+      "execution_state": "complete",
+      "selected_pass": 120,
+      "selected_rmse_yards": 0.5610269111794647,
+      "has_full_resume_state": false,
+      "artifact_sha256": {
+        "status.json": "62bf29a8715097c5cb1df0bad92d07b48bfeea9a0aa71986e46dce13566757d4",
+        "best.pt": "410e03c3e0d65b0f74617ccb2aeaa735090f5fc338bfeedc4c96dc06c76a4b65",
+        "validation_predictions.parquet": "f31868bbf4126ab25697a6cb5a60a406effd4f0269a52169a5474115c3fc547f",
+        "conditions.json": "522c6e3e0ffb6fa89e5e510be95ea9415ea9bbfa4216d02bbe65ccd7c9f1c925",
+        "epochs.jsonl": "1de2e8d25ad6f28edfbd35fb59515c84e50700e6d19de491ebe5325873439907"
+      }
+    },
+    {
+      "run": "third_dual_auxiliary_seed0",
+      "completed_passes": 83,
+      "requested_passes": 120,
+      "execution_state": "terminated_at_user_request",
+      "selected_pass": 83,
+      "selected_rmse_yards": 0.5096181158818145,
+      "has_full_resume_state": false,
+      "artifact_sha256": {
+        "status.json": "f9b8981f05afaf0486d989473b227f1a4a7548f252dcb25e8399265e79c28a99",
+        "best.pt": "3b55cfbead64c26f198fdbc95f34afc29991029fba7ff535709644358668ca6a",
+        "validation_predictions.parquet": "25c1f8e1819be28ccf3f1dcb0e487c2a8c9386eb45c01dc677fe8f79af0fc8a4",
+        "conditions.json": "6cc9de03292ccef995d413ec8f6a154f3ec4cd5d0776425f7873b37db64c9736",
+        "epochs.jsonl": "b4ddbfaee1faf82e9eb8c858c58b4e19c674186fa5c9d188ec439d9a78a7b92e"
+      }
+    },
+    {
+      "run": "third_primary_only_seed0",
+      "completed_passes": 100,
+      "requested_passes": 120,
+      "execution_state": "terminated_at_user_request",
+      "selected_pass": 100,
+      "selected_rmse_yards": 0.5141727455150447,
+      "has_full_resume_state": false,
+      "artifact_sha256": {
+        "status.json": "9fce634cec51271e3931e64b207fff621a5f958f5b4f9adedecbf1cb64142d26",
+        "best.pt": "73a88cea1d74fb3b61d448d98276b367166652d250adfb214caa50759703546b",
+        "validation_predictions.parquet": "465785f6d4d170c864e6b519161ac83ce47770b3a24e6291153eb7dd05ff58a3",
+        "conditions.json": "503b7c68a9a7959cca782a4c9accdbee6d15486e4441212c46b15b943fadb6dc",
+        "epochs.jsonl": "d7b9a0684088f5db3914305c2ae657b6b56c84c6bc513d97697bf287e3ae66cd"
+      }
+    }
+  ]
+}

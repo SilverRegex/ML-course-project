@@ -98,8 +98,51 @@ audit or findings are claimed. Its prompt and failure log are retained under
 `research/leading_methods/` and `logs/reproduction/independent_champion_audit.jsonl`.
 No model-provider settings were changed.
 
-Reinspect GPU occupancy before every assignment. All GPUs are authorized, and
-idle sharing requires sufficient free memory plus a sustained idle window;
-nonzero allocation alone does not mean a GPU is computing or free. The launcher
-records this policy and resource changes. Other users' processes are untouched.
-Do not mutate pinned model/data/runner sources while their jobs are starting.
+## GPU interruption and current CPU work
+
+The user restricted future GPU work to cards0/1, then requested a full pause and
+release of our GPU memory. Nineteen verified owned processes were terminated;
+other users' processes were untouched. Two first-five-round runs completed:
+champion physical Huber, 120 passes / selected113 / RMSE0.477875123557, and the
+second-place mechanism reconstruction, 120 passes / selected120 /
+RMSE0.561026911179. The other six were interrupted at passes8/17/66/83/100/110.
+They have best prediction checkpoints but no full optimization state and cannot
+be exactly resumed. Preserved release receipts are under `runtime/control/`;
+CPU-phase interruption evidence is in `research/cpu_phase/`.
+
+Latest authorization: continue NON-GPU work, preferably new independent threads.
+GPU use is currently unavailable and no training is running. Any later GPU
+assignment remains restricted to physical cards0/1. Do not resume the former
+six-GPU launcher. The report-writing goal remains withdrawn.
+
+Four new independent Codex exec threads completed CPU-only tasks, each with
+empty CUDA_VISIBLE_DEVICES, disjoint files and no model override: Muon numerical
+audit, historical reconstruction/acquisition audit, full reflection evaluation,
+and reconstruction-gap analysis. Exact prompts, thread IDs, acceptance hashes
+and final messages are retained in `research/cpu_phase/`; detailed event logs
+remain local. The earlier CLI provider failure is preserved separately and was
+not repeated unchanged; the current configured provider worked.
+
+- Muon:90 CPU tests; subnormal normalization, atomic numerical failure handling,
+  shared output-module aliases and group-option validation fixed. No GPU or
+  full optimizer-factor experiment exists.
+- Historical builder/downloader:126 synthetic CPU tests; strict IDs, iterable
+  handling, key/array alignment, workspace containment, source/split manifests,
+  streaming/range/ZIP/header integrity fixed. Official 2018 downloads still
+  returned403; no real historical CSV or training-ready dataset was acquired.
+- Reflection:58 CPU tests, complete identity restoration and every validation
+  key verified. On the completed champion-Huber checkpoint, identity
+  RMSE0.477875143680 and fixed equal four-reflection RMSE0.490024080899. The
+  augmentation worsens this used temporal-validation score; no weights fitted.
+- Gap audit:the completed recurrent reconstruction is0.083151787623 yards
+  worse than champion under shared physical-Huber conditions, with defender
+  and later-frame deficits. This is not a measured gap to the unavailable
+  original second-author pipeline.
+
+The coordinator added full pass-boundary recovery (live model, optimizer, EMA,
+scheduler, scaler, RNG/loader state and selected artifacts). A real-data CPU
+four-pass interrupted/resumed smoke is bitwise identical to uninterrupted
+training; old interrupted checkpoints remain non-resumable. New CPU integration
+has passed1,076 regression checks. Read `docs/training_state_recovery.md`,
+`docs/reconstruction_gap_audit.md`, `docs/probabilistic_algorithm_options.md`
+and `docs/additional_modeling_hypotheses.md` for limitations and future controls.

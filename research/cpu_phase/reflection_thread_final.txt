@@ -1,0 +1,27 @@
+Completed and verified. **Identity restoration passed; the fixed equal four-reflection mean worsened RMSE by 0.01214894 yards (2.54%).**
+
+Evaluation covered **all 1,559 plays / 62,758 targets from weeks 17–18**, with exact raw game/play/player/frame keys, no missing or duplicate targets, and independently recomputed RMSE from raw CSV coordinates.
+
+| Inference | RMSE, yards |
+|---|---:|
+| Identity | 0.4778751437 |
+| x reflection | 0.5136804062 |
+| y reflection | 0.4798225044 |
+| Both reflections | 0.5185032718 |
+| Equal mean, weight 0.25 each | **0.4900240809** |
+
+The checkpoint completed 120 passes and selected EMA pass 113. Training used weeks 1–16, seed 0, batch 64, physical Huber delta 0.5 yards, time decay 0.03, RAdam 0.0005, and EMA 0.9995 after pass 30.
+
+Identity now directly copies normalized inputs and preserves finite source padding. Every identity input and observed-player inverse prediction was bitwise equal. CPU identity differed from the recorded RMSE by **2.01e-8 yards**; maximum coordinate difference was **9.52e-6 yards**. Tolerances were unchanged.
+
+**58 targeted CPU tests passed**—34 helper tests and 24 evaluator tests—in 1.99 seconds. Full evaluation completed in **50.47 seconds**, using CPU batch 64, 8 threads, deterministic FP32 inference, CUDA hidden, and no autocast. The process exited with code 0.
+
+Files:
+
+- Implementation: [reflection helper](/DATA/disk0/zuocy/workspace/ml/ML-course-project/src/nfl_leading_tta.py), [evaluator](/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/evaluate_leading_tta.py).
+- Tests: [helper tests](/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/test_leading_tta.py), [evaluation tests](/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/test_leading_tta_evaluation.py).
+- Evidence: [acceptance JSON](/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/cpu_phase/reflection_acceptance.json), [results and hashes](/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/cpu_phase/reflection_results.md), [reproduction documentation](/DATA/disk0/zuocy/workspace/ml/ML-course-project/docs/leading_tta.md).
+- Paired outputs: [identity Parquet](/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/cpu_reflection_20261125/champion_physical_huber_seed0/identity_predictions.parquet), [equal-mean Parquet](/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/cpu_reflection_20261125/champion_physical_huber_seed0/tta_predictions.parquet).
+- [Complete scores, source/checkpoint hashes and artifact audit metadata](/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/cpu_reflection_20261125/champion_physical_huber_seed0/result.json), [test log](/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/cpu_reflection_tests.log), [evaluation log](/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/cpu_reflection_champion.log).
+
+This is already-used temporal validation evidence. No official/private or independent-test claim is made. **No blocker or background evaluation remains.**

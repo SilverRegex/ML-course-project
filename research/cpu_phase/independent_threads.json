@@ -1,0 +1,50 @@
+{
+  "threads": [
+    {
+      "task": "muon",
+      "thread_id": "01a21224-35f0-7450-95b8-e7372471dc02",
+      "state": "turn.completed",
+      "mode": "new independent ephemeral Codex exec thread",
+      "gpu_policy": "CUDA_VISIBLE_DEVICES empty",
+      "prompt_sha256": "c50c3f5220ca1b19e689003cc52afc480898059eb8c96ba35fad96deff2e3cee",
+      "log_path": "logs/reproduction/cpu_thread_muon.jsonl",
+      "log_sha256": "e7ebf8fa1696aa529cb5955b08ea08e14477196507fa5e0c4e0b52b7aa199d24",
+      "final_message_path": "research/cpu_phase/muon_thread_final.txt"
+    },
+    {
+      "task": "historical",
+      "thread_id": "01a21224-fc71-7993-9c45-f3a526e24b76",
+      "state": "turn.completed",
+      "mode": "new independent ephemeral Codex exec thread",
+      "gpu_policy": "CUDA_VISIBLE_DEVICES empty",
+      "prompt_sha256": "2223e445645f2c3ad05ff20d7e0ae58478cc880ca075a30c8058eec6cfdae585",
+      "log_path": "logs/reproduction/cpu_thread_historical.jsonl",
+      "log_sha256": "51e6a3214316ced7e0ec7dc70c88eb7724ff654dcc4cfb40cbc767ef740dba0c",
+      "final_message_path": "research/cpu_phase/historical_thread_final.txt"
+    },
+    {
+      "task": "reflection",
+      "thread_id": "01a21224-fc71-76f3-a4bf-a744bd98096a",
+      "state": "turn.completed",
+      "mode": "new independent ephemeral Codex exec thread",
+      "gpu_policy": "CUDA_VISIBLE_DEVICES empty",
+      "prompt_sha256": "431898ac9fd7cac3e4b55ff382dfd3e76cbb7b35255293eb5d0bedb586f383b3",
+      "log_path": "logs/reproduction/cpu_thread_reflection.jsonl",
+      "log_sha256": "cf89e2d845fa56a9431afa91e7b490c0c89f5c34c3a98de3e179533703885b32",
+      "final_message_path": "research/cpu_phase/reflection_thread_final.txt"
+    },
+    {
+      "task": "reconstruction_gap",
+      "thread_id": "01a21229-694d-7853-bea7-318f25c82cb3",
+      "state": "turn.completed",
+      "mode": "new independent ephemeral Codex exec thread",
+      "gpu_policy": "CUDA_VISIBLE_DEVICES empty",
+      "prompt_sha256": "f99c3763309f06f1d9dd1c45670bd7bbbd18af44423506c667783036f0c52f7b",
+      "log_path": "logs/reproduction/cpu_thread_reconstruction_gap.jsonl",
+      "log_sha256": "67cb3e0288994c1ef2c7115cc68f9562260442fa8cce975f4ebfea853bda3c86",
+      "final_message_path": "research/cpu_phase/reconstruction_gap_thread_final.txt"
+    }
+  ],
+  "no_model_override": true,
+  "no_old_child_agents_resumed": true
+}

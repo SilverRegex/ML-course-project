@@ -1,0 +1,13 @@
+CPU acceptance is complete: **90 tests passed in 2.34s** using the prescribed command, PyTorch 2.6.0, empty `CUDA_VISIBLE_DEVICES`, and one PyTorch CPU thread. The existing 45-test suite also passed before changes.
+
+Key fixes preserve nonzero subnormal updates, prevent partial parameter/state changes on numerical failure, recognize shared output-module aliases, and validate per-group AdamW betas. Verification covers independent polynomial arithmetic, rectangular shapes, BF16 transpose limits, AdamW parity, exact CPU state resume, and unchanged global RNG state. **No numerical tolerance was increased.** The pinned MIT notice remains unchanged.
+
+Changed paths:
+
+- [src/nfl_muon.py](/DATA/disk0/zuocy/workspace/ml/ML-course-project/src/nfl_muon.py)
+- [tests/test_muon.py](/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/test_muon.py)
+- [docs/muon_control.md](/DATA/disk0/zuocy/workspace/ml/ML-course-project/docs/muon_control.md)
+- [research/cpu_phase/muon_acceptance.json](/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/cpu_phase/muon_acceptance.json)
+- [logs/reproduction/cpu_muon_tests.log](/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/cpu_muon_tests.log)
+
+The acceptance JSON records the exact command/result, verified source hashes, and numerical evidence. Remaining limits: BF16 bounds apply to the declared CPU fixtures; transactional staging adds unmeasured memory/time overhead. No GPU operation, model training, real-model integration, or Kaggle submission was performed.
