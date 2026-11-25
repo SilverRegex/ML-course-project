@@ -1,4 +1,4 @@
-"""Bounded synthetic CPU correctness evidence, never forecasting-score evidence."""
+"""Bounded CPU checks and opt-in remote CUDA checks; no score evidence."""
 
 from collections.abc import Mapping
 import hashlib
@@ -593,6 +593,221 @@ def test_default_22_player_48_frame_grid_bounded_sampling(algorithm):
     actual = small.sample(data, num_samples=2, steps=2, generator=generator(73))
     assert actual.shape == (2, 1, 22, 48, 2)
     assert torch.isfinite(actual).all()
+
+
+@pytest.mark.parametrize('algorithm', ALGORITHMS)
+def test_outer_cpu_autocast_cannot_change_transport_precision(batch, algorithm):
+    small = model(algorithm)
+    expected_loss = small.training_objective(batch, generator=generator(71))['loss']
+    expected_samples = small.sample(batch, generator=generator(72))
+    with torch.autocast('cpu', dtype=torch.bfloat16):
+        actual_loss = small.training_objective(batch, generator=generator(71))['loss']
+        actual_samples = small.sample(batch, generator=generator(72))
+    assert actual_loss.dtype == actual_samples.dtype == torch.float32
+    torch.testing.assert_close(actual_loss, expected_loss, rtol=0, atol=0)
+    torch.testing.assert_close(actual_samples, expected_samples, rtol=0, atol=0)
+
+
+@pytest.mark.parametrize('algorithm', ALGORITHMS)
+def test_device_and_low_precision_validation_before_random_draws(batch, algorithm):
+    rng = generator(73)
+    original_rng = rng.get_state().clone()
+    small = model(algorithm)
+    data = clone(batch)
+    data['ball'] = data['ball'].to('meta')
+    with pytest.raises(ValueError, match='metadata must share the model device'):
+        small.training_objective(data, generator=rng)
+    data = clone(batch)
+    data['target'] = data['target'].to('meta')
+    with pytest.raises(ValueError, match='model device and dtype'):
+        small.training_objective(data, generator=rng)
+    data = {name: value.half() if value.is_floating_point() else value.clone()
+            for name, value in batch.items()}
+    with pytest.raises(ValueError, match='dtype must agree'):
+        small.half().training_objective(data, generator=rng)
+    assert torch.equal(rng.get_state(), original_rng)
+
+
+@pytest.mark.parametrize('algorithm', ALGORITHMS)
+def test_cpu_execution_never_queries_or_initializes_cuda(batch, algorithm, monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError('CPU generative execution accessed CUDA')
+    for name in ('is_available', 'init', '_lazy_init', 'current_device',
+                 'get_rng_state', 'get_rng_state_all'):
+        monkeypatch.setattr(torch.cuda, name, forbidden)
+    small = model(algorithm)
+    small.training_objective(batch, generator=generator())['loss'].backward()
+    assert small.sample(LabelForbidden(batch), generator=generator()).device.type == 'cpu'
+    assert small(LabelForbidden(batch))['mean'].device.type == 'cpu'
+
+
+@pytest.fixture(scope='module')
+def cuda_device():
+    # Never query/init CUDA in ordinary CPU runs. Enable only on authorized
+    # SSH host t_a800; the coordinator owns device allocation and deployment.
+    if os.environ.get('RUN_GENERATIVE_CUDA_CHECKS') != '1':
+        pytest.skip('Remote CUDA acceptance opt-in is disabled')
+    assert os.environ.get('CUBLAS_WORKSPACE_CONFIG') in (':4096:8', ':16:8'), (
+        'Set CUBLAS_WORKSPACE_CONFIG before CUDA initialization for exact replay')
+    assert torch.cuda.is_available(), 'CUDA acceptance was enabled but CUDA is unavailable'
+    device = torch.device(os.environ.get('GENERATIVE_CUDA_DEVICE', 'cuda:0'))
+    assert device.type == 'cuda'
+    device = torch.device('cuda', torch.cuda.current_device() if device.index is None else device.index)
+    old = (torch.are_deterministic_algorithms_enabled(),
+           torch.is_deterministic_algorithms_warn_only_enabled(),
+           torch.backends.cudnn.benchmark, torch.backends.cudnn.deterministic,
+           torch.backends.cuda.matmul.allow_tf32, torch.backends.cudnn.allow_tf32)
+    original_rng = torch.cuda.get_rng_state(device)
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    try:
+        yield device
+    finally:
+        torch.cuda.set_rng_state(original_rng, device)
+        torch.use_deterministic_algorithms(old[0], warn_only=old[1])
+        torch.backends.cudnn.benchmark, torch.backends.cudnn.deterministic = old[2:4]
+        torch.backends.cuda.matmul.allow_tf32, torch.backends.cudnn.allow_tf32 = old[4:]
+
+
+@pytest.mark.parametrize('algorithm', ALGORITHMS)
+def test_cuda_analytic_transport_cpu_rng_and_device_clocks(batch, algorithm, cuda_device):
+    cpu_model = model(algorithm)
+    cuda_model = model(algorithm).to(cuda_device)
+    cpu_model.transport = ConstantTransport(0.25)
+    cuda_model.transport = ConstantTransport(0.25)
+    data = {name: value.to(cuda_device) for name, value in batch.items()}
+    cpu_rng, cuda_rng = generator(43), generator(43)
+    global_cpu = torch.get_rng_state().clone()
+    global_cuda = torch.cuda.get_rng_state(cuda_device).clone()
+    cpu_loss = cpu_model.training_objective(batch, generator=cpu_rng)['loss']
+    cuda_loss = cuda_model.training_objective(data, generator=cuda_rng)['loss']
+    torch.testing.assert_close(cuda_loss.cpu(), cpu_loss, rtol=2e-6, atol=2e-6)
+    assert torch.equal(cpu_rng.get_state(), cuda_rng.get_state())
+    cpu_call, cuda_call = cpu_model.transport.calls[0], cuda_model.transport.calls[0]
+    for name in ('path', 'physical', 'transport', 'valid', 'duration'):
+        assert cuda_call[name].device == cuda_device
+        torch.testing.assert_close(cuda_call[name].cpu(), cpu_call[name], rtol=1e-6, atol=1e-6)
+    # Generated initialization must equal the CPU requested-coordinate draw,
+    # including its exact padding-independent RNG continuation.
+    expected_rng, actual_rng = generator(23), generator(23)
+    valid = data['target_mask'][None].expand(3, -1, -1, -1)
+    expected_noise = torch.zeros(3, 2, 4, 7, 2)
+    expected_noise[valid.cpu()] = torch.randn((int(valid.sum()), 2), generator=expected_rng)
+    supplied = cuda_model.sample(LabelForbidden(data), initial_noise=expected_noise.to(cuda_device))
+    generated = cuda_model.sample(LabelForbidden(data), generator=actual_rng)
+    torch.testing.assert_close(generated, supplied, rtol=0, atol=0)
+    assert torch.equal(expected_rng.get_state(), actual_rng.get_state())
+    assert torch.count_nonzero(generated[~valid]) == 0
+    assert torch.equal(global_cpu, torch.get_rng_state())
+    assert torch.equal(global_cuda, torch.cuda.get_rng_state(cuda_device))
+
+
+@pytest.mark.parametrize('algorithm', ALGORITHMS)
+def test_cuda_loss_masks_rng_optimizer_and_sampler_roundtrip(
+        batch, algorithm, cuda_device, checkpoint_directory):
+    small = model(algorithm, sample_count=5, sampling_steps=3).to(cuda_device)
+    small.evaluation_seed.fill_(314)
+    data = {name: value.to(cuda_device) for name, value in batch.items()}
+    observed = data['player_mask'][..., None] & data['history_mask'][:, None]
+    data['dynamic'] = data['dynamic'].masked_fill(~observed[..., None], float('nan')).requires_grad_()
+    data['static'] = data['static'].masked_fill(~data['player_mask'][..., None], float('nan')).requires_grad_()
+    data['target'] = data['target'].masked_fill(~data['target_mask'][..., None], float('nan')).requires_grad_()
+    for name in ('positions', 'velocities', 'orientation', 'raw_motion'):
+        data[name].masked_fill_(~observed[..., None], float('nan'))
+    optimizer = torch.optim.AdamW(small.parameters(), lr=1e-3, foreach=False, fused=False)
+    rng = generator(101)
+    global_cpu = torch.get_rng_state().clone()
+    global_cuda = torch.cuda.get_rng_state(cuda_device).clone()
+
+    def update(network, opt, draw_rng):
+        opt.zero_grad(set_to_none=True)
+        for name in ('dynamic', 'static', 'target'):
+            data[name].grad = None
+        loss = network.training_objective(data, generator=draw_rng)['loss']
+        assert loss.device == cuda_device and torch.isfinite(loss)
+        loss.backward()
+        assert torch.count_nonzero(data['target'].grad[~data['target_mask']]) == 0
+        assert torch.count_nonzero(data['dynamic'].grad[~observed]) == 0
+        assert torch.count_nonzero(data['static'].grad[~data['player_mask']]) == 0
+        assert data['target'].grad[data['target_mask']].abs().sum() > 0
+        assert all(parameter.grad is not None and torch.isfinite(parameter.grad).all()
+                   for parameter in network.parameters())
+        opt.step()
+        return loss.detach()
+
+    before = small.transport.output.weight.detach().clone()
+    update(small, optimizer, rng)
+    assert not torch.equal(before, small.transport.output.weight)
+    expected_forward = small(LabelForbidden(data))['mean']
+    initial = noise(batch, count=5).to(cuda_device)
+    poisoned = initial.masked_fill(~data['target_mask'][None, ..., None], float('nan'))
+    torch.testing.assert_close(small.sample(LabelForbidden(data), initial_noise=poisoned),
+                               small.sample(LabelForbidden(data), initial_noise=initial), rtol=0, atol=0)
+    checkpoint = checkpoint_directory / 'cuda_continuation.pt'
+    torch.save({'model': small.state_dict(), 'optimizer': optimizer.state_dict(),
+                'generator': rng.get_state()}, checkpoint)
+    expected_loss = update(small, optimizer, rng)
+    expected_samples = small.sample(LabelForbidden(data), generator=rng)
+    assert torch.equal(global_cpu, torch.get_rng_state())
+    assert torch.equal(global_cuda, torch.cuda.get_rng_state(cuda_device))
+    # Constructing the restored model uses CPU initialization randomness, which
+    # is separate from the caller's checkpointed training/sampling generator.
+    restored = model(algorithm).to(cuda_device)
+    restored_optimizer = torch.optim.AdamW(restored.parameters(), lr=1e-3, foreach=False, fused=False)
+    payload = torch.load(checkpoint, map_location='cpu', weights_only=True)
+    restored.load_state_dict(payload['model'])
+    restored_optimizer.load_state_dict(payload['optimizer'])
+    resumed_rng = generator(0).set_state(payload['generator'])
+    assert restored.evaluation_seed.item() == 314
+    assert restored.sample_count == 5 and restored.sampling_steps == 3
+    torch.testing.assert_close(restored(LabelForbidden(data))['mean'], expected_forward, rtol=0, atol=0)
+    torch.testing.assert_close(update(restored, restored_optimizer, resumed_rng), expected_loss, rtol=0, atol=0)
+    for actual, expected in zip(restored.parameters(), small.parameters(), strict=True):
+        torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+    torch.testing.assert_close(restored.sample(LabelForbidden(data), generator=resumed_rng),
+                               expected_samples, rtol=0, atol=0)
+    assert torch.equal(resumed_rng.get_state(), rng.get_state())
+    assert torch.isfinite(expected_samples).all()
+    assert torch.count_nonzero(expected_samples[:, ~data['target_mask']]) == 0
+
+
+@pytest.mark.parametrize('algorithm', ALGORITHMS)
+def test_cuda_outer_fp16_autocast_and_device_mismatches(batch, algorithm, cuda_device):
+    small = model(algorithm).to(cuda_device)
+    data = {name: value.to(cuda_device) for name, value in batch.items()}
+    # Values beyond FP16's finite range expose accidental autocast in the path
+    # projection; the declared FP32 transport must remain finite and identical.
+    initial = torch.full((3, 2, 4, 7, 2), 70000., device=cuda_device)
+    expected = small.sample(LabelForbidden(data), initial_noise=initial)
+    expected_loss = small.training_objective(data, generator=generator(71))['loss']
+    with torch.autocast('cuda', dtype=torch.float16):
+        actual = small.sample(LabelForbidden(data), initial_noise=initial)
+        actual_loss = small.training_objective(data, generator=generator(71))['loss']
+    assert actual.dtype == actual_loss.dtype == torch.float32
+    assert torch.isfinite(actual).all()
+    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+    torch.testing.assert_close(actual_loss, expected_loss, rtol=0, atol=0)
+    rng = generator(73)
+    state = rng.get_state().clone()
+    with pytest.raises(ValueError, match='device must agree'):
+        small.sample(batch, generator=rng)
+    invalid = dict(data, target=batch['target'])
+    with pytest.raises(ValueError, match='model device and dtype'):
+        small.training_objective(invalid, generator=rng)
+    invalid = dict(data, target_mask=batch['target_mask'])
+    with pytest.raises(ValueError, match='exactly match target_mask'):
+        small.training_objective(invalid, generator=rng)
+    invalid = dict(data, forecast_horizon=batch['forecast_horizon'])
+    with pytest.raises(ValueError, match='metadata must share the model device'):
+        small.sample(invalid, generator=rng)
+    with pytest.raises(ValueError, match='model device and dtype'):
+        small.sample(data, initial_noise=initial.cpu())
+    with pytest.raises(ValueError, match='isolated'):
+        small.sample(data, generator=torch.Generator(device=cuda_device).manual_seed(73))
+    assert torch.equal(rng.get_state(), state)
 
 
 @pytest.fixture(scope='module')

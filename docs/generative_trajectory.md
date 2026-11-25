@@ -40,7 +40,7 @@ request counts, and `leading_collate` retains normalization metadata as `[2]`.
 The coordinator has repaired `ReferenceEma` to handle dictionary-valued root
 and nested `_extra_state`; this module retains its sampler metadata rather
 than removing checkpoint configuration to accommodate a tensor-only EMA loop.
-CPU remains an explicit model restriction. Shared integration must dispatch
+The model now supports matching CPU or CUDA model/data devices. Shared integration must dispatch
 `training_objective` with an isolated CPU generator and keep `forward` for
 evaluation; its compatibility output fields cannot train the transport.
 For Muon–AdamW, explicitly route `transport.output` to AdamW. Full trainer,
@@ -150,12 +150,22 @@ these two algorithms are the first implementation scope.
 
 ## RNG, checkpoint and common output policy
 
-Current execution supports CPU float32/float64 only. Model and observation dtypes
-must match. Sampling requires exactly one of an isolated CPU `torch.Generator`
-or supplied `initial_noise[K,B,P,H,2]`. The global CPU generator is explicitly
-rejected. Training randomness comes only from the supplied generator: requested
-Gaussian coordinates are drawn first, then the per-play time/indices. Sampling
-and loss calls leave the global RNG state unchanged after model construction;
+Execution supports CPU and CUDA with float32/float64 model parameters and
+observations. Model parameters, buffers and observation/request tensors must
+share one device; observation/model dtypes must match. Targets must also match
+for training. Float16/bfloat16 parameters are rejected. Encoder and transport
+explicitly disable outer autocast so repeated flow/DDIM steps keep the model
+dtype; the coordinator can use FP32 CUDA without changing the RNG policy.
+
+Sampling requires exactly one of an isolated CPU `torch.Generator` or supplied
+`initial_noise[K,B,P,H,2]` on the model device/dtype. The global CPU generator
+and CUDA generators are explicitly rejected. Requested-coordinate noise,
+per-play flow times and diffusion indices always draw on CPU before transfer
+to the model device. CPU mask ordering and draw counts are preserved, including
+generator continuation across CPU/CUDA device changes. Physical/transport
+clocks and indexed diffusion coefficients use the path device; the fixed DDIM
+index grid is calculated on CPU. No CUDA random draws occur inside the model.
+Sampling and loss calls leave global RNG states unchanged after construction;
 ordinary learned-module initialization uses PyTorch's CPU initialization RNG.
 See the [PyTorch reproducibility documentation](https://github.com/pytorch/pytorch/blob/v2.6.0/docs/source/notes/randomness.rst)
 for explicit generator control.
@@ -165,8 +175,12 @@ structural configuration, sample count and sampling steps. Incompatible
 structural configuration raises on load. Save each caller-owned
 `generator.get_state()` alongside the model; restore using `set_state` to
 continue the sequence exactly. CPU continuation and model roundtrips are tested
-in workspace-only temporary files. Cross-device/platform reproducibility is
-not established.
+in workspace-only temporary files. CUDA tests require deterministic algorithms,
+disabled TF32 and `CUBLAS_WORKSPACE_CONFIG=:4096:8` set before CUDA initialization
+for exact same-device replay. Random-stream continuation is device independent;
+bitwise CPU/CUDA trajectory agreement and cross-platform reproducibility are
+not promised because floating-point kernels differ. Remote CUDA execution
+acceptance is pending; CPU regression passes do not establish CUDA correctness.
 
 `predict_mean` computes the arithmetic mean of exactly the requested sample
 count, defaulting to the constructor's `sample_count`. `forward` creates a fresh
@@ -235,6 +249,31 @@ the existing original matrix-size adjustment and AdamW for `transport.output`.
 Exact play identities, observed horizons, scalar objective values and command
 timings are retained in the acceptance JSON and cache log. Objective values
 are implementation diagnostics, not forecasting scores or optimizer rankings.
+
+CUDA support continues commit `9ac4b83`. No local GPU use is authorized. The
+coordinator owns deployment and execution on SSH host `t_a800`; this worker
+implements support and runs CPU checks only. Opt-in CUDA tests cover both
+algorithms with CPU/CUDA analytic noise/time replay, device-aware clocks,
+isolated global RNG, masked label/history gradients, poisoned path padding,
+one AdamW step followed by checkpointed exact optimizer/sampler continuation,
+non-default sampler metadata, and an outer FP16 autocast counterexample using
+initial values 70000 (outside FP16's finite range). Ordinary CPU runs skip the
+CUDA fixture before any availability query or initialization. A separate CPU
+test patches CUDA queries/initialization to fail and checks loss/backward,
+sampling and forward without touching CUDA.
+
+On the authorized remote host, set `RUN_GENERATIVE_CUDA_CHECKS=1`,
+`GENERATIVE_CUDA_DEVICE=cuda:0` (the allocated visible device), and
+`CUBLAS_WORKSPACE_CONFIG=:4096:8` before running the following. Preserve
+workspace-local `TMPDIR` and base/JUnit paths.
+
+```bash
+.venv-neural/bin/python -m pytest -q -ra --tb=short -p no:cacheprovider \
+  tests/test_generative.py -k cuda
+```
+
+The CUDA cases are synthetic `B=2,P=4,H=7`, width 16,
+one transport block, with no remote training or dataset acquisition.
 
 The acceptance JSON and ordinary log are the authoritative counts/durations and
 exact source hashes. The initial failure was a one-unit float64 rounding

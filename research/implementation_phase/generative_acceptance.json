@@ -93,18 +93,47 @@
       "junit_path": "tests/.tmp/implementation_generative/handoff_final.xml",
       "log_path": "logs/reproduction/implementation_generative_handoff_tests.log",
       "scope": "synthetic, bounded training-cache optimizer continuation and coordinator EMA/state integration"
+    },
+    {
+      "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 RUN_GENERATIVE_CACHE_CHECKS=1 RUN_GENERATIVE_CUDA_CHECKS=0 PYTHONPATH=/DATA/disk0/zuocy/workspace/ml/ML-course-project/src TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative /DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python -c 'import sys, torch, pytest; torch.set_num_threads(1); torch.set_num_interop_threads(1); sys.exit(pytest.main(['\"'\"'-q'\"'\"', '\"'\"'-s'\"'\"', '\"'\"'-ra'\"'\"', '\"'\"'--tb=short'\"'\"', '\"'\"'-p'\"'\"', '\"'\"'no:cacheprovider'\"'\"', '\"'\"'--basetemp=tests/.tmp/generative_cuda_shared_acceptance'\"'\"', '\"'\"'--junitxml=tests/.tmp/implementation_generative/cuda_support_final.xml'\"'\"', '\"'\"'tests/test_exploration_common.py'\"'\"', '\"'\"'tests/test_training_state.py'\"'\"', '\"'\"'tests/test_generative.py'\"'\"']))'",
+      "exit_code": 0,
+      "duration_seconds": 9.718,
+      "tests": {
+        "tests": 122,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 6,
+        "passed": 116
+      },
+      "torch_intraop_threads": 1,
+      "torch_interop_threads": 1,
+      "implementation_source_hashes_sha256": {
+        "src/nfl_generative.py": "8bc30daabc5986bbb0d693c09469a7355388f4a88b712393c25eeddaff1851bd",
+        "tests/test_generative.py": "919b293373b35377254e31ea254405dd0d42f6bf2498242a7bed4303302359d0",
+        "docs/generative_trajectory.md": "77b89f4f73d31dfeb323f97a0dd2dc4f23b56e2ade965a057aa05ee90464af18",
+        "src/nfl_exploration_common.py": "a266a6eb1993171a5b6903952797050abab1159374ec01bc99a09f648a72a2ef",
+        "src/nfl_leading_dataset.py": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe",
+        "src/nfl_muon.py": "3feff08fb15799f440028cc67c0f90fa11f584a8ab1b7807a2e4f25ea8d78b99",
+        "scripts/train_champion_reference.py": "4cf3abbf67c4d6160eb181136af6a03610ab7b2a9616c2e0289ecee083ddd642",
+        "src/nfl_training_state.py": "3a901e875ddd369f07c5b47775a0d219948d64ceb3ff5030dfd1addc2578988a",
+        "tests/test_exploration_common.py": "eb42f5ffd9278a0735d06c2357749a6146c346664f975144df3b58247ac7c94a",
+        "tests/test_training_state.py": "1076b648df91e1b7360c1279a6df127f2e4f72b9d6b8080ba75d8d9d07f63225"
+      },
+      "junit_path": "tests/.tmp/implementation_generative/cuda_support_final.xml",
+      "log_path": "logs/reproduction/implementation_generative_cuda_support.log",
+      "scope": "CPU regressions for CUDA-support implementation; no CUDA operations"
     }
   ],
   "implementation_source_hashes_sha256": {
-    "src/nfl_generative.py": "7776a1aa37a3e3de24b63680f468d5e2e79bfce919c79d30277636f5014deeb8",
-    "tests/test_generative.py": "2751acf018810701992a76592429c53e55974fccddc9e87d5a951e982d2994d9",
-    "docs/generative_trajectory.md": "dafd3ccba695cfd26c3356ace5b1b13036d86bad83f25271cb8be835e7617f3e",
-    "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
-    "src/nfl_leading_dataset.py": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+    "src/nfl_generative.py": "8bc30daabc5986bbb0d693c09469a7355388f4a88b712393c25eeddaff1851bd",
+    "tests/test_generative.py": "919b293373b35377254e31ea254405dd0d42f6bf2498242a7bed4303302359d0",
+    "docs/generative_trajectory.md": "77b89f4f73d31dfeb323f97a0dd2dc4f23b56e2ade965a057aa05ee90464af18",
+    "src/nfl_exploration_common.py": "a266a6eb1993171a5b6903952797050abab1159374ec01bc99a09f648a72a2ef",
+    "src/nfl_leading_dataset.py": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe",
     "src/nfl_muon.py": "3feff08fb15799f440028cc67c0f90fa11f584a8ab1b7807a2e4f25ea8d78b99",
     "scripts/train_champion_reference.py": "4cf3abbf67c4d6160eb181136af6a03610ab7b2a9616c2e0289ecee083ddd642",
     "src/nfl_training_state.py": "3a901e875ddd369f07c5b47775a0d219948d64ceb3ff5030dfd1addc2578988a",
-    "tests/test_exploration_common.py": "9b5ae532cfa1c0895af289c35cf5bcbd2743180e22954c908c49de836415531e",
+    "tests/test_exploration_common.py": "eb42f5ffd9278a0735d06c2357749a6146c346664f975144df3b58247ac7c94a",
     "tests/test_training_state.py": "1076b648df91e1b7360c1279a6df127f2e4f72b9d6b8080ba75d8d9d07f63225"
   },
   "environment": {
@@ -126,16 +155,17 @@
     ],
     "CUDA_operations_requested": false,
     "cuda_build_suffix_is_installed_package_metadata_only": true,
-    "RUN_GENERATIVE_CACHE_CHECKS": "1"
+    "RUN_GENERATIVE_CACHE_CHECKS": "1",
+    "RUN_GENERATIVE_CUDA_CHECKS": "0"
   },
-  "log_path": "logs/reproduction/implementation_generative_handoff_tests.log",
+  "log_path": "logs/reproduction/implementation_generative_cuda_support.log",
   "temporary_directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative",
   "tests": {
-    "tests": 109,
+    "tests": 122,
     "failures": 0,
     "errors": 0,
-    "skipped": 0,
-    "passed": 109
+    "skipped": 6,
+    "passed": 116
   },
   "scope": "implementation checks only; no training/validation score evidence",
   "default_model": {
@@ -178,10 +208,10 @@
     "training_objective",
     "ddim_step"
   ],
-  "status": "passed_cpu_continuation_acceptance",
+  "status": "passed_cpu_regression_cuda_execution_pending",
   "score_evidence": null,
   "limitations": [
-    "CPU-only current policy; no GPU execution",
+    "CUDA support implemented; CUDA execution acceptance pending on authorized SSH host t_a800; no local GPU use",
     "No trained checkpoints or forecasting validation/Kaggle score",
     "Sampling means are finite-K estimates, not proven conditional means",
     "Variance and auxiliary common fields are declared zero compatibility dummies",
@@ -202,8 +232,8 @@
     "test_fixture_sets_interop_threads": false,
     "sampler_extra_state_preserved": true
   },
-  "final_pytest_duration_seconds": 7.914,
-  "final_process_duration_seconds": 9.917,
+  "final_pytest_duration_seconds": 7.73,
+  "final_process_duration_seconds": 9.718,
   "bounded_default_sampling_fixture": {
     "batch": 1,
     "players": 22,
@@ -218,7 +248,8 @@
   },
   "additional_log_paths": [
     "logs/reproduction/implementation_generative_tests.log",
-    "logs/reproduction/implementation_generative_cache_checks.log"
+    "logs/reproduction/implementation_generative_cache_checks.log",
+    "logs/reproduction/implementation_generative_handoff_tests.log"
   ],
   "cached_optimizer_evidence": [
     {
@@ -584,9 +615,10 @@
   ],
   "shared_interface_needs": [
     "Route transport.output to AdamW when using make_muon_groups.",
-    "Call training_objective with an isolated CPU generator; forward is deterministic evaluation only.",
-    "Retain sampler _extra_state; coordinator ReferenceEma now supports root and nested metadata.",
-    "CPU-only model restriction remains explicit; no GPU execution has been verified."
+    "Call training_objective with an isolated CPU generator even for CUDA model/data.",
+    "Move all observation/request/target tensors and model parameters/buffers to one matching CPU or CUDA device.",
+    "Use FP32/FP64 model/data; encoder/transport internally disable outer autocast.",
+    "Coordinator owns remote CUDA acceptance/deployment; no remote training was launched by this worker."
   ],
   "continuation_changes": [
     "Checkpoint temp fixture no longer depends on pytest basetemp name.",
@@ -595,8 +627,47 @@
     "Eight opt-in checksum-verified two-play cache optimizer and exact continuation cases added."
   ],
   "final_test_counts_by_module": {
-    "tests.test_exploration_common": 12,
-    "tests.test_training_state": 9,
-    "tests.test_generative": 88
+    "tests.test_exploration_common": {
+      "passed": 13,
+      "skipped": 0
+    },
+    "tests.test_training_state": {
+      "passed": 9,
+      "skipped": 0
+    },
+    "tests.test_generative": {
+      "passed": 94,
+      "skipped": 6
+    }
+  },
+  "cuda_support": {
+    "base_commit": "9ac4b83",
+    "supported_devices": [
+      "cpu",
+      "cuda"
+    ],
+    "parameter_dtypes": [
+      "float32",
+      "float64"
+    ],
+    "random_draw_device": "cpu",
+    "global_cpu_or_cuda_random_draws": false,
+    "outer_autocast_disabled_in_encoder_and_transport": true,
+    "local_gpu_used": false,
+    "remote_gpu_used_by_worker": false,
+    "cuda_tests_prepared": 6,
+    "cuda_tests_executed": 0,
+    "cuda_acceptance_status": "pending_coordinator_remote_run",
+    "remote_host": "t_a800",
+    "cpu_cache_cases": 8,
+    "checkpoint_extra_state_version_unchanged": true,
+    "remote_test_environment": {
+      "RUN_GENERATIVE_CUDA_CHECKS": "1",
+      "GENERATIVE_CUDA_DEVICE": "cuda:0",
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    },
+    "remote_test_command": ".venv-neural/bin/python -m pytest -q -ra --tb=short -p no:cacheprovider tests/test_generative.py -k cuda",
+    "scope": "analytic CPU/CUDA random-stream parity, masks/autograd, optimizer/sampler continuation and FP16-autocast overflow counterexample; no training or score claim",
+    "cpu_cache_scalar_objectives_exactly_match_base_commit": true
   }
 }

@@ -1,4 +1,4 @@
-"""Conditional flow/diffusion hypotheses; CPU implementation, no score evidence.
+"""Conditional flow/diffusion hypotheses; no forecasting-score evidence.
 
 Targets are already source-normalized displacements. Only training_objective
 reads labels, after preparing observations and validating the explicit request.
@@ -114,8 +114,10 @@ class _ConditionalTransport(nn.Module):
 class GenerativeTrajectoryModel(nn.Module):
     """Shared historical encoder plus conditional transport on [B,P,H,2].
 
-    CPU-only explicit device policy: observation/model floating dtype must agree
-    (float32 or float64); supplied randomness must use a non-global CPU generator.
+    CPU/CUDA device policy: model and observations share a device and floating
+    dtype (float32 or float64). Random draws always use a non-global CPU generator
+    before transfer to that device. Encoder/transport autocast is disabled to
+    avoid float16 overflow during repeated flow/DDIM integration.
     sample returns [K,B,P,H,2] in normalized displacement coordinates, with zeros
     outside the request. predict_mean averages exactly K paths. forward averages
     sample_count paths using a fresh local CPU generator seeded 0 each call.
@@ -188,16 +190,24 @@ class GenerativeTrajectoryModel(nn.Module):
                 raise ValueError(f'Missing explicit inference request metadata: {name}')
         dynamic = observations['dynamic']
         parameter = next(self.parameters())
-        if dynamic.device.type != 'cpu' or parameter.device.type != 'cpu':
-            raise ValueError('GenerativeTrajectoryModel currently supports CPU execution only')
+        if dynamic.device.type not in ('cpu', 'cuda') or dynamic.device != parameter.device:
+            raise ValueError('Observation and model device must agree: CPU or CUDA')
+        if any(value.device != dynamic.device for value in observations.values()):
+            raise ValueError('All observation/request metadata must share the model device')
+        if any(value.device != dynamic.device for value in (*self.parameters(), *self.buffers())):
+            raise ValueError('All model parameters and buffers must share the observation device')
         if dynamic.dtype not in (torch.float32, torch.float64) or dynamic.dtype != parameter.dtype:
             raise ValueError('Observation and model dtype must agree: float32 or float64')
+        if any(value.dtype != dynamic.dtype for value in self.parameters()):
+            raise ValueError('All model parameters must share the observation dtype')
         for name in ('dynamic', 'static', 'positions', 'velocities', 'orientation', 'ball'):
             if observations[name].dtype != dynamic.dtype:
                 raise ValueError(f'{name} dtype must match dynamic')
         valid = request_mask(observations, self.horizon)
-        encoded = self.encoder(observations)
-        physical_time = torch.arange(1, self.horizon + 1, dtype=dynamic.dtype) * self.frame_seconds
+        with torch.autocast(device_type=dynamic.device.type, enabled=False):
+            encoded = self.encoder(observations)
+        physical_time = torch.arange(1, self.horizon + 1, dtype=dynamic.dtype,
+                                     device=dynamic.device) * self.frame_seconds
         return {'context': encoded['context'], 'valid_mask': valid,
                 'physical_time': physical_time,
                 'forecast_duration': observations['forecast_horizon'].to(dynamic.dtype) * self.frame_seconds}
@@ -205,7 +215,8 @@ class GenerativeTrajectoryModel(nn.Module):
     def _predict_transport(self, noisy_path, prepared, transport_time):
         valid = prepared['valid_mask']
         noisy_path = noisy_path.masked_fill(~valid[..., None], 0)
-        prediction = self.transport(noisy_path=noisy_path, transport_time=transport_time, **prepared)
+        with torch.autocast(device_type=noisy_path.device.type, enabled=False):
+            prediction = self.transport(noisy_path=noisy_path, transport_time=transport_time, **prepared)
         if prediction.shape != noisy_path.shape:
             raise ValueError('Transport network must return [B,P,H,2]')
         prediction = prediction.masked_fill(~valid[..., None], 0)
@@ -215,11 +226,13 @@ class GenerativeTrajectoryModel(nn.Module):
 
     @staticmethod
     def _noise(valid, dtype, generator):
-        # Draw only requested coordinates; no zero-labelled futures for context
-        # players, and no padded noise can reach temporal or player attention.
+        # Keep draw order and generator continuation independent of model device.
+        # Only requested coordinates draw noise; padding consumes no randomness.
+        cpu_valid = valid.detach().to(device='cpu')
         noise = torch.zeros((*valid.shape, 2), dtype=dtype, device='cpu')
-        noise[valid] = torch.randn((int(valid.sum()), 2), dtype=dtype, device='cpu', generator=generator)
-        return noise
+        noise[cpu_valid] = torch.randn((int(cpu_valid.sum()), 2), dtype=dtype,
+                                       device='cpu', generator=generator)
+        return noise.to(device=valid.device)
 
     def training_objective(self, batch, generator=None):
         """Masked normalized-coordinate MSE; reads labels only after preparation.
@@ -237,22 +250,24 @@ class GenerativeTrajectoryModel(nn.Module):
                 or target_mask.device != valid.device or not torch.equal(target_mask, valid)):
             raise ValueError('Explicit request mask must exactly match target_mask for training')
         target = batch['target']
-        if (target.shape != (*valid.shape, 2) or target.device.type != 'cpu'
+        if (target.shape != (*valid.shape, 2) or target.device != valid.device
                 or target.dtype != prepared['context'].dtype):
-            raise ValueError('target must be normalized [B,P,H,2] with the model CPU dtype')
+            raise ValueError('target must be normalized [B,P,H,2] with the model device and dtype')
         target = target.masked_fill(~valid[..., None], 0)
         if not torch.isfinite(target).all():
             raise ValueError('Nonfinite target on requested coordinates')
         noise = self._noise(valid, target.dtype, generator)
         b = valid.shape[0]
         if self.algorithm == 'flow_matching':
-            time = torch.rand((b,), dtype=target.dtype, device='cpu', generator=generator)
+            time = torch.rand((b,), dtype=target.dtype, device='cpu',
+                              generator=generator).to(device=target.device)
             s = time[:, None, None, None]
             noisy = (1 - s) * noise + s * target
             expected = target - noise
             component = 'flow_matching_loss'
         else:
-            index = torch.randint(1, self.diffusion_steps + 1, (b,), device='cpu', generator=generator)
+            index = torch.randint(1, self.diffusion_steps + 1, (b,), device='cpu',
+                                  generator=generator).to(device=target.device)
             time = index.to(target.dtype) / self.diffusion_steps
             alpha = self.diffusion_alpha_bar[index].to(target.dtype)[:, None, None, None]
             noisy = alpha.sqrt() * target + (1 - alpha).sqrt() * noise
@@ -270,7 +285,9 @@ class GenerativeTrajectoryModel(nn.Module):
         """Return normalized samples[K,B,P,H,2]; no target/target_mask access.
 
         Supply exactly one of initial_noise[K,B,P,H,2] or an isolated CPU
-        generator. Invalid initial coordinates are sanitized (even NaN/Inf).
+        generator (draws on CPU, then transfers to the model device). Supplied
+        initial_noise must already share the model device/dtype. Invalid initial
+        coordinates are sanitized (even NaN/Inf).
         Initial noise is not mutated. K contexts are encoded once then batched;
         the transport is called steps times. DDIM eta=0 draws no additional noise.
         """
@@ -289,9 +306,9 @@ class GenerativeTrajectoryModel(nn.Module):
         else:
             if generator is not None:
                 raise ValueError('Supply initial_noise OR generator, not both')
-            if (initial_noise.shape != (count, b, p, h, 2) or initial_noise.device.type != 'cpu'
+            if (initial_noise.shape != (count, b, p, h, 2) or initial_noise.device != valid.device
                     or initial_noise.dtype != dtype):
-                raise ValueError('initial_noise must be CPU [K,B,P,H,2] with the model dtype')
+                raise ValueError('initial_noise must be [K,B,P,H,2] with the model device and dtype')
             path = initial_noise.masked_fill(~expanded_valid[..., None], 0)
             if not torch.isfinite(path).all():
                 raise ValueError('Nonfinite initial noise on requested coordinates')
@@ -303,14 +320,18 @@ class GenerativeTrajectoryModel(nn.Module):
         if self.algorithm == 'flow_matching':
             for index in range(steps):
                 path = path.masked_fill(~mask, 0)
-                time = torch.full((count * b,), index / steps, dtype=dtype, device='cpu')
+                time = torch.full((count * b,), index / steps, dtype=dtype, device=path.device)
                 velocity = self._predict_transport(path, batched, time)
                 path = (path + velocity / steps).masked_fill(~mask, 0)
         else:
-            indices = torch.linspace(self.diffusion_steps, 0, steps + 1, dtype=torch.float64).round().long()
+            # This deterministic index grid is computed on CPU; schedule values
+            # themselves remain model buffers on the path device.
+            indices = torch.linspace(self.diffusion_steps, 0, steps + 1,
+                                     dtype=torch.float64, device='cpu').round().long().tolist()
             for index, previous in zip(indices[:-1], indices[1:]):
                 path = path.masked_fill(~mask, 0)
-                time = torch.full((count * b,), int(index) / self.diffusion_steps, dtype=dtype, device='cpu')
+                time = torch.full((count * b,), index / self.diffusion_steps,
+                                  dtype=dtype, device=path.device)
                 epsilon = self._predict_transport(path, batched, time)
                 alpha = self.diffusion_alpha_bar[index].to(dtype)
                 previous_alpha = self.diffusion_alpha_bar[previous].to(dtype)
