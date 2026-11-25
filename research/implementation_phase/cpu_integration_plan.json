@@ -1,0 +1,26 @@
+{
+  "purpose": "Bounded end-to-end CPU trainer, EMA, checkpoint and exact continuation checks, not forecasting performance",
+  "common": {
+    "seed": 541,
+    "epochs": 2,
+    "batch_size": 2,
+    "hidden_dim": 16,
+    "threads": 1,
+    "workers": 0,
+    "limit_train_plays": 2,
+    "limit_val_plays": 2,
+    "ema_start": 0,
+    "ema_decay": 0.9
+  },
+  "jobs": [
+    {"name": "dynamic_relations", "model": "dynamic_relations", "loss": "physical_mse", "controls": {}},
+    {"name": "geometric", "model": "geometric", "loss": "physical_mse", "controls": {}},
+    {"name": "probabilistic", "model": "probabilistic", "loss": "probabilistic", "controls": {"distribution": "low_rank_gaussian"}, "mean_mse_weight": 0.1},
+    {"name": "flow_matching", "model": "generative", "loss": "generative", "controls": {"algorithm": "flow_matching", "sample_count": 2, "sampling_steps": 2, "diffusion_steps": 16, "transport_depth": 1}},
+    {"name": "diffusion", "model": "generative", "loss": "generative", "controls": {"algorithm": "diffusion", "sample_count": 2, "sampling_steps": 2, "diffusion_steps": 16, "transport_depth": 1}},
+    {"name": "path", "model": "path", "loss": "physical_mse", "controls": {"representation": "switching"}},
+    {"name": "engineered", "model": "engineered", "loss": "gaussian", "controls": {"feature_multiplier": 4, "layers": 1, "heads": 4}}
+  ],
+  "continuation_check": "Repeat flow_matching with an interruption after pass 1 and exact resume to pass 2; compare live model, optimizer, EMA, RNG and saved predictions bitwise",
+  "limits": "Small widths and two plays are execution tests only. No GPU, full training, new data, performance claim or model selection. Use the existing pinned cache."
+}

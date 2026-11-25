@@ -402,7 +402,8 @@ def test_optional_training_settings_validate_and_reach_command(job, launch_recor
     settings = dict(name='delta_seed4', model='recurrent_delta', seed=4, loss='temporal_huber',
                     optimizer='adamw', ema_decay=0.999, learning_rate=3e-4,
                     transformer_learning_rate=5e-5, scheduler='cosine', minimum_learning_rate=1e-5,
-                    weight_decay=1e-4, clip_norm=1.0, huber_delta_yards=0.5, time_decay=0.03, ema_start=30)
+                    weight_decay=1e-4, clip_norm=1.0, huber_delta_yards=0.5, time_decay=0.03, ema_start=30,
+                    mean_mse_weight=0.0)
     method = launcher.validate_jobs([settings])[0]
     assert launcher.job_spec(method)['loss'] == 'temporal_huber'
     command = launcher.build_command(method, launch_record[0]['settings'], 2)
@@ -421,7 +422,9 @@ def test_optional_training_settings_validate_and_reach_command(job, launch_recor
                                        ('weight_decay', float('inf')), ('clip_norm', 0),
                                        ('scheduler', 'linear'), ('minimum_learning_rate', 0),
                                        ('huber_delta_yards', -1), ('time_decay', -1),
-                                       ('time_decay', float('nan')), ('ema_start', -1), ('ema_start', True)])
+                                       ('time_decay', float('nan')), ('ema_start', -1), ('ema_start', True),
+                                       ('mean_mse_weight', -1), ('mean_mse_weight', True),
+                                       ('mean_mse_weight', float('nan')), ('mean_mse_weight', float('inf'))])
 def test_optional_training_settings_reject_invalid_values(field, value):
     with pytest.raises(ValueError):
         launcher.validate_jobs([dict(name='method', model='champion', **{field: value})])
@@ -435,6 +438,15 @@ def test_missing_trainer_loss_flag_is_rejected_before_any_job(tmp_path):
         launcher.validate_trainer_options(jobs, trainer)
     trainer.write_text('import argparse\nparser = argparse.ArgumentParser()\nparser.add_argument("--loss")\n')
     launcher.validate_trainer_options(jobs, trainer)
+
+
+@pytest.mark.parametrize('model,loss,weight', [('probabilistic', 'gaussian', 0),
+                                            ('geometric', 'gaussian', 0),
+                                            ('path', 'gaussian', 0),
+                                            ('champion', 'gaussian', .1)])
+def test_placeholder_or_unused_objectives_fail_before_launch(model, loss, weight):
+    with pytest.raises(ValueError):
+        launcher.validate_jobs([dict(name='invalid', model=model, loss=loss, mean_mse_weight=weight)])
 
 
 def test_shared_idle_gpu_free_memory_guard_and_stability_window():

@@ -127,7 +127,12 @@ def load_reference():
 
 
 class ReferenceEma:
-    """ModelEmaV3 defaults: fixed decay; average float state, copy integer state."""
+    """Average floating tensors; copy integer buffers and module extra state.
+
+    Sampler configuration is metadata, not a quantity to interpolate. Validate
+    changed extra state before modifying any averaged parameters. Tensor-only
+    reference models retain their original foreach interpolation numerics.
+    """
     def __init__(self, model, decay):
         self.module = copy.deepcopy(model).eval()
         self.decay = decay
@@ -139,16 +144,53 @@ class ReferenceEma:
             averages, current = self.module.state_dict(), model.state_dict()
             if averages.keys() != current.keys():
                 raise ValueError('EMA state schema changed')
-            floating_averages, floating_current = [], []
+            floating_averages, floating_current, copied_tensors, extra_updates = [], [], [], []
             for name, average in averages.items():
                 value = current[name]
+                if not isinstance(average, torch.Tensor) or not isinstance(value, torch.Tensor):
+                    if isinstance(average, torch.Tensor) != isinstance(value, torch.Tensor):
+                        raise ValueError(f'EMA state type changed: {name}')
+                    if name != '_extra_state' and not name.endswith('._extra_state'):
+                        raise ValueError(f'Unsupported non-tensor EMA state: {name}')
+                    # get_extra_state may construct a fresh metadata dict each
+                    # time. Unchanged configuration needs no copy or setter.
+                    if _extra_state_equal(average, value):
+                        continue
+                    module_name = name.removesuffix('_extra_state').removesuffix('.')
+                    destination = self.module.get_submodule(module_name)
+                    candidate = copy.deepcopy(destination)
+                    candidate.set_extra_state(copy.deepcopy(value))
+                    extra_updates.append((destination, copy.deepcopy(value)))
+                    continue
+                if (average.shape != value.shape or average.dtype != value.dtype
+                        or average.device != value.device):
+                    raise ValueError(f'EMA tensor schema changed: {name}')
                 if average.is_floating_point():
                     floating_averages.append(average)
                     floating_current.append(value)
                 else:
-                    average.copy_(value)
-            torch._foreach_lerp_(floating_averages, floating_current, weight=1.0 - self.decay)
+                    copied_tensors.append((average, value))
+            for destination, value in extra_updates:
+                destination.set_extra_state(value)
+            for average, value in copied_tensors:
+                average.copy_(value)
+            if floating_averages:
+                torch._foreach_lerp_(floating_averages, floating_current, weight=1.0 - self.decay)
         self.updates += 1
+
+
+def _extra_state_equal(first, second):
+    """Compare nested checkpoint metadata without tensor truth-value errors."""
+    if type(first) is not type(second):
+        return False
+    if isinstance(first, torch.Tensor):
+        return torch.equal(first, second)
+    if isinstance(first, dict):
+        return first.keys() == second.keys() and all(_extra_state_equal(first[key], second[key]) for key in first)
+    if isinstance(first, (list, tuple)):
+        return len(first) == len(second) and all(_extra_state_equal(one, two)
+                                                for one, two in zip(first, second, strict=True))
+    return first == second
 
 
 def raw_targets_and_manifest(train_path):

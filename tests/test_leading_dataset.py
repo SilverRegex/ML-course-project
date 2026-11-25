@@ -135,6 +135,10 @@ def test_geometry_reconstructs_every_source_scaled_dynamic_channel(synthetic, tr
         length = min(20, frames)
         window = history[:, -length:]
         seen_positive_shift |= frames < item['i_data'].shape[1]
+        assert sample['forecast_shift'].item() == (item['i_data'].shape[1] - frames if train else 0)
+        assert sample['forecast_shift'].dtype == torch.int64
+        torch.testing.assert_close(sample['static'][:, 5],
+                                   torch.full((22,), (sample['forecast_shift'].item() - 3.) / 3.))
         assert sample['history_mask'].tolist() == [False] * (20 - length) + [True] * length
         assert sample['player_mask'].tolist() == [True] * players + [False] * (22 - players)
         assert sample['forecast_horizon'].item() == sample['target_mask'].any(0).sum().item()

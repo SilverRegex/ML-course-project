@@ -25,7 +25,7 @@ from nfl_leading_objectives import leading_objective
 from nfl_reference_predict import _load_reference
 from nfl_sequence import sha256
 from nfl_training_state import save_training_state, load_training_state, restore_training_state
-from nfl_exploration_common import observation_inputs
+from nfl_exploration_common import observation_inputs, request_mask
 from run_leading_experiments import Job, training_source_hashes
 from train_neural import set_seed, atomic_json
 import train_champion_reference as reference_runner
@@ -77,6 +77,56 @@ def make_model(name, hidden_dim=128, **controls):
         from nfl_engineered import EngineeredTrajectoryModel
         return EngineeredTrajectoryModel(hidden_dim=hidden_dim, **controls)
     raise ValueError(f'Unknown model: {name}')
+
+
+def validate_training_family(model, loss, mean_mse_weight, device):
+    """Reject unsupported objectives/backends before allocating a run directory."""
+    if loss == 'dual_auxiliary' and model != 'dual_auxiliary':
+        raise ValueError('Dense auxiliary loss requires the matching multi-head model')
+    if model == 'dual_auxiliary' and loss == 'gaussian':
+        raise ValueError('Dual-path model has placeholder variance fields; use physical objectives')
+    if loss in ('probabilistic', 'generative') and model != loss:
+        raise ValueError('Distribution/generative objective requires its matching model')
+    if model in ('probabilistic', 'generative') and loss != model:
+        raise ValueError('Distribution/generative models require their declared objectives')
+    if model in ('geometric', 'path') and loss not in ('physical_mse', 'temporal_huber'):
+        raise ValueError('This exploration model has compatibility fields; use a physical point objective')
+    if not math.isfinite(mean_mse_weight) or mean_mse_weight < 0:
+        raise ValueError('mean-mse-weight must be finite and nonnegative')
+    if mean_mse_weight and loss != 'probabilistic':
+        raise ValueError('mean-mse-weight applies only to the probabilistic objective')
+    if model == 'generative' and torch.device(device).type != 'cpu':
+        raise ValueError('GenerativeTrajectoryModel currently supports CPU execution only')
+
+
+def compute_training_objective(model, data, *, family, kind, mean_mse_weight=0.,
+                               delta_yards=.5, time_decay=.03, noise_generator=None):
+    """Keep model observations separate from supervised loss and request checks."""
+    if family in ('dynamic_relations', 'geometric', 'probabilistic', 'generative', 'path', 'engineered'):
+        expected = request_mask(observation_inputs(data), model.horizon)
+        mask = data['target_mask']
+        if mask.shape != expected.shape or mask.dtype != torch.bool or mask.device != expected.device or not torch.equal(mask, expected):
+            raise ValueError('target_mask must exactly match the explicit forecast request')
+    device_type = data['dynamic'].device.type
+    with torch.autocast(device_type=device_type, dtype=torch.float16, enabled=device_type == 'cuda'):
+        if kind == 'generative':
+            components = model.training_objective(data, generator=noise_generator)
+        else:
+            prediction = model(observation_inputs(data))
+    if kind != 'generative':
+        if kind == 'probabilistic':
+            from nfl_probabilistic import probabilistic_objective
+            components = probabilistic_objective(prediction, data, mean_mse_weight=mean_mse_weight,
+                                                mean_mse_space='physical')
+        else:
+            components = leading_objective(prediction, data, kind=kind,
+                                           delta_yards=delta_yards, time_decay=time_decay)
+    if not isinstance(components, dict) or 'loss' not in components:
+        raise ValueError('Training objective must return named scalar components including loss')
+    for name, value in components.items():
+        if not isinstance(value, torch.Tensor) or value.ndim != 0 or not torch.isfinite(value):
+            raise FloatingPointError(f'Nonfinite or nonscalar training component: {name}')
+    return components
 
 
 def evaluate(model, loader, dataset, device):
@@ -150,18 +200,7 @@ def main():
         raise ValueError('Invalid EMA conditions')
     if any(not math.isfinite(value) or value < 0 for value in (args.weight_decay, args.time_decay)):
         raise ValueError('Weight/time decay must be nonnegative and finite')
-    if args.loss == 'dual_auxiliary' and args.model != 'dual_auxiliary':
-        raise ValueError('Dense auxiliary loss requires the matching multi-head model')
-    if args.model == 'dual_auxiliary' and args.loss == 'gaussian':
-        raise ValueError('Dual-path model has placeholder variance fields; use its physical Huber objectives')
-    if args.loss in ('probabilistic', 'generative') and args.model != args.loss:
-        raise ValueError('Distribution/generative objective requires its matching model')
-    if args.model == 'generative' and args.loss != 'generative':
-        raise ValueError('Generative model requires its declared transport/denoising objective')
-    if args.model in ('geometric', 'path') and args.loss == 'gaussian':
-        raise ValueError('This exploration model has compatibility fields; use an explicit physical point objective')
-    if not math.isfinite(args.mean_mse_weight) or args.mean_mse_weight < 0:
-        raise ValueError('mean-mse-weight must be finite and nonnegative')
+    validate_training_family(args.model, args.loss, args.mean_mse_weight, args.device)
     if args.stop_after_pass is not None and not 1 <= args.stop_after_pass <= args.epochs:
         raise ValueError('stop-after-pass must lie within the training budget')
     output = args.output.resolve()
@@ -246,8 +285,13 @@ def main():
                   'git_commit': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
                   'git_status': subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain'], text=True).splitlines(),
                   'cache_sha256': manifest['cache_sha256'], 'cache_manifest': manifest,
-                  'source_sha256': {str(path.relative_to(ROOT)): sha256(path)
-                                    for path in [Path(__file__), *sorted((ROOT / 'src').glob('*.py'))]},
+                  # Retain every selected execution dependency, including EMA,
+                  # checkpoint/launcher helpers and the pinned notebook source.
+                  # Existing src-wide snapshots are retained for review.
+                  'source_sha256': {
+                      **training_identity['source_sha256'],
+                      **{str(path.relative_to(ROOT)): sha256(path)
+                         for path in [Path(__file__), *sorted((ROOT / 'src').glob('*.py'))]}},
                   'training_plays': len(train), 'validation_plays': len(validation),
                   'training_target_rows': len(train_data.source.valid_df),
                   'validation_target_rows': len(val_data.source.valid_df),
@@ -334,25 +378,14 @@ def main():
         for batch in train_loader:
             data = {key: value.to(device, non_blocking=True) for key, value in batch.items()}
             optimizer.zero_grad(set_to_none=True)
-            inputs = observation_inputs(data)
-            with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == 'cuda'):
-                if args.loss == 'generative':
-                    # Explicit objective receives labels; observation-only
-                    # forward/sample never do. Its noise RNG is isolated and
-                    # reproducible by experiment/pass/batch identity.
-                    noise_generator = torch.Generator(device='cpu').manual_seed(
-                        args.seed * 1_000_000_000 + epoch * 1_000_000 + batches)
-                    components = model.training_objective(data, generator=noise_generator)
-                    prediction = None
-                else:
-                    prediction = model(inputs)
-            if args.loss == 'probabilistic':
-                from nfl_probabilistic import probabilistic_objective
-                components = probabilistic_objective(prediction, data, mean_mse_weight=args.mean_mse_weight)
-            elif args.loss != 'generative':
-                components = leading_objective(prediction, data, kind=args.loss,
-                                               delta_yards=args.huber_delta_yards,
-                                               time_decay=args.time_decay)
+            # Local transport RNG is reproducible by experiment/pass/batch.
+            noise_generator = (torch.Generator(device='cpu').manual_seed(
+                args.seed * 1_000_000_000 + epoch * 1_000_000 + batches)
+                if args.loss == 'generative' else None)
+            components = compute_training_objective(
+                model, data, family=args.model, kind=args.loss,
+                mean_mse_weight=args.mean_mse_weight, delta_yards=args.huber_delta_yards,
+                time_decay=args.time_decay, noise_generator=noise_generator)
             loss = components['loss']
             if not torch.isfinite(loss):
                 raise FloatingPointError(f'Nonfinite loss pass={epoch} batch={batches}')

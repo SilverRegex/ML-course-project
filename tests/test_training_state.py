@@ -135,3 +135,74 @@ def test_cpu_rng_capture_restore_never_initializes_cuda(monkeypatch):
     restore_rng(state, objects[-1])
     second = (random.random(), np.random.rand(), torch.rand(3), torch.rand(2, generator=objects[-1]))
     tree_equal(first, second)
+
+
+@pytest.mark.parametrize('nested', [False, True])
+def test_ema_preserves_and_updates_generative_sampler_metadata(nested):
+    from nfl_generative import GenerativeTrajectoryModel
+    sampler = GenerativeTrajectoryModel(hidden_dim=8, horizon=4, sample_count=2,
+                                       sampling_steps=2, diffusion_steps=8, transport_depth=1)
+    model = torch.nn.ModuleDict({'sampler': sampler}) if nested else sampler
+    ema = ReferenceEma(model, .9)
+    previous = copy.deepcopy(ema.module.state_dict())
+    sampler.sample_count, sampler.sampling_steps = 3, 4
+    sampler.evaluation_seed.fill_(17)
+    with torch.no_grad():
+        next(model.parameters()).add_(1.)
+    ema.update(model)
+    selected = ema.module['sampler'] if nested else ema.module
+    assert selected.get_extra_state() == sampler.get_extra_state()
+    assert selected.sample_count == 3 and selected.sampling_steps == 4
+    assert selected.evaluation_seed.item() == 17
+    assert ema.updates == 1
+    for name, value in ema.module.state_dict().items():
+        if isinstance(value, torch.Tensor) and value.is_floating_point():
+            expected = torch.lerp(previous[name], model.state_dict()[name], .1)
+            torch.testing.assert_close(value, expected, rtol=0, atol=0)
+    # A later mutable configuration change must not alias the EMA state.
+    sampler.sample_count = 7
+    assert selected.sample_count == 3
+
+
+def test_invalid_generative_extra_state_fails_before_ema_tensor_mutation():
+    from nfl_generative import GenerativeTrajectoryModel
+    model = GenerativeTrajectoryModel(hidden_dim=8, horizon=4, sample_count=2,
+                                     sampling_steps=2, diffusion_steps=8, transport_depth=1)
+    ema = ReferenceEma(model, .9)
+    previous = copy.deepcopy(ema.module.state_dict())
+    model.horizon = 5
+    with torch.no_grad():
+        next(model.parameters()).add_(1.)
+    with pytest.raises(ValueError, match='configuration mismatch: horizon'):
+        ema.update(model)
+    tree_equal(previous, ema.module.state_dict())
+    assert ema.updates == 0
+
+
+def test_training_state_restores_live_and_ema_generative_configuration(tmp_path):
+    from nfl_generative import GenerativeTrajectoryModel
+    def objects():
+        model = GenerativeTrajectoryModel(hidden_dim=8, horizon=4, sample_count=2,
+                                         sampling_steps=2, diffusion_steps=8, transport_depth=1)
+        return (model, torch.optim.RAdam(model.parameters(), lr=.01), None,
+                torch.amp.GradScaler('cuda', enabled=False), ReferenceEma(model, .9),
+                torch.Generator().manual_seed(19))
+    original = objects()
+    original[0].sample_count, original[0].sampling_steps = 3, 4
+    original[0].evaluation_seed.fill_(23)
+    loss = sum(parameter.square().sum() for parameter in original[0].parameters())
+    loss.backward()
+    original[1].step()
+    original[4].update(original[0])
+    save(tmp_path, original)
+    payload = load_training_state(tmp_path / 'latest.json', {'cache': 'verified', 'recipe': 'same'})
+    restored = objects()
+    restored_ema = restore_training_state(payload, model=restored[0], optimizer=restored[1],
+                                         scheduler=None, scaler=restored[3],
+                                         ema_factory=ReferenceEma, generator=restored[5])
+    tree_equal(original[0].state_dict(), restored[0].state_dict())
+    tree_equal(original[1].state_dict(), restored[1].state_dict())
+    tree_equal(original[4].module.state_dict(), restored_ema.module.state_dict())
+    assert restored_ema.updates == 1
+    assert restored[0].sample_count == restored_ema.module.sample_count == 3
+    assert restored[0].sampling_steps == restored_ema.module.sampling_steps == 4

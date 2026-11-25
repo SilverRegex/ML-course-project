@@ -40,6 +40,15 @@ def test_observation_allowlist_excludes_future_labels_without_reading(batch):
     assert inputs['forecast_horizon'] is batch['forecast_horizon']
 
 
+def test_optional_known_pass_timing_is_preserved_without_future_labels(batch):
+    assert 'forecast_shift' not in observation_inputs(batch)
+    batch['forecast_shift'] = torch.tensor([2, 0])
+    batch['target'] = object()
+    inputs = observation_inputs(batch)
+    assert inputs['forecast_shift'] is batch['forecast_shift']
+    assert 'target' not in inputs
+
+
 def test_request_layout_uses_only_known_player_and_horizon(batch):
     expected = torch.zeros(2, 3, 7, dtype=torch.bool)
     expected[0, 0, :4] = True

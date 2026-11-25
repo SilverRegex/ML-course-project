@@ -213,6 +213,12 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
             raise ValueError(f'{name}: distribution objective requires its matching model')
         if model == 'generative' and values.get('loss') != 'generative':
             raise ValueError(f'{name}: generative model requires its declared objective')
+        if model == 'probabilistic' and values.get('loss') != 'probabilistic':
+            raise ValueError(f'{name}: probabilistic model requires its declared objective')
+        if model in ('geometric', 'path') and values.get('loss') not in ('physical_mse', 'temporal_huber'):
+            raise ValueError(f'{name}: compatibility heads require a physical point objective')
+        if values.get('mean_mse_weight') and values.get('loss') != 'probabilistic':
+            raise ValueError(f'{name}: mean_mse_weight applies only to the probabilistic objective')
         value = values.get('ema_start')
         if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
             raise ValueError(f'{name}: ema_start must be a nonnegative integer')

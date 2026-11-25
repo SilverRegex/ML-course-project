@@ -19,7 +19,13 @@ provenance is retained; no new full-season fitting is allowed.
 
 New forecast_horizon[B] and requested_player_mask[B,P] express the given
 inference request layout, not target coordinates. Source augmentation changes
-the requested horizon coherently. For generative losses, validate their derived
+the requested horizon coherently. Optional forecast_shift[B] is the nonnegative
+number of historical frames moved into the target by augmentation; it is zero
+for original inference. Forecast elapsed time remains frame_id*0.1 seconds
+from the new last-input origin, while time relative to the known pass is
+(frame_id-forecast_shift)*0.1 seconds. Never add shift to displacement time.
+The common adapter records the source augmentation directly and preserves it
+through the observation allowlist. For generative losses, validate their derived
 request mask matches target_mask; forward accepts request metadata but never
 labels or a target-derived feature. Public missing-label players are context,
 not zero future supervision. Suffix masks/horizons are not hidden information.

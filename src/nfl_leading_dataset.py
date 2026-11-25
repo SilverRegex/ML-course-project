@@ -18,6 +18,14 @@ class LeadingPlayDataset(Dataset):
         source_class = reference['TrainDataset']
 
         class GeometryDataset(source_class):
+            def __frame_shift__(self, i_data, o_data):
+                history, future, shift = super().__frame_shift__(i_data, o_data)
+                # This records known pass timing, not elapsed displacement
+                # since the new forecast origin. Source augmentation/RNG is
+                # otherwise unchanged.
+                self.last_forecast_shift = int(shift)
+                return history, future, shift
+
             def __xy_shift__(self, i_data, o_data, ball_land_xy):
                 history, future, ball = super().__xy_shift__(i_data, o_data, ball_land_xy)
                 # This is the final augmentation in the pinned source. The
@@ -39,6 +47,7 @@ class LeadingPlayDataset(Dataset):
 
     def __getitem__(self, index):
         self.source.last_geometry = None
+        self.source.last_forecast_shift = 0
         python_state, numpy_state = random.getstate(), np.random.get_state()
         seed = int(np.random.SeedSequence([self.seed, self.epoch, index]).generate_state(1)[0])
         try:
@@ -86,6 +95,7 @@ class LeadingPlayDataset(Dataset):
                 # permit conditional generative layouts without reading labels.
                 'requested_player_mask': torch.arange(22) < int(sample['num_player_output']),
                 'forecast_horizon': sample['num_frame_output'].long(),
+                'forecast_shift': torch.tensor(self.source.last_forecast_shift, dtype=torch.int64),
                 'index': torch.tensor(index)}
 
 

@@ -15,7 +15,7 @@ from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 OBSERVATION_FIELDS = ('dynamic', 'static', 'player_mask', 'history_mask',
                       'positions', 'velocities', 'orientation', 'ball',
                       'raw_motion', 'target_mean', 'target_std',
-                      'forecast_horizon', 'requested_player_mask')
+                      'forecast_horizon', 'requested_player_mask', 'forecast_shift')
 
 
 def observation_inputs(batch):
