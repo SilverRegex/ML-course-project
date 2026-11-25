@@ -4,6 +4,7 @@ import copy
 from datetime import datetime, timezone
 import importlib.metadata
 import json
+import math
 import os
 from pathlib import Path
 import pickle
@@ -19,7 +20,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from nfl_leading_dataset import LeadingPlayDataset, leading_collate, reference_rows
-from nfl_losses import trajectory_loss
+from nfl_leading_objectives import leading_objective
 from nfl_reference_predict import _load_reference
 from nfl_sequence import sha256
 from train_neural import set_seed, atomic_json
@@ -41,11 +42,26 @@ def make_model(name, hidden_dim=128, **controls):
     if name == 'coarse_to_fine':
         from nfl_coarse_to_fine import CoarseToFineModel
         return CoarseToFineModel(hidden_dim=hidden_dim, **controls)
+    if name == 'selective':
+        from nfl_selective import SelectiveTrajectoryModel
+        return SelectiveTrajectoryModel(hidden_dim=hidden_dim, **controls)
+    if name == 'recurrent_delta':
+        from nfl_recurrent_delta import RecurrentDeltaModel
+        return RecurrentDeltaModel(hidden_dim=hidden_dim, **controls)
+    if name == 'rope_recurrent':
+        from nfl_rope_recurrent import RoPERecurrentModel
+        return RoPERecurrentModel(hidden_dim=hidden_dim, **controls)
+    if name == 'dual_auxiliary':
+        from nfl_dual_auxiliary import DualAuxiliaryModel
+        return DualAuxiliaryModel(hidden_dim=hidden_dim, **controls)
     raise ValueError(f'Unknown model: {name}')
 
 
 def evaluate(model, loader, dataset, device):
     model.eval()
+    for module in model.modules():
+        if isinstance(module, torch.nn.RNNBase):
+            module.flatten_parameters()
     predictions = []
     with torch.inference_mode():
         for batch in loader:
@@ -69,7 +85,9 @@ def evaluate(model, loader, dataset, device):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--model', choices=['champion', 'target_interaction', 'spatiotemporal', 'coarse_to_fine'], required=True)
+    parser.add_argument('--model', choices=['champion', 'target_interaction', 'spatiotemporal',
+                                          'coarse_to_fine', 'selective', 'recurrent_delta',
+                                          'rope_recurrent', 'dual_auxiliary'], required=True)
     parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
     parser.add_argument('--epochs', type=int, default=120)
     parser.add_argument('--seed', type=int, default=0)
@@ -79,6 +97,17 @@ def main():
     parser.add_argument('--workers', type=int, default=2)
     parser.add_argument('--threads', type=int, default=4)
     parser.add_argument('--ema-start', type=int, default=30)
+    parser.add_argument('--ema-decay', type=float, default=0.9995)
+    parser.add_argument('--loss', choices=['gaussian', 'temporal_huber', 'dual_auxiliary'], default='gaussian')
+    parser.add_argument('--huber-delta-yards', type=float, default=0.5)
+    parser.add_argument('--time-decay', type=float, default=0.03)
+    parser.add_argument('--optimizer', choices=['radam', 'adamw'], default='radam')
+    parser.add_argument('--learning-rate', type=float, default=5e-4)
+    parser.add_argument('--transformer-learning-rate', type=float)
+    parser.add_argument('--weight-decay', type=float, default=1e-4)
+    parser.add_argument('--clip-norm', type=float, default=200.)
+    parser.add_argument('--scheduler', choices=['constant', 'cosine'], default='constant')
+    parser.add_argument('--minimum-learning-rate', type=float, default=1e-5)
     parser.add_argument('--controls', type=json.loads, default={})
     parser.add_argument('--limit-train-plays', type=int)
     parser.add_argument('--limit-val-plays', type=int)
@@ -86,6 +115,18 @@ def main():
     args = parser.parse_args()
     if min(args.epochs, args.batch_size, args.threads) <= 0 or args.workers < 0:
         raise ValueError('Invalid training dimensions')
+    positive = (args.learning_rate, args.clip_norm, args.huber_delta_yards,
+                args.minimum_learning_rate)
+    if any(not math.isfinite(value) or value <= 0 for value in positive):
+        raise ValueError('Learning rates, Huber delta and gradient cap must be positive and finite')
+    if not 0 <= args.ema_decay < 1 or args.ema_start < 0:
+        raise ValueError('Invalid EMA conditions')
+    if any(not math.isfinite(value) or value < 0 for value in (args.weight_decay, args.time_decay)):
+        raise ValueError('Weight/time decay must be nonnegative and finite')
+    if args.loss == 'dual_auxiliary' and args.model != 'dual_auxiliary':
+        raise ValueError('Dense auxiliary loss requires the matching multi-head model')
+    if args.model == 'dual_auxiliary' and args.loss == 'gaussian':
+        raise ValueError('Dual-path model has placeholder variance fields; use its physical Huber objectives')
     output = args.output.resolve()
     if not output.is_relative_to(ROOT):
         raise ValueError('Run must remain inside workspace')
@@ -120,7 +161,37 @@ def main():
     if not len(train_loader) or not len(val_loader):
         raise ValueError('Empty train/validation loader')
     model = make_model(args.model, hidden_dim=args.hidden_dim, **args.controls).to(device)
-    optimizer = torch.optim.RAdam(model.parameters(), lr=5e-4, weight_decay=1e-4, decoupled_weight_decay=True)
+    if device.type == 'cuda':
+        torch.cuda.reset_peak_memory_stats(device)
+    parameters = list(model.parameters())
+    parameter_groups = None
+    if args.transformer_learning_rate is not None:
+        if (not math.isfinite(args.transformer_learning_rate) or
+                args.transformer_learning_rate <= 0):
+            raise ValueError('Transformer learning rate must be positive and finite')
+        attention_ids = {id(parameter) for module in model.modules()
+                         if isinstance(module, (torch.nn.MultiheadAttention,
+                                                torch.nn.TransformerEncoderLayer))
+                         for parameter in module.parameters()}
+        if not attention_ids:
+            raise ValueError('Transformer rate requested for a model without attention parameters')
+        parameter_groups = [
+            {'params': [parameter for parameter in parameters if id(parameter) not in attention_ids],
+             'lr': args.learning_rate, 'name': 'remaining'},
+            {'params': [parameter for parameter in parameters if id(parameter) in attention_ids],
+             'lr': args.transformer_learning_rate, 'name': 'attention'},
+        ]
+        parameter_groups = [group for group in parameter_groups if group['params']]
+    optimizer_parameters = parameters if parameter_groups is None else parameter_groups
+    optimizer_class = torch.optim.RAdam if args.optimizer == 'radam' else torch.optim.AdamW
+    optimizer_options = {'decoupled_weight_decay': True} if args.optimizer == 'radam' else {}
+    optimizer = optimizer_class(optimizer_parameters, lr=args.learning_rate,
+                                weight_decay=args.weight_decay, **optimizer_options)
+    if args.scheduler == 'cosine' and args.minimum_learning_rate > min(group['lr'] for group in optimizer.param_groups):
+        raise ValueError('Minimum cosine rate exceeds an initial parameter-group rate')
+    scheduler = (torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer, T_max=args.epochs, eta_min=args.minimum_learning_rate)
+        if args.scheduler == 'cosine' else None)
     conditions = {'arguments': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
                   'started_at_utc': datetime.now(timezone.utc).isoformat(),
                   'git_commit': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
@@ -136,10 +207,18 @@ def main():
                   'cuda_visible_devices': os.environ.get('CUDA_VISIBLE_DEVICES'),
                   'dependencies': {name: importlib.metadata.version(name) for name in ['torch', 'numpy', 'pandas']},
                   'precision': 'FP16 CUDA autocast, FP32 validation; TF32 disabled; deterministic math attention',
-                  'loss': '0.2 masked coordinate-mean Gaussian NLL + 0.8 masked auxiliary-coordinate-mean Gaussian NLL',
+                  'loss': {'gaussian': '0.2 masked coordinate-mean Gaussian NLL + 0.8 masked auxiliary-coordinate-mean Gaussian NLL',
+                           'temporal_huber': 'Position Huber in physical yards, once-weighted time numerator, unweighted valid-coordinate count',
+                           'dual_auxiliary': 'Physical position Huber plus masked input-pair/endpoint/dense correspondence terms, weights 1/1/0.1/0.1'}[args.loss],
                   'augmentation': 'Source numerics; index/pass-seeded frame shift, rotation, reflection, translation',
-                  'optimizer': 'RAdam constant 0.0005; decoupled weight decay 0.0001; gradient norm cap 200',
-                  'selection': 'Best pooled raw-coordinate temporal validation RMSE; EMA after 30 passes unless smoke override',
+                  'optimizer': {'name': args.optimizer, 'learning_rate': args.learning_rate,
+                                'transformer_learning_rate': args.transformer_learning_rate,
+                                'weight_decay': args.weight_decay, 'clip_norm': args.clip_norm,
+                                'scheduler': args.scheduler, 'minimum_learning_rate': args.minimum_learning_rate,
+                                'parameter_groups': [{'name': group.get('name', 'all'), 'lr': group['lr'],
+                                                      'parameter_count': sum(item.numel() for item in group['params'])}
+                                                     for group in optimizer.param_groups]},
+                  'selection': f'Best pooled raw-coordinate temporal validation RMSE; EMA decay {args.ema_decay} after {args.ema_start} passes',
                   'smoke_only': bool(args.limit_train_plays or args.limit_val_plays)}
     atomic_json(output / 'conditions.json', conditions)
     atomic_json(output / 'split.json', {'training': train.to_dict('records'), 'validation': validation.to_dict('records')})
@@ -153,9 +232,10 @@ def main():
     for epoch in range(1, args.epochs + 1):
         train_data.epoch = epoch
         if epoch == args.ema_start + 1:
-            ema = ReferenceEma(model, 0.9995)
+            ema = ReferenceEma(model, args.ema_decay)
         model.train()
         loss_sum, batches, skipped = 0., 0, 0
+        component_sums = {}
         pass_started = last_report = time.monotonic()
         scaler = torch.amp.GradScaler('cuda', init_scale=1024., enabled=device.type == 'cuda')
         for batch in train_loader:
@@ -165,13 +245,15 @@ def main():
                       if key not in ('target', 'auxiliary_target', 'target_mask', 'index')}
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == 'cuda'):
                 prediction = model(inputs)
-            # 0.2 * (primary + 4*auxiliary) gives the source's 0.2/0.8 ratio.
-            loss = 0.2 * trajectory_loss(prediction, data, auxiliary_weight=4.0)
+            components = leading_objective(prediction, data, kind=args.loss,
+                                           delta_yards=args.huber_delta_yards,
+                                           time_decay=args.time_decay)
+            loss = components['loss']
             if not torch.isfinite(loss):
                 raise FloatingPointError(f'Nonfinite loss pass={epoch} batch={batches}')
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
-            norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 200.)
+            norm = torch.nn.utils.clip_grad_norm_(model.parameters(), args.clip_norm)
             if device.type == 'cpu' and not torch.isfinite(norm):
                 raise FloatingPointError('Nonfinite CPU gradients')
             previous_scale = scaler.get_scale()
@@ -182,12 +264,18 @@ def main():
                 ema.update(model)
             batches += 1
             loss_sum += float(loss.detach())
+            for name, value in components.items():
+                if name != 'loss':
+                    component_sums[name] = component_sums.get(name, 0.) + float(value.detach())
             if time.monotonic() - last_report >= args.progress_seconds:
                 print(json.dumps({'event': 'training_progress', 'pass': epoch, 'batch': batches,
                                   'total_batches': len(train_loader), 'loss': loss_sum / batches,
                                   'skipped_optimizer_steps': skipped}), flush=True)
                 last_report = time.monotonic()
         score, frame = evaluate(model if ema is None else ema.module, val_loader, val_data, device)
+        learning_rates = [group['lr'] for group in optimizer.param_groups]
+        if scheduler is not None:
+            scheduler.step()
         if score < best:
             best, best_pass = score, epoch
             selected = model if ema is None else ema.module
@@ -200,12 +288,16 @@ def main():
                   'best_rmse_yards': best, 'best_pass': best_pass, 'train_loss': loss_sum / batches,
                   'pass_seconds': time.monotonic() - pass_started, 'elapsed_seconds': elapsed,
                   'estimated_remaining_seconds': elapsed / epoch * (args.epochs - epoch),
-                  'skipped_optimizer_steps': skipped, 'evaluated_model': 'live' if ema is None else 'ema'}
+                  'skipped_optimizer_steps': skipped, 'learning_rates': learning_rates,
+                  'train_components': {name: value / batches for name, value in component_sums.items()},
+                  'peak_gpu_memory_bytes': torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else None,
+                  'evaluated_model': 'live' if ema is None else 'ema'}
         with (output / 'epochs.jsonl').open('a') as stream:
             stream.write(json.dumps(record) + '\n')
         atomic_json(output / 'status.json', {'state': 'running', **record})
         print(json.dumps(record), flush=True)
     result = {'best_rmse_yards': best, 'best_pass': best_pass, 'elapsed_seconds': time.monotonic() - started,
+              'peak_gpu_memory_bytes': torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else None,
               'checkpoint_sha256': sha256(output / 'best.pt'),
               'prediction_sha256': sha256(output / 'validation_predictions.parquet'), 'conditions': conditions}
     atomic_json(output / 'result.json', result)

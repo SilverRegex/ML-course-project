@@ -1,0 +1,50 @@
+usage: train_leading.py [-h] --output OUTPUT
+                        --model {champion,target_interaction,spatiotemporal,coarse_to_fine,selective,recurrent_delta,rope_recurrent,dual_auxiliary}
+                        [--cache CACHE] [--epochs EPOCHS] [--seed SEED]
+                        [--batch-size BATCH_SIZE] [--hidden-dim HIDDEN_DIM]
+                        [--device DEVICE] [--workers WORKERS]
+                        [--threads THREADS] [--ema-start EMA_START]
+                        [--ema-decay EMA_DECAY]
+                        [--loss {gaussian,temporal_huber,dual_auxiliary}]
+                        [--huber-delta-yards HUBER_DELTA_YARDS]
+                        [--time-decay TIME_DECAY] [--optimizer {radam,adamw}]
+                        [--learning-rate LEARNING_RATE]
+                        [--transformer-learning-rate TRANSFORMER_LEARNING_RATE]
+                        [--weight-decay WEIGHT_DECAY] [--clip-norm CLIP_NORM]
+                        [--scheduler {constant,cosine}]
+                        [--minimum-learning-rate MINIMUM_LEARNING_RATE]
+                        [--controls CONTROLS]
+                        [--limit-train-plays LIMIT_TRAIN_PLAYS]
+                        [--limit-val-plays LIMIT_VAL_PLAYS]
+                        [--progress-seconds PROGRESS_SECONDS]
+
+Compare leading-method reconstructions under one numerical training recipe.
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT
+  --model {champion,target_interaction,spatiotemporal,coarse_to_fine,selective,recurrent_delta,rope_recurrent,dual_auxiliary}
+  --cache CACHE
+  --epochs EPOCHS
+  --seed SEED
+  --batch-size BATCH_SIZE
+  --hidden-dim HIDDEN_DIM
+  --device DEVICE
+  --workers WORKERS
+  --threads THREADS
+  --ema-start EMA_START
+  --ema-decay EMA_DECAY
+  --loss {gaussian,temporal_huber,dual_auxiliary}
+  --huber-delta-yards HUBER_DELTA_YARDS
+  --time-decay TIME_DECAY
+  --optimizer {radam,adamw}
+  --learning-rate LEARNING_RATE
+  --transformer-learning-rate TRANSFORMER_LEARNING_RATE
+  --weight-decay WEIGHT_DECAY
+  --clip-norm CLIP_NORM
+  --scheduler {constant,cosine}
+  --minimum-learning-rate MINIMUM_LEARNING_RATE
+  --controls CONTROLS
+  --limit-train-plays LIMIT_TRAIN_PLAYS
+  --limit-val-plays LIMIT_VAL_PLAYS
+  --progress-seconds PROGRESS_SECONDS

@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -36,7 +37,18 @@ MODELS = {
     'target_interaction': ('nfl_target_interaction.py', 'TargetInteractionModel'),
     'spatiotemporal': ('nfl_spatiotemporal.py', 'SpatioTemporalModel'),
     'coarse_to_fine': ('nfl_coarse_to_fine.py', 'CoarseToFineModel'),
+    'selective': ('nfl_selective.py', 'SelectiveTrajectoryModel'),
+    # Resolve these modules/classes from the parent's make_model factory so
+    # the launcher does not guess names while implementations are landing.
+    'recurrent_delta': None,
+    'rope_recurrent': None,
+    'dual_auxiliary': None,
 }
+OPTIONAL_TRAINING_FIELDS = (
+    'loss', 'ema_decay', 'optimizer', 'learning_rate', 'transformer_learning_rate',
+    'weight_decay', 'clip_norm', 'scheduler', 'minimum_learning_rate',
+    'huber_delta_yards', 'time_decay', 'ema_start',
+)
 SNAPSHOT_SECONDS = 15.0
 TRAINING_ENVIRONMENT = (
     'CUDA_VISIBLE_DEVICES', 'PYTHONHASHSEED', 'CUBLAS_WORKSPACE_CONFIG',
@@ -54,6 +66,18 @@ class Job:
     hidden_dim: int = 128
     limit_train_plays: int = None
     limit_val_plays: int = None
+    loss: str = None
+    ema_decay: float = None
+    optimizer: str = None
+    learning_rate: float = None
+    transformer_learning_rate: float = None
+    weight_decay: float = None
+    clip_norm: float = None
+    scheduler: str = None
+    minimum_learning_rate: float = None
+    huber_delta_yards: float = None
+    time_decay: float = None
+    ema_start: int = None
 
 
 @dataclass(frozen=True)
@@ -62,6 +86,8 @@ class GPU:
     uuid: str
     memory_mib: int
     utilization: int
+    free_mib: int = None
+    total_mib: int = None
 
 
 @dataclass(frozen=True)
@@ -105,6 +131,17 @@ def write_json(path, value, immutable=False):
         temporary.replace(path)
 
 
+def job_spec(job):
+    """Omit new unset fields so pre-extension plans/commands stay compatible."""
+    return {name: value for name, value in asdict(job).items()
+            if name not in OPTIONAL_TRAINING_FIELDS or value is not None}
+
+
+def normalized_job_spec(value):
+    return {name: item for name, item in value.items()
+            if name not in OPTIONAL_TRAINING_FIELDS or item is not None}
+
+
 def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=None):
     rows = plan.get('jobs') if isinstance(plan, dict) else plan
     if not isinstance(rows, list) or not rows:
@@ -140,14 +177,83 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
             json.dumps(values['controls'], allow_nan=False)
         except (ValueError, TypeError) as error:
             raise ValueError(f'{name}: controls must contain finite JSON values') from error
+        for field, choices in [('loss', ('gaussian', 'temporal_huber', 'dual_auxiliary')),
+                               ('optimizer', ('radam', 'adamw')),
+                               ('scheduler', ('constant', 'cosine'))]:
+            value = values.get(field)
+            if value is not None and value not in choices:
+                raise ValueError(f'{name}: {field} must be one of {choices}')
+        for field in ('ema_decay', 'learning_rate', 'transformer_learning_rate',
+                      'weight_decay', 'clip_norm', 'minimum_learning_rate',
+                      'huber_delta_yards', 'time_decay'):
+            value = values.get(field)
+            if value is None:
+                continue
+            if (isinstance(value, bool) or not isinstance(value, (int, float))
+                    or not math.isfinite(value)):
+                raise ValueError(f'{name}: {field} must be a finite number')
+            if (field == 'ema_decay' and not 0 <= value < 1
+                    or field in ('weight_decay', 'time_decay') and value < 0
+                    or field not in ('ema_decay', 'weight_decay', 'time_decay') and value <= 0):
+                raise ValueError(f'{name}: invalid {field} range')
+        value = values.get('ema_start')
+        if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
+            raise ValueError(f'{name}: ema_start must be a nonnegative integer')
+        if values.get('loss') == 'dual_auxiliary' and model != 'dual_auxiliary':
+            raise ValueError(f'{name}: dual_auxiliary loss requires the matching model')
+        floor = values.get('minimum_learning_rate')
+        rates = [values.get(field) for field in ('learning_rate', 'transformer_learning_rate')]
+        if values.get('scheduler') == 'cosine' and floor is not None and any(
+                rate is not None and floor > rate for rate in rates):
+            raise ValueError(f'{name}: cosine minimum_learning_rate exceeds a configured learning rate')
         names.add(name)
         jobs.append(Job(**values))
     return jobs
 
 
+def model_definition(name, trainer):
+    definition = MODELS[name]
+    if definition is not None:
+        return definition
+    tree = ast.parse(trainer.read_text(), filename=str(trainer))
+    factory = next((node for node in tree.body if isinstance(node, ast.FunctionDef)
+                    and node.name == 'make_model'), None)
+    if factory:
+        for branch in ast.walk(factory):
+            if (not isinstance(branch, ast.If) or not isinstance(branch.test, ast.Compare)
+                    or not isinstance(branch.test.left, ast.Name) or branch.test.left.id != 'name'
+                    or len(branch.test.ops) != 1 or not isinstance(branch.test.ops[0], ast.Eq)
+                    or len(branch.test.comparators) != 1
+                    or not isinstance(branch.test.comparators[0], ast.Constant)
+                    or branch.test.comparators[0].value != name):
+                continue
+            imports = {}
+            for node in branch.body:
+                if isinstance(node, ast.ImportFrom) and node.module and re.fullmatch(r'nfl_[a-z0-9_]+', node.module):
+                    for alias in node.names:
+                        imports[alias.asname or alias.name] = (node.module + '.py', alias.name)
+            for node in branch.body:
+                if (isinstance(node, ast.Return) and isinstance(node.value, ast.Call)
+                        and isinstance(node.value.func, ast.Name) and node.value.func.id in imports):
+                    return imports[node.value.func.id]
+    raise ValueError(f'Missing trainer make_model factory entry for {name}')
+
+
+def validate_trainer_options(jobs, trainer):
+    tree = ast.parse(trainer.read_text(), filename=str(trainer))
+    flags = {argument.value for node in ast.walk(tree)
+             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+             and node.func.attr == 'add_argument'
+             for argument in node.args if isinstance(argument, ast.Constant) and isinstance(argument.value, str)}
+    for job in jobs:
+        for field in OPTIONAL_TRAINING_FIELDS:
+            if getattr(job, field) is not None and '--' + field.replace('_', '-') not in flags:
+                raise ValueError(f'Trainer does not yet support --{field.replace("_", "-")}: {job.name}')
+
+
 def validate_assets(jobs, cache, trainer, workspace=WORKSPACE):
     for job in jobs:
-        filename, class_name = MODELS[job.model]
+        filename, class_name = model_definition(job.model, trainer)
         path = workspace / 'src' / filename
         if not path.is_file():
             raise ValueError(f'Missing model implementation: {path}')
@@ -156,6 +262,7 @@ def validate_assets(jobs, cache, trainer, workspace=WORKSPACE):
             raise ValueError(f'Missing model class {class_name}: {path}')
     if not trainer.is_file():
         raise ValueError(f'Missing training script: {trainer}')
+    validate_trainer_options(jobs, trainer)
     for name in ('data.pkl', 'manifest.json'):
         if not (cache / name).is_file():
             raise ValueError(f'Missing prebuilt cache file: {cache / name}')
@@ -166,8 +273,84 @@ def validate_assets(jobs, cache, trainer, workspace=WORKSPACE):
 
 
 def model_source_hashes(jobs, workspace=WORKSPACE):
-    return {'src/' + MODELS[job.model][0]: digest(workspace / 'src' / MODELS[job.model][0])
-            for job in jobs}
+    hashes = {}
+    for job in jobs:
+        filename, _ = model_definition(job.model, workspace / 'scripts/train_leading.py')
+        hashes['src/' + filename] = digest(workspace / 'src' / filename)
+    return hashes
+
+
+def training_source_hashes(trainer, workspace=WORKSPACE, jobs=()):
+    """Pin the trainer, selected models, imported local dependencies, and raw source.
+
+    Import discovery excludes uncalled function bodies, including unrelated
+    make_model branches and imported training scripts' main functions. The
+    selected factory models are explicit roots of the dependency closure.
+    """
+    paths = {trainer}
+    for job in jobs:
+        filename, _ = model_definition(job.model, trainer)
+        paths.add(workspace / 'src' / filename)
+    pending = list(paths)
+    inspected = set()
+
+    def executed_imports(node):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+            return
+        if isinstance(node, ast.Import):
+            yield from (alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            yield node.module
+        for child in ast.iter_child_nodes(node):
+            yield from executed_imports(child)
+
+    while pending:
+        path = pending.pop()
+        if path in inspected:
+            continue
+        inspected.add(path)
+        tree = ast.parse(path.read_text(), filename=str(path))
+        for name in executed_imports(tree):
+            if '.' in name:
+                continue
+            for folder in ('scripts', 'src'):
+                dependency = workspace / folder / (name + '.py')
+                if dependency.is_file() and dependency not in paths:
+                    paths.add(dependency)
+                    pending.append(dependency)
+    archived = workspace / 'research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py'
+    if archived.is_file():
+        paths.add(archived)
+    return {str(path.relative_to(workspace)): digest(path) for path in sorted(paths)}
+
+
+def create_source_snapshot(directory, hashes, workspace=WORKSPACE):
+    """Write once, then verify every byte; partial snapshots are never reused."""
+    directory.mkdir(parents=True, exist_ok=False)
+    for name, checksum in hashes.items():
+        source = workspace_path(name, workspace)
+        data = source.read_bytes()
+        if hashlib.sha256(data).hexdigest() != checksum:
+            raise ValueError(f'Training source changed before snapshot: {name}')
+        target = directory / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open('xb') as stream:
+            stream.write(data)
+        target.chmod(0o444)
+    write_json(directory / 'manifest.json', hashes, immutable=True)
+    (directory / 'manifest.json').chmod(0o444)
+
+
+def verify_source_snapshot(record):
+    hashes = record.get('training_source_sha256')
+    if hashes is None:
+        return  # Legacy records retain their original trainer-owned snapshots.
+    directory = Path(record['source_snapshot'])
+    if read_json(directory / 'manifest.json') != hashes:
+        raise ValueError('Immutable source snapshot manifest changed')
+    for name, checksum in hashes.items():
+        if digest(directory / name) != checksum:
+            raise ValueError(f'Immutable source snapshot changed: {name}')
 
 
 def training_environment(job, gpu, threads, inherited=None):
@@ -182,22 +365,38 @@ def training_environment(job, gpu, threads, inherited=None):
 
 def query_gpus():
     result = subprocess.run([
-        'nvidia-smi', '--query-gpu=index,uuid,memory.used,utilization.gpu',
+        'nvidia-smi', '--query-gpu=index,uuid,memory.used,memory.free,memory.total,utilization.gpu',
         '--format=csv,noheader,nounits',
     ], check=True, capture_output=True, text=True, timeout=10)
     devices = []
     for row in result.stdout.splitlines():
-        index, identifier, memory, utilization = [item.strip() for item in row.split(',')]
-        devices.append(GPU(int(index), identifier, int(memory), int(utilization)))
+        index, identifier, memory, free, total, utilization = [item.strip() for item in row.split(',')]
+        devices.append(GPU(int(index), identifier, int(memory), int(utilization), int(free), int(total)))
     if not devices or len({gpu.index for gpu in devices}) != len(devices):
         raise ValueError('GPU query returned an empty or duplicated inventory')
     return devices
 
 
-def available_gpu(devices, selected, reserved, memory_limit=4096, utilization_limit=10):
+def available_gpu(devices, selected, reserved, memory_limit=None, utilization_limit=10, min_free_mib=0):
     candidates = [gpu for gpu in devices if gpu.index in selected and gpu.index not in reserved
-                  and gpu.memory_mib <= memory_limit and gpu.utilization <= utilization_limit]
-    return min(candidates, key=lambda gpu: (gpu.memory_mib, gpu.utilization, gpu.index), default=None)
+                  and (memory_limit is None or gpu.memory_mib <= memory_limit)
+                  and gpu.utilization <= utilization_limit
+                  and (min_free_mib == 0 or gpu.free_mib is not None and gpu.free_mib >= min_free_mib)]
+    return min(candidates, key=lambda gpu: (gpu.utilization, -(gpu.free_mib or 0), gpu.memory_mib, gpu.index), default=None)
+
+
+def idle_gpu_candidates(devices, selected, reserved, idle_since, idle_seconds, now,
+                        memory_limit=None, utilization_limit=10, min_free_mib=16384):
+    eligible = set()
+    for gpu in devices:
+        if available_gpu([gpu], selected, reserved, memory_limit, utilization_limit, min_free_mib):
+            eligible.add(gpu.uuid)
+            idle_since.setdefault(gpu.uuid, now)
+    for identifier in list(idle_since):
+        if identifier not in eligible:
+            del idle_since[identifier]
+    return {gpu.index for gpu in devices if gpu.uuid in eligible
+            and now - idle_since[gpu.uuid] >= idle_seconds}
 
 
 def process_inventory():
@@ -278,7 +477,7 @@ def matching_process(record, processes, identity=None):
 
 
 def validate_record(record, plan, job, output):
-    if (record.get('job') != asdict(job) or record.get('plan_id') != plan['plan_id']
+    if (normalized_job_spec(record.get('job', {})) != job_spec(job) or record.get('plan_id') != plan['plan_id']
             or record.get('output') != str(output) or not record.get('run_id')
             or not isinstance(record.get('environment'), dict)
             or record.get('script_sha256') != plan['script_sha256']
@@ -293,6 +492,23 @@ def validate_record(record, plan, job, output):
     expected = build_command(job, plan['settings'], gpu)
     if record.get('command') != expected:
         raise ValueError(f'Immutable command/device disagrees with plan: {job.name}')
+    if 'training_source_sha256' in plan:
+        expected_sources = plan.get('job_source_sha256', {}).get(job.name, plan['training_source_sha256'])
+        if (record.get('training_source_sha256') != expected_sources
+                or record.get('source_snapshot') != str(Path(plan['settings']['root']) / 'jobs' / (job.name + '.source'))):
+            raise ValueError(f'Immutable training source record disagrees with plan: {job.name}')
+    verify_source_snapshot(record)
+
+
+def validate_resume_plan(plan, jobs, settings, cache_hash, selected):
+    if (plan.get('jobs') is None
+            or [normalized_job_spec(item) for item in plan['jobs']] != [job_spec(job) for job in jobs]
+            or plan.get('settings') != settings or plan.get('cache_sha256') != cache_hash
+            or plan.get('gpus') != selected):
+        raise ValueError('Resume jobs/settings/cache/devices differ from the immutable launch plan')
+    # Current source files may have evolved after completed/live jobs started.
+    # Their own immutable records/snapshots remain authoritative. Pending jobs
+    # still require the plan-pinned workspace source before any assignment.
 
 
 def reserve_process(active, records, name, process, record, child=None):
@@ -315,6 +531,9 @@ def completion(output, job, record=None):
     for field in ('model', 'seed', 'epochs', 'hidden_dim', 'controls', 'limit_train_plays', 'limit_val_plays'):
         if arguments.get(field) != getattr(job, field):
             raise ValueError(f'Completed result disagrees with job field {field}: {job.name}')
+    for field in OPTIONAL_TRAINING_FIELDS:
+        if getattr(job, field) is not None and arguments.get(field) != getattr(job, field):
+            raise ValueError(f'Completed result disagrees with job field {field}: {job.name}')
     if Path(arguments.get('output', '')).resolve() != output.resolve():
         raise ValueError(f'Completed result output disagrees with job: {job.name}')
     status = read_json(output / 'status.json')
@@ -325,12 +544,16 @@ def completion(output, job, record=None):
         if not (output / filename).is_file() or digest(output / filename) != result.get(key):
             raise ValueError(f'Completed artifact checksum mismatch: {output / filename}')
     if record:
+        verify_source_snapshot(record)
         sources = conditions.get('source_sha256', {})
         recorded_hash = sources.get('scripts/train_leading.py')
         if recorded_hash != record['script_sha256']:
             raise ValueError(f'Completed trainer source disagrees with launch: {job.name}')
         if any(sources.get(name) != checksum for name, checksum in record['model_source_sha256'].items()):
             raise ValueError(f'Completed model source disagrees with launch: {job.name}')
+        for name, checksum in record.get('training_source_sha256', {}).items():
+            if (name.startswith('src/') or name == 'scripts/train_leading.py') and sources.get(name) != checksum:
+                raise ValueError(f'Completed training source disagrees with launch: {name}')
     return True
 
 
@@ -359,6 +582,9 @@ def build_command(job, settings, gpu):
                '--hidden-dim', str(job.hidden_dim), '--controls', json.dumps(job.controls, sort_keys=True),
                '--progress-seconds', '15']
     for field in ('limit_train_plays', 'limit_val_plays'):
+        if getattr(job, field) is not None:
+            command.extend(['--' + field.replace('_', '-'), str(getattr(job, field))])
+    for field in OPTIONAL_TRAINING_FIELDS:
         if getattr(job, field) is not None:
             command.extend(['--' + field.replace('_', '-'), str(getattr(job, field))])
     return command
@@ -416,7 +642,12 @@ def parser():
     result.add_argument('--limit-val-plays', type=int)
     result.add_argument('--poll-interval', type=float, default=15)
     result.add_argument('--stall-seconds', type=float, default=600)
-    result.add_argument('--max-memory-mib', type=int, default=4096)
+    result.add_argument('--max-memory-mib', type=int, default=None,
+                        help='Optional used-memory cap; omitted allows idle sharing')
+    result.add_argument('--min-free-mib', type=int, default=16384,
+                        help='Minimum free VRAM before each assignment (default 16 GiB)')
+    result.add_argument('--idle-seconds', type=float, default=30,
+                        help='Require qualifying samples over this idle window')
     result.add_argument('--max-utilization', type=int, default=10)
     result.add_argument('--resume', action='store_true')
     return result
@@ -425,7 +656,9 @@ def parser():
 def run(args):
     if (args.parallel < 1 or args.batch_size < 1 or args.workers < 0 or args.threads < 1
             or not 0 < args.poll_interval <= 30 or not args.stall_seconds > 0
-            or args.max_memory_mib < 0 or not 0 <= args.max_utilization <= 100):
+            or args.max_memory_mib is not None and args.max_memory_mib < 0
+            or args.min_free_mib < 0 or not math.isfinite(args.idle_seconds) or args.idle_seconds < 0
+            or not 0 <= args.max_utilization <= 100):
         raise ValueError('Invalid concurrency, polling, stall, or GPU threshold settings')
     root, cache = workspace_path(args.root), workspace_path(args.cache)
     plan_path = workspace_path(args.plan)
@@ -454,14 +687,16 @@ def run(args):
         lock.close()
         raise ValueError('Another launcher already owns this root') from error
     try:
-        specification = dict(jobs=[asdict(job) for job in jobs], settings=settings, cache_sha256=cache_hash,
-                             script_sha256=digest(trainer), model_source_sha256=model_source_hashes(jobs),
-                             gpus=selected)
         if args.resume:
             plan = read_json(root / 'plan.json')
-            if any(plan.get(key) != value for key, value in specification.items()):
-                raise ValueError('Resume plan/settings/source/cache differ from the immutable launch plan')
+            validate_resume_plan(plan, jobs, settings, cache_hash, selected)
         else:
+            job_sources = {job.name: training_source_hashes(trainer, jobs=[job]) for job in jobs}
+            specification = dict(jobs=[job_spec(job) for job in jobs], settings=settings, cache_sha256=cache_hash,
+                                 script_sha256=digest(trainer), model_source_sha256=model_source_hashes(jobs),
+                                 training_source_sha256={name: checksum for sources in job_sources.values()
+                                                         for name, checksum in sources.items()},
+                                 job_source_sha256=job_sources, gpus=selected)
             plan = dict(plan_id=uuid.uuid4().hex, created_at=utc_now(), **specification)
             write_json(root / 'plan.json', plan, immutable=True)
         for directory in ('jobs', 'logs', 'runs'):
@@ -491,6 +726,7 @@ def run(args):
             elif state == 'failed':
                 states[job.name]['error'] = 'Existing incomplete job has no matching live child; not restarted'
         last_snapshot = last_assignment = 0.0
+        idle_since = {}
         gpu_error = None
         while True:
             now = time.monotonic()
@@ -534,8 +770,12 @@ def run(args):
                         allowed = set(selected) if selected is not None else {gpu.index for gpu in devices}
                         if not allowed <= {gpu.index for gpu in devices}:
                             raise ValueError('Selected GPU is absent from the current inventory')
-                        gpu = available_gpu(devices, allowed, {records[name]['gpu'] for name in active},
-                                            args.max_memory_mib, args.max_utilization)
+                        reserved = {records[name]['gpu'] for name in active}
+                        idle = idle_gpu_candidates(devices, allowed, reserved, idle_since, args.idle_seconds,
+                                                   time.monotonic(), args.max_memory_mib, args.max_utilization,
+                                                   args.min_free_mib)
+                        gpu = available_gpu(devices, idle, reserved, args.max_memory_mib,
+                                            args.max_utilization, args.min_free_mib)
                     except (OSError, ValueError, subprocess.SubprocessError) as error:
                         gpu_error = str(error)
                         break
@@ -550,15 +790,28 @@ def run(args):
                             raise ValueError('Training script changed after plan was pinned')
                         if model_source_hashes(jobs) != plan['model_source_sha256']:
                             raise ValueError('Model source changed after plan was pinned')
+                        source_hashes = plan.get('job_source_sha256', {}).get(job.name,
+                                                                           plan.get('training_source_sha256'))
+                        snapshot = root / 'jobs' / (job.name + '.source')
+                        if source_hashes is not None:
+                            if any(not (WORKSPACE / name).is_file() or digest(WORKSPACE / name) != checksum
+                                   for name, checksum in source_hashes.items()):
+                                raise ValueError('Training source/dependency changed after plan was pinned')
+                            create_source_snapshot(snapshot, source_hashes)
                         environment, recorded_environment = training_environment(job, gpu.index, args.threads)
                         command = build_command(job, settings, gpu.index)
-                        record = dict(plan_id=plan['plan_id'], run_id=uuid.uuid4().hex, job=asdict(job),
+                        record = dict(plan_id=plan['plan_id'], run_id=uuid.uuid4().hex, job=job_spec(job),
                                       output=str(output), command=command, environment=recorded_environment,
                                       device='cuda:0', model_source_sha256=plan['model_source_sha256'],
                                       gpu=gpu.index, gpu_uuid=gpu.uuid, script_sha256=plan['script_sha256'],
                                       created=time.time(), created_at=utc_now(), cwd=str(WORKSPACE))
+                        if source_hashes is not None:
+                            record.update(training_source_sha256=source_hashes, source_snapshot=str(snapshot))
                         write_json(record_path, record, immutable=True)
                         records[job.name] = record
+                        if source_hashes is not None and any(
+                                digest(WORKSPACE / name) != checksum for name, checksum in source_hashes.items()):
+                            raise ValueError('Training source changed during immutable launch recording')
                         with (root / 'logs' / (job.name + '.log')).open('xb') as log:
                             child = subprocess.Popen(command, cwd=WORKSPACE, env=environment,
                                                      stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
@@ -600,7 +853,11 @@ def run(args):
                                                                         root / 'logs' / (job.name + '.log'),
                                                                         records[job.name]['created'], args.stall_seconds))
                 snapshot = dict(time_utc=utc_now(), launcher_pid=os.getpid(), plan_id=plan['plan_id'],
-                                gpus=devices, gpu_error=query_error, jobs=states)
+                                gpus=devices, gpu_error=query_error, jobs=states,
+                                resource_policy=dict(min_free_mib=args.min_free_mib,
+                                                     max_memory_mib=args.max_memory_mib,
+                                                     max_utilization=args.max_utilization,
+                                                     idle_seconds=args.idle_seconds))
                 with (root / 'monitor.jsonl').open('a') as stream:
                     stream.write(json.dumps(snapshot, allow_nan=False) + '\n')
                 write_json(root / 'state.json', snapshot)

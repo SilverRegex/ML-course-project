@@ -1,0 +1,94 @@
+..............................F......................................... [ 48%]
+........................................................................ [ 97%]
+...                                                                      [100%]
+=================================== FAILURES ===================================
+____ test_launch_loop_refreshes_gpu_inventory_and_finishes_independent_jobs ____
+
+tmp_path = PosixPath('/tmp/pytest-of-zuocy/pytest-45/test_launch_loop_refreshes_gpu0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbf405c9940>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fbf40be2660>
+
+    def test_launch_loop_refreshes_gpu_inventory_and_finishes_independent_jobs(tmp_path, monkeypatch, capsys):
+        workspace = tmp_path
+        (workspace / 'scripts').mkdir()
+        (workspace / 'scripts/train_leading.py').write_text('pass\n')
+        (workspace / '.venv-neural/bin').mkdir(parents=True)
+        (workspace / '.venv-neural/bin/python').write_text('fake interpreter')
+        plan_path = workspace / 'input.json'
+        rows = [dict(name=name, model='champion') for name in ('first', 'second', 'third')]
+        launcher.write_json(plan_path, rows)
+        jobs = {job.name: job for job in launcher.validate_jobs(rows)}
+        root = workspace / 'launcher'
+        original_path = launcher.workspace_path
+        monkeypatch.setattr(launcher, 'WORKSPACE', workspace)
+        monkeypatch.setattr(launcher, 'workspace_path', lambda path: original_path(path, workspace))
+        monkeypatch.setattr(launcher, 'validate_assets', lambda *args: 'cache-hash')
+        monkeypatch.setattr(launcher, 'model_source_hashes', lambda *args: {'src/nfl_champion.py': 'hash'})
+        original_hashes = launcher.training_source_hashes
+        original_snapshot = launcher.create_source_snapshot
+        monkeypatch.setattr(launcher, 'training_source_hashes', lambda trainer: original_hashes(trainer, workspace))
+        monkeypatch.setattr(launcher, 'create_source_snapshot',
+                            lambda directory, hashes: original_snapshot(directory, hashes, workspace))
+        monkeypatch.setattr(launcher, 'process_inventory', lambda: [])
+        monkeypatch.setattr(launcher.psutil, 'Process', lambda pid: type('Identity', (), {'create_time': lambda self: 1000.0})())
+        monkeypatch.setattr(launcher.time, 'sleep', lambda seconds: None)
+        monkeypatch.setenv('API_TOKEN', 'must-not-be-recorded')
+        events = []
+    
+        def inventory():
+            events.append('query')
+            # The second immediate scheduling query sees another user's busy GPU.
+            busy = 99 if events == ['query', 'first', 'query'] else 0
+            return [launcher.GPU(0, 'gpu0', 0, 0), launcher.GPU(1, 'gpu1', 0, busy)]
+    
+        class Child:
+            def __init__(self, command, **kwargs):
+                output = Path(launcher.command_option(command, '--output'))
+                self.name, self.output = output.name, output
+                self.pid = 100 + len(events)
+                events.append(self.name)
+                assert kwargs['env']['API_TOKEN'] == 'must-not-be-recorded'
+                assert kwargs['start_new_session'] is True
+                self.finished = False
+    
+            def poll(self):
+                if not self.finished:
+                    self.finished = True
+                    if self.name != 'first':
+                        record = launcher.read_json(root / 'jobs' / (self.name + '.json'))
+                        _completed(self.output, jobs[self.name], record)
+                return 1 if self.name == 'first' else 0
+    
+        monkeypatch.setattr(launcher, 'query_gpus', inventory)
+        monkeypatch.setattr(launcher.subprocess, 'Popen', Child)
+        args = launcher.parser().parse_args(['--plan', str(plan_path), '--root', str(root),
+                                            '--parallel', '2', '--gpus', '0', '1', '--poll-interval', '0.001',
+                                            '--idle-seconds', '0', '--min-free-mib', '0'])
+>       assert launcher.run(args) == 1
+               ^^^^^^^^^^^^^^^^^^
+
+tests/test_leading_launcher.py:365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_leading_experiments.py:777: in run
+    create_source_snapshot(snapshot, source_hashes)
+tests/test_leading_launcher.py:329: in <lambda>
+    lambda directory, hashes: original_snapshot(directory, hashes, workspace))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+directory = PosixPath('/tmp/pytest-of-zuocy/pytest-45/test_launch_loop_refreshes_gpu0/launcher/jobs/first.source')
+hashes = {'scripts/train_leading.py': '9f56e761d79bfdb34304a012586cb04d16b435ef6130091a97702e559260a2f2'}
+workspace = PosixPath('/tmp/pytest-of-zuocy/pytest-45/test_launch_loop_refreshes_gpu0')
+
+    def create_source_snapshot(directory, hashes, workspace=WORKSPACE):
+        """Write once, then verify every byte; partial snapshots are never reused."""
+        directory.mkdir(parents=True, exist_ok=False)
+        for name, checksum in hashes.items():
+>           source = workspace_path(name, workspace)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: test_launch_loop_refreshes_gpu_inventory_and_finishes_independent_jobs.<locals>.<lambda>() takes 1 positional argument but 2 were given
+
+scripts/run_leading_experiments.py:314: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_leading_launcher.py::test_launch_loop_refreshes_gpu_inventory_and_finishes_independent_jobs
+1 failed, 146 passed in 4.34s

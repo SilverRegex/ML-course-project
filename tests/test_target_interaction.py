@@ -5,6 +5,7 @@ import torch
 from torch.nn import functional as F
 
 from nfl_target_interaction import TargetInteractionModel, entmax15
+from nfl_losses import trajectory_loss
 
 
 HISTORY_TENSORS = ('dynamic', 'positions', 'velocities', 'orientation')
@@ -358,3 +359,150 @@ def test_nonfinite_real_geometry_fails_early(batch):
     batch['positions'][0, 0, -1, 0] = float('nan')
     with pytest.raises(ValueError, match='Nonfinite valid positions'):
         small_model()(batch)
+
+
+def test_full_horizon_default_preserves_legacy_head_arithmetic_and_state_keys(batch):
+    model = small_model(horizon=48).eval()
+    explicit_full = small_model(horizon=48, prediction_horizon=48).eval()
+    capped = small_model(horizon=48, prediction_horizon=34).eval()
+    explicit_full.load_state_dict(model.state_dict(), strict=True)
+    capped.load_state_dict(model.state_dict(), strict=True)
+    assert tuple(capped.state_dict()) == tuple(model.state_dict())
+    assert capped.forecast_embedding.weight.shape == model.forecast_embedding.weight.shape == (48, 16)
+    captured = []
+    handle = model.decoder_mlp.register_forward_hook(
+        lambda module, arguments, result: captured.append(result.detach()))
+    try:
+        with torch.no_grad():
+            actual = model(batch)
+            full = explicit_full(batch)
+    finally:
+        handle.remove()
+    decoded = captured[0].reshape(2, 4, 48, -1)
+    with torch.no_grad():
+        displacement = model.increment_head(decoded).cumsum(dim=2) * batch['target_std']
+        legacy = {'mean': (displacement - batch['target_mean']) / batch['target_std'],
+                  'raw_variance': model.raw_variance_head(decoded),
+                  'auxiliary_mean': model.auxiliary_mean_head(decoded),
+                  'auxiliary_raw_variance': model.auxiliary_raw_variance_head(decoded)}
+    legacy = {name: value.masked_fill(~effective_mask(batch)[:, :, None, None], 0)
+              for name, value in legacy.items()}
+    assert_same_outputs(actual, legacy, atol=0, rtol=0)
+    assert_same_outputs(full, actual, atol=0, rtol=0)
+
+
+def test_34_frame_cap_repeats_position_and_all_heads_through_48(batch):
+    model = small_model(horizon=48, prediction_horizon=34).eval()
+    increments = torch.tensor([0.25, -0.5])
+    with torch.no_grad():
+        for head, bias in (
+            (model.increment_head, increments),
+            (model.raw_variance_head, torch.tensor([-2., .5])),
+            (model.auxiliary_mean_head, torch.tensor([1., 2., -3., -4.])),
+            (model.auxiliary_raw_variance_head, torch.tensor([-3., -2., -1., 0.])),
+        ):
+            head.weight.zero_()
+            head.bias.copy_(bias)
+        # The capped decoder must not even read unused future embeddings.
+        model.forecast_embedding.weight[34:] = float('nan')
+        output = model(batch)
+    steps = torch.arange(1, 49).clamp_max(34).float()[:, None]
+    physical = steps * increments * batch['target_std']
+    expected = (physical - batch['target_mean']) / batch['target_std']
+    mask = effective_mask(batch)
+    torch.testing.assert_close(output['mean'][mask], expected.expand_as(output['mean'][mask]))
+    restored = output['mean'][mask] * batch['target_std'] + batch['target_mean']
+    torch.testing.assert_close(restored, physical.expand_as(restored))
+    assert not torch.equal(output['mean'][0, 0, 32], output['mean'][0, 0, 33])
+    for name, value in output.items():
+        assert value.shape == (2, 4, 48, 4 if name.startswith('auxiliary') else 2)
+        assert torch.isfinite(value).all()
+        assert torch.count_nonzero(value[~mask]) == 0
+        torch.testing.assert_close(value[:, :, 34:], value[:, :, 33:34].expand_as(value[:, :, 34:]),
+                                   atol=0, rtol=0)
+
+
+def test_capped_prediction_retains_every_future_label_and_tail_gradients(batch):
+    model = small_model(horizon=48, prediction_horizon=34).eval()
+    # Score only late frames to prove they remain supervised through the hold.
+    target_mask = effective_mask(batch)[:, :, None].expand(-1, -1, 48).clone()
+    target_mask[:, :, :40] = False
+    batch['target_mask'] = target_mask.clone()
+    batch['target'] = torch.zeros(2, 4, 48, 2).masked_fill(~target_mask[..., None], float('nan'))
+    batch['auxiliary_target'] = torch.zeros(2, 4, 48, 4).masked_fill(~target_mask[..., None], float('nan'))
+    output = model(batch)
+    output['mean'].retain_grad()
+    loss = trajectory_loss(output, batch)
+    loss.backward()
+    assert torch.equal(batch['target_mask'], target_mask)
+    assert output['mean'].shape == batch['target'].shape
+    assert torch.isfinite(loss)
+    assert torch.count_nonzero(output['mean'].grad[:, :, 40:]) > 0
+    assert torch.count_nonzero(model.increment_head.weight.grad) > 0
+    assert torch.count_nonzero(model.forecast_embedding.weight.grad[:34]) > 0
+    assert torch.count_nonzero(model.forecast_embedding.weight.grad[34:]) == 0
+    for name, parameter in model.named_parameters():
+        assert parameter.grad is not None and torch.isfinite(parameter.grad).all(), name
+
+
+@pytest.mark.parametrize('dtype', [torch.float16, torch.bfloat16])
+def test_capped_autocast_fp32_mean_and_deterministic_backward(batch, dtype):
+    model = small_model(horizon=48, prediction_horizon=34).eval()
+    mask = effective_mask(batch)[:, :, None].expand(-1, -1, 48)
+    labels = {'target_mask': mask, 'target': torch.zeros(2, 4, 48, 2),
+              'auxiliary_target': torch.zeros(2, 4, 48, 4)}
+    previous = torch.are_deterministic_algorithms_enabled()
+    warn_only = torch.is_deterministic_algorithms_warn_only_enabled()
+    outputs, gradients = [], []
+    try:
+        torch.use_deterministic_algorithms(True, warn_only=False)
+        for _ in range(2):
+            model.zero_grad(set_to_none=True)
+            with torch.autocast('cpu', dtype=dtype):
+                output = model(batch)
+                loss = trajectory_loss(output, labels)
+            assert output['mean'].dtype == torch.float32
+            assert torch.isfinite(loss)
+            loss.backward()
+            for name, parameter in model.named_parameters():
+                assert parameter.grad is not None and torch.isfinite(parameter.grad).all(), name
+            outputs.append(output['mean'].detach())
+            gradients.append(model.increment_head.weight.grad.clone())
+        torch.testing.assert_close(outputs[0], outputs[1], atol=0, rtol=0)
+        torch.testing.assert_close(gradients[0], gradients[1], atol=0, rtol=0)
+        torch.testing.assert_close(outputs[0][:, :, 34:], outputs[0][:, :, 33:34].expand(-1, -1, 14, -1),
+                                   atol=0, rtol=0)
+        assert torch.are_deterministic_algorithms_enabled()
+    finally:
+        torch.use_deterministic_algorithms(previous, warn_only=warn_only)
+
+
+def test_capped_22_player_contract_permutation_and_poisoned_padding(batch):
+    model = small_model(horizon=48, prediction_horizon=34).eval()
+    extended = clone_batch(batch)
+    observed = batch['player_mask'][:, :, None] & batch['history_mask'][:, None]
+    for name in HISTORY_TENSORS:
+        extended[name] = extended[name].masked_fill(~observed[..., None], float('nan'))
+    extended['static'] = extended['static'].masked_fill(~batch['player_mask'][..., None], float('inf'))
+    for name in PLAYER_TENSORS:
+        shape = (2, 18, *extended[name].shape[2:])
+        pad = torch.zeros(shape, dtype=torch.bool) if name == 'player_mask' else torch.full(shape, float('nan'))
+        extended[name] = torch.cat((extended[name], pad), dim=1)
+    permutation = torch.arange(21, -1, -1)
+    permuted = clone_batch(extended)
+    for name in PLAYER_TENSORS:
+        permuted[name] = permuted[name][:, permutation]
+    with torch.no_grad():
+        original, padded, changed = model(batch), model(extended), model(permuted)
+    assert_same_outputs({name: value[:, :4] for name, value in padded.items()}, original)
+    assert_same_outputs(changed, {name: value[:, permutation] for name, value in padded.items()})
+    for name, value in padded.items():
+        assert value.shape == (2, 22, 48, 4 if name.startswith('auxiliary') else 2)
+        assert torch.isfinite(value).all()
+        assert torch.count_nonzero(value[:, 4:]) == 0
+
+
+@pytest.mark.parametrize('cap', [0, 49, 34.0, True])
+def test_invalid_prediction_horizon_fails(cap):
+    with pytest.raises(ValueError, match='prediction_horizon'):
+        small_model(horizon=48, prediction_horizon=cap)

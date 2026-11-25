@@ -61,6 +61,8 @@ class LeadingPlayDataset(Dataset):
         window = history[:, -20:]
         length = window.shape[1]
         positions = np.zeros((22, 20, 2), dtype=np.float32)
+        raw_motion = np.zeros((22, 20, 6), dtype=np.float32)
+        raw_motion[:players, -length:] = window
         velocities, orientation = np.zeros_like(positions), np.zeros_like(positions)
         positions[:players, -length:] = window[..., :2]
         direction, facing = np.deg2rad(window[..., 4]), np.deg2rad(window[..., 5])
@@ -71,6 +73,9 @@ class LeadingPlayDataset(Dataset):
                 'history_mask': torch.arange(20) >= 20 - length,
                 'positions': torch.from_numpy(positions), 'velocities': torch.from_numpy(velocities),
                 'orientation': torch.from_numpy(orientation),
+                # Canonical x/y, speed, acceleration and mathematical-degree
+                # motion/facing angles, captured after the source augmentation.
+                'raw_motion': torch.from_numpy(raw_motion),
                 'ball': torch.as_tensor(ball, dtype=torch.float32),
                 'target': sample['target_xy'].permute(1, 2, 0).contiguous(),
                 'auxiliary_target': sample['target_sa'].permute(1, 2, 0).contiguous(),

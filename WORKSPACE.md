@@ -59,26 +59,47 @@ score are in `official_result.json`. Submission used one seed-zero reference
 model, 97 fixed passes, no external data and no test-time augmentation. No
 training, submission polling or course-project GPU jobs remain active.
 
-## Process state
+## Completed leading-method comparison
 
-The earlier validation runs, final fit and official submission completed.
-The user now requests local reconstruction of other leading methods, an
-evidence-based advantages comparison, and then a stronger/simpler original
-method. Six existing subagents were reused: three model workers, one original
-source search, one GPU-launcher worker and one independent dataset verifier.
-The three new modules and common source-numerical runner have passed 146
-focused integration checks, 24 launcher checks and real-data CUDA smoke checks.
-The shared adapter reloads the old champion checkpoint on all 62,758 validation
-rows to RMSE 0.480041273527, within 8.55e-9 yards of the original score.
+The first four-run plan completed, with seed 0 and 120 full passes per model.
+On all 62,758 raw validation targets from weeks 17–18, common champion RMSE is
+0.4819644462, fourth-place-inspired target interaction is 0.4846130646,
+coarse-to-fine is 0.5192092518, and nineteenth-place-inspired spatiotemporal is
+0.5242476261 yards. The fixed equal champion/target blend scores 0.4764855331.
+Conditions, game bootstrap, source limits and completed forward benchmarks are
+in `docs/leading_methods_results.md` and `research/leading_methods/`.
+No first-round training remains active. Its preserved root is
+`out/neural/leading_round_20261125/`. The common raw-data cache is
+`data/cache/leading_reference/`; do not redownload or rebuild it unnecessarily.
 
-The first full plan is `research/leading_methods/initial_plan.json`: common
-champion baseline, target-specific ball-node interaction, spatio-temporal
-attention, and coarse-to-fine GRU, each seed 0 / 120 passes. Protocol is
-`docs/leading_methods_protocol.md`; source-faithful claims must be distinguished
-from writeup reconstructions. The common raw-data cache is
-`data/cache/leading_reference/`. Monitor root is
-`out/neural/leading_round_20261125/`, with separate job logs under its `logs/`.
-The coordinator launcher log is `logs/reproduction/leading_round_launcher.log`.
-Reinspect GPU occupancy before new jobs; all GPUs are authorized, but busy GPUs
-are avoided. GPU resource changes and process IDs are saved by the launcher.
-Do not mutate launched model/data/runner sources during these runs.
+The common adapter also restores the earlier champion checkpoint on every
+validation row to 0.480041273527, within 8.55e-9 yards of the earlier score.
+These are selected temporal-validation results, separate from the official
+0.47854-yard private score and not independent-test or multiple-seed evidence.
+
+## Current priority and parallel work
+
+The user now prioritizes first-five source availability and reconstruction
+using their pasted writeups and architecture images. The implemented selective
+CNN/context method and its six-run plan are preserved but full training is
+deferred. No selective performance result exists.
+
+Six existing agents have disjoint responsibilities: second-place raw recurrent
+delta model; final-third dual-path/dense-supervision model; fifth-place diagram
+model with future RoPE and parallel bidirectional decoders; broader authenticated
+Kaggle source search; resource-aware launch/provenance; independent numerical
+analysis. The coordinator integrates inputs, explicit objective/optimizer
+recipes, smoke verification and training. Task records and new-round protocol
+are in `docs/top_places_reproduction.md`.
+
+An independent CLI session was attempted for a champion source audit. It failed
+because the configured provider rejected its model with HTTP 404; no completed
+audit or findings are claimed. Its prompt and failure log are retained under
+`research/leading_methods/` and `logs/reproduction/independent_champion_audit.jsonl`.
+No model-provider settings were changed.
+
+Reinspect GPU occupancy before every assignment. All GPUs are authorized, and
+idle sharing requires sufficient free memory plus a sustained idle window;
+nonzero allocation alone does not mean a GPU is computing or free. The launcher
+records this policy and resource changes. Other users' processes are untouched.
+Do not mutate pinned model/data/runner sources while their jobs are starting.

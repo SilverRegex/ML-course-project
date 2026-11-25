@@ -36,6 +36,9 @@ def _completed(output, job, record=None):
     (output / 'validation_predictions.parquet').write_bytes(b'fake predictions')
     sources = ({'scripts/train_leading.py': record['script_sha256'], **record['model_source_sha256']}
                if record else {})
+    if record:
+        sources.update({name: checksum for name, checksum in record.get('training_source_sha256', {}).items()
+                        if name.startswith('src/') or name == 'scripts/train_leading.py'})
     result = dict(conditions=dict(arguments={**asdict(job), 'output': str(output)}, source_sha256=sources),
                   checkpoint_sha256=launcher.digest(output / 'best.pt'),
                   prediction_sha256=launcher.digest(output / 'validation_predictions.parquet'))
@@ -51,6 +54,49 @@ def test_plan_defaults_overrides_and_smoke_limits():
     assert jobs[0].seed == 0 and jobs[0].epochs == 120 and jobs[0].hidden_dim == 64
     assert jobs[1].epochs == 5 and jobs[1].hidden_dim == 128
     assert jobs[0].limit_train_plays == 16 and jobs[1].limit_val_plays == 8
+
+
+def test_selective_plan_accepts_expected_class_and_rejects_missing_class(tmp_path):
+    jobs = launcher.validate_jobs([dict(name='selective_seed0', model='selective')])
+    assert jobs[0].model == 'selective' and jobs[0].hidden_dim == 128
+    assert launcher.MODELS['selective'] == ('nfl_selective.py', 'SelectiveTrajectoryModel')
+    source = tmp_path / 'src'
+    source.mkdir()
+    model = source / 'nfl_selective.py'
+    trainer = tmp_path / 'trainer.py'
+    trainer.write_text('pass\n')
+    cache = tmp_path / 'cache'
+    cache.mkdir()
+    (cache / 'data.pkl').write_bytes(b'cache')
+    checksum = launcher.digest(cache / 'data.pkl')
+    launcher.write_json(cache / 'manifest.json', {'cache_sha256': checksum})
+    with pytest.raises(ValueError, match='Missing model implementation'):
+        launcher.validate_assets(jobs, cache, trainer, tmp_path)
+    model.write_text('class OtherTrajectoryModel:\n    pass\n')
+    with pytest.raises(ValueError, match='Missing model class SelectiveTrajectoryModel'):
+        launcher.validate_assets(jobs, cache, trainer, tmp_path)
+    model.write_text('class SelectiveTrajectoryModel:\n    pass\n')
+    assert launcher.validate_assets(jobs, cache, trainer, tmp_path) == checksum
+    assert launcher.model_source_hashes(jobs, tmp_path) == {'src/nfl_selective.py': launcher.digest(model)}
+
+
+def test_selective_mapping_does_not_change_original_plan_model_hashes(tmp_path):
+    rows = [dict(name=model, model=model)
+            for model in ('champion', 'target_interaction', 'spatiotemporal', 'coarse_to_fine')]
+    jobs = launcher.validate_jobs(rows)
+    source = tmp_path / 'src'
+    source.mkdir()
+    expected = {}
+    for job in jobs:
+        filename, class_name = launcher.MODELS[job.model]
+        path = source / filename
+        path.write_text(f'class {class_name}:\n    pass\n')
+        expected['src/' + filename] = launcher.digest(path)
+    assert launcher.model_source_hashes(jobs, tmp_path) == expected
+    (source / 'nfl_selective.py').write_text('class SelectiveTrajectoryModel:\n    pass\n')
+    assert launcher.model_source_hashes(jobs, tmp_path) == expected
+    with pytest.raises(ValueError, match='Unknown model'):
+        launcher.validate_jobs([dict(name='unknown', model='selective_unknown')])
 
 
 @pytest.mark.parametrize('plan', [[], {}, [dict(name='../escape', model='champion')],
@@ -84,8 +130,8 @@ def test_runtime_environment_inherits_secrets_but_saved_environment_does_not(job
 def test_gpu_selection_excludes_busy_and_reserved_devices():
     devices = [launcher.GPU(0, 'gpu0', 4096, 10), launcher.GPU(1, 'gpu1', 4097, 0),
                launcher.GPU(2, 'gpu2', 0, 11), launcher.GPU(3, 'gpu3', 0, 0)]
-    assert launcher.available_gpu(devices, {0, 1, 2, 3}, {3}).index == 0
-    assert launcher.available_gpu(devices, {0, 1, 2}, {0}) is None
+    assert launcher.available_gpu(devices, {0, 1, 2, 3}, {3}, memory_limit=4096).index == 0
+    assert launcher.available_gpu(devices, {0, 1, 2}, {0}, memory_limit=4096) is None
     assert launcher.available_gpu(devices, {3}, set()).index == 3
 
 
@@ -273,9 +319,15 @@ def test_launch_loop_refreshes_gpu_inventory_and_finishes_independent_jobs(tmp_p
     root = workspace / 'launcher'
     original_path = launcher.workspace_path
     monkeypatch.setattr(launcher, 'WORKSPACE', workspace)
-    monkeypatch.setattr(launcher, 'workspace_path', lambda path: original_path(path, workspace))
+    monkeypatch.setattr(launcher, 'workspace_path', lambda path, workspace=workspace: original_path(path, workspace))
     monkeypatch.setattr(launcher, 'validate_assets', lambda *args: 'cache-hash')
     monkeypatch.setattr(launcher, 'model_source_hashes', lambda *args: {'src/nfl_champion.py': 'hash'})
+    original_hashes = launcher.training_source_hashes
+    original_snapshot = launcher.create_source_snapshot
+    monkeypatch.setattr(launcher, 'training_source_hashes',
+                        lambda trainer, jobs=(): original_hashes(trainer, workspace))
+    monkeypatch.setattr(launcher, 'create_source_snapshot',
+                        lambda directory, hashes: original_snapshot(directory, hashes, workspace))
     monkeypatch.setattr(launcher, 'process_inventory', lambda: [])
     monkeypatch.setattr(launcher.psutil, 'Process', lambda pid: type('Identity', (), {'create_time': lambda self: 1000.0})())
     monkeypatch.setattr(launcher.time, 'sleep', lambda seconds: None)
@@ -309,7 +361,8 @@ def test_launch_loop_refreshes_gpu_inventory_and_finishes_independent_jobs(tmp_p
     monkeypatch.setattr(launcher, 'query_gpus', inventory)
     monkeypatch.setattr(launcher.subprocess, 'Popen', Child)
     args = launcher.parser().parse_args(['--plan', str(plan_path), '--root', str(root),
-                                        '--parallel', '2', '--gpus', '0', '1', '--poll-interval', '0.001'])
+                                        '--parallel', '2', '--gpus', '0', '1', '--poll-interval', '0.001',
+                                        '--idle-seconds', '0', '--min-free-mib', '0'])
     assert launcher.run(args) == 1
     assert events[:3] == ['query', 'first', 'query']
     assert all(events[events.index(name) - 1] == 'query' for name in jobs)
@@ -325,3 +378,176 @@ def test_launch_loop_refreshes_gpu_inventory_and_finishes_independent_jobs(tmp_p
     assert launcher.run(args) == 1
     assert events == before
     assert 'must-not-be-recorded' not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize('name', ['recurrent_delta', 'rope_recurrent', 'dual_auxiliary'])
+def test_first_five_model_names_resolve_parent_factory_without_importing(tmp_path, name):
+    trainer = tmp_path / 'scripts/train_leading.py'
+    trainer.parent.mkdir()
+    trainer.write_text(f'raise AssertionError("Do not execute trainer")\n'
+                       f'def make_model(name, hidden_dim=128, **controls):\n'
+                       f'    if name == "{name}":\n'
+                       f'        from nfl_new_method import NewTrajectoryModel\n'
+                       f'        return NewTrajectoryModel(hidden_dim=hidden_dim, **controls)\n')
+    jobs = launcher.validate_jobs([dict(name='method_seed0', model=name)])
+    assert jobs[0].model == name
+    assert launcher.model_definition(name, trainer) == ('nfl_new_method.py', 'NewTrajectoryModel')
+    absent_name = 'dual_auxiliary' if name != 'dual_auxiliary' else 'recurrent_delta'
+    with pytest.raises(ValueError, match='factory entry'):
+        launcher.model_definition(absent_name, trainer)
+
+
+def test_optional_training_settings_validate_and_reach_command(job, launch_record):
+    _, record = launch_record
+    settings = dict(name='delta_seed4', model='recurrent_delta', seed=4, loss='temporal_huber',
+                    optimizer='adamw', ema_decay=0.999, learning_rate=3e-4,
+                    transformer_learning_rate=5e-5, scheduler='cosine', minimum_learning_rate=1e-5,
+                    weight_decay=1e-4, clip_norm=1.0, huber_delta_yards=0.5, time_decay=0.03, ema_start=30)
+    method = launcher.validate_jobs([settings])[0]
+    assert launcher.job_spec(method)['loss'] == 'temporal_huber'
+    command = launcher.build_command(method, launch_record[0]['settings'], 2)
+    for field in launcher.OPTIONAL_TRAINING_FIELDS:
+        assert launcher.command_option(command, '--' + field.replace('_', '-')) == str(settings[field])
+    old_command = launcher.build_command(job, launch_record[0]['settings'], 2)
+    assert old_command == record['command']
+    assert not any(field in launcher.job_spec(job) for field in launcher.OPTIONAL_TRAINING_FIELDS)
+
+
+@pytest.mark.parametrize('field,value', [('loss', 'huber'), ('loss', True), ('optimizer', 'sgd'),
+                                       ('ema_decay', 1.0), ('ema_decay', -0.1),
+                                       ('ema_decay', float('nan')), ('learning_rate', 0),
+                                       ('learning_rate', float('inf')), ('learning_rate', True),
+                                       ('transformer_learning_rate', 0), ('weight_decay', -1),
+                                       ('weight_decay', float('inf')), ('clip_norm', 0),
+                                       ('scheduler', 'linear'), ('minimum_learning_rate', 0),
+                                       ('huber_delta_yards', -1), ('time_decay', -1),
+                                       ('time_decay', float('nan')), ('ema_start', -1), ('ema_start', True)])
+def test_optional_training_settings_reject_invalid_values(field, value):
+    with pytest.raises(ValueError):
+        launcher.validate_jobs([dict(name='method', model='champion', **{field: value})])
+
+
+def test_missing_trainer_loss_flag_is_rejected_before_any_job(tmp_path):
+    trainer = tmp_path / 'trainer.py'
+    trainer.write_text('import argparse\nparser = argparse.ArgumentParser()\n')
+    jobs = launcher.validate_jobs([dict(name='method', model='champion', loss='gaussian')])
+    with pytest.raises(ValueError, match='does not yet support --loss'):
+        launcher.validate_trainer_options(jobs, trainer)
+    trainer.write_text('import argparse\nparser = argparse.ArgumentParser()\nparser.add_argument("--loss")\n')
+    launcher.validate_trainer_options(jobs, trainer)
+
+
+def test_shared_idle_gpu_free_memory_guard_and_stability_window():
+    devices = [launcher.GPU(0, 'gpu0', 43008, 0, 38912, 81920),
+               launcher.GPU(1, 'gpu1', 11264, 0, 15000, 26264),
+               launcher.GPU(2, 'gpu2', 20480, 43, 61440, 81920)]
+    idle = {}
+    assert launcher.idle_gpu_candidates(devices, {0, 1, 2}, set(), idle, 30, 100) == set()
+    assert launcher.idle_gpu_candidates(devices, {0, 1, 2}, set(), idle, 30, 129) == set()
+    assert launcher.idle_gpu_candidates(devices, {0, 1, 2}, set(), idle, 30, 130) == {0}
+    gpu = launcher.available_gpu(devices, {0, 1, 2}, set(), min_free_mib=16384)
+    assert gpu.index == 0  # Idle sharing is allowed despite 42 GiB in use.
+    assert launcher.available_gpu(devices, {0, 1, 2}, set(), memory_limit=4096, min_free_mib=16384) is None
+    busy = [launcher.GPU(0, 'gpu0', 43008, 20, 38912, 81920)]
+    assert launcher.idle_gpu_candidates(busy, {0}, set(), idle, 30, 131) == set()
+    assert launcher.idle_gpu_candidates(devices, {0}, set(), idle, 30, 132) == set()
+    assert launcher.idle_gpu_candidates(devices, {0}, set(), idle, 30, 162) == {0}
+    assert launcher.idle_gpu_candidates(devices, {0}, {0}, idle, 30, 163) == set()
+
+
+def test_legacy_plan_resume_preserves_jobs_and_records(job, launch_record):
+    plan, record = launch_record
+    plan.update(jobs=[launcher.job_spec(job)], gpus=[2], cache_sha256='cache')
+    before = json.dumps(plan, sort_keys=True)
+    launcher.validate_resume_plan(plan, [job], plan['settings'], 'cache', [2])
+    legacy_record = {**record, 'job': launcher.job_spec(job)}
+    launcher.validate_record(legacy_record, plan, job, Path(record['output']))
+    assert json.dumps(plan, sort_keys=True) == before
+    changed = launcher.validate_jobs([{**launcher.job_spec(job), 'loss': 'gaussian'}])
+    with pytest.raises(ValueError, match='Resume jobs'):
+        launcher.validate_resume_plan(plan, changed, plan['settings'], 'cache', [2])
+
+
+def test_source_snapshots_preserve_exact_bytes_and_detect_tampering(tmp_path):
+    trainer = tmp_path / 'scripts/train_leading.py'
+    trainer.parent.mkdir()
+    trainer.write_text('from helper import value\nfrom nfl_losses import loss\n')
+    helper = trainer.parent / 'helper.py'
+    helper.write_text('value = 1\n')
+    source = tmp_path / 'src/nfl_losses.py'
+    source.parent.mkdir()
+    source.write_text('def loss():\n    return 1\n')
+    hashes = launcher.training_source_hashes(trainer, tmp_path)
+    assert set(hashes) == {'scripts/train_leading.py', 'scripts/helper.py', 'src/nfl_losses.py'}
+    snapshot = tmp_path / 'job.source'
+    launcher.create_source_snapshot(snapshot, hashes, tmp_path)
+    record = dict(source_snapshot=str(snapshot), training_source_sha256=hashes)
+    launcher.verify_source_snapshot(record)
+    helper.write_text('value = 2\n')
+    assert launcher.training_source_hashes(trainer, tmp_path) != hashes
+    launcher.verify_source_snapshot(record)  # Original live/completed job is still valid.
+    with pytest.raises(FileExistsError):
+        launcher.create_source_snapshot(snapshot, hashes, tmp_path)
+    copied = snapshot / 'scripts/helper.py'
+    copied.chmod(0o644)
+    copied.write_text('value = 99\n')
+    with pytest.raises(ValueError, match='snapshot changed'):
+        launcher.verify_source_snapshot(record)
+
+
+def test_completed_job_optional_loss_and_source_provenance_are_checked(job, launch_record):
+    _, record = launch_record
+    configured = launcher.validate_jobs([{**launcher.job_spec(job), 'model': 'dual_auxiliary', 'loss': 'dual_auxiliary',
+                                         'optimizer': 'adamw', 'ema_decay': 0.99, 'learning_rate': 0.001}])[0]
+    output = Path(record['output'])
+    _completed(output, configured, record)
+    assert launcher.completion(output, configured, record)
+    result = launcher.read_json(output / 'result.json')
+    result['conditions']['arguments']['loss'] = 'gaussian'
+    launcher.write_json(output / 'result.json', result)
+    with pytest.raises(ValueError, match='field loss'):
+        launcher.completion(output, configured, record)
+
+
+def test_selected_source_closure_allows_unrelated_models_to_land(tmp_path):
+    trainer = tmp_path / 'scripts/train_leading.py'
+    trainer.parent.mkdir()
+    trainer.write_text('from nfl_losses import loss\n'
+                       'def make_model(name):\n'
+                       '    if name == "rope_recurrent":\n'
+                       '        from nfl_rope_recurrent import RoPERecurrentModel\n'
+                       '        return RoPERecurrentModel()\n'
+                       '    if name == "dual_auxiliary":\n'
+                       '        from nfl_dual_auxiliary import DualAuxiliaryModel\n'
+                       '        return DualAuxiliaryModel()\n')
+    source = tmp_path / 'src'
+    source.mkdir()
+    (source / 'nfl_losses.py').write_text('def loss():\n    return 0\n')
+    (source / 'nfl_champion.py').write_text('class ChampionModel:\n    pass\n')
+    jobs = launcher.validate_jobs([dict(name='champion', model='champion')])
+    hashes = launcher.training_source_hashes(trainer, tmp_path, jobs)
+    assert set(hashes) == {'scripts/train_leading.py', 'src/nfl_losses.py', 'src/nfl_champion.py'}
+    (source / 'nfl_dual_auxiliary.py').write_text('class DualAuxiliaryModel:\n    pass\n')
+    (source / 'nfl_rope_recurrent.py').write_text('class RoPERecurrentModel:\n    pass\n')
+    assert launcher.training_source_hashes(trainer, tmp_path, jobs) == hashes
+    assert launcher.model_definition('rope_recurrent', trainer) == ('nfl_rope_recurrent.py', 'RoPERecurrentModel')
+    (source / 'nfl_losses.py').write_text('def loss():\n    return 1\n')
+    assert launcher.training_source_hashes(trainer, tmp_path, jobs) != hashes
+
+
+def test_cosine_floor_and_dual_loss_require_compatible_job():
+    with pytest.raises(ValueError, match='minimum_learning_rate'):
+        launcher.validate_jobs([dict(name='method', model='rope_recurrent', scheduler='cosine',
+                                     learning_rate=3e-4, transformer_learning_rate=5e-5,
+                                     minimum_learning_rate=1e-4)])
+    with pytest.raises(ValueError, match='matching model'):
+        launcher.validate_jobs([dict(name='method', model='champion', loss='dual_auxiliary')])
+
+
+def test_requested_sharing_cli_settings_are_supported():
+    args = launcher.parser().parse_args(['--plan', 'plan.json', '--root', 'round', '--parallel', '2',
+                                        '--gpus', '4', '5', '--max-memory-mib', '45000',
+                                        '--min-free-mib', '20000', '--max-utilization', '10'])
+    assert args.parallel == 2 and args.gpus == ['4', '5']
+    assert args.max_memory_mib == 45000 and args.min_free_mib == 20000
+    assert args.max_utilization == 10 and args.idle_seconds == 30

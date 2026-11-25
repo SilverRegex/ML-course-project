@@ -1,0 +1,121 @@
+........................................................................ [  9%]
+........................................................................ [ 18%]
+......................................................FF...FF........... [ 27%]
+........................................................................ [ 37%]
+........................................................................ [ 46%]
+........................................................................ [ 55%]
+........................................................................ [ 64%]
+........................................................................ [ 74%]
+........................................................................ [ 83%]
+........................................................................ [ 92%]
+.........................................................                [100%]
+=================================== FAILURES ===================================
+_______ test_final_bundle_has_top_level_code_archive_and_exact_checksums _______
+
+final_run = PosixPath('/tmp/pytest-of-zuocy/pytest-47/test_final_bundle_has_top_leve0/run')
+tmp_path = PosixPath('/tmp/pytest-of-zuocy/pytest-47/test_final_bundle_has_top_leve0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb3bcc26050>
+
+    def test_final_bundle_has_top_level_code_archive_and_exact_checksums(final_run, tmp_path, monkeypatch):
+        output = tmp_path / 'staged'
+>       invoke(monkeypatch, final_run, output, '--owner', 'course-test-user')
+
+tests/test_kaggle_bundle.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_kaggle_bundle.py:29: in invoke
+    staging.main()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def main():
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument('--run', type=Path, required=True)
+        parser.add_argument('--output', type=Path, required=True)
+        parser.add_argument('--kind', choices=['reference', 'controlled'], required=True)
+        parser.add_argument('--owner', help='Kaggle username, required to stage upload metadata')
+        parser.add_argument('--slug', default='nfl-course-trajectory-model')
+        parser.add_argument('--allow-validation-model', action='store_true',
+                            help='Stage a validation model for explicit pipeline verification')
+        args = parser.parse_args()
+        run, output = args.run.resolve(), args.output.resolve()
+        if not output.is_relative_to(ROOT):
+>           raise ValueError('Bundle files must remain in this workspace')
+E           ValueError: Bundle files must remain in this workspace
+
+scripts/prepare_kaggle_bundle.py:32: ValueError
+_____________________ test_model_archive_is_deterministic ______________________
+
+final_run = PosixPath('/tmp/pytest-of-zuocy/pytest-47/test_model_archive_is_determin0/run')
+tmp_path = PosixPath('/tmp/pytest-of-zuocy/pytest-47/test_model_archive_is_determin0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb3ded9e6c0>
+
+    def test_model_archive_is_deterministic(final_run, tmp_path, monkeypatch):
+        first, second = tmp_path / 'first', tmp_path / 'second'
+>       invoke(monkeypatch, final_run, first)
+
+tests/test_kaggle_bundle.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_kaggle_bundle.py:29: in invoke
+    staging.main()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def main():
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument('--run', type=Path, required=True)
+        parser.add_argument('--output', type=Path, required=True)
+        parser.add_argument('--kind', choices=['reference', 'controlled'], required=True)
+        parser.add_argument('--owner', help='Kaggle username, required to stage upload metadata')
+        parser.add_argument('--slug', default='nfl-course-trajectory-model')
+        parser.add_argument('--allow-validation-model', action='store_true',
+                            help='Stage a validation model for explicit pipeline verification')
+        args = parser.parse_args()
+        run, output = args.run.resolve(), args.output.resolve()
+        if not output.is_relative_to(ROOT):
+>           raise ValueError('Bundle files must remain in this workspace')
+E           ValueError: Bundle files must remain in this workspace
+
+scripts/prepare_kaggle_bundle.py:32: ValueError
+________ test_final_bundle_rejects_checkpoint_modified_after_completion ________
+
+final_run = PosixPath('/tmp/pytest-of-zuocy/pytest-47/test_final_bundle_rejects_chec0/run')
+tmp_path = PosixPath('/tmp/pytest-of-zuocy/pytest-47/test_final_bundle_rejects_chec0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb3dc5c36c0>
+
+    def test_final_bundle_rejects_checkpoint_modified_after_completion(final_run, tmp_path, monkeypatch):
+        (final_run / 'final.pt').write_bytes(b'changed checkpoint')
+>       with pytest.raises(ValueError, match='checksum'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'checksum'
+E         Actual message: 'Bundle files must remain in this workspace'
+
+tests/test_kaggle_bundle.py:85: AssertionError
+________ test_validation_checkpoint_requires_explicit_verification_flag ________
+
+final_run = PosixPath('/tmp/pytest-of-zuocy/pytest-47/test_validation_checkpoint_req0/run')
+tmp_path = PosixPath('/tmp/pytest-of-zuocy/pytest-47/test_validation_checkpoint_req0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb3dc5f9550>
+
+    def test_validation_checkpoint_requires_explicit_verification_flag(final_run, tmp_path, monkeypatch):
+        (final_run / 'final.pt').rename(final_run / 'best.pt')
+>       with pytest.raises(ValueError, match='Expected all-data'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'Expected all-data'
+E         Actual message: 'Bundle files must remain in this workspace'
+
+tests/test_kaggle_bundle.py:91: AssertionError
+=============================== warnings summary ===============================
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+  /DATA/disk0/zuocy/miniconda3/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=4005555) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_kaggle_bundle.py::test_final_bundle_has_top_level_code_archive_and_exact_checksums
+FAILED tests/test_kaggle_bundle.py::test_model_archive_is_deterministic - Val...
+FAILED tests/test_kaggle_bundle.py::test_final_bundle_rejects_checkpoint_modified_after_completion
+FAILED tests/test_kaggle_bundle.py::test_validation_checkpoint_requires_explicit_verification_flag
+4 failed, 773 passed, 4 warnings in 18.04s

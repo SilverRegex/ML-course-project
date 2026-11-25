@@ -18,8 +18,6 @@ import pandas as pd
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-RUN_NAMES = ('champion_common_seed0', 'target_interaction_seed0',
-             'spatiotemporal_seed0', 'coarse_to_fine_seed0')
 KEYS = ['game_id', 'play_id', 'nfl_id', 'frame_id']
 ROLES = ('Defensive Coverage', 'Targeted Receiver', 'Passer', 'Other Route Runner')
 LABEL_TOLERANCE = 1e-9
@@ -29,6 +27,10 @@ ATTRIBUTION = {
     'target_interaction': 'Fourth-place writeup-inspired reconstruction; not the unavailable author training pipeline.',
     'spatiotemporal': 'Final nineteenth-place epsilon inference-inspired reconstruction with local adaptations.',
     'coarse_to_fine': 'Twenty-third-place writeup-inspired reconstruction; common Gaussian objective differs from the described author loss.',
+    'selective': 'New selective late-interaction hypothesis and paired controls; not a public winning solution or an established improvement.',
+    'recurrent_delta': 'Recurrent-delta reconstruction of leading-solution ideas; not a verified original author training pipeline.',
+    'rope_recurrent': 'Rotary recurrent reconstruction of leading-solution ideas; not a verified original author training pipeline.',
+    'dual_auxiliary': 'Dual-auxiliary reconstruction of leading-solution ideas; not a verified original author training pipeline.',
 }
 
 
@@ -208,6 +210,39 @@ def snapshot_files(directory, names):
     return payload
 
 
+def split_fingerprints(split, label):
+    """Validate complete play identities and hash sorted splits without copying lists into reports."""
+    result, games = {}, {}
+    for name in ('training', 'validation'):
+        if name not in split:
+            raise ValueError(f'{label}: missing {name} split')
+        frame = normalize_keys(pd.DataFrame(split[name]), f'{label} {name}', KEYS[:2])
+        if 'week' not in frame:
+            raise ValueError(f'{label}: {name} split lacks week')
+        frame = normalize_keys(frame, f'{label} {name}', KEYS[:2] + ['week'])
+        if 'game_play_id' in frame:
+            identity = frame['game_id'].astype(str) + '_' + frame['play_id'].astype(str)
+            if not frame['game_play_id'].astype(str).eq(identity).all():
+                raise ValueError(f'{label}: inconsistent game_play_id in {name} split')
+        canonical = frame[KEYS[:2] + ['week']].to_csv(index=False).encode()
+        result[name] = {'plays': len(frame), 'sha256': digest(canonical)}
+        games[name] = set(frame['game_id'])
+    if games['training'] & games['validation']:
+        raise ValueError(f'{label}: training and validation games overlap')
+    return result
+
+
+def run_labels(conditions):
+    """Expose recorded model/loss/seed; never infer a loss from a model name."""
+    arguments = conditions['arguments']
+    configured_loss = arguments.get('loss')
+    return {'model_name': arguments['model'], 'seed': arguments['seed'],
+            'loss_name': configured_loss if configured_loss is not None else conditions.get('loss'),
+            'loss_description': conditions.get('loss'),
+            'loss_label_source': 'arguments.loss' if configured_loss is not None else
+                                 'conditions.loss' if conditions.get('loss') is not None else 'not_recorded'}
+
+
 def load_run(directory, allow_running=False):
     """Read a coherent checkpoint/prediction pair or explicitly report a skip."""
     name = directory.name
@@ -218,7 +253,7 @@ def load_run(directory, allow_running=False):
     state = status.get('state')
     if state != 'complete' and (not allow_running or state != 'running'):
         return None, {'run': name, 'reason': f'state={state!r}; complete required unless --allow-running', 'state': state}
-    names = ['status.json', 'conditions.json', 'epochs.jsonl', 'best.pt', 'validation_predictions.parquet']
+    names = ['status.json', 'conditions.json', 'split.json', 'epochs.jsonl', 'best.pt', 'validation_predictions.parquet']
     if state == 'complete':
         names.append('result.json')
     missing = [item for item in names if not (directory / item).is_file()]
@@ -230,6 +265,7 @@ def load_run(directory, allow_running=False):
         if current_status != status:
             raise SnapshotUnavailable('Published status changed while beginning snapshot')
         conditions = json_bytes(payload['conditions.json'])
+        split = split_fingerprints(json_bytes(payload['split.json']), name)
         lines = payload['epochs.jsonl'].splitlines()
         if not lines or not payload['epochs.jsonl'].endswith(b'\n'):
             raise SnapshotUnavailable('Epoch log has no complete final line')
@@ -263,13 +299,18 @@ def load_run(directory, allow_running=False):
                 raise ValueError(f'{name}: complete result hashes, budget, or metadata disagree')
         frame = pd.read_parquet(io.BytesIO(payload['validation_predictions.parquet']))
         metadata = {'run': name, 'run_directory': str(directory.resolve()),
+                    **run_labels(conditions),
                     'analysis_state': 'complete' if state == 'complete' else 'interim',
                     'selected_pass': selected_pass, 'completed_passes': completed,
                     'requested_passes': conditions['arguments']['epochs'], 'model_kind': checkpoint['model_kind'],
                     'parameter_count': conditions['parameter_count'],
                     'training_elapsed_seconds': result['elapsed_seconds'] if result else latest['elapsed_seconds'],
                     'recorded_rmse_yards': checkpoint['rmse_yards'], 'conditions': conditions,
-                    'status_snapshot': current_status, 'result_snapshot': result,
+                    'status_snapshot': current_status,
+                    # Conditions were checked for exact equality above; retain
+                    # them once, avoiding repeated source/cache manifests.
+                    'result_snapshot': {key: value for key, value in result.items() if key != 'conditions'} if result else None,
+                    'result_conditions': 'conditions' if result else None, 'split_fingerprints': split,
                     'epoch_records': records, 'artifact_sha256': hashes,
                     'checkpoint_deserialization': 'weights_only=True; map_location=cpu',
                     'attribution': ATTRIBUTION.get(conditions['arguments']['model'], 'Local reconstruction; consult recorded sources.')}
@@ -285,6 +326,7 @@ def load_truth(cache_path):
     if digest(payload[cache_path.name]) != manifest['cache_sha256']:
         raise ValueError('Role cache checksum mismatch')
     cache = pickle.loads(payload[cache_path.name])  # Trusted locally built, checksum-verified cache only.
+    cache_splits = split_fingerprints(cache, 'role cache')
     validation = normalize_keys(cache['validation'], 'cache validation plays', KEYS[:2])
     weeks = sorted(int(week) for week in validation['week'].unique())
     raw_frames, role_frames, expected_frames, files = [], [], [], []
@@ -327,6 +369,7 @@ def load_truth(cache_path):
     provenance = {'cache_path': str(cache_path), 'cache_sha256': manifest['cache_sha256'],
                   'cache_source_sha256': cache['source_sha256'], 'cache_source_version': cache['source_version'],
                   'manifest_sha256': digest(payload['manifest.json']), 'raw_target_files': files,
+                  'split_fingerprints': cache_splits,
                   'role_source': 'Raw input player metadata retained in cache i_info_df, joined by game/play/player identity'}
     return truth, provenance
 
@@ -394,22 +437,76 @@ def compare_arrays(truth, predictions):
             'best_single_model': best_single}, tables
 
 
-def analyze(root, allow_running=False):
+def discover_runs(root):
+    """Include all actual child directories plus every explicitly planned job."""
+    root = Path(root).resolve()
+    if not root.is_dir():
+        raise ValueError(f'Run root absent: {root}')
     directory = root / 'runs' if (root / 'runs').is_dir() else root
-    loaded, skipped = {}, []
-    for name in RUN_NAMES:
-        run, reason = load_run(directory / name, allow_running)
+    plan_path = root / 'plan.json'
+    if not plan_path.is_file() and root.name == 'runs':
+        plan_path = root.parent / 'plan.json'
+    planned, plan, plan_hash = [], None, None
+    if plan_path.is_file():
+        payload = snapshot_files(plan_path.parent, [plan_path.name])[plan_path.name]
+        plan, plan_hash = json_bytes(payload), digest(payload)
+        if not isinstance(plan, dict) or not isinstance(plan.get('jobs'), list):
+            raise ValueError(f'{plan_path}: plan requires a jobs list')
+        for job in plan['jobs']:
+            name = job.get('name') if isinstance(job, dict) else None
+            if (not isinstance(name, str) or not name or name in ('.', '..')
+                    or '/' in name or '\\' in name or name in planned):
+                raise ValueError(f'{plan_path}: duplicate or invalid job name {name!r}')
+            planned.append(name)
+    actual = sorted(path.name for path in directory.iterdir() if path.is_dir())
+    names = sorted(set(planned) | set(actual))
+    metadata = {'root': str(root), 'run_directory': str(directory),
+                'planned_runs': planned, 'discovered_runs': actual, 'expected_runs': names,
+                'plan_path': str(plan_path) if plan is not None else None,
+                'plan_sha256': plan_hash, 'plan': plan}
+    return {name: directory / name for name in names}, metadata
+
+
+def analyze(root, allow_running=False, reference_roots=()):
+    loaded, skipped, candidates, roots = {}, [], {}, []
+    for role, source in [('primary', root), *[('reference', path) for path in reference_roots]]:
+        paths, metadata = discover_runs(source)
+        metadata['role'] = role
+        roots.append(metadata)
+        if not paths:
+            skipped.append({'root': metadata['root'], 'reason': 'No run directories or planned jobs found'})
+        for name, path in paths.items():
+            canonical = path.resolve()
+            origin = {'role': role, 'root': metadata['root']}
+            if name in candidates:
+                if candidates[name]['canonical'] != canonical:
+                    raise ValueError(f'Duplicate run name {name!r} points to different directories: '
+                                     f'{candidates[name]["canonical"]} and {canonical}')
+                if origin not in candidates[name]['origins']:
+                    candidates[name]['origins'].append(origin)
+                candidates[name]['primary'] |= role == 'primary'
+            else:
+                candidates[name] = {'path': path, 'canonical': canonical, 'origins': [origin],
+                                    'primary': role == 'primary'}
+    for name, candidate in sorted(candidates.items()):
+        # Reference roots supply completed baselines, even if --allow-running
+        # permits interim primary jobs. A repeated canonical path is read once.
+        run, reason = load_run(candidate['path'], allow_running and candidate['primary'])
         if run is None:
+            reason.update(run_directory=str(candidate['canonical']), source_roots=candidate['origins'])
             skipped.append(reason)
         else:
+            run['metadata']['source_roots'] = candidate['origins']
             loaded[name] = run
-    summary = {'created_at_utc': datetime.now(timezone.utc).isoformat(), 'root': str(root.resolve()),
+    summary = {'created_at_utc': datetime.now(timezone.utc).isoformat(), 'root': str(Path(root).resolve()),
+               'roots': roots, 'expected_runs': sorted(candidates),
+               'expected_run_count': len(candidates), 'included_run_count': len(loaded),
                'analysis_script_sha256': digest(Path(__file__).read_bytes()), 'allow_running': allow_running,
                'skipped_runs': skipped,
                'metric': 'Pooled original-coordinate RMSE in yards: sqrt(total x/y squared error / (2 * target rows))',
                'bootstrap': {'cluster': 'game_id', 'resamples': RESAMPLES, 'seed': BOOTSTRAP_SEED,
                              'interval': 'paired percentile 95%; positive means improvement; unadjusted pairwise intervals'},
-               'limitations': ['Single training seed and validation-selected checkpoints; validation is not an independent test set.',
+               'limitations': ['Each run has a recorded training seed and validation-selected checkpoint; validation is not an independent test set.',
                               'Game bootstrap is conditional on selected checkpoints and does not estimate training-seed uncertainty.',
                               'Fixed 0.5/0.5 blends are diagnostics only; no ensemble weights are fitted or tuned.',
                               'Different capacities and reconstruction choices are retained in full numeric conditions.',
@@ -428,6 +525,8 @@ def analyze(root, allow_running=False):
         conditions = run['metadata']['conditions']
         if conditions['cache_sha256'] != provenance['cache_sha256']:
             raise ValueError(f'{name}: cache provenance differs from common role/validation cache')
+        if run['metadata']['split_fingerprints'] != provenance['split_fingerprints']:
+            raise ValueError(f'{name}: training/validation split mismatch against common cache')
         if conditions['smoke_only'] or conditions['arguments'].get('limit_train_plays') or conditions['arguments'].get('limit_val_plays'):
             raise ValueError(f'{name}: smoke/subset run cannot enter full validation comparison')
         if conditions['validation_target_rows'] != len(truth):
@@ -441,6 +540,7 @@ def analyze(root, allow_running=False):
             raise ValueError(f'{name}: raw rescoring disagrees with checkpoint metric; possible mixed best artifacts')
         metrics.update(metadata)
     summary.update(comparison)
+    summary['training_seeds'] = {name: run['metadata']['conditions']['arguments']['seed'] for name, run in loaded.items()}
     summary.update(provenance=provenance, validation_rows=len(truth), validation_games=int(truth['game_id'].nunique()),
                    validation_plays=len(truth[KEYS[:2]].drop_duplicates()), validation_weeks=sorted(truth['week'].unique().tolist()),
                    analysis_state='complete' if not skipped and all(r['metadata']['analysis_state'] == 'complete' for r in loaded.values()) else 'interim')
@@ -450,7 +550,8 @@ def analyze(root, allow_running=False):
 def write_outputs(output, summary, tables):
     output.mkdir(parents=True, exist_ok=True)
     models = [{key: value for key, value in metrics.items() if key in (
-        'run', 'analysis_state', 'rmse_yards', 'target_rows', 'coordinate_count', 'parameter_count',
+        'run', 'model_name', 'loss_name', 'loss_description', 'loss_label_source', 'seed',
+        'analysis_state', 'rmse_yards', 'target_rows', 'coordinate_count', 'parameter_count',
         'selected_pass', 'completed_passes', 'requested_passes', 'model_kind', 'training_elapsed_seconds')}
         for metrics in summary['models'].values()]
     # Always replace the four breakdown files, even on an unavailable snapshot,
@@ -475,6 +576,8 @@ def write_outputs(output, summary, tables):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True, help='Round directory containing runs/, or runs/ itself')
+    parser.add_argument('--reference-root', type=Path, action='append', default=[],
+                        help='Additional round/runs directory of completed baselines; may be repeated')
     parser.add_argument('--output', type=Path, default=Path('research/leading_methods/comparison'))
     parser.add_argument('--allow-running', action='store_true', help='Include coherent snapshots of published best artifacts, labelled interim')
     args = parser.parse_args()
@@ -482,7 +585,7 @@ def main():
         raise ValueError(f'Run root absent: {args.root}')
     if not args.output.resolve().is_relative_to(PROJECT):
         raise ValueError('Analysis output must remain inside the project workspace')
-    summary, tables = analyze(args.root, args.allow_running)
+    summary, tables = analyze(args.root, args.allow_running, args.reference_root)
     write_outputs(args.output, summary, tables)
     print(json.dumps({'analysis_state': summary['analysis_state'], 'output': str(args.output),
                       'models': {name: {'rmse_yards': row['rmse_yards'], 'state': row['analysis_state']}

@@ -177,10 +177,15 @@ class TargetInteractionModel(nn.Module):
     Auxiliary heads separately predict normalized champion first/second frame
     differences; they are not derivatives of mean. Raw variances are untouched
     logits for the caller's positive Gaussian variance transform.
+
+    prediction_horizon=None retains the original full-horizon numerical path.
+    prediction_horizon=34 decodes frames 1..34 and repeats each head's final
+    output through H. Mean accumulates in float32 only on the capped path.
+    This changes predictions, never the caller's labels or supervision masks.
     """
 
     def __init__(self, hidden_dim=128, layers=4, heads=4, horizon=48, dropout=0.05,
-                 ball_node=True, sparse_pool=True):
+                 ball_node=True, sparse_pool=True, prediction_horizon=None):
         super().__init__()
         for name, value in (('hidden_dim', hidden_dim), ('layers', layers),
                             ('heads', heads), ('horizon', horizon)):
@@ -190,7 +195,11 @@ class TargetInteractionModel(nn.Module):
             raise ValueError('hidden_dim must be divisible by heads')
         if not math.isfinite(dropout) or not 0 <= dropout < 1:
             raise ValueError('dropout must be in [0, 1)')
+        if prediction_horizon is not None and (
+                type(prediction_horizon) is not int or not 1 <= prediction_horizon <= horizon):
+            raise ValueError('prediction_horizon must be an integer in [1,horizon] or None')
         self.horizon = horizon
+        self.prediction_horizon = horizon if prediction_horizon is None else prediction_horizon
         self.ball_node = ball_node
         self.dynamic_columns = (0, 1, 2, 3, 8, 9) if ball_node else tuple(range(10))
         self.static_columns = (0, 1, 2, 3, 4, 5, 6, 7, 10, 11) if ball_node else tuple(range(12))
@@ -293,17 +302,36 @@ class TargetInteractionModel(nn.Module):
         context, _ = self.target_pool(targets, nodes, last_geometry['positions'], last_geometry['velocities'],
                                       last_geometry['orientation'], node_mask, player_mask)
         state = self.decoder_input(torch.cat((targets, context), dim=-1))
-        forecast = state.reshape(b * p, 1, -1) + self.forecast_embedding.weight[None, :, :]
+        capped = self.prediction_horizon < self.horizon
+        embedding = (self.forecast_embedding.weight[:self.prediction_horizon] if capped
+                     else self.forecast_embedding.weight)
+        forecast = state.reshape(b * p, 1, -1) + embedding[None, :, :]
         decoded = forecast + self.decoder_conv(forecast.transpose(1, 2)).transpose(1, 2)
-        decoded = self.decoder_mlp(decoded).reshape(b, p, self.horizon, -1)
+        decoded = self.decoder_mlp(decoded).reshape(b, p, self.prediction_horizon, -1)
         std = batch['target_std'].to(device=dynamic.device, dtype=dynamic.dtype)
         mean = batch['target_mean'].to(device=dynamic.device, dtype=dynamic.dtype)
         # Increment units are std yards, not centered displacement targets.
         # Subtract the target mean exactly once, after physical accumulation.
-        displacement = self.increment_head(decoded).cumsum(dim=2) * std
-        output = {'mean': (displacement - mean) / std,
+        increments = self.increment_head(decoded)
+        if capped:
+            # Keep the full-horizon branch bit-for-bit compatible with saved runs.
+            # On the new control accumulate before repeating the final POSITION.
+            dtype = torch.float64 if increments.dtype == torch.float64 else torch.float32
+            with torch.autocast(device_type=dynamic.device.type, enabled=False):
+                displacement = increments.to(dtype).cumsum(dim=2) * std.to(dtype)
+                normalized = (displacement - mean.to(dtype)) / std.to(dtype)
+        else:
+            displacement = increments.cumsum(dim=2) * std
+            normalized = (displacement - mean) / std
+        output = {'mean': normalized,
                   'raw_variance': self.raw_variance_head(decoded),
                   'auxiliary_mean': self.auxiliary_mean_head(decoded),
                   'auxiliary_raw_variance': self.auxiliary_raw_variance_head(decoded)}
+        if capped:
+            # Repeat logits/auxiliary estimates for the shared interface; their
+            # interpretation beyond the cap is a declared reconstruction choice.
+            output = {name: torch.cat((value, value[:, :, -1:].expand(
+                -1, -1, self.horizon - self.prediction_horizon, -1)), dim=2)
+                      for name, value in output.items()}
         return {name: value.masked_fill(~player_mask[:, :, None, None], 0.0)
                 for name, value in output.items()}

@@ -13,7 +13,7 @@ reported leaderboard score. No training result is claimed.
 ## Input and output contract
 
 Defaults are `hidden_dim=128, layers=4, heads=4, horizon=48, dropout=0.05,
-ball_node=True, sparse_pool=True`. `forward(batch)` predicts every real player
+ball_node=True, sparse_pool=True, prediction_horizon=None`. `forward(batch)` predicts every real player
 in parallel; the caller's target and horizon masks select supervised frames.
 There are no learned player identities or slot-position embeddings.
 
@@ -104,6 +104,30 @@ and is explicitly excluded. Decoding `mean*target_std+target_mean` recovers
 physical displacement from the last observed player position. This matters
 because the archived means are nonzero and x/y standard deviations differ.
 
+`prediction_horizon=34` implements Takoi's described horizon policy while
+`horizon=48` keeps the common output contract. It decodes only the first 34
+forecast embeddings, applies the temporal decoder over those 34 frames, and
+then repeats frame 34's **position**, not its increment, for frames 35–48.
+The capped path casts the increment head output to float32 before accumulation
+(float64 stays float64), subtracts the target center once, and repeats the
+normalized final displacement. This also repeats the same physical position
+after the caller restores coordinates. Forecast embeddings retain their
+48-row parameter shape, preserving old checkpoint keys and strict loading.
+Unused embedding rows receive no gradients from the capped decoder.
+
+Variance logits and auxiliary heads repeat their frame-34 predictions for the
+remaining slots. This is a shared-interface reconstruction choice, not an
+author-specified uncertainty or acceleration model beyond frame 34. Repeated
+auxiliary predictions are not derivatives of the held position. No target
+labels, evaluation keys or supervision masks are shortened: all requested
+future rows remain scored, and late labels can train the final held prediction.
+The parent controls the loss. A 34-frame prediction with once-weighted physical
+TemporalHuber is the source-mechanism control; a 48-frame Gaussian objective is
+the shared-recipe comparison. Neither objective is embedded in this model.
+`prediction_horizon=None` or `prediction_horizon=horizon` retains the original
+full-horizon arithmetic, including its original accumulation dtype. Thus this
+patch does not silently change the numerics of the existing 48-frame benchmark.
+
 Four auxiliary channels separately predict the source-normalized per-frame
 first x/y differences and second x/y differences. They are supervised
 predictions, not numerical derivatives of the predicted displacement. The
@@ -128,7 +152,7 @@ stochastic, so no equality across separate training draws is claimed.
 The common 20-frame history and 48-frame output capacity, four auxiliary
 Gaussian heads, encoder/decoder widths, fixed physical scales, and vectorized
 multi-target execution are adaptations for this study. Takoi's described
-34-frame output plus last-position repetition is not implemented. The
+34-frame output plus last-position repetition is an optional control. The
 writeup's mixed robust/Gaussian ensemble is not reconstructed. Rotation
 equivariance is not guaranteed by a learned scalar geometry MLP.
 
@@ -137,6 +161,9 @@ player/history padding, short and gapped histories, empty samples, added
 padding, evaluation permutation, distinct per-target pools, neighbor and ball
 influence, both controls, common Gaussian-loss finite gradients, Entmax
 finite-difference gradients, and nonzero-mean cumulative normalization.
+Additional checks cover the exact frame-34 boundary, all 48 future rows,
+tail-label gradients, unchanged default arithmetic and parameter names, and
+capped mixed-precision accumulation with strict deterministic CPU backward.
 Run only these synthetic CPU checks from the project root:
 
 ```bash

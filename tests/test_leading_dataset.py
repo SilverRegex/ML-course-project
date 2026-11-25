@@ -138,6 +138,9 @@ def test_geometry_reconstructs_every_source_scaled_dynamic_channel(synthetic, tr
         assert sample['history_mask'].tolist() == [False] * (20 - length) + [True] * length
         assert sample['player_mask'].tolist() == [True] * players + [False] * (22 - players)
         np.testing.assert_array_equal(sample['positions'][:players, -length:].numpy(), window[..., :2])
+        np.testing.assert_array_equal(sample['raw_motion'][:players, -length:].numpy(), window)
+        assert torch.count_nonzero(sample['raw_motion'][players:]) == 0
+        assert torch.count_nonzero(sample['raw_motion'][:players, :20 - length]) == 0
         np.testing.assert_array_equal(sample['ball'].numpy(), np.asarray(ball, dtype=np.float32))
         facing = np.deg2rad(window[..., 5])
         angle = np.deg2rad(window[..., 4])

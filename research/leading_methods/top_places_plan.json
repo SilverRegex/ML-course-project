@@ -1,0 +1,17 @@
+{
+  "purpose": "First-five source-inspired mechanism reconstruction; not author final-score reproduction",
+  "training_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  "validation_weeks": [17, 18],
+  "cache": "data/cache/leading_reference",
+  "fixed_conditions": "120 actual passes, batch64, seed0; complete temporal validation; no older external training data or pseudo-labels",
+  "jobs": [
+    {"name": "champion_physical_huber_seed0", "model": "champion", "seed": 0, "epochs": 120, "loss": "temporal_huber"},
+    {"name": "second_recurrent_huber_seed0", "model": "recurrent_delta", "seed": 0, "epochs": 120, "hidden_dim": 128, "loss": "temporal_huber"},
+    {"name": "third_dual_auxiliary_seed0", "model": "dual_auxiliary", "seed": 0, "epochs": 120, "hidden_dim": 384, "loss": "dual_auxiliary", "optimizer": "adamw", "learning_rate": 0.0003, "transformer_learning_rate": 0.00005, "clip_norm": 1.0, "scheduler": "cosine", "minimum_learning_rate": 0.00001, "ema_decay": 0.999},
+    {"name": "fifth_rope_huber_seed0", "model": "rope_recurrent", "seed": 0, "epochs": 120, "hidden_dim": 128, "loss": "temporal_huber", "ema_decay": 0.995},
+    {"name": "third_primary_only_seed0", "model": "dual_auxiliary", "seed": 0, "epochs": 120, "hidden_dim": 384, "loss": "temporal_huber", "optimizer": "adamw", "learning_rate": 0.0003, "transformer_learning_rate": 0.00005, "clip_norm": 1.0, "scheduler": "cosine", "minimum_learning_rate": 0.00001, "ema_decay": 0.999},
+    {"name": "fourth_horizon34_huber_seed0", "model": "target_interaction", "seed": 0, "epochs": 120, "hidden_dim": 128, "loss": "temporal_huber", "controls": {"prediction_horizon": 34}},
+    {"name": "second_recurrent_gaussian_seed0", "model": "recurrent_delta", "seed": 0, "epochs": 120, "hidden_dim": 128, "loss": "gaussian"},
+    {"name": "fifth_no_rope_huber_seed0", "model": "rope_recurrent", "seed": 0, "epochs": 120, "hidden_dim": 128, "loss": "temporal_huber", "ema_decay": 0.995, "controls": {"rotary": false}}
+  ]
+}

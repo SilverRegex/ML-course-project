@@ -12,6 +12,10 @@ import torch
 import analyze_leading as analysis
 
 
+ORIGINAL_RUNS = ('champion_common_seed0', 'target_interaction_seed0',
+                 'spatiotemporal_seed0', 'coarse_to_fine_seed0')
+
+
 @pytest.fixture(scope='module', autouse=True)
 def one_cpu_thread():
     previous = torch.get_num_threads()
@@ -206,13 +210,23 @@ def write_json(path, value):
     path.write_text(json.dumps(value, allow_nan=False) + '\n')
 
 
-def make_run(path, predictions, state='complete', cache_path=None, cache_hash='synthetic-cache'):
+def synthetic_split(predictions):
+    return {'training': [{'game_id': '1', 'play_id': '1', 'game_play_id': '1_1', 'week': 1}],
+            'validation': predictions[['game_id', 'play_id', 'week']].drop_duplicates().to_dict('records')}
+
+
+def make_run(path, predictions, state='complete', cache_path=None, cache_hash='synthetic-cache',
+             model='champion', seed=0, controls=None, loss=None):
     path.mkdir(parents=True)
-    conditions = {'arguments': {'epochs': 2, 'model': 'champion', 'seed': 0,
+    conditions = {'arguments': {'epochs': 2, 'model': model, 'seed': seed, 'controls': controls or {},
                                 'cache': str(cache_path or path / 'cache'),
                                 'limit_train_plays': None, 'limit_val_plays': None},
                   'parameter_count': 123, 'cache_sha256': cache_hash, 'smoke_only': False,
+                  'loss': '0.2 primary Gaussian NLL + 0.8 auxiliary Gaussian NLL',
                   'validation_target_rows': len(predictions), 'source_sha256': {'synthetic.py': 'source-hash'}}
+    if loss is not None:
+        conditions['arguments']['loss'] = loss
+        conditions['loss'] = f'Recorded numerical recipe for {loss}'
     residual = predictions[['pred_x', 'pred_y']].to_numpy() - predictions[['x', 'y']].to_numpy()
     score = analysis.pooled_rmse(analysis.squared_errors(residual))
     records = [dict(pass_index=index, score=score) for index in (1, 2)]
@@ -220,6 +234,7 @@ def make_run(path, predictions, state='complete', cache_path=None, cache_hash='s
                 'validation_rmse_yards': score, 'evaluated_model': 'live', 'elapsed_seconds': row['pass_index'] * 2.5}
                for row in records]
     write_json(path / 'conditions.json', conditions)
+    write_json(path / 'split.json', synthetic_split(predictions))
     write_json(path / 'status.json', {'state': state, **records[-1]})
     (path / 'epochs.jsonl').write_text(''.join(json.dumps(record) + '\n' for record in records))
     torch.save({'state_dict': {'weight': torch.zeros(1)}, 'conditions': conditions, 'epoch': 1,
@@ -308,7 +323,8 @@ def synthetic_project(tmp_path, monkeypatch, truth):
         data[identity] = {'o_df': rows[analysis.KEYS + ['play_direction']].copy(), 'i_info_df': info}
     cache_path = tmp_path / 'data/cache/leading_reference/data.pkl'
     cache_path.parent.mkdir(parents=True)
-    cache = {'validation': pd.DataFrame(validation), 'data': data,
+    cache = {'training': pd.DataFrame(synthetic_split(truth)['training']),
+             'validation': pd.DataFrame(validation), 'data': data,
              'source_sha256': 'pinned-source-hash', 'source_version': 13}
     cache_path.write_bytes(pickle.dumps(cache))
     cache_hash = analysis.digest(cache_path.read_bytes())
@@ -365,7 +381,7 @@ def test_end_to_end_synthetic_comparison_preserves_conditions_and_output_hashes(
     project, cache_path, cache_hash = synthetic_project
     root = project / 'round'
     conditions = {}
-    for index, name in enumerate(analysis.RUN_NAMES):
+    for index, name in enumerate(ORIGINAL_RUNS):
         conditions[name] = make_run(root / 'runs' / name, prediction_frame(truth, np.full((6, 2), 0.1 * (index + 1))),
                                     cache_path=cache_path.parent, cache_hash=cache_hash)
     summary, tables = analysis.analyze(root)
@@ -373,7 +389,7 @@ def test_end_to_end_synthetic_comparison_preserves_conditions_and_output_hashes(
     assert len(summary['models']) == 4 and len(summary['pairs']) == 6
     assert len(summary['paired_bootstrap']) == 18
     assert summary['validation_rows'] == 6 and summary['validation_games'] == 3
-    for name in analysis.RUN_NAMES:
+    for name in ORIGINAL_RUNS:
         assert summary['models'][name]['conditions'] == conditions[name]
     output = project / 'comparison'
     analysis.write_outputs(output, summary, tables)
@@ -388,10 +404,164 @@ def test_end_to_end_synthetic_comparison_preserves_conditions_and_output_hashes(
 def test_no_completed_artifacts_reports_explicit_skips_without_loading_cache(tmp_path):
     summary, tables = analysis.analyze(tmp_path)
     assert summary['analysis_state'] == 'unavailable' and not summary['models']
-    assert len(summary['skipped_runs']) == 4 and not tables
+    assert len(summary['skipped_runs']) == 1 and not tables
+    assert summary['expected_run_count'] == 0
     output = tmp_path / 'output'
     output.mkdir()
     (output / 'plays.csv').write_text('stale-results\n')
     analysis.write_outputs(output, summary, tables)
     assert (output / 'plays.csv').read_text() == 'model\n'
     assert json.loads((output / 'comparison.json').read_text())['analysis_state'] == 'unavailable'
+
+
+def test_two_roots_discover_selective_controls_and_seeds_preserve_metadata(synthetic_project, truth):
+    project, cache_path, cache_hash = synthetic_project
+    primary, reference = project / 'selective_round', project / 'prior_round'
+    expected = {}
+    for name, seed, controls in [('selective_seed0', 0, {}),
+                                 ('selective_no_interaction_seed2', 2, {'interaction': False})]:
+        expected[name] = make_run(primary / 'runs' / name, prediction_frame(truth),
+                                  cache_path=cache_path.parent, cache_hash=cache_hash,
+                                  model='selective', seed=seed, controls=controls)
+    expected['champion_prior_seed0'] = make_run(reference / 'runs' / 'champion_prior_seed0', prediction_frame(truth),
+                                              cache_path=cache_path.parent, cache_hash=cache_hash)
+    write_json(primary / 'plan.json', {'jobs': [{'name': name} for name in expected if name.startswith('selective')]})
+    write_json(reference / 'plan.json', {'jobs': [{'name': 'champion_prior_seed0'}]})
+    summary, _ = analysis.analyze(primary, reference_roots=[reference / 'runs'])
+    assert summary['analysis_state'] == 'complete'
+    assert summary['expected_run_count'] == summary['included_run_count'] == 3
+    assert len(summary['pairs']) == 3 and len(summary['paired_bootstrap']) == 9
+    assert summary['training_seeds'] == {name: cfg['arguments']['seed'] for name, cfg in expected.items()}
+    for name, cfg in expected.items():
+        assert summary['models'][name]['conditions'] == cfg
+    assert 'New selective' in summary['models']['selective_seed0']['attribution']
+    assert summary['models']['champion_prior_seed0']['source_roots'][0]['role'] == 'reference'
+    assert summary['roots'][1]['plan_sha256'] == analysis.digest((reference / 'plan.json').read_bytes())
+    assert 'conditions' not in summary['models']['champion_prior_seed0']['result_snapshot']
+    assert summary['models']['champion_prior_seed0']['result_conditions'] == 'conditions'
+
+
+@pytest.mark.parametrize('count', [4, 5])
+def test_plan_expected_names_include_unstarted_jobs_without_hardcoded_four(tmp_path, count):
+    (tmp_path / 'runs').mkdir()
+    names = [f'selective_control_{index}' for index in range(count)]
+    write_json(tmp_path / 'plan.json', {'jobs': [{'name': name} for name in names]})
+    summary, _ = analysis.analyze(tmp_path / 'runs')
+    assert summary['analysis_state'] == 'unavailable'
+    assert summary['expected_runs'] == sorted(names)
+    assert summary['expected_run_count'] == count
+    assert len(summary['skipped_runs']) == count
+
+
+def test_missing_planned_job_and_unplanned_actual_job_both_are_visible(synthetic_project, truth):
+    project, cache_path, cache_hash = synthetic_project
+    root = project / 'round'
+    make_run(root / 'runs' / 'unplanned_actual', prediction_frame(truth), cache_path=cache_path.parent, cache_hash=cache_hash)
+    write_json(root / 'plan.json', {'jobs': [{'name': 'not_started'}]})
+    summary, _ = analysis.analyze(root)
+    assert summary['analysis_state'] == 'interim'
+    assert summary['expected_run_count'] == 2 and summary['included_run_count'] == 1
+    assert summary['skipped_runs'][0]['run'] == 'not_started'
+    assert summary['roots'][0]['discovered_runs'] == ['unplanned_actual']
+
+
+def test_duplicate_name_across_distinct_roots_refused(tmp_path, truth):
+    first, second = tmp_path / 'first', tmp_path / 'second'
+    make_run(first / 'same_name', prediction_frame(truth))
+    make_run(second / 'same_name', prediction_frame(truth))
+    with pytest.raises(ValueError, match='Duplicate run name'):
+        analysis.analyze(first, reference_roots=[second])
+
+
+def test_same_canonical_run_path_is_loaded_once(synthetic_project, truth):
+    project, cache_path, cache_hash = synthetic_project
+    root = project / 'round'
+    make_run(root / 'runs' / 'one_seed2', prediction_frame(truth), cache_path=cache_path.parent, cache_hash=cache_hash, seed=2)
+    alias = project / 'alias'
+    alias.symlink_to(root / 'runs', target_is_directory=True)
+    summary, _ = analysis.analyze(root, reference_roots=[root / 'runs', alias])
+    assert summary['analysis_state'] == 'complete'
+    assert summary['expected_run_count'] == summary['included_run_count'] == 1
+    assert not summary['pairs']
+    assert len(summary['models']['one_seed2']['source_roots']) == 2
+
+
+def test_allow_running_only_applies_to_primary_not_reference_roots(synthetic_project, truth):
+    project, cache_path, cache_hash = synthetic_project
+    primary, reference = project / 'new', project / 'prior'
+    for root, name in [(primary, 'new_seed2'), (reference, 'old_seed0')]:
+        make_run(root / name, prediction_frame(truth), state='running', cache_path=cache_path.parent, cache_hash=cache_hash)
+    summary, _ = analysis.analyze(primary, allow_running=True, reference_roots=[reference])
+    assert summary['analysis_state'] == 'interim'
+    assert set(summary['models']) == {'new_seed2'}
+    assert summary['skipped_runs'][0]['run'] == 'old_seed0'
+
+
+@pytest.mark.parametrize('split_name', ['training', 'validation'])
+def test_cross_root_split_mismatch_rejected_even_when_prediction_keys_match(synthetic_project, truth, split_name):
+    project, cache_path, cache_hash = synthetic_project
+    primary, reference = project / 'new', project / 'prior'
+    for root, name in [(primary, 'new_seed2'), (reference, 'champion_seed0')]:
+        make_run(root / name, prediction_frame(truth), cache_path=cache_path.parent, cache_hash=cache_hash)
+    split_path = reference / 'champion_seed0' / 'split.json'
+    split = json.loads(split_path.read_text())
+    split[split_name][0]['week'] += 1
+    write_json(split_path, split)
+    with pytest.raises(ValueError, match='split mismatch'):
+        analysis.analyze(primary, reference_roots=[reference])
+
+
+def test_cross_root_prediction_key_mismatch_is_not_joined_away(synthetic_project, truth):
+    project, cache_path, cache_hash = synthetic_project
+    primary, reference = project / 'new', project / 'prior'
+    make_run(primary / 'new_seed2', prediction_frame(truth), cache_path=cache_path.parent, cache_hash=cache_hash)
+    damaged = prediction_frame(truth)
+    damaged.loc[0, 'nfl_id'] = 999
+    make_run(reference / 'prior_seed0', damaged, cache_path=cache_path.parent, cache_hash=cache_hash)
+    with pytest.raises(ValueError, match='keys differ'):
+        analysis.analyze(primary, reference_roots=[reference])
+
+
+@pytest.mark.parametrize('jobs', [[{'name': 'same'}, {'name': 'same'}], [{'name': '../escape'}], [{}]])
+def test_invalid_plan_job_names_fail(tmp_path, jobs):
+    write_json(tmp_path / 'plan.json', {'jobs': jobs})
+    with pytest.raises(ValueError, match='invalid job name'):
+        analysis.discover_runs(tmp_path)
+
+
+@pytest.mark.parametrize('model,loss,seed', [
+    ('recurrent_delta', 'temporal_huber', 0),
+    ('rope_recurrent', 'huber_delta', 2),
+    ('dual_auxiliary', 'dual_source_objective', 1),
+])
+def test_first_five_candidate_labels_preserved_with_previous_root(synthetic_project, truth, model, loss, seed):
+    project, cache_path, cache_hash = synthetic_project
+    root, reference = project / 'new', project / 'prior'
+    name = f'{model}_{loss}_seed{seed}'
+    conditions = make_run(root / 'runs' / name, prediction_frame(truth), cache_path=cache_path.parent,
+                          cache_hash=cache_hash, model=model, loss=loss, seed=seed)
+    make_run(reference / 'runs' / 'champion_seed0', prediction_frame(truth),
+             cache_path=cache_path.parent, cache_hash=cache_hash)
+    write_json(root / 'plan.json', {'jobs': [{'name': name, 'model': model, 'loss': loss, 'seed': seed}]})
+    summary, tables = analysis.analyze(root, reference_roots=[reference])
+    assert summary['analysis_state'] == 'complete' and summary['validation_rows'] == len(truth)
+    candidate = summary['models'][name]
+    assert (candidate['model_name'], candidate['loss_name'], candidate['seed']) == (model, loss, seed)
+    assert candidate['loss_label_source'] == 'arguments.loss'
+    assert candidate['conditions'] == conditions
+    assert 'not a verified original author' in candidate['attribution']
+    baseline = summary['models']['champion_seed0']
+    assert baseline['loss_name'] == baseline['conditions']['loss']
+    assert baseline['loss_label_source'] == 'conditions.loss'
+    output = project / 'comparison'
+    analysis.write_outputs(output, summary, tables)
+    models = pd.read_csv(output / 'models.csv').set_index('run')
+    assert models.loc[name, 'model_name'] == model
+    assert models.loc[name, 'loss_name'] == loss
+    assert models.loc[name, 'seed'] == seed
+
+
+def test_missing_loss_label_is_explicitly_unknown_not_inferred_from_model():
+    labels = analysis.run_labels({'arguments': {'model': 'recurrent_delta', 'seed': 2}})
+    assert labels['model_name'] == 'recurrent_delta' and labels['seed'] == 2
+    assert labels['loss_name'] is None and labels['loss_label_source'] == 'not_recorded'
