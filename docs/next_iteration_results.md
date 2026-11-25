@@ -53,6 +53,20 @@ The queue's live state is a separate record.
 
 ## Code prepared for the next full round
 
+At 2026-11-25 15:30 UTC, selective seed1 also completed:0.516466725476yards,
+selected pass120 of120, same data/batch/architecture/objective as selective
+seed0. Exact full raw-key/label/artifact analysis verified its62,758rows.
+Its0.038002145322yard difference from seed0 illustrates material seed variation;
+two seeds do not establish its distribution. Neither seed beats champion.
+The queue had7complete/8running/21pending/0failed. Compact verified evidence and
+the deployed background controller receipt are in
+`research/next_iteration/deployment_and_progress_20261125T1530Z.json`.
+
+The new controller is live on `t_a800`, waiting for the pinned original36jobs.
+New source release is `iteration-191729a`, commit191729a757d56b8615669f64086cb9e66b66351b;
+controller PID119873. No new-round GPU job has launched. Logs are
+`/AIRvePFS/dair/zcy-data/nfl-trajectory/logs/next_iteration_191729a_controller.log`.
+
 Six visible independent threads completed bounded CPU handoffs. The coordinator
 reviewed/integrated:
 
