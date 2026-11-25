@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import psutil
 
 
 EXPERIMENTS = [
@@ -37,12 +38,37 @@ def main():
     parser.add_argument('--max-existing-memory-mib', type=int, default=16000,
                         help='Allow sharing GPUs with small resident workloads')
     parser.add_argument('--max-existing-utilization', type=int, default=90)
+    parser.add_argument('--resume', action='store_true',
+                        help='Adopt running children from the previous monitor after launcher restart')
     args = parser.parse_args()
     root = Path(args.root)
-    root.mkdir(parents=True, exist_ok=False)
+    root.mkdir(parents=True, exist_ok=args.resume)
     pending = list(EXPERIMENTS)
     active, results = {}, {}
-    (root/'launcher.json').write_text(json.dumps({'started_at_utc':datetime.now(timezone.utc).isoformat(),
+    if args.resume:
+        previous = json.loads((root/'monitor.json').read_text())
+        results.update(previous['completed'])
+        for entry in previous['active']:
+            pid, name, gpu = entry['pid'], entry['name'], entry['gpu']
+            process = psutil.Process(pid)
+            command = process.cmdline()
+            if 'scripts/train_neural.py' not in command or str(root/name) not in command:
+                raise ValueError(f'Refusing to adopt unexpected process {pid}')
+            class AdoptedProcess:
+                def __init__(self, process, result_path):
+                    self.process = process
+                    self.pid = process.pid
+                    self.result_path = result_path
+
+                def poll(self):
+                    if self.process.is_running() and self.process.status() != psutil.STATUS_ZOMBIE:
+                        return None
+                    return 0 if self.result_path.exists() else 1
+            active[gpu] = {'name':name,'process':AdoptedProcess(process, root/name/'result.json'),
+                           'stream':open(os.devnull,'w'),'log':root/f'{name}.log'}
+        adopted = {job['name'] for job in active.values()} | set(results)
+        pending = [(name, options) for name, options in pending if name not in adopted]
+    (root/('launcher_resume.json' if args.resume else 'launcher.json')).write_text(json.dumps({'started_at_utc':datetime.now(timezone.utc).isoformat(),
                                                 'arguments':vars(args),'experiments':EXPERIMENTS}, indent=2)+'\n')
     while pending or active:
         states = gpu_status()

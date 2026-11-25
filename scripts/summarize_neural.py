@@ -7,6 +7,8 @@ never modified or copied. All comparisons use identical explicit forecast keys
 and a common target array. Positive improvement means lower RMSE than
 champion_full. Bootstrap intervals describe validation-game sampling, not
 training-seed uncertainty; this validation set also selected checkpoints.
+With --include-running, status/conditions snapshots also report unverified best
+scores and progress. Running prediction files and checkpoints are never read.
 """
 
 import argparse
@@ -254,15 +256,78 @@ def atomic_text(path, content):
             temporary.unlink(missing_ok=True)
 
 
-def summarize(root, output, baseline_path=BASELINE_PATH):
+def running_progress(directory, root):
+    """Read small atomic JSON snapshots independently of changing checkpoints."""
+    snapshots, hashes = {}, {}
+    for name in ('conditions.json', 'status.json'):
+        path = directory / name
+        if path.is_file():
+            content = path.read_bytes()
+            value = json.loads(content)
+            if not isinstance(value, dict):
+                raise ValueError(f'{path}: expected a JSON object')
+            snapshots[name] = value
+            hashes[name] = hashlib.sha256(content).hexdigest()
+    conditions = snapshots.get('conditions.json', {})
+    status = snapshots.get('status.json', {})
+    arguments = conditions.get('arguments', {})
+    relative = directory.relative_to(root).as_posix()
+    return {
+        'name': directory.name if relative == '.' else relative,
+        'directory': str(directory),
+        'state': ('awaiting_result' if status.get('state') == 'complete'
+                  else status.get('state', 'initializing')),
+        'completed_result_verified': False,
+        'epoch': status.get('epoch'), 'epochs': arguments.get('epochs'),
+        'best_epoch': status.get('best_epoch'),
+        'reported_best_rmse_yards': status.get('best_rmse_yards'),
+        'elapsed_seconds': status.get('elapsed_seconds'),
+        'estimated_remaining_seconds': status.get('estimated_remaining_seconds'),
+        'arguments': arguments,
+        'hashes': {'snapshot_sha256': hashes,
+                   'source_sha256': conditions.get('source_sha256', {}),
+                   'cache_sha256': conditions.get('cache_sha256'),
+                   'data_sha256': {key: value for key, value in
+                                   conditions.get('cache_metadata', {}).items()
+                                   if key.endswith('_sha256')}},
+    }
+
+
+def write_summary(output, metrics, csv_rows):
+    # Validate and serialize everything before creating/replacing summary files.
+    json_text = json.dumps(metrics, indent=2, allow_nan=False) + '\n'
+    csv_stream = io.StringIO()
+    columns = [
+        'run', 'state', 'model', 'seed', 'loss', 'epoch', 'epochs', 'best_epoch',
+        'elapsed_seconds', 'estimated_remaining_seconds',
+        'validation_rows', 'validation_games', 'rmse_yards',
+        'recorded_rmse_yards', 'reported_best_rmse_yards',
+        'improvement_vs_champion_full_yards',
+        'improvement_ci95_low_yards', 'improvement_ci95_high_yards',
+    ]
+    pd.DataFrame(csv_rows, columns=columns).to_csv(
+        csv_stream, index=False, float_format='%.12g',
+    )
+    output.mkdir(parents=True, exist_ok=True)
+    atomic_text(output / 'metrics.json', json_text)
+    atomic_text(output / 'comparison.csv', csv_stream.getvalue())
+    print(f'Wrote {output / "metrics.json"} and {output / "comparison.csv"}', flush=True)
+
+
+def summarize(root, output, baseline_path=BASELINE_PATH, include_running=False):
     root, output, baseline_path = Path(root).resolve(), Path(output).resolve(), Path(baseline_path).resolve()
     if not root.is_dir():
         raise ValueError(f'Run root is not a directory: {root}')
     directories = sorted(path.parent for path in root.rglob('result.json'))
-    if not directories:
+    if not directories and not include_running:
         raise ValueError(f'No completed runs (result.json) under {root}')
     condition_paths = sorted(root.rglob('conditions.json'))
-    protected_directories = set(directories) | {path.parent for path in condition_paths}
+    status_paths = sorted(root.rglob('status.json')) if include_running else []
+    protected_directories = set(directories) | {
+        path.parent for path in condition_paths + status_paths
+    }
+    if output == root:
+        raise ValueError(f'Output must not overwrite the run root: {output}')
     for directory in protected_directories:
         if output == root or output == directory or directory in output.parents:
             raise ValueError(f'Output must not overwrite a run directory: {output}')
@@ -272,9 +337,38 @@ def summarize(root, output, baseline_path=BASELINE_PATH):
 
     loaded = [load_run(directory, root) for directory in directories]
     references = [index for index, directory in enumerate(directories) if directory.name == 'champion_full']
-    if len(references) != 1:
+    if len(references) > 1 or (not references and not include_running):
         raise ValueError('Exactly one completed champion_full run is required under --root')
-    reference_record, reference = loaded[references[0]]
+    progress = [
+        running_progress(directory, root)
+        for directory in sorted(protected_directories - set(directories))
+    ] if include_running else []
+    progress_rows = [{
+        'run': record['name'], 'state': record['state'],
+        'model': record['arguments'].get('model'),
+        'seed': record['arguments'].get('seed'),
+        'loss': record['arguments'].get('loss'),
+        **{key: record[key] for key in (
+            'epoch', 'epochs', 'best_epoch', 'reported_best_rmse_yards',
+            'elapsed_seconds', 'estimated_remaining_seconds',
+        )},
+    } for record in progress]
+    # A progress-only snapshot is useful before the first epoch/run finishes.
+    if not loaded:
+        metrics = {
+            'schema_version': 1, 'root': str(root),
+            'summary_source_sha256': sha256(Path(__file__)),
+            'runs': [], 'running_runs': progress,
+            'validation': None,
+            'bootstrap': {'performed': False, 'reason': 'No completed champion_full'},
+            'corrected_xgb': {'included': False, 'path': str(baseline_path),
+                              'reason': 'No completed validation predictions to align'},
+            'progress_note': 'Reported running scores are unverified status snapshots; excluded from comparisons.',
+        }
+        write_summary(output, metrics, progress_rows)
+        return metrics
+    reference_record, reference = loaded[references[0] if references else 0]
+    champion_name = reference_record['name'] if references else None
     reference = reference.sort_values(KEYS).reset_index(drop=True)
     records, frames = [], {}
     for record, frame in loaded:
@@ -300,23 +394,28 @@ def summarize(root, output, baseline_path=BASELINE_PATH):
         record['rmse_yards'] = pooled_rmse(predictions, common_targets)
 
     games = reference['game_id'].to_numpy(dtype=np.int64)
-    comparisons = bootstrap_comparisons(squared_errors, games, reference_record['name'])
+    comparisons = (
+        bootstrap_comparisons(squared_errors, games, champion_name)
+        if champion_name is not None else {}
+    )
     csv_rows = []
     for record in all_records:
-        comparison = comparisons[record['name']]
+        comparison = comparisons.get(record['name'])
         record['vs_champion_full'] = comparison
         arguments = record['conditions'].get('arguments', {})
         csv_rows.append({
-            'run': record['name'], 'model': arguments.get('model', 'xgb'),
+            'run': record['name'], 'state': 'complete',
+            'model': arguments.get('model', 'xgb'),
             'seed': arguments.get('seed', record['conditions'].get('parameters', {}).get('seed')),
             'loss': arguments.get('loss'), 'epochs': record.get('epochs'),
             'best_epoch': record.get('best_epoch'),
+            'elapsed_seconds': record.get('elapsed_seconds'),
             'validation_rows': len(reference), 'validation_games': int(len(np.unique(games))),
             'rmse_yards': record['rmse_yards'],
             'recorded_rmse_yards': record.get('recorded_rmse_yards'),
-            'improvement_vs_champion_full_yards': comparison['improvement_yards'],
-            'improvement_ci95_low_yards': comparison['ci95_yards'][0],
-            'improvement_ci95_high_yards': comparison['ci95_yards'][1],
+            'improvement_vs_champion_full_yards': comparison['improvement_yards'] if comparison else None,
+            'improvement_ci95_low_yards': comparison['ci95_yards'][0] if comparison else None,
+            'improvement_ci95_high_yards': comparison['ci95_yards'][1] if comparison else None,
         })
     completed = set(directories)
     incomplete = sorted({
@@ -340,7 +439,8 @@ def summarize(root, output, baseline_path=BASELINE_PATH):
             'target_check': 'Exact equality after key merge for all neural runs and corrected XGBoost',
         },
         'bootstrap': {
-            'reference': reference_record['name'], 'cluster': 'game_id',
+            'performed': champion_name is not None,
+            'reference': champion_name, 'cluster': 'game_id',
             'generator': 'numpy.random.default_rng', 'seed': SEED,
             'resamples': RESAMPLES, 'confidence': 0.95,
             'interval': 'paired percentile; numpy quantile method=linear',
@@ -355,16 +455,12 @@ def summarize(root, output, baseline_path=BASELINE_PATH):
         'corrected_xgb': baseline if baseline is not None else {
             'included': False, 'path': str(baseline_path), 'reason': 'Prediction file absent',
         },
-        'incomplete_runs_ignored': incomplete,
+        'incomplete_runs_ignored': [] if include_running else incomplete,
     }
-    # Validate and serialize everything before creating/replacing summary files.
-    json_text = json.dumps(metrics, indent=2, allow_nan=False) + '\n'
-    csv_stream = io.StringIO()
-    pd.DataFrame(csv_rows).to_csv(csv_stream, index=False, float_format='%.12g')
-    output.mkdir(parents=True, exist_ok=True)
-    atomic_text(output / 'metrics.json', json_text)
-    atomic_text(output / 'comparison.csv', csv_stream.getvalue())
-    print(f'Wrote {output / "metrics.json"} and {output / "comparison.csv"}', flush=True)
+    if include_running:
+        metrics['running_runs'] = progress
+        metrics['progress_note'] = 'Reported running scores are unverified status snapshots; excluded from comparisons.'
+    write_summary(output, metrics, csv_rows + progress_rows)
     return metrics
 
 
@@ -372,8 +468,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True, help='Recursively discover completed runs here')
     parser.add_argument('--output', type=Path, default=Path('research/neural_results'))
+    parser.add_argument('--include-running', action='store_true',
+                        help='Include status-only progress; running scores never enter verified comparisons')
     args = parser.parse_args()
-    summarize(args.root, args.output)
+    summarize(args.root, args.output, include_running=args.include_running)
 
 
 if __name__ == '__main__':
