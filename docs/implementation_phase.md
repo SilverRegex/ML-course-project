@@ -6,10 +6,14 @@ were launched without a model override, each with empty CUDA_VISIBLE_DEVICES.
 They were independent ephemeral CLI sessions, not child agents, but they were
 NOT tasks created in the connected Codex interface. The user clarified that
 visible interface tasks were intended. The create_thread tool was subsequently
-discovered, but its local MCP endpoint was unreachable and no visible task was
-created. The six ephemeral worker trees were stopped, with code/test progress
-preserved under `research/implementation_phase/ui_handoff/`. Do not claim the
-visible-task migration succeeded; see `visible_thread_creation.json`. Their
+discovered, but its local MCP endpoint was initially unreachable. The six
+ephemeral worker trees were stopped, with code/test progress
+preserved under `research/implementation_phase/ui_handoff/`. A subsequent retry
+successfully created all six visible Codex tasks; their returned IDs, scopes
+and CPU-only instructions are recorded in `visible_threads.json`. The old
+`127.0.0.1:38945` socket still refused connections, so that stale probe does not
+describe the restored tool connection. The original failure is retained in
+`visible_thread_creation.json` for traceability. Their
 prompts, bounded file scopes, final messages and acceptance evidence are under
 `research/implementation_phase/`. Long detailed events remain local under
 `logs/reproduction/implementation_thread_*.jsonl`.
@@ -53,11 +57,11 @@ dispatch and compatible model factories, then rerun regression checks and
 record parameter counts. New loss families must be labelled, and compatibility
 variance/auxiliary placeholders cannot be misreported as trained uncertainty.
 
-The connected local thread-control service must be restored before the requested
-visible independent tasks can take over. No global daemon/configuration restart
-was performed and unchanged failed requests were not repeated. Local CPU review
-may continue within the existing authorization, but do not relaunch invisible
-CLI workers as a substitute for the user's requested surface.
+The user reaffirmed the original code implementation plan and CPU-only work.
+The six visible independent tasks now take over their saved disjoint modules;
+the coordinator owns common contracts, EMA/checkpoint integration and uniform
+cached-data acceptance. No global daemon/configuration restart was performed.
+Do not relaunch invisible CLI workers as a substitute for visible Codex tasks.
 
 **GPU state:** no GPU model job is running. GPU use is forbidden until the user
 explicitly approves it; future assignments remain limited to cards0/1. The old

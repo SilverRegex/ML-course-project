@@ -1,5 +1,14 @@
 # Workspace checkpoint
 
+Latest execution state: all six requested visible Codex independent tasks were
+created successfully after the thread-tool retry. Task IDs and bounded write
+scopes are in `research/implementation_phase/visible_threads.json`; the earlier
+transport failure is preserved separately. They continue existing dynamic,
+geometric, probabilistic, generative, path and engineering implementations,
+with only the coordinator committing shared integration. CPU implementation
+and bounded checks are authorized; no GPU work or Kaggle submission is
+authorized in this phase. Read `docs/implementation_phase.md` for acceptance.
+
 Read `docs/research_priorities.md` before assigning new research work. The user
 explicitly gives equal standing to the original dynamic-correspondence,
 geometrically consistent interaction and RMSE-aligned uncertainty designs,
