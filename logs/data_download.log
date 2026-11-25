@@ -15,7 +15,7 @@
 [DL:917B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
 [DL:688B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
 [DL:550B][#987480 0B/0B][#6f4a14 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B](+7)
- *** Download Progress Summary as of Sun Nov 22 01:45:01 2026 *** 
+ *** Download Progress Summary as of Sun Nov 22 01:45:01 2026 ***
 ===============================================================================
 [#987480 0B/0B CN:1 DL:0B]
 FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/__init__.py
@@ -72,7 +72,7 @@ FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023
 [DL:8.2KiB][#987480 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#b354ce 0B/0B](+7)
 [DL:6.0KiB][#987480 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#b354ce 0B/0B](+7)
 [DL:4.7KiB][#987480 0B/0B][#0fe142 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#b354ce 0B/0B](+7)
- *** Download Progress Summary as of Sun Nov 22 01:45:21 2026 *** 
+ *** Download Progress Summary as of Sun Nov 22 01:45:21 2026 ***
 ===============================================================================
 [#987480 0B/0B CN:1 DL:0B]
 FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/__init__.py
@@ -138,7 +138,7 @@ Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
 [DL:15KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
 [DL:18KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
 [DL:24KiB][#987480 0B/0B][#f61411 0B/0B][#fb4415 0B/0B][#16369f 0B/4.1KiB(0%)][#82c2b6 0B/0B](+7)
- *** Download Progress Summary as of Sun Nov 22 01:45:41 2026 *** 
+ *** Download Progress Summary as of Sun Nov 22 01:45:41 2026 ***
 ===============================================================================
 [#987480 0B/0B CN:1 DL:0B]
 FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/kaggle_evaluation/core/__init__.py
@@ -220,7 +220,7 @@ Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
 [DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
 [DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
 [DL:0B][#c725e7 592KiB/47MiB(1%)][#6c79a8 0B/0B][#8713ca 0B/0B][#7427b8 0B/0B][#351140 0B/0B](+7)
- *** Download Progress Summary as of Sun Nov 22 01:46:01 2026 *** 
+ *** Download Progress Summary as of Sun Nov 22 01:46:01 2026 ***
 ===============================================================================
 [#c725e7 592KiB/47MiB(1%) CN:2 DL:0B]
 FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w02.csv
@@ -291,7 +291,7 @@ Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
 [DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
 [DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
 [DL:0B][#c725e7 592KiB/47MiB(1%)][#351140 0B/0B][#cb3d1a 0B/0B][#712ceb 0B/0B][#50391b 0B/0B](+7)
- *** Download Progress Summary as of Sun Nov 22 01:46:22 2026 *** 
+ *** Download Progress Summary as of Sun Nov 22 01:46:22 2026 ***
 ===============================================================================
 [#c725e7 592KiB/47MiB(1%) CN:1 DL:0B]
 FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w02.csv
@@ -371,7 +371,7 @@ Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
 [DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
 [DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
 [DL:0B][#c725e7 592KiB/47MiB(1%)][#712ceb 0B/0B][#1a8f04 0B/0B][#98425c 0B/46MiB(0%)][#90562b 0B/0B](+7)
- *** Download Progress Summary as of Sun Nov 22 01:46:42 2026 *** 
+ *** Download Progress Summary as of Sun Nov 22 01:46:42 2026 ***
 ===============================================================================
 [#c725e7 592KiB/47MiB(1%) CN:1 DL:0B]
 FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w02.csv
@@ -445,7 +445,7 @@ Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
 [DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
 [DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
 [DL:0B][#98425c 0B/46MiB(0%)][#025d83 0B/0B][#474b3c 0B/0B][#46f1e7 0B/0B][#91c56f 0B/0B](+7)
- *** Download Progress Summary as of Sun Nov 22 01:47:02 2026 *** 
+ *** Download Progress Summary as of Sun Nov 22 01:47:02 2026 ***
 ===============================================================================
 [#98425c 0B/46MiB(0%) CN:1 DL:0B]
 FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/input_2023_w15.csv
@@ -528,7 +528,7 @@ Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
 [DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
 [DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
 [DL:0B][#30e8e1 0B/0B][#e1385e 0B/0B][#42785e 0B/0B][#983b7a 0B/0B][#b5a63e 0B/0B](+7)
- *** Download Progress Summary as of Sun Nov 22 01:47:22 2026 *** 
+ *** Download Progress Summary as of Sun Nov 22 01:47:22 2026 ***
 ===============================================================================
 [#30e8e1 0B/0B CN:1 DL:0B]
 FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w06.csv
@@ -599,7 +599,7 @@ Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
 [DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
 [DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
 [DL:0B][#b5a63e 0B/0B][#f7b64d 0B/0B][#cc7d28 0B/0B][#fe836d 0B/0B][#5bed59 0B/0B](+4)
- *** Download Progress Summary as of Sun Nov 22 01:47:42 2026 *** 
+ *** Download Progress Summary as of Sun Nov 22 01:47:42 2026 ***
 ===============================================================================
 [#b5a63e 0B/0B CN:1 DL:0B]
 FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w10.csv
@@ -673,7 +673,7 @@ Exception: [AbstractCommand.cc:340] errorCode=2 Timeout.
 [#411d28 0B/0B CN:1 DL:0B]
 [#411d28 0B/0B CN:1 DL:0B]
 [#411d28 0B/0B CN:1 DL:0B]
- *** Download Progress Summary as of Sun Nov 22 01:48:02 2026 *** 
+ *** Download Progress Summary as of Sun Nov 22 01:48:02 2026 ***
 ===============================================================================
 [#411d28 0B/0B CN:1 DL:0B]
 FILE: /DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train/output_2023_w18.csv

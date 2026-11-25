@@ -12,7 +12,7 @@
 [#ddff6f 270MiB/732MiB(36%) CN:12 DL:28MiB ETA:16s]
 [#ddff6f 291MiB/732MiB(39%) CN:12 DL:28MiB ETA:15s]
 [#ddff6f 325MiB/732MiB(44%) CN:12 DL:29MiB ETA:13s]
- *** Download Progress Summary as of Wed Nov 25 13:05:31 2026 *** 
+ *** Download Progress Summary as of Wed Nov 25 13:05:31 2026 ***
 ===============================================================================
 [#ddff6f 353MiB/732MiB(48%) CN:12 DL:29MiB ETA:12s]
 FILE: runtime/wheels/torch-2.6.0+cu124-cp313-cp313-linux_x86_64.whl
@@ -34,7 +34,7 @@ FILE: runtime/wheels/torch-2.6.0+cu124-cp313-cp313-linux_x86_64.whl
 [#ddff6f 664MiB/732MiB(90%) CN:12 DL:24MiB ETA:2s]
 [#ddff6f 691MiB/732MiB(94%) CN:11 DL:24MiB ETA:1s]
 [#ddff6f 711MiB/732MiB(97%) CN:9 DL:23MiB]
- *** Download Progress Summary as of Wed Nov 25 13:05:47 2026 *** 
+ *** Download Progress Summary as of Wed Nov 25 13:05:47 2026 ***
 ===============================================================================
 [#ddff6f 719MiB/732MiB(98%) CN:5 DL:21MiB]
 FILE: runtime/wheels/torch-2.6.0+cu124-cp313-cp313-linux_x86_64.whl
