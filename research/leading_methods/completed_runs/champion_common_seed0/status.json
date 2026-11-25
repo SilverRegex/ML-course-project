@@ -1,0 +1,14 @@
+{
+  "state": "complete",
+  "pass": 120,
+  "total_passes": 120,
+  "validation_rmse_yards": 0.4827497789767736,
+  "best_rmse_yards": 0.48196444621794077,
+  "best_pass": 114,
+  "train_loss": -1.0917839316689237,
+  "pass_seconds": 12.828569494187832,
+  "elapsed_seconds": 1514.6237999424338,
+  "estimated_remaining_seconds": 0.0,
+  "skipped_optimizer_steps": 0,
+  "evaluated_model": "ema"
+}

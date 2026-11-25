@@ -1,0 +1,320 @@
+{
+  "arguments": {
+    "output": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/leading_round_20261125/runs/coarse_to_fine_seed0",
+    "model": "coarse_to_fine",
+    "cache": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/cache/leading_reference",
+    "epochs": 120,
+    "seed": 0,
+    "batch_size": 64,
+    "hidden_dim": 128,
+    "device": "cuda:0",
+    "workers": 2,
+    "threads": 4,
+    "ema_start": 30,
+    "controls": {},
+    "limit_train_plays": null,
+    "limit_val_plays": null,
+    "progress_seconds": 15.0
+  },
+  "started_at_utc": "2026-11-25T08:00:28.934080+00:00",
+  "git_commit": "a0e9a701527a7b763b3d3eec8db0aa78ae304745",
+  "git_status": [
+    "?? docs/leading_source_availability.md",
+    "?? logs/reproduction/leading_round_launcher.log",
+    "?? research/leading_sources/"
+  ],
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "cache_manifest": {
+    "training_plays": 12544,
+    "validation_plays": 1559,
+    "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+    "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+    "cache_bytes": 199476094,
+    "source_configuration": {
+      "batchsize1": 64,
+      "batchsize2": 64,
+      "num_workers1": 2,
+      "num_workers2": 2,
+      "epoch": 35,
+      "train_data_repeat_factor": 6,
+      "start_valid_epoch": 8,
+      "n_fold": 5,
+      "seed": 0,
+      "device": "cuda:0",
+      "input_sequence_size": 20,
+      "output_sequence_size": 48,
+      "model_param": {
+        "dim1": 256,
+        "dim2": 32,
+        "dropout0": 0.0,
+        "dropout1": 0.0,
+        "dropout2": 0.0,
+        "input_dim_multiplier": 64,
+        "tfm_nhead": 8,
+        "tfm_dropout": 0.05,
+        "dim_feedforward": 1024,
+        "num_layers": 3,
+        "min_var": 0.001,
+        "aux_loss_weight": 0.8,
+        "aux_target_dim": 4,
+        "static_feature_dim": 12
+      },
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "grad_max_norm": 200.0,
+      "grad_max_value": null,
+      "ema_decay": 0.9995,
+      "ema_update_after_epoch": 5,
+      "angle_std_rate": 0.0,
+      "angle_uni_rate": 0.5,
+      "angle_std": 1.0,
+      "x_bias_std": 1.0,
+      "y_bias_std": 1.5,
+      "flipud_rate": 0.5,
+      "max_shift_size": 20,
+      "frame_shift_rate": 0.675,
+      "frame_scale_rate": 0.0,
+      "frame_scale_std": 0.0,
+      "persistent_workers": false,
+      "pin_memory": true,
+      "save_model": true,
+      "target_names": [
+        "dx",
+        "dy"
+      ],
+      "fold_seeds": [
+        0
+      ],
+      "ext_feat_names": [
+        "x",
+        "y",
+        "ori_sin",
+        "ori_cos",
+        "ball_land_x_dx",
+        "ball_land_y_dy",
+        "receiver_dx",
+        "receiver_dy",
+        "dir_sin_s",
+        "dir_cos_s"
+      ]
+    },
+    "dataset_files": [
+      {
+        "path": "data/raw/train/input_2023_w01.csv",
+        "bytes": 48950314,
+        "sha256": "68a13183084adf52eb8bba7980a4b57d4131b4178016fb0eb32d307cbd044dc5"
+      },
+      {
+        "path": "data/raw/train/input_2023_w02.csv",
+        "bytes": 49485029,
+        "sha256": "140eedd3bedc846918c92c934d47a02a49c5c3984bf325ddb9a607b7b4410d4e"
+      },
+      {
+        "path": "data/raw/train/input_2023_w03.csv",
+        "bytes": 51062128,
+        "sha256": "57c58758286b82f9a41d240d9bd09bce47417e9bc1a6f467b14d9c2c1ef04dc6"
+      },
+      {
+        "path": "data/raw/train/input_2023_w04.csv",
+        "bytes": 46685806,
+        "sha256": "915ca6f1524316d8cac84a4a8914b14c1221badb81e0dd1731b4d27106d3cdb5"
+      },
+      {
+        "path": "data/raw/train/input_2023_w05.csv",
+        "bytes": 43574971,
+        "sha256": "9c4c55b22caaa39657116c8029eba55096fe97b96263829d9e2caec6e9ee29a9"
+      },
+      {
+        "path": "data/raw/train/input_2023_w06.csv",
+        "bytes": 46320079,
+        "sha256": "87dd1ec5c2def42a1994ba51ffd9292b8b342784d2e2323278d5fe6a0d904f84"
+      },
+      {
+        "path": "data/raw/train/input_2023_w07.csv",
+        "bytes": 39972688,
+        "sha256": "e4e3f50735501114451c306744f7e0257f17b5b4ebe15b8405573084359ef38b"
+      },
+      {
+        "path": "data/raw/train/input_2023_w08.csv",
+        "bytes": 48114622,
+        "sha256": "b672e029414ad956cbdf937c58f7d9a3780e451815fd0e34162fd6605118b685"
+      },
+      {
+        "path": "data/raw/train/input_2023_w09.csv",
+        "bytes": 43224522,
+        "sha256": "bdf9d37757c0dd916abf18c4846c5c8f0642dad6f878ef202efacd96b9ae0044"
+      },
+      {
+        "path": "data/raw/train/input_2023_w10.csv",
+        "bytes": 44660215,
+        "sha256": "f06e97b348815c7712d49d9a25d3b529096698a4127f0fa6797ef4f257b9f7d6"
+      },
+      {
+        "path": "data/raw/train/input_2023_w11.csv",
+        "bytes": 41687928,
+        "sha256": "461f0f2cfb57eb58110f522a819c210db6441668a41476c430348d3fdfed8165"
+      },
+      {
+        "path": "data/raw/train/input_2023_w12.csv",
+        "bytes": 50591754,
+        "sha256": "cc2a6bfc4874b257117cbb54b30fcefca230e74301010d09f639ed40df1f3774"
+      },
+      {
+        "path": "data/raw/train/input_2023_w13.csv",
+        "bytes": 40083483,
+        "sha256": "494424cbb67da50cc126418fd8a76fc2db9c715f6ea1cd7f216eac02cc742b6a"
+      },
+      {
+        "path": "data/raw/train/input_2023_w14.csv",
+        "bytes": 48010868,
+        "sha256": "00f0284711f8f3b8a83309ba36622af4b8fa52486f989c615098bd618820a744"
+      },
+      {
+        "path": "data/raw/train/input_2023_w15.csv",
+        "bytes": 48234805,
+        "sha256": "28b50a8b52341296b58203767e392da33b6f3954c208e6194202f46443477f0e"
+      },
+      {
+        "path": "data/raw/train/input_2023_w16.csv",
+        "bytes": 54152852,
+        "sha256": "474ded452014b53cf0076c63787977ef1c08e62f065f2b9653e5cb37e3fee1ba"
+      },
+      {
+        "path": "data/raw/train/input_2023_w17.csv",
+        "bytes": 47524865,
+        "sha256": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da"
+      },
+      {
+        "path": "data/raw/train/input_2023_w18.csv",
+        "bytes": 43583927,
+        "sha256": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2"
+      },
+      {
+        "path": "data/raw/train/output_2023_w01.csv",
+        "bytes": 1149693,
+        "sha256": "b900eaf750f3189ea78b7785f317529fdb8e020ded614b8fc35d3b1d85de2136"
+      },
+      {
+        "path": "data/raw/train/output_2023_w02.csv",
+        "bytes": 1151878,
+        "sha256": "2e8700a0f301cc640882a2df46e814575bb2cdc7df8972a91e4205e4b6e5dbf9"
+      },
+      {
+        "path": "data/raw/train/output_2023_w03.csv",
+        "bytes": 1290818,
+        "sha256": "28f059362c11ff7ea91de7dd9961e7d2e1b573a0ab8f50609c08e2083daa17d3"
+      },
+      {
+        "path": "data/raw/train/output_2023_w04.csv",
+        "bytes": 1079548,
+        "sha256": "0c2936db9933c99268b0b68a1aaec07b848652c831436b4f39e278eb1852b6b9"
+      },
+      {
+        "path": "data/raw/train/output_2023_w05.csv",
+        "bytes": 1049295,
+        "sha256": "0db0024b360b1d104a95cef5ab18f4f9d10b8f7a9a1db11617a64751428bcdca"
+      },
+      {
+        "path": "data/raw/train/output_2023_w06.csv",
+        "bytes": 1115599,
+        "sha256": "4d3cf3f8be1585dd7a45d4c4e746ae65da7eaf826c408ee746bc61548402fd9f"
+      },
+      {
+        "path": "data/raw/train/output_2023_w07.csv",
+        "bytes": 982134,
+        "sha256": "16cd64258b6c31066ce98fa306232352e17cfd9cc523fc2ba0201f56a6c8c9ff"
+      },
+      {
+        "path": "data/raw/train/output_2023_w08.csv",
+        "bytes": 1182503,
+        "sha256": "81c67b0313a96e15a5e23d56e220c1fc2024c4f1d1188ef7eb4c3d06fe1ed73b"
+      },
+      {
+        "path": "data/raw/train/output_2023_w09.csv",
+        "bytes": 1013617,
+        "sha256": "a68b926f052251c66375f30bdc9893f8ed06664bea5197dc5d355d58793c10e7"
+      },
+      {
+        "path": "data/raw/train/output_2023_w10.csv",
+        "bytes": 1038748,
+        "sha256": "f682dac38f090e68c2b0a42f00e7f9235d54ce7743f4c1f6e8b3e4156055f7fc"
+      },
+      {
+        "path": "data/raw/train/output_2023_w11.csv",
+        "bytes": 988263,
+        "sha256": "4191bc1b041500bce6b49ff142f36592df157275990e216d305cf601fb6121a8"
+      },
+      {
+        "path": "data/raw/train/output_2023_w12.csv",
+        "bytes": 1149533,
+        "sha256": "cf1a84fe1dc273fd694c37dc2bbfaa1e466736a2ab9fa3c75eeb64ccfabeddc7"
+      },
+      {
+        "path": "data/raw/train/output_2023_w13.csv",
+        "bytes": 1058825,
+        "sha256": "df96f6c895a685c667a8ace0009d8a415b95b312b2534219e8c7eba93c0b69a7"
+      },
+      {
+        "path": "data/raw/train/output_2023_w14.csv",
+        "bytes": 1178663,
+        "sha256": "460942e93c90ece6e91f2d1ee65e5ae05c6a127df8fcf43be0e3027b1b8dc2e3"
+      },
+      {
+        "path": "data/raw/train/output_2023_w15.csv",
+        "bytes": 1172906,
+        "sha256": "69fa778947a9502d595dc67b5570c514a28ddeee9bd2d4572c4918a762ca72e1"
+      },
+      {
+        "path": "data/raw/train/output_2023_w16.csv",
+        "bytes": 1306552,
+        "sha256": "f121c33addf6b45a5bd39e7c95968200eddebf05a0a818caa3724cff4a149c64"
+      },
+      {
+        "path": "data/raw/train/output_2023_w17.csv",
+        "bytes": 1183218,
+        "sha256": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983"
+      },
+      {
+        "path": "data/raw/train/output_2023_w18.csv",
+        "bytes": 1061178,
+        "sha256": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+      }
+    ]
+  },
+  "source_sha256": {
+    "scripts/train_leading.py": "121759b07fc2e90e8a73baaef07082e53e5073e4504c9f97cb96ef38a41cd882",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_coarse_to_fine.py": "9b0e7ea752ffe917c2acf7027bf5043bb3766259e9d49dbd0723ee921bbda21a",
+    "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+    "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+    "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+    "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+    "src/nfl_leading_dataset.py": "080ae464d059023663eda5d01e3726065e58e3170d0be98e5996bfd74c5c4de3",
+    "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+    "src/nfl_neural_predict.py": "8bfa0c140fec8ce7e2866916b6855f606f164d5f59d2786e075170c174c92f18",
+    "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+    "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+    "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+    "src/nfl_spatiotemporal.py": "07ca274fbbd75db7d73550634ec74706907e20161cbb138202e969bf16f24bd1",
+    "src/nfl_target_interaction.py": "f938053cf85212ddfc8ad5a06262a60a0e8a07ec6abbaf6de64f53cf0121f25a",
+    "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+  },
+  "training_plays": 12544,
+  "validation_plays": 1559,
+  "training_target_rows": 498849,
+  "validation_target_rows": 62758,
+  "parameter_count": 481854,
+  "gpu_name": "NVIDIA A800-SXM4-80GB",
+  "cuda_visible_devices": "5",
+  "dependencies": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3"
+  },
+  "precision": "FP16 CUDA autocast, FP32 validation; TF32 disabled; deterministic math attention",
+  "loss": "0.2 masked coordinate-mean Gaussian NLL + 0.8 masked auxiliary-coordinate-mean Gaussian NLL",
+  "augmentation": "Source numerics; index/pass-seeded frame shift, rotation, reflection, translation",
+  "optimizer": "RAdam constant 0.0005; decoupled weight decay 0.0001; gradient norm cap 200",
+  "selection": "Best pooled raw-coordinate temporal validation RMSE; EMA after 30 passes unless smoke override",
+  "smoke_only": false
+}

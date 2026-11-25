@@ -144,11 +144,15 @@ def validate_checkpoint(checkpoint, run):
 
 
 def discover_runs(root):
-    """A run root contains direct run directories; missing artifacts never hide one."""
+    """Accept a launcher root, runs directory, or one run without scanning metadata."""
     root = Path(root)
-    if (root / 'conditions.json').is_file() or (root / 'result.json').is_file():
+    root = root / 'runs' if (root / 'runs').is_dir() else root
+    markers = ('conditions.json', 'best.pt', 'result.json')
+    if any((root / name).is_file() for name in markers):
         return [root]
-    directories = sorted(path for path in root.iterdir() if path.is_dir() and path.name != 'source')
+    directories = sorted(path for path in root.iterdir()
+                         if path.is_dir() and path.name not in ('jobs', 'source')
+                         and any((path / name).is_file() for name in markers))
     if not directories:
         raise ValueError('No leading run directories under --root')
     return directories

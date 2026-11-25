@@ -1,0 +1,9 @@
+{"time_utc": "2026-11-25T08:33:52.629988+00:00", "event": "restoring", "run": "champion_common_seed0"}
+{"time_utc": "2026-11-25T08:33:59.745670+00:00", "event": "model_complete", "run": "champion_common_seed0", "latency_median_ms": 5.730339, "plays": 143, "diagnostic_only": false}
+{"time_utc": "2026-11-25T08:33:59.813507+00:00", "event": "restoring", "run": "coarse_to_fine_seed0"}
+{"time_utc": "2026-11-25T08:34:09.709861+00:00", "event": "model_complete", "run": "coarse_to_fine_seed0", "latency_median_ms": 8.990122, "plays": 143, "diagnostic_only": false}
+{"time_utc": "2026-11-25T08:34:09.775757+00:00", "event": "restoring", "run": "spatiotemporal_seed0"}
+{"time_utc": "2026-11-25T08:34:21.176945+00:00", "event": "model_complete", "run": "spatiotemporal_seed0", "latency_median_ms": 10.619328000000001, "plays": 143, "diagnostic_only": false}
+{"time_utc": "2026-11-25T08:34:21.242852+00:00", "event": "restoring", "run": "target_interaction_seed0"}
+{"time_utc": "2026-11-25T08:34:37.086394+00:00", "event": "model_complete", "run": "target_interaction_seed0", "latency_median_ms": 15.137364, "plays": 143, "diagnostic_only": false}
+{"time_utc": "2026-11-25T08:34:37.419519+00:00", "event": "complete", "models": 4, "plays": 143, "diagnostic_only": false}

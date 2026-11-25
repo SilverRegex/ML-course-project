@@ -1,0 +1,57 @@
+{
+  "gpu_error": null,
+  "gpus": [],
+  "jobs": {
+    "champion_common_seed0": {
+      "exit_code": 0,
+      "progress": {
+        "alerts": [],
+        "epoch": 120,
+        "errors": [],
+        "eta_seconds": 0.0,
+        "stage": "complete",
+        "status_age_seconds": 6.615418195724487
+      },
+      "state": "complete"
+    },
+    "coarse_to_fine_seed0": {
+      "exit_code": 0,
+      "progress": {
+        "alerts": [],
+        "epoch": 120,
+        "errors": [],
+        "eta_seconds": 0.0,
+        "stage": "complete",
+        "status_age_seconds": 12.706639766693115
+      },
+      "state": "complete"
+    },
+    "spatiotemporal_seed0": {
+      "exit_code": 0,
+      "progress": {
+        "alerts": [],
+        "epoch": 120,
+        "errors": [],
+        "eta_seconds": 0.0,
+        "stage": "complete",
+        "status_age_seconds": 13.318408012390137
+      },
+      "state": "complete"
+    },
+    "target_interaction_seed0": {
+      "exit_code": 0,
+      "progress": {
+        "alerts": [],
+        "epoch": 120,
+        "errors": [],
+        "eta_seconds": 0.0,
+        "stage": "complete",
+        "status_age_seconds": 7.135850667953491
+      },
+      "state": "complete"
+    }
+  },
+  "launcher_pid": 3842616,
+  "plan_id": "387404504e874466852e2eb5ed7292a7",
+  "time_utc": "2026-11-25T08:32:19.541399+00:00"
+}

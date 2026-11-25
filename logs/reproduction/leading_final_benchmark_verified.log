@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/benchmark_leading.py", line 505, in <module>
+    run(parser().parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/benchmark_leading.py", line 346, in run
+    runs = [validate_run(directory, args.allow_smoke) for directory in directories]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/benchmark_leading.py", line 91, in validate_run
+    raise ValueError(f'{directory}: completed result.json required; active runs cannot be profiled')
+ValueError: /DATA/disk0/zuocy/workspace/ml/ML-course-project/out/neural/leading_round_20261125/jobs: completed result.json required; active runs cannot be profiled

@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 import json
+import shutil
 
 import numpy as np
 import pandas as pd
@@ -93,15 +94,65 @@ def test_missing_result_refuses_even_if_best_exists(completed):
         benchmark.validate_run(completed, allow_smoke=True)
 
 
-def test_discovery_does_not_silently_skip_empty_or_unavailable_runs(completed):
+def test_discovery_does_not_silently_skip_incomplete_runs(completed):
     root = completed.parent
     missing = root / 'unavailable_model'
     missing.mkdir()
+    (missing / 'conditions.json').write_text('{}')
     directories = benchmark.discover_runs(root)
     assert directories == sorted([completed, missing])
     with pytest.raises(ValueError, match='completed result.json'):
         [benchmark.validate_run(path) for path in directories]
     assert benchmark.discover_runs(completed) == [completed]
+
+
+def test_exact_launcher_layout_ignores_jobs_but_rejects_active_target(completed, tmp_path):
+    launcher = tmp_path / 'leading_round_20261125'
+    runs = launcher / 'runs'
+    jobs = launcher / 'jobs'
+    jobs.mkdir(parents=True)
+    (launcher / 'logs').mkdir()
+    (launcher / 'source').mkdir()
+    (launcher / 'source' / 'result.json').write_text('{}')
+    (launcher / 'plan.json').write_text('{"jobs":[]}')
+    (launcher / 'state.json').write_text('{"state":"running"}')
+    names = ('champion_common_seed0', 'coarse_to_fine_seed0',
+             'spatiotemporal_seed0', 'target_interaction_seed0')
+    for name in names:
+        (jobs / f'{name}.json').write_text('{"command":["train_leading.py"]}')
+    for name in names[:-1]:
+        shutil.copytree(completed, runs / name)
+    active = runs / names[-1]
+    active.mkdir()
+    (active / 'conditions.json').write_bytes((completed / 'conditions.json').read_bytes())
+    (active / 'best.pt').write_bytes(b'moving selected checkpoint')
+    (active / 'status.json').write_text('{"state":"running","pass":100,"total_passes":120}')
+    (runs / 'source').mkdir()
+    (runs / 'source' / 'conditions.json').write_text('{}')
+    (runs / 'unrelated').mkdir()
+    (runs / 'unrelated' / 'job.json').write_text('{}')
+    discovered = benchmark.discover_runs(launcher)
+    assert discovered == sorted(runs / name for name in names)
+    assert benchmark.discover_runs(runs) == discovered
+    assert all(benchmark.validate_run(path) for path in discovered if path != active)
+    with pytest.raises(ValueError, match='target_interaction_seed0.*completed result.json'):
+        [benchmark.validate_run(path) for path in discovered]
+
+
+@pytest.mark.parametrize('marker', ['conditions.json', 'best.pt', 'result.json'])
+def test_discovery_requires_a_direct_run_marker_and_never_recurses(tmp_path, marker):
+    run = tmp_path / 'run'
+    run.mkdir()
+    (run / marker).write_text('{}')
+    for name in ('jobs', 'source'):
+        metadata = tmp_path / name
+        metadata.mkdir()
+        (metadata / marker).write_text('{}')
+    nested = tmp_path / 'unrelated' / 'nested'
+    nested.mkdir(parents=True)
+    (nested / marker).write_text('{}')
+    assert benchmark.discover_runs(tmp_path) == [run]
+    assert benchmark.discover_runs(run) == [run]
 
 
 @pytest.mark.parametrize('status', [dict(state='running', **{'pass': 120}),
