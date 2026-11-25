@@ -68,9 +68,25 @@ iterations are 23 for x and 21 for y.
 | Constant velocity | 1.807058 |
 | Corrected XGBoost verification model | 1.425851 |
 
-The relative RMSE reduction on this sample is 21.1%. Full baseline training
-uses 500,178 rows, depth 8 and up to 1,200 rounds. Its corrected score remains
-to be measured under those conditions.
+The relative RMSE reduction on this sample is 21.1%.
+
+Full baseline training uses all 500,178 target rows from weeks 1–16 and validates
+on 62,758 target rows from all 1,559 plays in weeks 17–18. Its configuration uses
+seed 0, depth 8, learning rate 0.08, subsample and feature subsample 0.8, minimum
+child weight 32, 128 histogram bins, 1,200 maximum rounds, 60-round early stopping
+and 120 CPU threads. The selected zero-based iterations are 860 for x and 1,192
+for y.
+
+| Model on all validation plays | Pooled coordinate RMSE in yards |
+|---|---|
+| Constant velocity | 1.645346 |
+| Original saved XGBoost | 0.750789 |
+| Corrected full XGBoost | 0.739715 |
+
+The full run reduces RMSE by 0.011074 yards, or 1.48%, relative to the original
+saved baseline. These results combine the implemented fixes. Both runs use the
+validation weeks for early stopping. Training parameters and source/cache hashes
+are stored in `out/baseline_xgb.json`.
 
 Training-time and serving predictions match exactly after serialization. The
 mock test contains 143 plays and 5,837 requested rows. Whole-set and per-play
@@ -91,9 +107,14 @@ python -u scripts/build_cache.py > logs/correctness/build_cache.log 2>&1
 python -u scripts/audit_stats.py > logs/correctness/audit_stats.log 2>&1
 python -u scripts/error_analysis.py > logs/correctness/error_analysis.log 2>&1
 OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 python -u scripts/check_correctness.py > logs/correctness/verification.log 2>&1
+OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=120 TRAIN_FRAC=1.0 python -u scripts/baseline_xgb.py > logs/correctness/full_baseline_xgb.log 2>&1
+OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 python -u scripts/predict_test.py > logs/correctness/full_predict_test.log 2>&1
+OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 python -u scripts/error_analysis.py > logs/correctness/full_error_analysis.log 2>&1
+OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 python -u scripts/check_correctness.py --full > logs/correctness/full_verification.log 2>&1
 ```
 
 The run's exact sampled play keys, parameters, selected iterations, metrics and
-model hashes are written to `out/correctness/verification.json`. The regenerated
-`out/error_analysis.json` analyzes the original saved validation predictions
-using corrected feature summaries and time units.
+model hashes are written to `out/correctness/verification.json`. The full model
+verification is written to `out/correctness/full/verification.json`. The
+regenerated `out/error_analysis.json` analyzes the corrected full baseline's
+validation predictions with the corrected feature summaries and time units.

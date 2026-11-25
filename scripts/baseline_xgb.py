@@ -1,11 +1,13 @@
 """Baseline 2: XGBoost on constant-velocity residuals (x and y separately)."""
-import sys, json, time, os; sys.path.insert(0, 'src')
+import sys, json, time, os, hashlib, subprocess
+from pathlib import Path
+sys.path.insert(0, 'src')
 import numpy as np, pandas as pd, xgboost as xgb
 import nfl_eval as ne, nfl_xgb as nx
 
 PARAMS = dict(max_depth=8, eta=0.08, subsample=0.8, colsample_bytree=0.8,
               min_child_weight=32, objective='reg:squarederror',
-              tree_method='hist', nthread=120, max_bin=128)
+              tree_method='hist', nthread=120, max_bin=128, seed=0)
 NROUND = 1200
 
 
@@ -15,6 +17,8 @@ def main():
     va = pd.read_parquet('data/cache/targets_val.parquet')
     # subsample training plays to keep the run well under an hour if needed
     sub = float(os.environ.get('TRAIN_FRAC', '1.0'))
+    if not 0 < sub <= 1:
+        raise ValueError('TRAIN_FRAC must be greater than zero and at most one')
     if sub < 1.0:
         plays = tr[['game_id', 'play_id']].drop_duplicates().sample(frac=sub, random_state=0)
         tr = tr.merge(plays, on=['game_id', 'play_id'])
@@ -46,6 +50,23 @@ def main():
            'best_iter': {a: int(preds[a].best_iteration) for a in preds},
            'rmse_cv': ne.rmse(va.cv_x, va.cv_y, va.x, va.y),
            'rmse_xgb': ne.rmse(out.xgb_x, out.xgb_y, out.x, out.y)}
+    res['training'] = {
+        'git_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+        'parameters': PARAMS,
+        'train_fraction': sub,
+        'train_weeks': sorted(int(week) for week in tr.week.unique()),
+        'validation_weeks': sorted(int(week) for week in va.week.unique()),
+        'max_rounds': NROUND,
+        'early_stopping_rounds': 60,
+        'source_sha256': {
+            str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in [Path('scripts/baseline_xgb.py'), *sorted(Path('src').glob('*.py'))]
+        },
+        'cache_sha256': {
+            name: hashlib.sha256(Path(f'data/cache/targets_{name}.parquet').read_bytes()).hexdigest()
+            for name in ('train', 'val')
+        },
+    }
     print(json.dumps(res, indent=1))
     res['by_role'] = {r: [ne.rmse(g.xgb_x, g.xgb_y, g.x, g.y), ne.rmse(g.cv_x, g.cv_y, g.x, g.y), len(g)]
                       for r, g in out.groupby('player_role')}

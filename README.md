@@ -26,11 +26,30 @@ dependency versions and serving checks are recorded in
 `out/correctness/verification.json`. See `docs/correctness_fixes.md` for commands
 and the validation results.
 
+## Corrected full baseline results
+
+Training uses all 500,178 target rows from weeks 1–16 and evaluates all 62,758
+target rows from 1,559 plays in weeks 17–18. The XGBoost configuration uses seed
+0, depth 8, learning rate 0.08, a maximum of 1,200 rounds and 60-round early
+stopping. Both coordinate models run on CPU with 120 threads.
+
+| Model | Pooled coordinate RMSE in yards |
+|---|---|
+| Constant velocity | 1.645346 |
+| Original XGBoost at commit `c6cffc0` | 0.750789 |
+| Corrected XGBoost | 0.739715 |
+
+The corrected baseline reduces RMSE by 0.011074 yards, or 1.48%, relative to the
+original saved run. The run combines the category, history and inference fixes.
+The validation weeks also select early stopping. Results and training hashes
+are in `out/baseline_xgb.json`. `scripts/check_correctness.py --full` checks saved
+model serving on the complete validation and mock-test data.
+
 ## Original saved results (weeks 17–18, pooled coordinate RMSE)
 
 These results and the report were generated with the original implementation
-at commit `c6cffc0`. Full baseline and ablation scores for the corrected
-implementation require new training runs.
+at commit `c6cffc0`. Corrected ablation and multiple-seed results remain to be
+measured.
 
 | Model | RMSE (yd) |
 |---|---|

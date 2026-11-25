@@ -1,10 +1,12 @@
 """Validate corrected caches and serving on real data.
 
-Run from the repository root after scripts/build_cache.py. A small seeded CPU
-model checks serialization and batch invariance on a documented play sample.
+Run from the repository root after scripts/build_cache.py. The default trains
+a small seeded model. With --full, validate the saved full baseline on every
+validation row and every mock-test request.
 Artifacts and the verification log stay in out/correctness/ and logs/correctness/.
 """
 
+import argparse
 import hashlib
 import importlib.metadata
 import json
@@ -35,7 +37,10 @@ def file_hash(path):
 
 
 def main():
-    destination = Path('out/correctness')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--full', action='store_true', help='Verify the saved full-data baseline')
+    args = parser.parse_args()
+    destination = Path('out/correctness/full' if args.full else 'out/correctness')
     destination.mkdir(parents=True, exist_ok=True)
     train = pd.read_parquet('data/cache/targets_train.parquet')
     validation = pd.read_parquet('data/cache/targets_val.parquet')
@@ -54,31 +59,47 @@ def main():
                 f'Validation category mapping mismatch for {category}')
     print('Training vocabulary reused for all validation categories', flush=True)
 
-    # Select complete plays so each sample retains its true forecast coverage.
-    train_plays = train[nd.PLAYER_KEY[:2]].drop_duplicates().sample(n=64, random_state=0)
-    val_plays = validation[nd.PLAYER_KEY[:2]].drop_duplicates().sample(n=16, random_state=0)
-    sampled_train = train.merge(train_plays, on=nd.PLAYER_KEY[:2], validate='many_to_one')
-    sampled_val = validation.merge(val_plays, on=nd.PLAYER_KEY[:2], validate='many_to_one')
-    train_matrix, _ = nx.design_matrix(sampled_train, cats=cats)
-    sample_matrix, _ = nx.design_matrix(sampled_val, cats=cats)
-    params = dict(max_depth=4, eta=0.1, tree_method='hist', objective='reg:squarederror',
-                  nthread=4, seed=0, min_child_weight=4)
     models = {}
-    for axis in ('x', 'y'):
-        dtrain = xgb.DMatrix(train_matrix, label=(sampled_train[axis] - sampled_train['cv_' + axis]))
-        dval = xgb.DMatrix(sample_matrix, label=(sampled_val[axis] - sampled_val['cv_' + axis]))
-        model = xgb.train(params, dtrain, num_boost_round=24, evals=[(dval, 'val')],
-                          early_stopping_rounds=4, verbose_eval=False)
-        nx.attach_model_metadata(model, cats)
-        path = destination / f'xgb_{axis}.json'
-        model.save_model(path)
-        loaded = xgb.Booster(params={'nthread': 4})
-        loaded.load_model(path)
-        require(np.array_equal(nx.predict_residual(model, sample_matrix),
-                               nx.predict_residual(loaded, sample_matrix)),
-                f'Model serialization changed {axis} predictions')
-        models[axis] = loaded
-    print('Seeded CPU verification models trained and reloaded', flush=True)
+    if args.full:
+        training_record = json.loads(Path('out/baseline_xgb.json').read_text())['training']
+        train_plays = train[nd.PLAYER_KEY[:2]].drop_duplicates()
+        val_plays = validation[nd.PLAYER_KEY[:2]].drop_duplicates()
+        sampled_train, sampled_val = train, validation
+        sample_matrix = val_matrix
+        params = training_record['parameters']
+        model_directory = Path('out')
+        for axis in ('x', 'y'):
+            models[axis] = xgb.Booster(params={'nthread': 4})
+            models[axis].load_model(model_directory / f'xgb_{axis}.json')
+        require(nx.categories_from_models(models) == cats,
+                'Saved full models disagree with the training category vocabulary')
+        print('Full-data coordinate models reloaded', flush=True)
+    else:
+        # Select complete plays so each sample retains its forecast coverage.
+        train_plays = train[nd.PLAYER_KEY[:2]].drop_duplicates().sample(n=64, random_state=0)
+        val_plays = validation[nd.PLAYER_KEY[:2]].drop_duplicates().sample(n=16, random_state=0)
+        sampled_train = train.merge(train_plays, on=nd.PLAYER_KEY[:2], validate='many_to_one')
+        sampled_val = validation.merge(val_plays, on=nd.PLAYER_KEY[:2], validate='many_to_one')
+        train_matrix, _ = nx.design_matrix(sampled_train, cats=cats)
+        sample_matrix, _ = nx.design_matrix(sampled_val, cats=cats)
+        params = dict(max_depth=4, eta=0.1, tree_method='hist', objective='reg:squarederror',
+                      nthread=4, seed=0, min_child_weight=4)
+        model_directory = destination
+        for axis in ('x', 'y'):
+            dtrain = xgb.DMatrix(train_matrix, label=(sampled_train[axis] - sampled_train['cv_' + axis]))
+            dval = xgb.DMatrix(sample_matrix, label=(sampled_val[axis] - sampled_val['cv_' + axis]))
+            model = xgb.train(params, dtrain, num_boost_round=24, evals=[(dval, 'val')],
+                              early_stopping_rounds=4, verbose_eval=False)
+            nx.attach_model_metadata(model, cats)
+            path = model_directory / f'xgb_{axis}.json'
+            model.save_model(path)
+            loaded = xgb.Booster(params={'nthread': 4})
+            loaded.load_model(path)
+            require(np.array_equal(nx.predict_residual(model, sample_matrix),
+                                   nx.predict_residual(loaded, sample_matrix)),
+                    f'Model serialization changed {axis} predictions')
+            models[axis] = loaded
+        print('Seeded CPU verification models trained and reloaded', flush=True)
 
     requests = sampled_val[nd.FRAME_KEY].copy()
     requests.insert(0, 'id', np.arange(len(requests)))
@@ -87,6 +108,19 @@ def main():
         expected = sampled_val['cv_' + axis].to_numpy(np.float32) + nx.predict_residual(models[axis], sample_matrix)
         require(np.array_equal(served[axis].to_numpy(), expected),
                 f'Training and inference disagree for {axis}')
+    if args.full:
+        saved = pd.read_parquet('out/xgb_val_preds.parquet')
+        nd.validate_frame_keys(saved)
+        aligned = sampled_val[nd.FRAME_KEY].merge(saved, on=nd.FRAME_KEY, how='outer',
+                                                 sort=False, indicator=True, validate='one_to_one')
+        require(aligned['_merge'].eq('both').all(), 'Saved full predictions have different forecast keys')
+        for column in ('x', 'y', 'cv_x', 'cv_y'):
+            require(np.array_equal(aligned[column].to_numpy(), sampled_val[column].to_numpy()),
+                    f'Saved full predictions have different {column} targets')
+        for axis in ('x', 'y'):
+            require(np.array_equal(served[axis].to_numpy(), aligned['xgb_' + axis].to_numpy()),
+                    f'Full serving disagrees with saved {axis} validation predictions')
+        print('All saved validation predictions match reloaded-model serving exactly', flush=True)
     sample_rmse_cv = ne.rmse(sampled_val.cv_x, sampled_val.cv_y, sampled_val.x, sampled_val.y)
     sample_rmse_xgb = ne.rmse(served.x, served.y, sampled_val.x, sampled_val.y)
     sample_metrics = {
@@ -132,6 +166,8 @@ def main():
                       sampled_train_rows=len(sampled_train), sampled_val_rows=len(sampled_val),
                       category_vocabulary='All training rows from weeks 1 through 16',
                       max_rounds=24, early_stopping_rounds=4, parameters=params)
+    if args.full:
+        conditions = training_record
     source_files = sorted(list(Path('src').glob('*.py')) + list(Path('scripts').glob('*.py')))
     result = dict(
         git_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
@@ -146,18 +182,25 @@ def main():
         coverage=coverage,
         train_rows=len(train), validation_rows=len(validation),
         conditions=conditions,
-        sampled_train_play_keys=train_plays.to_dict('records'),
-        sampled_validation_play_keys=val_plays.to_dict('records'),
         sample_metrics=sample_metrics,
-        model_sha256={axis: file_hash(destination / f'xgb_{axis}.json') for axis in models},
+        model_sha256={axis: file_hash(model_directory / f'xgb_{axis}.json') for axis in models},
         training_serving_predictions_identical=True,
         serialization_predictions_identical=True,
         mock_test=dict(rows=len(test_requests), plays=len(parts), finite=True,
                        whole_set_equals_per_play=True),
         elapsed_time_rows=time_rows,
     )
+    if args.full:
+        result['full_validation_metrics'] = result.pop('sample_metrics')
+        result['validation_prediction_sha256'] = file_hash('out/xgb_val_preds.parquet')
+        result['conditions']['train_plays'] = len(train_plays)
+        result['conditions']['validation_plays'] = len(val_plays)
+    else:
+        result['sampled_train_play_keys'] = train_plays.to_dict('records')
+        result['sampled_validation_play_keys'] = val_plays.to_dict('records')
     (destination / 'verification.json').write_text(json.dumps(result, indent=2) + '\n')
-    print(json.dumps({k: result[k] for k in ('coverage', 'conditions', 'sample_metrics', 'mock_test', 'elapsed_time_rows')},
+    metrics_key = 'full_validation_metrics' if args.full else 'sample_metrics'
+    print(json.dumps({k: result[k] for k in ('coverage', 'conditions', metrics_key, 'mock_test', 'elapsed_time_rows')},
                      indent=2), flush=True)
 
 

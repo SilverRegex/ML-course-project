@@ -284,6 +284,10 @@ def test_pipeline_entry_points_build_train_save_and_predict(history, tmp_path, m
     monkeypatch.chdir(tmp_path)
     clean = tmp_path / 'data' / 'clean'
     clean.mkdir(parents=True)
+    source = tmp_path / 'scripts'
+    source.mkdir()
+    from pathlib import Path
+    (source / 'baseline_xgb.py').write_bytes(Path(baseline_xgb.__file__).read_bytes())
     train = history.copy()
     validation = history.assign(game_id=2023123100, week=17)
     inputs = pd.concat([train, validation], ignore_index=True)
@@ -293,6 +297,10 @@ def test_pipeline_entry_points_build_train_save_and_predict(history, tmp_path, m
     targets['x'] += 0.2 * targets.frame_id + 0.1 * targets.frame_id ** 2
     inputs.to_parquet(clean / 'input.parquet', index=False)
     targets.to_parquet(clean / 'output.parquet', index=False)
+    import subprocess
+    subprocess.run(['git', 'init', '-q'], check=True)
+    subprocess.run(['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.com',
+                    'commit', '--allow-empty', '-qm', 'Fixture'], check=True)
     build_cache.main()
     cached_train = pd.read_parquet('data/cache/targets_train.parquet')
     cached_val = pd.read_parquet('data/cache/targets_val.parquet')
