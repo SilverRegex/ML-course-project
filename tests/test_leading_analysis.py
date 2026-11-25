@@ -565,3 +565,26 @@ def test_missing_loss_label_is_explicitly_unknown_not_inferred_from_model():
     labels = analysis.run_labels({'arguments': {'model': 'recurrent_delta', 'seed': 2}})
     assert labels['model_name'] == 'recurrent_delta' and labels['seed'] == 2
     assert labels['loss_name'] is None and labels['loss_label_source'] == 'not_recorded'
+
+
+def test_remote_absolute_cache_path_uses_explicit_identical_replica(synthetic_project, truth):
+    project, cache_path, cache_hash = synthetic_project
+    root = project / 'remote_artifacts'
+    remote = Path('/remote/immutable/release/data/cache/leading_reference')
+    conditions = make_run(root / 'remote_seed0', prediction_frame(truth),
+                          cache_path=remote, cache_hash=cache_hash)
+    summary, _ = analysis.analyze(root, cache_override=cache_path.parent)
+    assert summary['analysis_state'] == 'complete'
+    assert summary['models']['remote_seed0']['conditions'] == conditions
+    assert summary['cache_location']['recorded_paths'] == [str(remote / 'data.pkl')]
+    assert summary['cache_location']['actual_path'] == str(cache_path.resolve())
+    assert summary['cache_location']['override_directory'] == str(cache_path.parent.resolve())
+
+
+def test_replica_cannot_override_different_run_cache_identity(synthetic_project, truth):
+    project, cache_path, _ = synthetic_project
+    root = project / 'remote_artifacts'
+    make_run(root / 'wrong_cache', prediction_frame(truth),
+             cache_path=Path('/remote/immutable/cache'), cache_hash='different-bytes')
+    with pytest.raises(ValueError, match='cache provenance differs'):
+        analysis.analyze(root, cache_override=cache_path.parent)

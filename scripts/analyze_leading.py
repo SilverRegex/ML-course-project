@@ -31,6 +31,12 @@ ATTRIBUTION = {
     'recurrent_delta': 'Recurrent-delta reconstruction of leading-solution ideas; not a verified original author training pipeline.',
     'rope_recurrent': 'Rotary recurrent reconstruction of leading-solution ideas; not a verified original author training pipeline.',
     'dual_auxiliary': 'Dual-auxiliary reconstruction of leading-solution ideas; not a verified original author training pipeline.',
+    'dynamic_relations': 'New compact historical and future relation hypothesis; complete-system comparison changes the encoder and decoder as well as interactions.',
+    'geometric': 'Local invariant-scalar/vector dynamics; pure model excludes absolute field features, an information restriction distinct from symmetry.',
+    'probabilistic': 'Local shared-encoder distribution controls; consult encoder_kind and mean-risk weights before attributing an effect to the likelihood.',
+    'generative': 'Local conditional flow/diffusion distribution hypothesis; evaluation uses a seeded sample mean, not a truth-selected sample.',
+    'path': 'Local shared-encoder path-function/switching hypotheses; basis capacity and known-horizon access remain explicit controls.',
+    'engineered': 'Champion encoder/decoder with controlled late target context; local engineering hypothesis, not an original winning pipeline.',
 }
 
 
@@ -467,7 +473,7 @@ def discover_runs(root):
     return {name: directory / name for name in names}, metadata
 
 
-def analyze(root, allow_running=False, reference_roots=()):
+def analyze(root, allow_running=False, reference_roots=(), cache_override=None):
     loaded, skipped, candidates, roots = {}, [], {}, []
     for role, source in [('primary', root), *[('reference', path) for path in reference_roots]]:
         paths, metadata = discover_runs(source)
@@ -519,7 +525,17 @@ def analyze(root, allow_running=False, reference_roots=()):
     for run in loaded.values():
         path = Path(run['metadata']['conditions']['arguments']['cache'])
         cache_paths.append((path if path.is_absolute() else PROJECT / path) / 'data.pkl')
-    truth, provenance = load_truth(cache_paths[0])
+    # Frozen remote conditions retain their original absolute paths. An
+    # explicit replica still needs matching bytes, raw labels and split.
+    actual_cache = (Path(cache_override) / 'data.pkl' if cache_override is not None
+                    else cache_paths[0])
+    truth, provenance = load_truth(actual_cache)
+    summary['cache_location'] = {
+        'override_directory': str(Path(cache_override).resolve()) if cache_override is not None else None,
+        'recorded_paths': sorted(set(map(str, cache_paths))),
+        'actual_path': str(actual_cache.resolve()),
+        'identity_rule': 'SHA256, complete raw labels and split must match every immutable run',
+    }
     predictions = {}
     for name, run in loaded.items():
         conditions = run['metadata']['conditions']
@@ -580,12 +596,13 @@ def main():
                         help='Additional round/runs directory of completed baselines; may be repeated')
     parser.add_argument('--output', type=Path, default=Path('research/leading_methods/comparison'))
     parser.add_argument('--allow-running', action='store_true', help='Include coherent snapshots of published best artifacts, labelled interim')
+    parser.add_argument('--cache', type=Path, help='Explicit checksum-identical cache replica for moved remote artifacts; conditions stay unchanged')
     args = parser.parse_args()
     if not args.root.is_dir():
         raise ValueError(f'Run root absent: {args.root}')
     if not args.output.resolve().is_relative_to(PROJECT):
         raise ValueError('Analysis output must remain inside the project workspace')
-    summary, tables = analyze(args.root, args.allow_running, args.reference_root)
+    summary, tables = analyze(args.root, args.allow_running, args.reference_root, args.cache)
     write_outputs(args.output, summary, tables)
     print(json.dumps({'analysis_state': summary['analysis_state'], 'output': str(args.output),
                       'models': {name: {'rmse_yards': row['rmse_yards'], 'state': row['analysis_state']}

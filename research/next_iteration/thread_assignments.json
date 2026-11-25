@@ -1,0 +1,119 @@
+{
+  "created_at_utc": "2026-11-25T15:02:06.164Z",
+  "objective": "Value-driven multi-path innovation toward a stronger-than-champion architecture; all first-round controls preserved",
+  "threads": [
+    {
+      "direction": "dynamic",
+      "thread_id": "01a21269-2165-7e81-9fdf-e033f5cec79e",
+      "prompt": "In ML-course-project read docs/research_iteration_protocol.md. CPU only; no GPU/SSH/git/agents. Own NEW src/nfl_parallel_relations.py tests/test_parallel_relations.py docs/parallel_relations.md. Implement ChampionModel proposal plus 1/2 synchronous future relation refinements using predicted geometry, ball/null and target gates. Dynamic/frozen/no-player/no-correction controls share parameters. No autoregressive rollout or true future input. All players' proposals provide context. Forward four standard fields; preserve base heads. Use shared observation/request contracts and physical scales. Test zero correction exact champion parity, permutations, masked poisoning, finite gradients, no future reads, known pass timing. .venv-neural CPU 1 thread. Coordinator owns common/trainer; frozen remote jobs untouched. Report files and limitations.",
+      "receipt": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a21269-2165-7e81-9fdf-e033f5cec79e\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      "status": "Bounded CPU implementation/design completed and received by coordinator"
+    },
+    {
+      "direction": "probability",
+      "thread_id": "01a2126a-e062-7c01-af42-0da21169b957",
+      "prompt": "In ML-course-project read docs/research_iteration_protocol.md. CPU only; no GPU/SSH/git/agents. Own src/nfl_probabilistic.py tests/test_probabilistic.py docs/probabilistic_controls.md. Add encoder_kind='gru'|'champion', default unchanged. Use ChampionObservationEncoder from nfl_champion_context (coordinator writing; constructor hidden_dim,spatial,heads; context/active/history/observed contract). Champion paired runs use hidden256,heads8, source stems/layers; no extra attention. Keep likelihoods/means/masks unchanged. Report encoder/mean/distribution counts. Tests: copied common encoder/mean parameters yield identical means across distributions except mixture addition; default behavior; no labels. Only tiny CPU checks. Shared files/trainer coordinator-owned; remote release immutable.",
+      "receipt": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a2126a-e062-7c01-af42-0da21169b957\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      "status": "Bounded CPU implementation/design completed and received by coordinator"
+    },
+    {
+      "direction": "generative",
+      "thread_id": "01a2126a-e092-7930-8260-4a3c180cfceb",
+      "prompt": "In ML-course-project read docs/research_iteration_protocol.md. CPU only; no GPU/SSH/git/agents. Own NEW scripts/audit_generative_mean.py tests/test_generative_mean.py docs/generative_mean_diagnostics.md. Build audit for precomputed keyed conditional sample artifacts: nested sample counts1/8/32/128, fixed sample order; sample-mean RMSE, convergence, variance-of-mean estimate, metadata/cost separately. Require complete keys/raw truth and physical units; never best-of-truth or label-selected samples. Test analytic samples/masks/alignment/pooled denominator. Existing flow/diffusion stay queued. Research note: matched deterministic mean head vs conditional generation; residual transport and mean distillation only justified by results. No existing sampler changes; no performance claims.",
+      "receipt": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a2126a-e092-7930-8260-4a3c180cfceb\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      "status": "Bounded CPU implementation/design completed and received by coordinator"
+    },
+    {
+      "direction": "path",
+      "thread_id": "01a2126a-e0c0-7682-b465-685ebe439906",
+      "prompt": "In ML-course-project read docs/research_iteration_protocol.md. CPU only; no GPU/SSH/git/agents. Own src/nfl_path_models.py tests/test_path_models.py docs/path_representation.md. Keep defaults unchanged. Add encoder_kind='gru'|'champion' via ChampionObservationEncoder from nfl_champion_context (coordinator writing; constructor hidden_dim,spatial,heads; context/active/history/observed contract). Add representation='endpoint_bridge': predict endpoint and shape residual anchored zero at origin and known arrival; optional direct residual separately labelled. Requires explicit known horizon; no forced ball endpoint, correct forecast_shift. Matched direct/spline/bridge controls. Test analytic anchors, state copy/shared encoder, masks, gradients. No validation oracle selection. Coordinator owns trainer/shared files; retain pending jobs.",
+      "receipt": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a2126a-e0c0-7682-b465-685ebe439906\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      "status": "Bounded CPU implementation/design completed and received by coordinator"
+    },
+    {
+      "direction": "geometry",
+      "thread_id": "01a2126a-e030-7340-ba8c-b3d0abb7d2e6",
+      "prompt": "In ML-course-project read docs/research_iteration_protocol.md. CPU only; no GPU/SSH/git/agents. Own NEW docs/geometric_next_round.md research/next_iteration/geometric_design.json only. Review geometry vs champion input restrictions, vector span, turning and measurement assumptions. Design TWO falsifiable variants: field-frame-aware equivariant messages with transformed field context; champion proposal plus geometric residual (whole model NOT equivariant). Specify exact inputs/equations/3 minimum controls/tests/capacity and compute confounds, decisions based on queued results. Keep pure geometry as independent path. Existing sources only; no broad search/training/current-code edits. Concrete bounded report; novelty not assumed.",
+      "receipt": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a2126a-e030-7340-ba8c-b3d0abb7d2e6\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      "status": "Bounded CPU implementation/design completed and received by coordinator"
+    },
+    {
+      "direction": "engineering",
+      "thread_id": "01a2126a-e0f0-72a2-beee-60d765ad6f0b",
+      "prompt": "In ML-course-project read docs/research_iteration_protocol.md. CPU only; no GPU/SSH/git/agents. Own NEW src/nfl_mean_risk.py tests/test_mean_risk.py docs/mean_risk_controls.md. Implement standalone supervised objectives for champion-like outputs: beta-NLL detached variance weight (beta0 exact GNLL control), physical coordinate MSE plus separately weighted Gaussian auxiliary loss. Specify GNLL then MSE refinement with matched checkpoint/init/update control. Preserve anisotropic scales, validity, fail empty/poisoned valid data, weight once. Existing leading Gaussian has0.2/0.8 primary/auxiliary: document exact parity/differences. Test analytic losses/gradient coefficients including high-variance mean gradients, zero masked gradient. No trainer/shared/source modifications or performance claims; remote queue untouched.",
+      "receipt": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a2126a-e0f0-72a2-beee-60d765ad6f0b\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      "status": "Bounded CPU implementation/design completed and received by coordinator"
+    }
+  ],
+  "policy": {
+    "worker_compute": "CPU only; no GPU/SSH or changes to remote active release",
+    "coordinator_compute": "Remote t_a800 full first-round queue stays active",
+    "git": "Coordinator-owned local commits; no push before user credential notification"
+  }
+}

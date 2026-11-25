@@ -7,6 +7,13 @@ design agenda. The objective is a stronger, elegant, reproducible forecasting
 solution. Evidence determines which changes are retained; no particular level
 of algorithmic novelty is a prerequisite for a useful contribution.
 
+Latest user objective: develop valuable methods through multiple research paths
+and iterate toward outperforming the champion architecture. All 36 first-round
+jobs, including frozen/no-player controls and pending geometry/generation/path
+models, remain in scope. `research_iteration_protocol.md` records the next
+paired experiments and confirmation criteria; it does not cancel the first
+round. Six visible threads completed the next bounded CPU handoffs.
+
 | Research area | Candidates and rationale | Current evidence / next decision |
 |---|---|---|
 | Dynamic player correspondence | Learn time-varying target-to-player/ball relations and interaction changes | Highest-priority original design hypothesis; model complementarity supports investigating target-specific context, but does not establish that relation transitions explain it |

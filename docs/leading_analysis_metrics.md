@@ -22,6 +22,14 @@ listed under `skipped_runs`. Invalid or repeated plan names fail. Without a
 plan, completeness describes the discovered directories only; the analyzer
 cannot infer an uncreated, unnamed job.
 
+Moved remote artifacts retain their immutable absolute cache paths in all
+conditions/checkpoints. Supply `--cache data/cache/leading_reference` to use an
+explicit local replica. Its SHA256, complete independently read raw labels and
+training/validation split must match every run. The analyzer records original
+paths and the actual replica path; it never edits conditions or silently accepts
+an unavailable path. This supports CPU analysis without transferring raw CSVs
+to an active remote training release.
+
 Add `--reference-root` for a previous completed round, repeating the option to
 include multiple roots. For example, substitute the new round's actual path:
 

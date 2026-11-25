@@ -1,0 +1,350 @@
+{
+  "status": "design_only_no_implementation_or_score_evidence",
+  "scope": {
+    "owned_files": [
+      "docs/geometric_next_round.md",
+      "research/next_iteration/geometric_design.json"
+    ],
+    "existing_sources_only": true,
+    "current_code_edits": false,
+    "training_executed": false,
+    "gpu_or_ssh_used": false,
+    "git_operations": false,
+    "agents_launched": false,
+    "novelty_assumed": false,
+    "pure_geometry_retained_as_independent_path": true
+  },
+  "governing_protocol": "docs/research_iteration_protocol.md",
+  "source_sha256": {
+    "docs/research_iteration_protocol.md": "3a44c67c550bf54a5e0efd4d85ec76a1cc9e73f68537199afc03034ed774e44d",
+    "docs/research_priorities.md": "938e3a7454236a5e7d62be760f3e8c3664db1206a76256c9bf4aebcb4e81986f",
+    "docs/exploration_implementation_contract.md": "df7650f77b6506132f620e2a07bb2d31b305a2ec584d4cdba0bf7aac89bd95ef",
+    "docs/geometric_interaction.md": "8145c0901dcd214c922754cfa11ca9529109f7e80688408b94e7fc7644cf1c06",
+    "src/nfl_geometric.py": "a83c19a8f3e620d433794064c38972fdfa2872a20179cf4cdb0261c7caada6d1",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_selective.py": "1fcd3b8d4c88a756e4ae04c55cb2e6df88d2b610f69af49863177f5b3f652f02",
+    "src/nfl_leading_dataset.py": "cdb7753ab02cf5ff11e403290736c6fbd0cbcf4f6909e80b4e4bb17ae03b0bbe",
+    "research/implementation_phase/geometric_acceptance.json": "50d65a99cb3256959b7769b92d259240993749fd3e42dc9e96b3938c2145d3f3",
+    "research/remote_a800/admission/training_plan.json": "ec29e302560b5429ca8fb3a4eee99930ce090f1d5b51c29098dfb2f800783513",
+    "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2"
+  },
+  "source_review": {
+    "pure_geometry": {
+      "source": "src/nfl_geometric.py",
+      "parameters_at_width128": 154897,
+      "scalar_inputs": "Eight history geometry/motion invariants, static0:6 (four roles plus two source request scalars), explicit horizon/shift/request flag; invariant clock",
+      "excluded_values": "All source dynamic values and static6:12; raw coordinate and angular components excluded from scalar gates",
+      "vector_span": "Current correction is in the span of latest velocity, facing, ball-relative vector and eligible neighbor position/velocity differences",
+      "collinear_counterexample": "If every basis is collinear, lateral correction must be zero; noncollinear observed bases already permit turning",
+      "conditional_mean_caveat": "A reflection-symmetric observation cannot support a deterministic equivariant left/right branch choice; adding arbitrary turn direction need not improve mean prediction",
+      "current_update_assumption": "Positions evolve; observed velocity and orientation remain fixed; no collision, curvature or conservation law"
+    },
+    "champion": {
+      "source": "src/nfl_champion.py",
+      "default_parameters": 5005452,
+      "inputs": "All ten source dynamic columns and all twelve static columns; fixed-axis components, absolute/player/passer/ball location, ball/receiver offsets",
+      "architecture": "Temporal CNN, player Transformer, all-player 48-frame direct proposal",
+      "padding": "Source BatchNorm training statistics depend on padded slots; keep fixed22-slot source recipe in matched champion controls",
+      "whole_model_equivariant": false,
+      "total_score_comparison_confounds": [
+        "feature access",
+        "encoder",
+        "capacity",
+        "precision",
+        "objective",
+        "optimization",
+        "decoder"
+      ]
+    },
+    "measurements": [
+      "Canonical velocity is speed times mathematical motion-heading unit vector; facing is separately supplied",
+      "Raw scalar acceleration is not a measured full vector acceleration and is not multiplied by facing",
+      "Supplied motion can disagree with coordinate finite differences; diagnose rather than silently overwrite",
+      "Physical dt=0.1 seconds; source auxiliary outputs are normalized frame differences, not automatically physical derivatives",
+      "Ball is supplied landing-point context, not ball-flight state or a forced player endpoint",
+      "Source statistics fitting provenance remains unknown; no new fitting in this design"
+    ]
+  },
+  "common_contract": {
+    "batch_inputs": {
+      "dynamic": "B,P,20,10 source normalized",
+      "static": "B,P,12 source normalized",
+      "positions_velocities_orientation": "B,P,20,2 physical yards, yards/second, unit facing",
+      "raw_motion": "B,P,20,6: x,y,s,a,mathdir,matho",
+      "ball": "B,2 physical supplied landing point",
+      "player_mask": "B,P boolean",
+      "history_mask": "B,20 boolean",
+      "requested_player_mask": "B,P boolean known request",
+      "forecast_horizon": "B integer1..48",
+      "forecast_shift": "Optional B nonnegative integer source boundary shift S",
+      "target_mean_std": "Fixed unbatched2-vectors, finite with positive standard deviations"
+    },
+    "capacity": "P<=22, input20, forecast48",
+    "physical_elapsed_seconds": "k*0.1 from supplied latest observation, k starts1",
+    "pass_relative_seconds": "(k-S)*0.1; never add S to displacement time",
+    "context": "Unrequested observed players remain context; no fabricated future supervision",
+    "forbidden_forward_inputs": [
+      "target",
+      "target_mask",
+      "auxiliary_target",
+      "future-ground-truth geometry"
+    ],
+    "primary_objective": "Masked physical coordinate MSE with request==target layout, no auxiliary or uncertainty objective",
+    "normalization": "Final physical displacement d becomes (d-mu)/std exactly once",
+    "output_placeholders": "Point-only variance/auxiliary fields explicitly unused",
+    "paired_recipe": "Same inputs within pair, augmentation, seed, initialization, batch64,120 full passes, optimizer, EMA, selection; FP32 initial matched pairs",
+    "pretrained_policy": "If later pretrained, identical training-only checkpoint and equal additional updates for candidate/control"
+  },
+  "variants": [
+    {
+      "name": "field_frame_aware_equivariant_messages",
+      "hypothesis": "Restoring field-relative information and a full field vector basis reduces boundary/turn errors while preserving covariance under co-transformed field and motion",
+      "falsifiers": [
+        "Field scalars only equals full field basis: expanded span is unnecessary",
+        "Unconstrained same-input basis control equals or beats full field messages: no demonstrated accuracy benefit from vector covariance",
+        "No-player control equals full messages: other-player messages are not supported by these comparisons",
+        "No reproducible gain over matched pure control: proposed field extension lacks accuracy evidence"
+      ],
+      "symmetry_claim": "Physical mean O(2) covariance and joint translation invariance only when motion, field center and both polar field axes transform together; not rotation of play relative to fixed field",
+      "field_inputs": {
+        "field_center": "B,2 physical point, canonical[60,26.65]",
+        "field_axes": "B,2,2 ordered e_attack,e_lateral unit orthogonal polar vectors, canonical[(1,0),(0,1)]",
+        "field_dimensions": "B,2 positive scalar length120,width53.3 yards",
+        "goal_line_inset_yards": 10,
+        "axis_semantics": "Attack axis follows observed canonical direction; lateral labels lower-to-upper canonical sideline and transforms independently under reflection",
+        "determinant": "Either+1 or-1 after transformation; never reconstruct lateral axis with fixed90-degree rotation"
+      },
+      "invariant_features": {
+        "definitions": "X=(q-center).e_attack+L/2; Y=(q-center).e_lateral+W/2; ell20yards; V10yards/second",
+        "history_and_self_extra12": [
+          "(X-L/2)/ell",
+          "(Y-W/2)/ell",
+          "(v/V).e_attack",
+          "(v/V).e_lateral",
+          "orientation.e_attack",
+          "orientation.e_lateral",
+          "((ball-q)/ell).e_attack",
+          "((ball-q)/ell).e_lateral",
+          "(X-10)/ell",
+          "(L-10-X)/ell",
+          "Y/ell",
+          "(W-Y)/ell"
+        ],
+        "edge_extra12": "r projections2, relative-velocity projections2, query signed boundary distances4, source signed boundary distances4; ball source uses zero velocity",
+        "boundary_policy": "Signed values retained on/outside boundaries; no hard projection, clipping or forced endpoint"
+      },
+      "equations": {
+        "history": "Linear29->128, SiLU, existing128 GRU, LayerNorm; masks/history order unchanged",
+        "clock": "[(k-S)*dt/10,horizon*dt/10,S*dt/10]",
+        "self_mlp": "Input D+21 -> D ->6: five tanh beta coefficients plus sigmoid gate",
+        "relation_mlp": "Input2D+25 ->D->3: logit plus two tanh vector coefficients",
+        "null_mlp": "InputD+21 ->1; null vector exactly zero",
+        "correction": "g*[beta0*v + beta1*V*orientation + beta2*V*(ball-q)/ell + beta3*V*e_attack + beta4*V*e_lateral + sum_j weight_ij*V*(a_ij*r_ij+b_ij*dv_ij)]",
+        "edge_geometry": "r_ij=(q_j-q_i)/ell; dv_ij=(v_j-v_i)/V; masked softmax excludes self,padding; includes eligible players, ball,null",
+        "increments": "q0=x_latest; qk=q(k-1)+dt*(v_latest+c(q(k-1)))",
+        "direct_control": "qk=x_latest+k*dt*(v_latest+c(q(k-1)))",
+        "displacement": "dk=qk-x_latest; all plays stop at their requested horizon"
+      },
+      "augmentation_requirement": "Record realized source rotation center/angle, reflection and translation without additional RNG draws. Apply same transforms to field center and both axes in original order; keep dimensions scalar. Fixed axes appended after augmentation invalidate the claim",
+      "minimum_controls": [
+        {
+          "name": "matched_pure",
+          "change": "Zero field extra scalars and field basis contributions; same allocated modules/initialization; unchanged existing pure model also retained independently"
+        },
+        {
+          "name": "field_scalars_only",
+          "change": "All field scalar inputs retained; suppress only two field-axis basis contributions"
+        },
+        {
+          "name": "field_no_player",
+          "change": "Disable player edges only; keep field,self,ball,null computations and parameters"
+        },
+        {
+          "name": "same_input_unconstrained",
+          "change": "Replace final two self field-axis bases with fixed global x/y vectors, same scalar inputs/coefficient outputs/parameter count; no O(2) claim"
+        }
+      ],
+      "minimum_tests": [
+        "Joint random orthogonal/reflection/translation physical means, invariant weights, anisotropic normalization, input/parameter gradients; fixed-field and fixed-perpendicular negative fixtures",
+        "Analytic collinear pure scene gives zero lateral correction; beta4 gives known nonzero field-lateral correction and reflected counterpart",
+        "NaN padding, player and relation-node permutations, null, empty plays, requested masks, exact zero masked gradients, S=3 source-origin clock and constant-velocity fixtures",
+        "Signed goal/sideline distances on and outside boundaries; labeled field-frame coordinate covariance, without claiming arbitrary label-exchange symmetry"
+      ],
+      "capacity_and_compute": {
+        "hidden_dim": 128,
+        "proposed_parameters": 159775,
+        "parameter_formula": "154897+12*128(history)+12*128(self)+2*(128+1)(self outputs)+12(null)+12*128(edge)",
+        "maximum_parameters": 200000,
+        "count_status": "Arithmetic proposal, verify actual count after implementation",
+        "matching": "Identical allocated parameters across field controls; report unused/effective capacity separately",
+        "cost": "Dense edge MLP O(B*H*P^2*D^2), field features O(B*H*P)",
+        "confounds": [
+          "Added field information versus vector span separated by controls",
+          "Compact GRU cannot be compared causally to full champion CNN",
+          "Source augmentation semantics change if field frame omitted",
+          "Direct versus recursive feedback held separate",
+          "FP32 versus first-round FP16 champion not a matched comparison"
+        ]
+      },
+      "coordinator_interface_needs": [
+        "Observation-only transformed field center,axes,dimensions",
+        "Capture actual source augmentation transforms preserving RNG",
+        "New release and tests; do not mutate active release"
+      ]
+    },
+    {
+      "name": "champion_proposal_plus_geometric_residual",
+      "hypothesis": "Geometric residuals on predicted trajectories correct champion errors better than same-capacity unrestricted correction",
+      "whole_model_equivariant": false,
+      "conditional_claim": "Residual covaries only when supplied physical proposal paths and invariant-history observations are jointly transformed; champion recomputed on transformed observations is unconstrained",
+      "falsifiers": [
+        "Same-condition champion equals or beats hybrid: no accuracy promotion",
+        "Unrestricted same-capacity residual equals or beats geometric residual: structured vector parameterization advantage unproven",
+        "Frozen observed geometry equals predicted geometry: future proposal interactions unnecessary",
+        "No-player residual equals full residual: player-edge mechanism unsupported"
+      ],
+      "exact_inputs": "Original full champion dynamic/static plus existing observation-only physical geometry,raw motion,request metadata; separate pure17-scalar history encoder; no champion hidden states in scalar gates",
+      "equations": {
+        "proposal": "ChampionModel once for every observed player; d0k=std*mean0k+mu; d00=0; q0k=x_latest+d0k",
+        "proposal_velocity": "w0k=(d0k-d0(k-1))/dt, in yards/second",
+        "conditional_correction": "ck=EquivariantInteraction(h_invariant,q0(k-1),w0k,observed_orientation,observed_ball,active_players,pass_clockk)",
+        "integration": "Rk=dt*sum(l=1..k)cl; dk=d0k+Rk; normalize once",
+        "feedback": "Single uncorrected parallel proposal; corrected paths never feed back into edge geometry",
+        "training": "Joint gradient through predicted positions/velocities; requested labels only",
+        "initialization": "Zero only coefficient output rows, ordinary relation logits/gates; exact initial zero residual with trainable coefficient gradients",
+        "clock": "[(k-S)*dt/10,horizon*dt/10,S*dt/10]"
+      },
+      "context_players": "Keep predicted paths for all observed players including unrequested context before edge construction; no zero-label supervision, no use of true unrequested futures",
+      "minimum_controls": [
+        {
+          "name": "same_champion_no_correction",
+          "change": "Same full champion initialization/inputs/point loss/updates/precision; exact zero residual"
+        },
+        {
+          "name": "frozen_observed_geometry",
+          "change": "Same correction modules; use latest observed position/velocity at every step instead of proposal position/velocity"
+        },
+        {
+          "name": "residual_no_player",
+          "change": "Disable only player edges; proposal,self,ball,null and module layout retained"
+        },
+        {
+          "name": "equal_capacity_unrestricted",
+          "change": "Replace orientation/ball self basis vectors with global x/y vectors; keep velocity/edge terms, scalar inputs, MLP outputs/count; no O(2) claim"
+        }
+      ],
+      "extra_capacity_control": "If unrestricted basis wins, add ordinary direct correction head with measured parameter count within1% of154897; report its extra inputs and identical proposal schedule",
+      "representation_transfer": "Repeat candidate/control set using compact direct proposal from existing shared encoder; match inputs within each compact pair, not across unequal champion/compact representations; pure geometry remains independent",
+      "minimum_tests": [
+        "Exact zero-residual champion valid-coordinate parity after state copy, identical BatchNorm buffers and eval mode",
+        "Residual joint O(2)/translation transform, invariant weights/gradients; fixed-axis non-equivariant proposal fixture disproves whole-model symmetry",
+        "Analytic constant correction integrates k*dt independently of S; source centering and anisotropic scaling performed once",
+        "All observed context proposals retained; poisoned residual padding sanitized, permutations/request masks, zero masked-label gradients, finite nonzero proposal gradients, tiny optimizer trains zero-initial coefficient outputs"
+      ],
+      "capacity_and_compute": {
+        "champion_parameters": 5005452,
+        "residual_parameters": 154897,
+        "proposed_total_parameters": 5160349,
+        "count_status": "Existing default counts summed; verify new implementation count",
+        "proposal_runs": 1,
+        "extra_all_player_head": false,
+        "residual_width": 128,
+        "initial_frame_chunk": 8,
+        "cost": "Champion once, invariant history once, edge MLP O(B*H*P^2*D^2); chunked parallel correction reduces sequential dependence, not total edge arithmetic",
+        "confounds": [
+          "Additional parameters",
+          "Different observation encoders",
+          "Joint proposal adaptation versus frozen correction",
+          "All-player context paths predicted without future labels",
+          "Peak memory from simultaneous H edges",
+          "BatchNorm padding count recipe",
+          "Precision/auxiliary/optimizer schedules",
+          "Pretraining provenance and equal added updates"
+        ],
+        "required_measurements": [
+          "exact allocated/effective parameters",
+          "batch64 epoch time",
+          "median/p95 inference latency",
+          "peak memory",
+          "FLOPs or profiler operations",
+          "fixed chunk size across controls"
+        ]
+      },
+      "coordinator_interface_needs": [
+        "Champion physical proposals for all observed players before request masking",
+        "Standalone invariant-history sidecar with no champion hidden-state gate inputs",
+        "New conditional residual evaluates q0_previous and proposal finite-difference velocities; existing residual helper is not exact replay",
+        "New immutable release after CPU gates"
+      ]
+    }
+  ],
+  "queued_evidence_and_decisions": {
+    "plan": "research/remote_a800/admission/training_plan.json",
+    "preserve_all_jobs": 36,
+    "relevant_existing_jobs": [
+      "geometric_interaction",
+      "geometric_no_interaction",
+      "geometric_direct",
+      "dynamic_relations_frozen",
+      "dynamic_relations_no_player",
+      "champion_huber_remote_control",
+      "engineered_champion_parity"
+    ],
+    "status_scope": "Read local plan/protocol only; no live remote status query; protocol snapshot is historical",
+    "verification_before_interpretation": [
+      "full-key saved predictions",
+      "raw labels",
+      "selected artifacts",
+      "failure state",
+      "immutable source hashes",
+      "corrected source shift semantics",
+      "exact objective/data/precision/budget"
+    ],
+    "pure_geometry": "Retain regardless of early total score; use interaction/no-player and direct comparisons to identify mechanisms; capacity and missing field information prevent causal comparison with champion",
+    "boundary_diagnostics": "Roles; horizon bins1-12,13-24,25-48; observed latest position within5yards of sideline/goal line, separate outside-field bin; valid player-frame/game counts and paired whole-game uncertainty; field-scalar-only versus full basis separates information/span",
+    "turn_diagnostics": "Unsigned angle between observed latest velocity and coordinate-derived first/successive target velocity; bins<15deg,15-45deg,>45deg; exclude either vector speed<0.5yards/second and report count. Future-derived evaluation only, never model input or evidence of intended behavior",
+    "complementarity": "Fixed equal-blend and whole-game paired errors may motivate hybrid, not postselected deployment or novelty claim",
+    "promotion": "At least0.005yards lower development RMSE than same-condition champion and supported mechanism/capacity controls, followed by confirmation",
+    "confirmation": "Three paired seeds, new pre-fixed game-grouped out-of-fold splits, fold-local preprocessing; repeatedly inspected weeks17-18 remain development evidence",
+    "negative_result_actions": "Document failed mechanism; keep independent paths and first-round artifacts; do not cancel queued families or claim recovered information proves geometric superiority",
+    "execution": "Future implementations require CPU gates, new immutable release and coordinator authorization; no execution in this report"
+  },
+  "validation": {
+    "design_checks_only": [
+      "JSON parse",
+      "two variants present",
+      "at least three controls/tests per variant",
+      "parameter arithmetic",
+      "source hashes",
+      "two owned new files only"
+    ],
+    "model_tests_run": false,
+    "optimizer_steps": 0,
+    "performance_results": null,
+    "future_cpu_numerical_gates": {
+      "float64_output_weight_atol_rtol": 2e-10,
+      "float64_gradient_atol_rtol": 3e-09,
+      "float32_physical_atol_rtol": 0.0002,
+      "float32_weight_atol_rtol": 2e-05,
+      "masked_zeros": "exact"
+    },
+    "checked_at_utc": "2026-11-25T15:07:23.488162+00:00",
+    "design_checks_passed": true,
+    "report_sha256": "159f27e7da9e1013983914da88364ffcd81dffa203c7c126fadc5c6431bc7910",
+    "checks": {
+      "variants": 2,
+      "controls_per_variant": [
+        4,
+        4
+      ],
+      "test_groups_per_variant": [
+        4,
+        4
+      ],
+      "source_files_hashed": 11,
+      "existing_plan_jobs": 36,
+      "parameter_arithmetic_passed": true
+    },
+    "recheck_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 .venv-neural/bin/python -m json.tool research/next_iteration/geometric_design.json > /dev/null"
+  }
+}
