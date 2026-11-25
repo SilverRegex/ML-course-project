@@ -144,8 +144,9 @@
  "nan_cols_output": {},
  "dup_input": 0,
  "dup_output": 0,
- "pred_frames_total": 1303440,
- "pred_frames_unmatched": 743014,
+ "pred_frames_total": 562936,
+ "pred_frames_unmatched": 0,
+ "out_rows_unrequested": 0,
  "out_rows_beyond_nfo": 0,
  "out_frame_min": 1,
  "x_range": [
@@ -220,7 +221,7 @@
  "n_positions": 19,
  "kin_corr_dx": 0.9992408668409727,
  "kin_corr_dy": 0.9989749371914951,
- "kin_resid_std": 0.016086697578430176,
+ "kin_resid_std": 0.016086705029010773,
  "land_rel_yardline": {
   "count": {
    "left": 6991.0,

@@ -1,0 +1,428 @@
+{
+  "git_commit": "3f11d521fdfdcd3128a4b726c99ad1fd9199a3ef",
+  "source_sha256": {
+    "scripts/ablation_xgb.py": "d7203e49e3e27d7ed0035a8ad7aae63fe6e85f6bbb1212811e1a60e29047e183",
+    "scripts/audit_stats.py": "2013d8228eda02deaf7861c87446f1e3b8b86dc95e3385cb76cbabca483d691c",
+    "scripts/baseline_cv.py": "2d39f70d438f79bf2fde5a6492b5882c572824bf187d5b57474e2dc7fa19250d",
+    "scripts/baseline_xgb.py": "d08ac01e3fc7d050ee76ece2b22a1a254f55c93e8a59c8b3ba809d39211cb0d6",
+    "scripts/build_cache.py": "c9be7a3c36e7460e5d9c8c0f29ec45654b1d147d6810d188116ca1e448025846",
+    "scripts/build_parquet.py": "96a8a657f080ac90b56d970b72805beabeecf85c18ba69020c5100c375abce25",
+    "scripts/check_correctness.py": "5b7770faa8baec0fe0b2d4cfc198af032d0d80e333b917cbd34f7d9213fc921a",
+    "scripts/error_analysis.py": "b13ab5a5a4296edb6555ac907dac93d2ff3f5c14bc569a4782a5abb454a0974c",
+    "scripts/make_figs.py": "03f995f4b8129e479a5211b2e96f6f4f1ed76574a501211d5a2bb219db5066db",
+    "scripts/make_report.py": "f01dfccb78082745fd7407a030356b03727eade1aab4402fe9b7aef237c8e807",
+    "scripts/predict_test.py": "191971d1fdda486fc451fea05f0b94c0484c7c41d2e626a2a0c45263707b5ff6",
+    "scripts/seed_variation.py": "1d519027866428ee2db590ca209a5003915b97f4e85dda8124067d4de0005412",
+    "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+    "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+    "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+    "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+    "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+  },
+  "input_parquet_sha256": "087f890b0535a02f55432cb51efaa84a03a19e47f8faa338769abdc2feeec9ab",
+  "output_parquet_sha256": "0d2337664e18548b0a3280dddbf7febdc417c190b2d34c9ce0fb044a6dd3d1cf",
+  "source_manifest_sha256": "1a5ef71b8b4bf9a426200fe3e0c5e44a043adf302ab6ec3def0e2ab832e4c32c",
+  "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0",
+    "xgboost-cpu": "2.1.4"
+  },
+  "feature_version": 2,
+  "coverage": {
+    "pred_frames_total": 562936,
+    "pred_frames_unmatched": 0,
+    "out_rows_unrequested": 0,
+    "out_rows_beyond_nfo": 0
+  },
+  "train_rows": 500178,
+  "validation_rows": 62758,
+  "conditions": {
+    "train_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "validation_weeks": [
+      17,
+      18
+    ],
+    "seed": 0,
+    "sampled_train_plays": 64,
+    "sampled_val_plays": 16,
+    "sampled_train_rows": 2430,
+    "sampled_val_rows": 550,
+    "category_vocabulary": "All training rows from weeks 1 through 16",
+    "max_rounds": 24,
+    "early_stopping_rounds": 4,
+    "parameters": {
+      "max_depth": 4,
+      "eta": 0.1,
+      "tree_method": "hist",
+      "objective": "reg:squarederror",
+      "nthread": 4,
+      "seed": 0,
+      "min_child_weight": 4
+    }
+  },
+  "sampled_train_play_keys": [
+    {
+      "game_id": 2023121601,
+      "play_id": 2310
+    },
+    {
+      "game_id": 2023110511,
+      "play_id": 3798
+    },
+    {
+      "game_id": 2023091010,
+      "play_id": 1858
+    },
+    {
+      "game_id": 2023092409,
+      "play_id": 3046
+    },
+    {
+      "game_id": 2023121010,
+      "play_id": 1051
+    },
+    {
+      "game_id": 2023100109,
+      "play_id": 1504
+    },
+    {
+      "game_id": 2023112400,
+      "play_id": 2170
+    },
+    {
+      "game_id": 2023111211,
+      "play_id": 3890
+    },
+    {
+      "game_id": 2023100500,
+      "play_id": 2425
+    },
+    {
+      "game_id": 2023101510,
+      "play_id": 1218
+    },
+    {
+      "game_id": 2023092407,
+      "play_id": 3471
+    },
+    {
+      "game_id": 2023102206,
+      "play_id": 2364
+    },
+    {
+      "game_id": 2023102913,
+      "play_id": 2540
+    },
+    {
+      "game_id": 2023120306,
+      "play_id": 77
+    },
+    {
+      "game_id": 2023100801,
+      "play_id": 2675
+    },
+    {
+      "game_id": 2023112602,
+      "play_id": 3660
+    },
+    {
+      "game_id": 2023092403,
+      "play_id": 2269
+    },
+    {
+      "game_id": 2023112600,
+      "play_id": 3391
+    },
+    {
+      "game_id": 2023113000,
+      "play_id": 4208
+    },
+    {
+      "game_id": 2023121003,
+      "play_id": 2846
+    },
+    {
+      "game_id": 2023091702,
+      "play_id": 2298
+    },
+    {
+      "game_id": 2023122100,
+      "play_id": 3532
+    },
+    {
+      "game_id": 2023101508,
+      "play_id": 397
+    },
+    {
+      "game_id": 2023102901,
+      "play_id": 1973
+    },
+    {
+      "game_id": 2023102202,
+      "play_id": 230
+    },
+    {
+      "game_id": 2023121400,
+      "play_id": 918
+    },
+    {
+      "game_id": 2023120301,
+      "play_id": 2756
+    },
+    {
+      "game_id": 2023100805,
+      "play_id": 3646
+    },
+    {
+      "game_id": 2023102201,
+      "play_id": 2960
+    },
+    {
+      "game_id": 2023092412,
+      "play_id": 4098
+    },
+    {
+      "game_id": 2023121101,
+      "play_id": 3843
+    },
+    {
+      "game_id": 2023111203,
+      "play_id": 221
+    },
+    {
+      "game_id": 2023101510,
+      "play_id": 2985
+    },
+    {
+      "game_id": 2023101508,
+      "play_id": 3625
+    },
+    {
+      "game_id": 2023110600,
+      "play_id": 4463
+    },
+    {
+      "game_id": 2023112604,
+      "play_id": 2658
+    },
+    {
+      "game_id": 2023102206,
+      "play_id": 1184
+    },
+    {
+      "game_id": 2023100103,
+      "play_id": 1404
+    },
+    {
+      "game_id": 2023091705,
+      "play_id": 2480
+    },
+    {
+      "game_id": 2023121005,
+      "play_id": 3906
+    },
+    {
+      "game_id": 2023111200,
+      "play_id": 1115
+    },
+    {
+      "game_id": 2023110508,
+      "play_id": 3064
+    },
+    {
+      "game_id": 2023122403,
+      "play_id": 3534
+    },
+    {
+      "game_id": 2023121700,
+      "play_id": 2109
+    },
+    {
+      "game_id": 2023091002,
+      "play_id": 1540
+    },
+    {
+      "game_id": 2023091710,
+      "play_id": 4021
+    },
+    {
+      "game_id": 2023121400,
+      "play_id": 1354
+    },
+    {
+      "game_id": 2023101507,
+      "play_id": 3731
+    },
+    {
+      "game_id": 2023091006,
+      "play_id": 3422
+    },
+    {
+      "game_id": 2023121710,
+      "play_id": 998
+    },
+    {
+      "game_id": 2023110900,
+      "play_id": 1570
+    },
+    {
+      "game_id": 2023111208,
+      "play_id": 2282
+    },
+    {
+      "game_id": 2023091010,
+      "play_id": 997
+    },
+    {
+      "game_id": 2023121009,
+      "play_id": 1877
+    },
+    {
+      "game_id": 2023091001,
+      "play_id": 4392
+    },
+    {
+      "game_id": 2023111910,
+      "play_id": 866
+    },
+    {
+      "game_id": 2023091011,
+      "play_id": 766
+    },
+    {
+      "game_id": 2023121801,
+      "play_id": 3737
+    },
+    {
+      "game_id": 2023091709,
+      "play_id": 3812
+    },
+    {
+      "game_id": 2023091400,
+      "play_id": 2450
+    },
+    {
+      "game_id": 2023111204,
+      "play_id": 3117
+    },
+    {
+      "game_id": 2023101505,
+      "play_id": 1192
+    },
+    {
+      "game_id": 2023091006,
+      "play_id": 4186
+    },
+    {
+      "game_id": 2023092800,
+      "play_id": 2652
+    }
+  ],
+  "sampled_validation_play_keys": [
+    {
+      "game_id": 2023123105,
+      "play_id": 1819
+    },
+    {
+      "game_id": 2024010703,
+      "play_id": 1465
+    },
+    {
+      "game_id": 2023123114,
+      "play_id": 3487
+    },
+    {
+      "game_id": 2023123110,
+      "play_id": 1662
+    },
+    {
+      "game_id": 2023123107,
+      "play_id": 1070
+    },
+    {
+      "game_id": 2023123108,
+      "play_id": 2508
+    },
+    {
+      "game_id": 2023123111,
+      "play_id": 1837
+    },
+    {
+      "game_id": 2024010711,
+      "play_id": 839
+    },
+    {
+      "game_id": 2024010708,
+      "play_id": 292
+    },
+    {
+      "game_id": 2023123109,
+      "play_id": 1768
+    },
+    {
+      "game_id": 2023123107,
+      "play_id": 1011
+    },
+    {
+      "game_id": 2024010700,
+      "play_id": 85
+    },
+    {
+      "game_id": 2023123109,
+      "play_id": 1740
+    },
+    {
+      "game_id": 2024010701,
+      "play_id": 275
+    },
+    {
+      "game_id": 2023122800,
+      "play_id": 4545
+    },
+    {
+      "game_id": 2024010708,
+      "play_id": 2053
+    }
+  ],
+  "sample_metrics": {
+    "rmse_cv_yards": 1.8070583283102273,
+    "rmse_xgb_yards": 1.4258506202716936,
+    "relative_rmse_reduction": 0.21095484416100696,
+    "best_iteration": {
+      "x": 23,
+      "y": 21
+    }
+  },
+  "model_sha256": {
+    "x": "a66547309e5573287a42ad0ec4eeeafa128674a6946d4b0d9ad6bf62db417c8a",
+    "y": "86dd7c9c227be1764dc8bd04971b788cebee51d834e7e53bdeefe4991a1d7d95"
+  },
+  "training_serving_predictions_identical": true,
+  "serialization_predictions_identical": true,
+  "mock_test": {
+    "rows": 5837,
+    "plays": 143,
+    "finite": true,
+    "whole_set_equals_per_play": true
+  },
+  "elapsed_time_rows": 62758
+}

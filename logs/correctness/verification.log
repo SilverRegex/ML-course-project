@@ -1,0 +1,70 @@
+Full-season future coverage {'pred_frames_total': 562936, 'pred_frames_unmatched': 0, 'out_rows_unrequested': 0, 'out_rows_beyond_nfo': 0}
+Training vocabulary reused for all validation categories
+Seeded CPU verification models trained and reloaded
+Sample validation metrics {'rmse_cv_yards': 1.8070583283102273, 'rmse_xgb_yards': 1.4258506202716936, 'relative_rmse_reduction': 0.21095484416100696, 'best_iteration': {'x': 23, 'y': 21}}
+All mock-test rows agree between whole-set and per-play inference
+{
+  "coverage": {
+    "pred_frames_total": 562936,
+    "pred_frames_unmatched": 0,
+    "out_rows_unrequested": 0,
+    "out_rows_beyond_nfo": 0
+  },
+  "conditions": {
+    "train_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "validation_weeks": [
+      17,
+      18
+    ],
+    "seed": 0,
+    "sampled_train_plays": 64,
+    "sampled_val_plays": 16,
+    "sampled_train_rows": 2430,
+    "sampled_val_rows": 550,
+    "category_vocabulary": "All training rows from weeks 1 through 16",
+    "max_rounds": 24,
+    "early_stopping_rounds": 4,
+    "parameters": {
+      "max_depth": 4,
+      "eta": 0.1,
+      "tree_method": "hist",
+      "objective": "reg:squarederror",
+      "nthread": 4,
+      "seed": 0,
+      "min_child_weight": 4
+    }
+  },
+  "sample_metrics": {
+    "rmse_cv_yards": 1.8070583283102273,
+    "rmse_xgb_yards": 1.4258506202716936,
+    "relative_rmse_reduction": 0.21095484416100696,
+    "best_iteration": {
+      "x": 23,
+      "y": 21
+    }
+  },
+  "mock_test": {
+    "rows": 5837,
+    "plays": 143,
+    "finite": true,
+    "whole_set_equals_per_play": true
+  },
+  "elapsed_time_rows": 62758
+}

@@ -1,0 +1,694 @@
+{
+  "source_repository": "https://github.com/BenBeef/nfl_big_data_bowl_2026",
+  "source_commit": "9d28641d6abcafb803687cf43223ebe51b4ccae8",
+  "files": [
+    {
+      "path": "data/kaggle_evaluation/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "data/kaggle_evaluation/core/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "087dab646e133bfe7b05c646d63bc15a11d3a25d",
+      "size": 82,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/087dab646e133bfe7b05c646d63bc15a11d3a25d"
+    },
+    {
+      "path": "data/kaggle_evaluation/core/base_gateway.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1539448a0bb96fc31501dfb4eca02ec9b05b9a7a",
+      "size": 23342,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/1539448a0bb96fc31501dfb4eca02ec9b05b9a7a"
+    },
+    {
+      "path": "data/kaggle_evaluation/core/generated/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "087dab646e133bfe7b05c646d63bc15a11d3a25d",
+      "size": 82,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/087dab646e133bfe7b05c646d63bc15a11d3a25d"
+    },
+    {
+      "path": "data/kaggle_evaluation/core/generated/kaggle_evaluation_pb2.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e77fb0df93e0507df471c03b0139a4cda586744",
+      "size": 4074,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/0e77fb0df93e0507df471c03b0139a4cda586744"
+    },
+    {
+      "path": "data/kaggle_evaluation/core/generated/kaggle_evaluation_pb2_grpc.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dce6113be5154470b831af7da8c4e41516957f0c",
+      "size": 2662,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/dce6113be5154470b831af7da8c4e41516957f0c"
+    },
+    {
+      "path": "data/kaggle_evaluation/core/kaggle_evaluation.proto",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0226eeed43828009a1afc1850cb073e1fcc6356f",
+      "size": 1789,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/0226eeed43828009a1afc1850cb073e1fcc6356f"
+    },
+    {
+      "path": "data/kaggle_evaluation/core/relay.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa38d616611f7c5de42abda414453ad2e27513bd",
+      "size": 18116,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/fa38d616611f7c5de42abda414453ad2e27513bd"
+    },
+    {
+      "path": "data/kaggle_evaluation/core/templates.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbd48d4f497995df7c4efc0e872100bfc13ae16d",
+      "size": 5103,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/fbd48d4f497995df7c4efc0e872100bfc13ae16d"
+    },
+    {
+      "path": "data/kaggle_evaluation/nfl_gateway.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c55cb4f83617a998f63c225a0640dfa9fc149f1",
+      "size": 4250,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/0c55cb4f83617a998f63c225a0640dfa9fc149f1"
+    },
+    {
+      "path": "data/kaggle_evaluation/nfl_inference_server.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c8f45d52581fd38827d5f4f799a0e6ea977f706",
+      "size": 298,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/3c8f45d52581fd38827d5f4f799a0e6ea977f706"
+    },
+    {
+      "path": "data/test.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9ec77af60e69c23b7cd5d93dda7d3694b45b0cb",
+      "size": 177525,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/a9ec77af60e69c23b7cd5d93dda7d3694b45b0cb"
+    },
+    {
+      "path": "data/test_input.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e25d4e5428a8c8fe8e692a48c81e8de71ea0983",
+      "size": 8509084,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/2e25d4e5428a8c8fe8e692a48c81e8de71ea0983"
+    },
+    {
+      "path": "data/train/input_2023_w01.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edbf59d36ca1a3cd9cc08f91f5fa2ac41236f44c",
+      "size": 48950314,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/edbf59d36ca1a3cd9cc08f91f5fa2ac41236f44c"
+    },
+    {
+      "path": "data/train/input_2023_w02.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bc3cb4284db1c832dc85d30e6fcea18f566a0b3",
+      "size": 49485029,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/6bc3cb4284db1c832dc85d30e6fcea18f566a0b3"
+    },
+    {
+      "path": "data/train/input_2023_w03.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85a82512f8f11f4a77098194dc37661af02952c4",
+      "size": 51062128,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/85a82512f8f11f4a77098194dc37661af02952c4"
+    },
+    {
+      "path": "data/train/input_2023_w04.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ba0e84e62043a77ca3dd39c33a64a85072bcd63",
+      "size": 46685806,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/8ba0e84e62043a77ca3dd39c33a64a85072bcd63"
+    },
+    {
+      "path": "data/train/input_2023_w05.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0cc91354bfff1d0fc7b6656a55395b59f7e0b54",
+      "size": 43574971,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/a0cc91354bfff1d0fc7b6656a55395b59f7e0b54"
+    },
+    {
+      "path": "data/train/input_2023_w06.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0473154e60ef262573f952dea9dff3bacb7143c9",
+      "size": 46320079,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/0473154e60ef262573f952dea9dff3bacb7143c9"
+    },
+    {
+      "path": "data/train/input_2023_w07.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec8868109d412a4f236e83dfc3828f50832ef627",
+      "size": 39972688,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/ec8868109d412a4f236e83dfc3828f50832ef627"
+    },
+    {
+      "path": "data/train/input_2023_w08.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "807d4d16988668ca5dac9c728b1ea7a64bbec748",
+      "size": 48114622,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/807d4d16988668ca5dac9c728b1ea7a64bbec748"
+    },
+    {
+      "path": "data/train/input_2023_w09.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5458f129e96c42ced36393bbc67846808ed38e0",
+      "size": 43224522,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/f5458f129e96c42ced36393bbc67846808ed38e0"
+    },
+    {
+      "path": "data/train/input_2023_w10.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e590cbc619db039b9d00b4059a95ed7bbd19c04b",
+      "size": 44660215,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/e590cbc619db039b9d00b4059a95ed7bbd19c04b"
+    },
+    {
+      "path": "data/train/input_2023_w11.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8935dfeb8242e47229ee3e4da3c3f26cc2d83ab2",
+      "size": 41687928,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/8935dfeb8242e47229ee3e4da3c3f26cc2d83ab2"
+    },
+    {
+      "path": "data/train/input_2023_w12.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b880da81c8ff8eb652cb3877ca1bfaab9ff7bfd8",
+      "size": 50591754,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/b880da81c8ff8eb652cb3877ca1bfaab9ff7bfd8"
+    },
+    {
+      "path": "data/train/input_2023_w13.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13de852f97d641f417fa2310c7387010687c3e7d",
+      "size": 40083483,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/13de852f97d641f417fa2310c7387010687c3e7d"
+    },
+    {
+      "path": "data/train/input_2023_w14.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16a25eb173e70f6a66fb962af14986f221870e8d",
+      "size": 48010868,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/16a25eb173e70f6a66fb962af14986f221870e8d"
+    },
+    {
+      "path": "data/train/input_2023_w15.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b9e66383d03e09ef3e898019ada6ece374ac865",
+      "size": 48234805,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/2b9e66383d03e09ef3e898019ada6ece374ac865"
+    },
+    {
+      "path": "data/train/input_2023_w16.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5143231effc13f60c9be52d747ee2e1f6ffd8a02",
+      "size": 54152852,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/5143231effc13f60c9be52d747ee2e1f6ffd8a02"
+    },
+    {
+      "path": "data/train/input_2023_w17.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcbcb0cba5b897aa0899fed23a27c0eb153201cd",
+      "size": 47524865,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/dcbcb0cba5b897aa0899fed23a27c0eb153201cd"
+    },
+    {
+      "path": "data/train/input_2023_w18.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2edcab47dc8f14948563d1522409c37923a339e0",
+      "size": 43583927,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/2edcab47dc8f14948563d1522409c37923a339e0"
+    },
+    {
+      "path": "data/train/output_2023_w01.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ee9f703d3d38da53a3d0f144dbb2b7f6e9f0f06",
+      "size": 1149693,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/2ee9f703d3d38da53a3d0f144dbb2b7f6e9f0f06"
+    },
+    {
+      "path": "data/train/output_2023_w02.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4fce00fb89ef0e9f1ad86a2a85e4b6c2b80c0e9",
+      "size": 1151878,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/a4fce00fb89ef0e9f1ad86a2a85e4b6c2b80c0e9"
+    },
+    {
+      "path": "data/train/output_2023_w03.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1981764c4bdbab912d6b143c1e83a0e6c895e366",
+      "size": 1290818,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/1981764c4bdbab912d6b143c1e83a0e6c895e366"
+    },
+    {
+      "path": "data/train/output_2023_w04.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b69a026583b68c865a5f4c9413b519572dcf3c34",
+      "size": 1079548,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/b69a026583b68c865a5f4c9413b519572dcf3c34"
+    },
+    {
+      "path": "data/train/output_2023_w05.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60a9b10d068e702b556b061fd0e502344984f48e",
+      "size": 1049295,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/60a9b10d068e702b556b061fd0e502344984f48e"
+    },
+    {
+      "path": "data/train/output_2023_w06.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20177d51c8bf698cf5777ba4a65f0aba0af0ed76",
+      "size": 1115599,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/20177d51c8bf698cf5777ba4a65f0aba0af0ed76"
+    },
+    {
+      "path": "data/train/output_2023_w07.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bad82a67e6a4ba949f37ad30e698e36c2bc002cf",
+      "size": 982134,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/bad82a67e6a4ba949f37ad30e698e36c2bc002cf"
+    },
+    {
+      "path": "data/train/output_2023_w08.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a2a27021a618c1f1efe23088599c5b93cdef078",
+      "size": 1182503,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/5a2a27021a618c1f1efe23088599c5b93cdef078"
+    },
+    {
+      "path": "data/train/output_2023_w09.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "149efcc99c4824b2c297716c47edc12347856153",
+      "size": 1013617,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/149efcc99c4824b2c297716c47edc12347856153"
+    },
+    {
+      "path": "data/train/output_2023_w10.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1ff4c3c363406eabeb57ea22e3cc9adadb26bd5",
+      "size": 1038748,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/d1ff4c3c363406eabeb57ea22e3cc9adadb26bd5"
+    },
+    {
+      "path": "data/train/output_2023_w11.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3ccfb362406fb8ecb52715e71a4d4f2f8c9204b",
+      "size": 988263,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/a3ccfb362406fb8ecb52715e71a4d4f2f8c9204b"
+    },
+    {
+      "path": "data/train/output_2023_w12.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "726fe11f526daba5a6416d284d8a27187fe414df",
+      "size": 1149533,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/726fe11f526daba5a6416d284d8a27187fe414df"
+    },
+    {
+      "path": "data/train/output_2023_w13.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f83a8f13d7e539d7d657ab6298218bac16534e58",
+      "size": 1058825,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/f83a8f13d7e539d7d657ab6298218bac16534e58"
+    },
+    {
+      "path": "data/train/output_2023_w14.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f565406f772a7942f1b817aaa5fe11c85ec32638",
+      "size": 1178663,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/f565406f772a7942f1b817aaa5fe11c85ec32638"
+    },
+    {
+      "path": "data/train/output_2023_w15.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a3f221aa527a37c102641bafa36a22321a4d55a",
+      "size": 1172906,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/0a3f221aa527a37c102641bafa36a22321a4d55a"
+    },
+    {
+      "path": "data/train/output_2023_w16.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "198fa3a9c6f6c8d0d0a37af124fa2443a3d9ba70",
+      "size": 1306552,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/198fa3a9c6f6c8d0d0a37af124fa2443a3d9ba70"
+    },
+    {
+      "path": "data/train/output_2023_w17.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "466fcda604e2416a1df8982882eabe0585c2418b",
+      "size": 1183218,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/466fcda604e2416a1df8982882eabe0585c2418b"
+    },
+    {
+      "path": "data/train/output_2023_w18.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da9fb8d490a8fdd9e0cd1eb9953a9989d77cf1bc",
+      "size": 1061178,
+      "url": "https://api.github.com/repos/BenBeef/nfl_big_data_bowl_2026/git/blobs/da9fb8d490a8fdd9e0cd1eb9953a9989d77cf1bc"
+    }
+  ],
+  "verified_files": [
+    {
+      "path": "data/raw/kaggle_evaluation/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "data/raw/kaggle_evaluation/core/__init__.py",
+      "size": 82,
+      "sha256": "7d04526624b1f71259b958206a343546f2ef31fd0ad6f0d606c6f2c8494b8874",
+      "git_blob_sha1": "087dab646e133bfe7b05c646d63bc15a11d3a25d"
+    },
+    {
+      "path": "data/raw/kaggle_evaluation/core/base_gateway.py",
+      "size": 23342,
+      "sha256": "0b9f5e8c516202659513c0adc89b51778a1a383d8247137d9bfddce038ee06a5",
+      "git_blob_sha1": "1539448a0bb96fc31501dfb4eca02ec9b05b9a7a"
+    },
+    {
+      "path": "data/raw/kaggle_evaluation/core/generated/__init__.py",
+      "size": 82,
+      "sha256": "7d04526624b1f71259b958206a343546f2ef31fd0ad6f0d606c6f2c8494b8874",
+      "git_blob_sha1": "087dab646e133bfe7b05c646d63bc15a11d3a25d"
+    },
+    {
+      "path": "data/raw/kaggle_evaluation/core/generated/kaggle_evaluation_pb2.py",
+      "size": 4074,
+      "sha256": "04108189b4ac7751901a7fbaa95231ed7335b437c33706d5850cab868bd16a11",
+      "git_blob_sha1": "0e77fb0df93e0507df471c03b0139a4cda586744"
+    },
+    {
+      "path": "data/raw/kaggle_evaluation/core/generated/kaggle_evaluation_pb2_grpc.py",
+      "size": 2662,
+      "sha256": "620d76b7b993a3fbf7809b1e7423ed71a94fe73156918215aeae86cb6f9b8a4f",
+      "git_blob_sha1": "dce6113be5154470b831af7da8c4e41516957f0c"
+    },
+    {
+      "path": "data/raw/kaggle_evaluation/core/kaggle_evaluation.proto",
+      "size": 1789,
+      "sha256": "cbc742d6b9e6f9a4981d8354cee79c7136edd8fe30cb90e1f6786ae72bc57ab1",
+      "git_blob_sha1": "0226eeed43828009a1afc1850cb073e1fcc6356f"
+    },
+    {
+      "path": "data/raw/kaggle_evaluation/core/relay.py",
+      "size": 18116,
+      "sha256": "b070f6f2c154b7ae5de2081125a0f27a0a7a577b46136a39d746091d323ae85e",
+      "git_blob_sha1": "fa38d616611f7c5de42abda414453ad2e27513bd"
+    },
+    {
+      "path": "data/raw/kaggle_evaluation/core/templates.py",
+      "size": 5103,
+      "sha256": "3aa3eaf75139cd9220652b0601c24ef5f6188fcf44d4463b9b7e290271b5fa3a",
+      "git_blob_sha1": "fbd48d4f497995df7c4efc0e872100bfc13ae16d"
+    },
+    {
+      "path": "data/raw/kaggle_evaluation/nfl_gateway.py",
+      "size": 4250,
+      "sha256": "29335f26a9f4e8486c99c60072d824f11e4cf581591f588e6ecaf8cd15aa91bb",
+      "git_blob_sha1": "0c55cb4f83617a998f63c225a0640dfa9fc149f1"
+    },
+    {
+      "path": "data/raw/kaggle_evaluation/nfl_inference_server.py",
+      "size": 298,
+      "sha256": "37ff289a1d2ab6f49fc4c0096c866b31dae1b7f98f0c9a7f361daff104b1da8e",
+      "git_blob_sha1": "3c8f45d52581fd38827d5f4f799a0e6ea977f706"
+    },
+    {
+      "path": "data/raw/test.csv",
+      "size": 177525,
+      "sha256": "6f45e50eb79442561cdb2cc6ba2d05b05f7967fad3964a98916c9a8ffecd44b2",
+      "git_blob_sha1": "a9ec77af60e69c23b7cd5d93dda7d3694b45b0cb"
+    },
+    {
+      "path": "data/raw/test_input.csv",
+      "size": 8509084,
+      "sha256": "f894c3380da3caba2f0dbc0618ccf8e2a256e4e0fec56760fab050b03d964fd7",
+      "git_blob_sha1": "2e25d4e5428a8c8fe8e692a48c81e8de71ea0983"
+    },
+    {
+      "path": "data/raw/train/input_2023_w01.csv",
+      "size": 48950314,
+      "sha256": "68a13183084adf52eb8bba7980a4b57d4131b4178016fb0eb32d307cbd044dc5",
+      "git_blob_sha1": "edbf59d36ca1a3cd9cc08f91f5fa2ac41236f44c"
+    },
+    {
+      "path": "data/raw/train/input_2023_w02.csv",
+      "size": 49485029,
+      "sha256": "140eedd3bedc846918c92c934d47a02a49c5c3984bf325ddb9a607b7b4410d4e",
+      "git_blob_sha1": "6bc3cb4284db1c832dc85d30e6fcea18f566a0b3"
+    },
+    {
+      "path": "data/raw/train/input_2023_w03.csv",
+      "size": 51062128,
+      "sha256": "57c58758286b82f9a41d240d9bd09bce47417e9bc1a6f467b14d9c2c1ef04dc6",
+      "git_blob_sha1": "85a82512f8f11f4a77098194dc37661af02952c4"
+    },
+    {
+      "path": "data/raw/train/input_2023_w04.csv",
+      "size": 46685806,
+      "sha256": "915ca6f1524316d8cac84a4a8914b14c1221badb81e0dd1731b4d27106d3cdb5",
+      "git_blob_sha1": "8ba0e84e62043a77ca3dd39c33a64a85072bcd63"
+    },
+    {
+      "path": "data/raw/train/input_2023_w05.csv",
+      "size": 43574971,
+      "sha256": "9c4c55b22caaa39657116c8029eba55096fe97b96263829d9e2caec6e9ee29a9",
+      "git_blob_sha1": "a0cc91354bfff1d0fc7b6656a55395b59f7e0b54"
+    },
+    {
+      "path": "data/raw/train/input_2023_w06.csv",
+      "size": 46320079,
+      "sha256": "87dd1ec5c2def42a1994ba51ffd9292b8b342784d2e2323278d5fe6a0d904f84",
+      "git_blob_sha1": "0473154e60ef262573f952dea9dff3bacb7143c9"
+    },
+    {
+      "path": "data/raw/train/input_2023_w07.csv",
+      "size": 39972688,
+      "sha256": "e4e3f50735501114451c306744f7e0257f17b5b4ebe15b8405573084359ef38b",
+      "git_blob_sha1": "ec8868109d412a4f236e83dfc3828f50832ef627"
+    },
+    {
+      "path": "data/raw/train/input_2023_w08.csv",
+      "size": 48114622,
+      "sha256": "b672e029414ad956cbdf937c58f7d9a3780e451815fd0e34162fd6605118b685",
+      "git_blob_sha1": "807d4d16988668ca5dac9c728b1ea7a64bbec748"
+    },
+    {
+      "path": "data/raw/train/input_2023_w09.csv",
+      "size": 43224522,
+      "sha256": "bdf9d37757c0dd916abf18c4846c5c8f0642dad6f878ef202efacd96b9ae0044",
+      "git_blob_sha1": "f5458f129e96c42ced36393bbc67846808ed38e0"
+    },
+    {
+      "path": "data/raw/train/input_2023_w10.csv",
+      "size": 44660215,
+      "sha256": "f06e97b348815c7712d49d9a25d3b529096698a4127f0fa6797ef4f257b9f7d6",
+      "git_blob_sha1": "e590cbc619db039b9d00b4059a95ed7bbd19c04b"
+    },
+    {
+      "path": "data/raw/train/input_2023_w11.csv",
+      "size": 41687928,
+      "sha256": "461f0f2cfb57eb58110f522a819c210db6441668a41476c430348d3fdfed8165",
+      "git_blob_sha1": "8935dfeb8242e47229ee3e4da3c3f26cc2d83ab2"
+    },
+    {
+      "path": "data/raw/train/input_2023_w12.csv",
+      "size": 50591754,
+      "sha256": "cc2a6bfc4874b257117cbb54b30fcefca230e74301010d09f639ed40df1f3774",
+      "git_blob_sha1": "b880da81c8ff8eb652cb3877ca1bfaab9ff7bfd8"
+    },
+    {
+      "path": "data/raw/train/input_2023_w13.csv",
+      "size": 40083483,
+      "sha256": "494424cbb67da50cc126418fd8a76fc2db9c715f6ea1cd7f216eac02cc742b6a",
+      "git_blob_sha1": "13de852f97d641f417fa2310c7387010687c3e7d"
+    },
+    {
+      "path": "data/raw/train/input_2023_w14.csv",
+      "size": 48010868,
+      "sha256": "00f0284711f8f3b8a83309ba36622af4b8fa52486f989c615098bd618820a744",
+      "git_blob_sha1": "16a25eb173e70f6a66fb962af14986f221870e8d"
+    },
+    {
+      "path": "data/raw/train/input_2023_w15.csv",
+      "size": 48234805,
+      "sha256": "28b50a8b52341296b58203767e392da33b6f3954c208e6194202f46443477f0e",
+      "git_blob_sha1": "2b9e66383d03e09ef3e898019ada6ece374ac865"
+    },
+    {
+      "path": "data/raw/train/input_2023_w16.csv",
+      "size": 54152852,
+      "sha256": "474ded452014b53cf0076c63787977ef1c08e62f065f2b9653e5cb37e3fee1ba",
+      "git_blob_sha1": "5143231effc13f60c9be52d747ee2e1f6ffd8a02"
+    },
+    {
+      "path": "data/raw/train/input_2023_w17.csv",
+      "size": 47524865,
+      "sha256": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "git_blob_sha1": "dcbcb0cba5b897aa0899fed23a27c0eb153201cd"
+    },
+    {
+      "path": "data/raw/train/input_2023_w18.csv",
+      "size": 43583927,
+      "sha256": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "git_blob_sha1": "2edcab47dc8f14948563d1522409c37923a339e0"
+    },
+    {
+      "path": "data/raw/train/output_2023_w01.csv",
+      "size": 1149693,
+      "sha256": "b900eaf750f3189ea78b7785f317529fdb8e020ded614b8fc35d3b1d85de2136",
+      "git_blob_sha1": "2ee9f703d3d38da53a3d0f144dbb2b7f6e9f0f06"
+    },
+    {
+      "path": "data/raw/train/output_2023_w02.csv",
+      "size": 1151878,
+      "sha256": "2e8700a0f301cc640882a2df46e814575bb2cdc7df8972a91e4205e4b6e5dbf9",
+      "git_blob_sha1": "a4fce00fb89ef0e9f1ad86a2a85e4b6c2b80c0e9"
+    },
+    {
+      "path": "data/raw/train/output_2023_w03.csv",
+      "size": 1290818,
+      "sha256": "28f059362c11ff7ea91de7dd9961e7d2e1b573a0ab8f50609c08e2083daa17d3",
+      "git_blob_sha1": "1981764c4bdbab912d6b143c1e83a0e6c895e366"
+    },
+    {
+      "path": "data/raw/train/output_2023_w04.csv",
+      "size": 1079548,
+      "sha256": "0c2936db9933c99268b0b68a1aaec07b848652c831436b4f39e278eb1852b6b9",
+      "git_blob_sha1": "b69a026583b68c865a5f4c9413b519572dcf3c34"
+    },
+    {
+      "path": "data/raw/train/output_2023_w05.csv",
+      "size": 1049295,
+      "sha256": "0db0024b360b1d104a95cef5ab18f4f9d10b8f7a9a1db11617a64751428bcdca",
+      "git_blob_sha1": "60a9b10d068e702b556b061fd0e502344984f48e"
+    },
+    {
+      "path": "data/raw/train/output_2023_w06.csv",
+      "size": 1115599,
+      "sha256": "4d3cf3f8be1585dd7a45d4c4e746ae65da7eaf826c408ee746bc61548402fd9f",
+      "git_blob_sha1": "20177d51c8bf698cf5777ba4a65f0aba0af0ed76"
+    },
+    {
+      "path": "data/raw/train/output_2023_w07.csv",
+      "size": 982134,
+      "sha256": "16cd64258b6c31066ce98fa306232352e17cfd9cc523fc2ba0201f56a6c8c9ff",
+      "git_blob_sha1": "bad82a67e6a4ba949f37ad30e698e36c2bc002cf"
+    },
+    {
+      "path": "data/raw/train/output_2023_w08.csv",
+      "size": 1182503,
+      "sha256": "81c67b0313a96e15a5e23d56e220c1fc2024c4f1d1188ef7eb4c3d06fe1ed73b",
+      "git_blob_sha1": "5a2a27021a618c1f1efe23088599c5b93cdef078"
+    },
+    {
+      "path": "data/raw/train/output_2023_w09.csv",
+      "size": 1013617,
+      "sha256": "a68b926f052251c66375f30bdc9893f8ed06664bea5197dc5d355d58793c10e7",
+      "git_blob_sha1": "149efcc99c4824b2c297716c47edc12347856153"
+    },
+    {
+      "path": "data/raw/train/output_2023_w10.csv",
+      "size": 1038748,
+      "sha256": "f682dac38f090e68c2b0a42f00e7f9235d54ce7743f4c1f6e8b3e4156055f7fc",
+      "git_blob_sha1": "d1ff4c3c363406eabeb57ea22e3cc9adadb26bd5"
+    },
+    {
+      "path": "data/raw/train/output_2023_w11.csv",
+      "size": 988263,
+      "sha256": "4191bc1b041500bce6b49ff142f36592df157275990e216d305cf601fb6121a8",
+      "git_blob_sha1": "a3ccfb362406fb8ecb52715e71a4d4f2f8c9204b"
+    },
+    {
+      "path": "data/raw/train/output_2023_w12.csv",
+      "size": 1149533,
+      "sha256": "cf1a84fe1dc273fd694c37dc2bbfaa1e466736a2ab9fa3c75eeb64ccfabeddc7",
+      "git_blob_sha1": "726fe11f526daba5a6416d284d8a27187fe414df"
+    },
+    {
+      "path": "data/raw/train/output_2023_w13.csv",
+      "size": 1058825,
+      "sha256": "df96f6c895a685c667a8ace0009d8a415b95b312b2534219e8c7eba93c0b69a7",
+      "git_blob_sha1": "f83a8f13d7e539d7d657ab6298218bac16534e58"
+    },
+    {
+      "path": "data/raw/train/output_2023_w14.csv",
+      "size": 1178663,
+      "sha256": "460942e93c90ece6e91f2d1ee65e5ae05c6a127df8fcf43be0e3027b1b8dc2e3",
+      "git_blob_sha1": "f565406f772a7942f1b817aaa5fe11c85ec32638"
+    },
+    {
+      "path": "data/raw/train/output_2023_w15.csv",
+      "size": 1172906,
+      "sha256": "69fa778947a9502d595dc67b5570c514a28ddeee9bd2d4572c4918a762ca72e1",
+      "git_blob_sha1": "0a3f221aa527a37c102641bafa36a22321a4d55a"
+    },
+    {
+      "path": "data/raw/train/output_2023_w16.csv",
+      "size": 1306552,
+      "sha256": "f121c33addf6b45a5bd39e7c95968200eddebf05a0a818caa3724cff4a149c64",
+      "git_blob_sha1": "198fa3a9c6f6c8d0d0a37af124fa2443a3d9ba70"
+    },
+    {
+      "path": "data/raw/train/output_2023_w17.csv",
+      "size": 1183218,
+      "sha256": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "git_blob_sha1": "466fcda604e2416a1df8982882eabe0585c2418b"
+    },
+    {
+      "path": "data/raw/train/output_2023_w18.csv",
+      "size": 1061178,
+      "sha256": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d",
+      "git_blob_sha1": "da9fb8d490a8fdd9e0cd1eb9953a9989d77cf1bc"
+    }
+  ]
+}
