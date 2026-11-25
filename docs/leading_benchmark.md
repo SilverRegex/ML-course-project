@@ -1,0 +1,153 @@
+# Leading-model inference benchmark
+
+`scripts/benchmark_leading.py` measures completed checkpoints from
+`scripts/train_leading.py` on one deterministic set of cached validation
+histories. It restores each `best.pt` through `make_model`, including recorded
+width and controls, and strictly loads its state dict. It performs no training,
+loss computation, model selection, dependency installation or source changes.
+
+After the parent assigns an available GPU and all runs finish:
+
+```bash
+.venv-neural/bin/python -B scripts/benchmark_leading.py \
+  --root out/neural/leading_round_20261125/runs \
+  --output research/leading_methods/benchmark_cuda \
+  --cache data/cache/leading_reference --device cuda:0 \
+  --plays 143 --repeats 5 --warmup 2
+```
+
+`--device cpu` uses four PyTorch CPU threads. CUDA devices require an explicit
+index. The script does not inspect availability among GPUs or allocate one
+automatically; the parent schedules it after training. `--output` must be a new
+workspace directory outside the run root and cache. Progress and failures are
+written to `events.jsonl` and compact stdout records. Long runs report progress
+every 30 seconds, rather than printing prediction tensors.
+
+## Completion and reproducibility
+
+Each discovered run must have `result.json`, matching `conditions.json`, a
+complete final `status.json`, `split.json`, and a checkpoint matching the result
+SHA-256. A still-running checkpoint is refused even if a usable `best.pt`
+already exists. All discovered runs must pass; active runs are not silently
+skipped. Checkpoint model name, width, controls, selected pass, score and
+conditions must agree with the completed result. No selection weights are
+averaged or further adapted. Parameter count is recomputed after restoration.
+
+The common cache is checksum-verified and must match every run's cache hash.
+Current source files must match their recorded training hashes, and the pinned
+reference configuration must match the cache. Changed model implementations
+are refused; the sidecar does not modify active jobs' source. Artifact and
+source hashes are checked again before publishing final metrics.
+
+Validation plays are sorted numerically by `(game_id,play_id)`. By default the
+first 143 plays from the cached weeks 17..18 are used for every model; cache
+row order, prediction quality and model name do not influence selection. The
+script fails if the requested count exceeds the available validation count.
+For full checkpoints, the entire saved validation split must match the common
+cache. The exact selected play identities and actual player/history/request
+sizes are included in `metrics.json`.
+
+`--allow-smoke` explicitly permits completed smoke checkpoints. Smoke records
+and an evidence set containing any smoke record are labeled diagnostic only.
+They use the same selected cache histories; their training/selection subset
+need not contain all selected plays. They must still use the same cache, and
+their saved validation plays must be a subset of its temporal validation set.
+These measurements are for exercising the benchmark path, not final model
+performance claims. Full and smoke evidence should use separate output roots.
+
+## Label exclusion and layout
+
+Raw future coordinates in the shared cache are never passed to models. Before
+dataset preparation, `o_data` values and `o_df` rows are replaced with stationary
+dummy coordinates at the last observed positions. Only the existing future
+array shape supplies request-player count and horizon metadata; it supplies
+no future position values. Source preparation may calculate discarded dummy
+targets. An explicit input allowlist removes targets, auxiliary targets,
+future masks and sample indexes before custom collation and device transfer.
+The common `target_mean/std` remain unbatched `[2]` tensors. Validation uses
+no augmentation or loss evaluation.
+
+This is the common runner's padded layout: batch size one, 22 player slots,
+20 observed-frame capacity and 48 forecast-frame capacity. Actual players,
+observed history length and requested horizon vary by play and are recorded.
+Player/history masks preserve those differences; the tensor dimensions are
+not cropped to a model-specific optimum. All four prediction heads are
+computed. Requested metadata may influence the source static horizon feature,
+but future position values and future supervision masks cannot enter inputs.
+The benchmark does not represent private-test data, private-test runtime,
+or scoring. No accuracy or leaderboard claim follows from this sample.
+
+## Timing and memory definitions
+
+Inputs are prepared once on CPU. One play's allowlisted tensors are transferred
+to the assigned device before its warmup and repeats; transfer time is tracked
+separately. Each play receives `--warmup` untimed forward calls (default two),
+then `--repeats` timed calls (default five). Warmup is per play and covers that
+play's dynamic mask path. Repeats for a play run consecutively, in fixed sorted
+play order. Forward uses `eval()` plus `inference_mode()`, FP32, no autocast,
+disabled TF32 and deterministic math attention, with seed zero.
+
+The timer uses `perf_counter_ns`. On CUDA it synchronizes the selected device
+before starting and after the forward returns, so completed kernel execution
+and the post-call synchronization overhead are included. CPU includes Python
+and model forward overhead. Timing excludes imports, cache preparation, model
+restoration, input transfers, warmup, output CPU copies, equality/finite checks,
+coordinate decoding and file writes. This is model-forward latency, not an
+end-to-end serving latency or a throughput benchmark.
+
+| Field | Definition |
+|---|---|
+| `latency_median_ms` | Median of all measured batch-one calls pooled over plays and repeats |
+| `latency_p90_ms` | Linear-interpolated 90th percentile of that same call pool |
+| `latency_pooled_mean_ms` | Arithmetic mean of that call pool; equal repeat counts give each play equal weight |
+| `total_measured_seconds` | Sum of every measured call, including all repeats |
+| `mean_total_per_repeat_seconds` | Mean of total latency over the selected plays at each repeat index |
+| `total_per_repeat_seconds` | The individual totals over selected plays, one per repeat index |
+| `load_seconds` | Checkpoint deserialization, metadata validation, factory construction, strict state loading and device transfer/synchronization; excluded from latency |
+| `cache_preparation_seconds` | Cache deserialization, pinned reference loading, selection, placeholder construction and prepared CPU inputs; excluded from latency |
+| `input_transfer_seconds` | Sum of separately synchronized transfers of one input play at a time |
+| `peak_cuda_memory_allocated_bytes` | Absolute process-local PyTorch allocation high-water mark after reset, including resident model, input and output tensors, warmup and measured forwards |
+| `baseline_cuda_memory_allocated_bytes` | Allocated PyTorch device memory with the restored model resident before transferring benchmark inputs |
+| `peak_cuda_increment_bytes` | Absolute peak minus that baseline |
+
+CUDA peak statistics are reset for each restored model after loading and before
+benchmark input transfers. They exclude restoration's transient allocation
+peak. Allocated memory differs from reserved allocator memory, total GPU
+memory, driver/context memory and other processes' allocations. CPU memory
+fields are null; no CPU peak estimate is invented. Model objects are released
+between runs. Inference equality checks retain CPU references, not all GPU
+outputs, so memory does not grow with the number of selected plays.
+
+All four output tensors must be finite and match the first evaluation of the
+same play within `rtol=1e-5, atol=1e-6`. The reference is the first warmup call,
+or first measured call if warmup is zero. Checks run outside latency timing,
+and the maximum observed absolute difference is reported. A mismatch fails
+the run rather than producing performance evidence. Equality is checked only
+on the same device/software run, not across GPU types or dependency versions.
+
+## Artifacts and limits
+
+`metrics.json` records model/checkpoint/source hashes, restored selected pass,
+parameter count, controls, raw per-device statistics, equality tolerance,
+actual Python/NumPy/pandas/PyTorch/CUDA versions, GPU properties, CPU threads,
+and exact sample identities. `comparison.csv` gives one row per model.
+`timings.csv` stores per-play sizes, latency summaries and repeat samples.
+`events.jsonl` records progress or failure. Results/checkpoints/cache/source are
+read-only; benchmark evidence is written only in the new output directory.
+
+Model size, masks, architecture, width and output capacity are not matched
+beyond the shared padded interface. This is a deterministic first-play sample,
+not a random population estimate. Five repeats do not supply a confidence
+interval for hardware variability. CPU scheduling, clock/thermal behavior,
+shared GPU contention, Python checks inside models, and allocator state can
+affect time. The first restored model can also encounter one-time backend
+initialization beyond its warmup. Compare measurements only with their exact
+protocol, hardware and sample. Model load time should not be folded into
+per-play latency, and validation inference speed is not private-test speed.
+
+The focused tests need no GPU, real checkpoint, cache or training run:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv-neural/bin/python -m pytest -q \
+  -p no:cacheprovider -o addopts= tests/test_leading_benchmark.py
+```

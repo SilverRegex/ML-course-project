@@ -1,0 +1,197 @@
+"""Pure timing/metadata fixtures for the benchmark; no GPU or real model run."""
+
+from copy import deepcopy
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+import benchmark_leading as benchmark
+
+
+def test_timing_summary_pools_individual_calls_and_reports_sweep_totals():
+    # Two unequal-cost plays with two repeats. Per-call quantiles must not be
+    # confused with quantiles of each play's average or total sweep time.
+    samples = [[0.001, 0.003], [0.010, 0.020]]
+    summary = benchmark.timing_summary(samples)
+    assert summary['plays'] == 2
+    assert summary['repeats'] == 2
+    assert summary['measured_calls'] == 4
+    assert summary['latency_median_ms'] == pytest.approx(6.5)
+    assert summary['latency_p90_ms'] == pytest.approx(17.0)
+    assert summary['latency_pooled_mean_ms'] == pytest.approx(8.5)
+    assert summary['total_measured_seconds'] == pytest.approx(0.034)
+    assert summary['mean_total_per_repeat_seconds'] == pytest.approx(0.017)
+    assert summary['total_per_repeat_seconds'] == pytest.approx([0.011, 0.023])
+
+
+def test_timing_summary_single_call_and_zero_resolution():
+    single = benchmark.timing_summary([[0.002]])
+    assert single['latency_median_ms'] == single['latency_p90_ms'] == 2.0
+    assert single['total_measured_seconds'] == 0.002
+    assert benchmark.timing_summary([[0.0]])['latency_pooled_mean_ms'] == 0.0
+
+
+@pytest.mark.parametrize('values', [[], [[]], [1.0, 2.0], [[-0.1]], [[np.nan]], [[np.inf]]])
+def test_invalid_timing_samples_fail_early(values):
+    with pytest.raises(ValueError, match='Timing samples'):
+        benchmark.timing_summary(values)
+
+
+@pytest.fixture
+def completed(tmp_path):
+    directory = tmp_path / 'run'
+    directory.mkdir()
+    conditions = {'arguments': {'model': 'target_interaction', 'epochs': 120,
+                                'hidden_dim': 128, 'controls': {'sparse_pool': True},
+                                'limit_train_plays': None, 'limit_val_plays': None},
+                  'smoke_only': False, 'parameter_count': 42}
+    (directory / 'best.pt').write_bytes(b'fixture checkpoint; never torch.load this file')
+    result = {'conditions': conditions, 'best_pass': 87, 'best_rmse_yards': 0.6,
+              'checkpoint_sha256': benchmark.digest(directory / 'best.pt')}
+    for name, value in (
+        ('conditions.json', conditions), ('result.json', result),
+        ('status.json', {'state': 'complete', 'pass': 120}),
+        ('split.json', {'validation': [{'game_id': '10', 'play_id': '2', 'week': 17}]}),
+    ):
+        (directory / name).write_text(json.dumps(value))
+    return directory
+
+
+def update_conditions(directory, change):
+    conditions = benchmark.read_json(directory / 'conditions.json')
+    change(conditions)
+    result = benchmark.read_json(directory / 'result.json')
+    result['conditions'] = conditions
+    (directory / 'conditions.json').write_text(json.dumps(conditions))
+    (directory / 'result.json').write_text(json.dumps(result))
+
+
+def test_completed_run_hashes_and_inputs_are_immutable(completed):
+    before = {path.name: path.read_bytes() for path in completed.iterdir()}
+    run = benchmark.validate_run(completed)
+    assert run['name'] == 'run'
+    assert not run['smoke_only']
+    assert run['artifact_sha256']['best.pt'] == benchmark.digest(completed / 'best.pt')
+    benchmark.verify_run_unchanged(run)
+    assert before == {path.name: path.read_bytes() for path in completed.iterdir()}
+    (completed / 'status.json').write_text('{}')
+    with pytest.raises(ValueError, match='changed'):
+        benchmark.verify_run_unchanged(run)
+
+
+def test_checkpoint_hash_mismatch_is_rejected(completed):
+    (completed / 'best.pt').write_bytes(b'replaced checkpoint')
+    with pytest.raises(ValueError, match='checksum mismatch'):
+        benchmark.validate_run(completed)
+
+
+def test_missing_result_refuses_even_if_best_exists(completed):
+    (completed / 'result.json').unlink()
+    with pytest.raises(ValueError, match='completed result.json'):
+        benchmark.validate_run(completed, allow_smoke=True)
+
+
+@pytest.mark.parametrize('status', [dict(state='running', **{'pass': 120}),
+                                    dict(state='complete', **{'pass': 119})])
+def test_partial_run_status_cannot_be_benchmarked(completed, status):
+    (completed / 'status.json').write_text(json.dumps(status))
+    with pytest.raises(ValueError, match='complete status'):
+        benchmark.validate_run(completed)
+
+
+def test_conditions_must_agree_with_completed_result(completed):
+    conditions = benchmark.read_json(completed / 'conditions.json')
+    conditions['arguments']['hidden_dim'] = 64
+    (completed / 'conditions.json').write_text(json.dumps(conditions))
+    with pytest.raises(ValueError, match='conditions disagree'):
+        benchmark.validate_run(completed)
+
+
+@pytest.mark.parametrize('smoke_field', ['smoke_only', 'limit_train_plays', 'limit_val_plays'])
+def test_smoke_requires_explicit_diagnostic_flag(completed, smoke_field):
+    def change(value):
+        if smoke_field == 'smoke_only':
+            value[smoke_field] = True
+        else:
+            value['arguments'][smoke_field] = 8
+    update_conditions(completed, change)
+    with pytest.raises(ValueError, match='allow-smoke'):
+        benchmark.validate_run(completed)
+    assert benchmark.validate_run(completed, allow_smoke=True)['smoke_only']
+
+
+def test_restored_checkpoint_identity_and_selection_are_checked(completed):
+    run = benchmark.validate_run(completed)
+    checkpoint = {'state_dict': {'fake_tensor': 'metadata-only fixture'},
+                  'conditions': run['conditions'], 'model': 'target_interaction',
+                  'hidden_dim': 128, 'controls': {'sparse_pool': True},
+                  'epoch': 87, 'rmse_yards': 0.6, 'model_kind': 'ema'}
+    benchmark.validate_checkpoint(checkpoint, run)
+    for field, value in [('model', 'champion'), ('hidden_dim', 64), ('controls', {}),
+                         ('epoch', 120), ('rmse_yards', 0.7), ('model_kind', 'unknown'),
+                         ('state_dict', None), ('conditions', {})]:
+        changed = deepcopy(checkpoint)
+        changed[field] = value
+        with pytest.raises(ValueError):
+            benchmark.validate_checkpoint(changed, run)
+
+
+@pytest.mark.parametrize('best_pass', [True, 0, 121])
+def test_invalid_selection_pass_rejected(completed, best_pass):
+    result = benchmark.read_json(completed / 'result.json')
+    result['best_pass'] = best_pass
+    (completed / 'result.json').write_text(json.dumps(result))
+    with pytest.raises(ValueError):
+        benchmark.validate_run(completed)
+
+
+def test_numeric_play_selection_is_sorted_stable_and_score_independent():
+    frame = pd.DataFrame({'game_id': ['20', '10', '10'], 'play_id': ['1', '10', '2'],
+                          'game_play_id': ['20_1', '10_10', '10_2'], 'week': [18, 17, 17]})
+    original = frame.copy()
+    selected = benchmark.select_validation(frame, 2)
+    assert selected.game_play_id.tolist() == ['10_2', '10_10']
+    pd.testing.assert_frame_equal(selected, benchmark.select_validation(frame.iloc[::-1], 2))
+    pd.testing.assert_frame_equal(frame, original)
+    with pytest.raises(ValueError, match='only 3'):
+        benchmark.select_validation(frame, 4)
+    frame.loc[0, 'week'] = 16
+    with pytest.raises(ValueError, match='weeks 17..18'):
+        benchmark.select_validation(frame, 2)
+
+
+def test_stationary_placeholders_ignore_every_future_coordinate():
+    frame = pd.DataFrame({'game_play_id': ['play']})
+    history = np.arange(3 * 4 * 6, dtype=np.float32).reshape(3, 4, 6)
+    data = {'play': {'i_data': history, 'i_info_df': pd.DataFrame(),
+                     'ball_land_xy': np.array([20.0, 10.0]), 'passer_xy': history[2, :, :2],
+                     'receiver_xy': history[1, :, :2],
+                     'o_data': np.full((2, 5, 2), np.nan),
+                     'o_df': pd.DataFrame({'x': [np.inf], 'original_x': [np.nan]})}}
+    sanitized = benchmark.stationary_data(frame, data)['play']
+    expected = np.repeat(history[:2, -1:, :2], 5, axis=1)
+    np.testing.assert_array_equal(sanitized['o_data'], expected)
+    np.testing.assert_array_equal(sanitized['o_df'].to_numpy(), expected.reshape(-1, 2))
+    assert list(sanitized['o_df'].columns) == ['x', 'y']
+    assert np.isnan(data['play']['o_data']).all()
+
+
+def test_input_allowlist_cannot_pass_labels_masks_or_indexes():
+    sample = {name: object() for name in benchmark.MODEL_INPUTS}
+    sample.update(target=object(), auxiliary_target=object(), target_mask=object(),
+                  auxiliary_mask=object(), index=object(), original_future=object())
+    inputs = benchmark.inference_inputs(sample)
+    assert tuple(inputs) == benchmark.MODEL_INPUTS
+    assert all(inputs[name] is sample[name] for name in inputs)
+    assert not set(inputs) & {'target', 'auxiliary_target', 'target_mask', 'auxiliary_mask', 'index', 'original_future'}
+
+
+def test_cli_budget_defaults():
+    args = benchmark.parser().parse_args(['--root', 'runs', '--output', 'evidence'])
+    assert args.plays == 143 and args.repeats == 5 and args.warmup == 2
+    assert str(args.cache) == 'data/cache/leading_reference'
+    assert args.device == 'cpu'
+    assert not args.allow_smoke
+    assert benchmark.THREADS == 4

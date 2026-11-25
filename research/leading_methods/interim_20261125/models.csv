@@ -1,0 +1,5 @@
+rmse_yards,target_rows,coordinate_count,run,analysis_state,selected_pass,completed_passes,requested_passes,model_kind,parameter_count,training_elapsed_seconds
+0.51792657345614335,62758,125516,champion_common_seed0,interim,41,42,120,ema,5005452,532.10509637370706
+0.55092432951305215,62758,125516,coarse_to_fine_seed0,interim,42,42,120,ema,481854,533.6738969348371
+0.58427075968128783,62758,125516,spatiotemporal_seed0,interim,41,41,120,ema,818916,530.40891191363335
+0.56738484698118385,62758,125516,target_interaction_seed0,interim,25,34,120,live,1400109,539.86189034953713
