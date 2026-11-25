@@ -1,0 +1,7 @@
+{
+  "root": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round",
+  "plan_sha256": "a287bf3044a7d92c833ea44a2755aca1553566dce78a504d54a5cf79e03666e4",
+  "plan_id": "209d8993c09f46d9be66123e87a5eaed",
+  "jobs": 36,
+  "policy": "Preserve every existing run; next round waits for verified completion and fresh CUDA acceptance"
+}

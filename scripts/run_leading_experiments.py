@@ -748,6 +748,7 @@ def parser():
                         help='Require qualifying samples over this idle window')
     result.add_argument('--max-utilization', type=int, default=10)
     result.add_argument('--resume', action='store_true')
+    result.add_argument('--expected-cache-sha256', help='Require the exact previously accepted cache before launching any job')
     return result
 
 
@@ -763,6 +764,9 @@ def run(args):
     jobs = validate_jobs(read_json(plan_path), args.hidden_dim, args.limit_train_plays, args.limit_val_plays)
     trainer = WORKSPACE / 'scripts/train_leading.py'
     cache_hash = validate_assets(jobs, cache, trainer)
+    expected_cache = getattr(args, 'expected_cache_sha256', None)
+    if expected_cache is not None and cache_hash != expected_cache:
+        raise ValueError('Cache differs from the preflight-accepted SHA256; no jobs launched')
     python = WORKSPACE / '.venv-neural/bin/python'
     if not python.is_file():
         raise ValueError(f'Missing neural Python interpreter: {python}')
