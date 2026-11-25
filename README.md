@@ -1,5 +1,10 @@
 # Predicting NFL Player Trajectories with Temporal and Interaction Modeling
 
+Public solution sources are archived with versioned hashes in
+`research/public_solutions/manifest.json`. The ongoing neural comparison uses
+`docs/neural_reproduction_protocol.md`; results from these new experiments
+are separate from the original report and saved baselines below.
+
 Mid-term milestone (weeks 6–9): split confirmed, data audited, both baselines
 implemented, mid-term report delivered.
 
@@ -121,7 +126,8 @@ python3 scripts/make_figs.py      # report figures
 python3 scripts/make_report.py    # reports/midterm_report.pdf
 ```
 
-Everything is CPU-only; XGBoost here has no CUDA build and none is needed.
+The original tree pipeline is CPU-only. New neural reproduction experiments
+use CUDA and the separate pinned `requirements-neural.lock` environment.
 
 ## Layout
 
