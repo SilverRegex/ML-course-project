@@ -1,0 +1,69 @@
+{"training_plays": 32, "validation_plays": 8, "parameter_count": 481854, "gpu_name": "NVIDIA A800-SXM4-80GB"}
+Traceback (most recent call last):
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_leading.py", line 216, in <module>
+    main()
+    ~~~~^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/train_leading.py", line 167, in main
+    prediction = model(inputs)
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/src/nfl_coarse_to_fine.py", line 211, in forward
+    temporal = self._encode_history(clean['dynamic'], player, history)
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/src/nfl_coarse_to_fine.py", line 160, in _encode_history
+    sequence = sequence.index_copy(0, active, aligned)
+RuntimeError: index_copy_(): self and source expected to have the same dtype, but got (self) Float and (source) Half
+============================= test session starts ==============================
+platform linux -- Python 3.13.11, pytest-9.1.1, pluggy-1.7.0 -- /DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python
+rootdir: /DATA/disk0/zuocy/workspace/ml/ML-course-project
+configfile: pytest.ini
+plugins: platformdirs-4.14.8
+collecting ... collected 43 items
+
+tests/test_coarse_to_fine.py::test_contract_and_toggles[True-True] PASSED [  2%]
+tests/test_coarse_to_fine.py::test_contract_and_toggles[True-False] PASSED [  4%]
+tests/test_coarse_to_fine.py::test_contract_and_toggles[False-True] PASSED [  6%]
+tests/test_coarse_to_fine.py::test_contract_and_toggles[False-False] PASSED [  9%]
+tests/test_coarse_to_fine.py::test_interpolation_anchor_and_single_normalization[True-1] PASSED [ 11%]
+tests/test_coarse_to_fine.py::test_interpolation_anchor_and_single_normalization[True-15] PASSED [ 13%]
+tests/test_coarse_to_fine.py::test_interpolation_anchor_and_single_normalization[True-48] PASSED [ 16%]
+tests/test_coarse_to_fine.py::test_interpolation_anchor_and_single_normalization[False-1] PASSED [ 18%]
+tests/test_coarse_to_fine.py::test_interpolation_anchor_and_single_normalization[False-15] PASSED [ 20%]
+tests/test_coarse_to_fine.py::test_interpolation_anchor_and_single_normalization[False-48] PASSED [ 23%]
+tests/test_coarse_to_fine.py::test_intermediate_residual_is_interpolated_and_preserves_anchor PASSED [ 25%]
+tests/test_coarse_to_fine.py::test_gate_intervention_and_neighbor_influence PASSED [ 27%]
+tests/test_coarse_to_fine.py::test_poisoned_player_and_frame_padding_are_inert PASSED [ 30%]
+tests/test_coarse_to_fine.py::test_short_history_is_chronological_and_padding_location_independent PASSED [ 32%]
+tests/test_coarse_to_fine.py::test_finite_backward_through_external_gaussian_loss[True-True] PASSED [ 34%]
+tests/test_coarse_to_fine.py::test_finite_backward_through_external_gaussian_loss[False-False] PASSED [ 37%]
+tests/test_coarse_to_fine.py::test_player_permutation_equivariance[True] PASSED [ 39%]
+tests/test_coarse_to_fine.py::test_player_permutation_equivariance[False] PASSED [ 41%]
+tests/test_coarse_to_fine.py::test_empty_play_singleton_and_no_label_use PASSED [ 44%]
+tests/test_coarse_to_fine.py::test_nonfinite_observed_inputs_fail_early[dynamic] PASSED [ 46%]
+tests/test_coarse_to_fine.py::test_nonfinite_observed_inputs_fail_early[static] PASSED [ 48%]
+tests/test_coarse_to_fine.py::test_nonfinite_observed_inputs_fail_early[positions] PASSED [ 51%]
+tests/test_coarse_to_fine.py::test_nonfinite_observed_inputs_fail_early[velocities] PASSED [ 53%]
+tests/test_coarse_to_fine.py::test_nonfinite_observed_inputs_fail_early[orientation] PASSED [ 55%]
+tests/test_coarse_to_fine.py::test_nonfinite_observed_inputs_fail_early[ball] PASSED [ 58%]
+tests/test_coarse_to_fine.py::test_masks_statistics_and_missing_history_fail_early PASSED [ 60%]
+tests/test_coarse_to_fine.py::test_invalid_configuration[options0] PASSED [ 62%]
+tests/test_coarse_to_fine.py::test_invalid_configuration[options1] PASSED [ 65%]
+tests/test_coarse_to_fine.py::test_invalid_configuration[options2] PASSED [ 67%]
+tests/test_coarse_to_fine.py::test_invalid_configuration[options3] PASSED [ 69%]
+tests/test_coarse_to_fine.py::test_invalid_configuration[options4] PASSED [ 72%]
+tests/test_coarse_to_fine.py::test_invalid_configuration[options5] PASSED [ 74%]
+tests/test_coarse_to_fine.py::test_factorization_matches_expanded_outputs_and_gradients[0.0-True-dtype0] PASSED [ 76%]
+tests/test_coarse_to_fine.py::test_factorization_matches_expanded_outputs_and_gradients[0.0-True-dtype1] PASSED [ 79%]
+tests/test_coarse_to_fine.py::test_factorization_matches_expanded_outputs_and_gradients[0.0-False-dtype0] PASSED [ 81%]
+tests/test_coarse_to_fine.py::test_factorization_matches_expanded_outputs_and_gradients[0.0-False-dtype1] PASSED [ 83%]
+tests/test_coarse_to_fine.py::test_factorization_matches_expanded_outputs_and_gradients[0.25-True-dtype0] PASSED [ 86%]
+tests/test_coarse_to_fine.py::test_factorization_matches_expanded_outputs_and_gradients[0.25-True-dtype1] PASSED [ 88%]
+tests/test_coarse_to_fine.py::test_factorization_matches_expanded_outputs_and_gradients[0.25-False-dtype0] PASSED [ 90%]
+tests/test_coarse_to_fine.py::test_factorization_matches_expanded_outputs_and_gradients[0.25-False-dtype1] PASSED [ 93%]
+tests/test_coarse_to_fine.py::test_neighbor_context_does_not_materialize_pairwise_hidden_width PASSED [ 95%]
+tests/test_coarse_to_fine.py::test_cpu_autocast_packed_history_and_finite_backward[True-True] PASSED [ 97%]
+tests/test_coarse_to_fine.py::test_cpu_autocast_packed_history_and_finite_backward[False-False] PASSED [100%]
+
+============================== 43 passed in 2.17s ==============================

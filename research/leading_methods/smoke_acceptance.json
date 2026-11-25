@@ -1,0 +1,42 @@
+[
+  {
+    "model": "champion",
+    "run": "out/neural/leading_smoke_20261125/champion_ema_verified",
+    "training_plays": 32,
+    "validation_plays": 8,
+    "passes": 2,
+    "purpose": "execution and finite mixed-precision/EMA gradients only",
+    "checkpoint_sha256": "ccc47edb4fbc6a1bb294034edb88475455c3a5721a392bbbbea89c572a0644ef",
+    "parameter_count": 5005452
+  },
+  {
+    "model": "target_interaction",
+    "run": "out/neural/leading_smoke_20261125/target_interaction",
+    "training_plays": 32,
+    "validation_plays": 8,
+    "passes": 2,
+    "purpose": "execution and finite mixed-precision/EMA gradients only",
+    "checkpoint_sha256": "664ba015cedbf0f1f3a714b49384cf264a46ed146fc77853f683bca49f343361",
+    "parameter_count": 1400109
+  },
+  {
+    "model": "spatiotemporal",
+    "run": "out/neural/leading_smoke_20261125/spatiotemporal",
+    "training_plays": 32,
+    "validation_plays": 8,
+    "passes": 2,
+    "purpose": "execution and finite mixed-precision/EMA gradients only",
+    "checkpoint_sha256": "c799550804536c3aa4a6ed4568f49323ee8760609b3ffbd305969881654399e9",
+    "parameter_count": 818916
+  },
+  {
+    "model": "coarse_to_fine",
+    "run": "out/neural/leading_smoke_20261125/coarse_to_fine_deterministic_verified",
+    "training_plays": 32,
+    "validation_plays": 8,
+    "passes": 2,
+    "purpose": "finite FP16 gradients, EMA, strict deterministic CUDA interpolation",
+    "checkpoint_sha256": "913b76e5e2fddb7ae0f1ca23cbeb00e3a69206a6966424db8f8302e33fd78b4d",
+    "parameter_count": 481854
+  }
+]

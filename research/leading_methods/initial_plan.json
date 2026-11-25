@@ -1,0 +1,12 @@
+{
+  "purpose": "Common numerical-recipe architecture comparison, not winner score reproduction",
+  "training_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  "validation_weeks": [17, 18],
+  "cache": "data/cache/leading_reference",
+  "jobs": [
+    {"name": "champion_common_seed0", "model": "champion", "seed": 0, "epochs": 120},
+    {"name": "target_interaction_seed0", "model": "target_interaction", "seed": 0, "epochs": 120, "hidden_dim": 128},
+    {"name": "spatiotemporal_seed0", "model": "spatiotemporal", "seed": 0, "epochs": 120, "hidden_dim": 128},
+    {"name": "coarse_to_fine_seed0", "model": "coarse_to_fine", "seed": 0, "epochs": 120, "hidden_dim": 128}
+  ]
+}

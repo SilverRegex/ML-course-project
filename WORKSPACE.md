@@ -1,6 +1,6 @@
 # Workspace checkpoint
 
-The current branch is `codex/public-solution-study`. The earlier correction
+The current branch is `codex/leading-methods-study`. The earlier correction
 commits are included. Work files remain under the course-project workspace;
 raw data, caches, checkpoints, wheels and staged Kaggle packages are ignored by
 Git. The report-writing goal was withdrawn; the current work concerns
@@ -61,8 +61,24 @@ training, submission polling or course-project GPU jobs remain active.
 
 ## Process state
 
-All eight validation runs and the final fit completed. No course-project GPU
-training remains running at this checkpoint. GPU availability can change;
-reinspect before starting additional jobs. Several completed subagents hit
-service usage limits during later reviews; their saved implementations were
-integrated and independently tested.
+The earlier validation runs, final fit and official submission completed.
+The user now requests local reconstruction of other leading methods, an
+evidence-based advantages comparison, and then a stronger/simpler original
+method. Six existing subagents were reused: three model workers, one original
+source search, one GPU-launcher worker and one independent dataset verifier.
+The three new modules and common source-numerical runner have passed 146
+focused integration checks, 24 launcher checks and real-data CUDA smoke checks.
+The shared adapter reloads the old champion checkpoint on all 62,758 validation
+rows to RMSE 0.480041273527, within 8.55e-9 yards of the original score.
+
+The first full plan is `research/leading_methods/initial_plan.json`: common
+champion baseline, target-specific ball-node interaction, spatio-temporal
+attention, and coarse-to-fine GRU, each seed 0 / 120 passes. Protocol is
+`docs/leading_methods_protocol.md`; source-faithful claims must be distinguished
+from writeup reconstructions. The common raw-data cache is
+`data/cache/leading_reference/`. Monitor root is
+`out/neural/leading_round_20261125/`, with separate job logs under its `logs/`.
+The coordinator launcher log is `logs/reproduction/leading_round_launcher.log`.
+Reinspect GPU occupancy before new jobs; all GPUs are authorized, but busy GPUs
+are avoided. GPU resource changes and process IDs are saved by the launcher.
+Do not mutate launched model/data/runner sources during these runs.

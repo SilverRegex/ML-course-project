@@ -1,0 +1,18 @@
+{"time_utc": "2026-11-25T07:44:53.972301+00:00", "event": "reading_raw_csvs", "path": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train"}
+{"time_utc": "2026-11-25T07:45:12.037841+00:00", "event": "checking_alignment", "training_plays": 12544, "validation_plays": 1559}
+{"time_utc": "2026-11-25T07:45:17.231316+00:00", "event": "alignment_progress", "completed": 1000, "total": 14103}
+{"time_utc": "2026-11-25T07:45:21.554713+00:00", "event": "alignment_progress", "completed": 2000, "total": 14103}
+{"time_utc": "2026-11-25T07:45:25.895072+00:00", "event": "alignment_progress", "completed": 3000, "total": 14103}
+{"time_utc": "2026-11-25T07:45:30.219193+00:00", "event": "alignment_progress", "completed": 4000, "total": 14103}
+{"time_utc": "2026-11-25T07:45:34.550738+00:00", "event": "alignment_progress", "completed": 5000, "total": 14103}
+{"time_utc": "2026-11-25T07:45:38.892254+00:00", "event": "alignment_progress", "completed": 6000, "total": 14103}
+{"time_utc": "2026-11-25T07:45:43.231496+00:00", "event": "alignment_progress", "completed": 7000, "total": 14103}
+{"time_utc": "2026-11-25T07:45:47.577056+00:00", "event": "alignment_progress", "completed": 8000, "total": 14103}
+{"time_utc": "2026-11-25T07:45:51.913282+00:00", "event": "alignment_progress", "completed": 9000, "total": 14103}
+{"time_utc": "2026-11-25T07:45:56.247648+00:00", "event": "alignment_progress", "completed": 10000, "total": 14103}
+{"time_utc": "2026-11-25T07:46:00.580454+00:00", "event": "alignment_progress", "completed": 11000, "total": 14103}
+{"time_utc": "2026-11-25T07:46:04.917679+00:00", "event": "alignment_progress", "completed": 12000, "total": 14103}
+{"time_utc": "2026-11-25T07:46:09.254064+00:00", "event": "alignment_progress", "completed": 13000, "total": 14103}
+{"time_utc": "2026-11-25T07:46:13.598700+00:00", "event": "alignment_progress", "completed": 14000, "total": 14103}
+{"time_utc": "2026-11-25T07:46:14.056052+00:00", "event": "building_source_data_dict", "plays": 14103}
+{"time_utc": "2026-11-25T07:47:07.528375+00:00", "event": "complete", "training_plays": 12544, "validation_plays": 1559, "cache_bytes": 199476094}

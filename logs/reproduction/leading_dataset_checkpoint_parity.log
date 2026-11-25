@@ -1,0 +1,12 @@
+{
+  "validation_weeks": [
+    17,
+    18
+  ],
+  "rows": 62758,
+  "plays": 1559,
+  "device": "cpu",
+  "source_checkpoint_rmse_yards": 0.48004126497989125,
+  "new_dataset_adapter_rmse_yards": 0.48004127352716064,
+  "difference": 8.54726939225614e-09
+}
