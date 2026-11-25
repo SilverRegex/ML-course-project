@@ -106,6 +106,71 @@ def test_resume_adopts_only_matching_command_and_process_identity(job, launch_re
         launcher.resume_job(job, Path(record['output']), None, [process])
 
 
+def test_resume_uses_recorded_master_identity_despite_forked_worker_argv(job, launch_record):
+    _, record = launch_record
+    command = tuple(record['command'])
+    master = launcher.Process(42, 100.0, command, parent_pid=1)
+    worker_one = launcher.Process(43, 101.0, command, parent_pid=42)
+    worker_two = launcher.Process(44, 102.0, command, parent_pid=42)
+    # Workers may precede the trainer in the process inventory.
+    processes = [worker_two, worker_one, master]
+    identity = dict(pid=42, created=100.0)
+    assert launcher.resume_job(job, Path(record['output']), record, processes, identity) == ('running', master)
+    # The spawn/identity-write interruption window can also recover the one
+    # provable ancestor without adopting either inherited-command worker.
+    assert launcher.matching_process(record, processes) == master
+
+
+def test_resume_traces_worker_ancestry_and_rejects_unrelated_master(launch_record):
+    _, record = launch_record
+    command = tuple(record['command'])
+    master = launcher.Process(42, 100.0, command, parent_pid=1)
+    helper = launcher.Process(43, 101.0, ('worker-helper',), parent_pid=42)
+    worker = launcher.Process(44, 102.0, command, parent_pid=43)
+    identity = dict(pid=42, created=100.0)
+    assert launcher.matching_process(record, [worker, helper, master], identity) == master
+    unrelated = launcher.Process(50, 103.0, command, parent_pid=1)
+    for recorded_identity in (identity, None):
+        with pytest.raises(ValueError, match='unrelated masters'):
+            launcher.matching_process(record, [worker, helper, unrelated, master], recorded_identity)
+    changed = launcher.Process(50, 103.0, command + ('--extra',), parent_pid=1)
+    with pytest.raises(ValueError, match='different command'):
+        launcher.matching_process(record, [worker, helper, changed, master], identity)
+
+
+def test_resume_never_adopts_orphan_worker_or_reused_parent_pid(launch_record):
+    _, record = launch_record
+    command = tuple(record['command'])
+    identity = dict(pid=42, created=100.0)
+    worker = launcher.Process(43, 101.0, command, parent_pid=42)
+    with pytest.raises(ValueError, match='identity is absent'):
+        launcher.matching_process(record, [worker], identity)
+    reused_master = launcher.Process(42, 102.0, command, parent_pid=1)
+    with pytest.raises(ValueError, match='identity changed'):
+        launcher.matching_process(record, [worker, reused_master], identity)
+    with pytest.raises(ValueError, match='unrelated masters'):
+        launcher.matching_process(record, [worker, reused_master])
+
+
+def test_process_inventory_records_psutil_parent_pid(monkeypatch, launch_record):
+    _, record = launch_record
+    infos = [dict(pid=42, ppid=1, create_time=100.0, cmdline=record['command'], status='running'),
+             dict(pid=43, ppid=42, create_time=101.0, cmdline=record['command'], status='sleeping')]
+
+    class Snapshot:
+        def __init__(self, info):
+            self.info = info
+
+    def processes(attributes):
+        assert 'ppid' in attributes
+        return [Snapshot(info) for info in infos]
+
+    monkeypatch.setattr(launcher.psutil, 'process_iter', processes)
+    inventory = launcher.process_inventory()
+    assert inventory[1].parent_pid == inventory[0].pid
+    assert launcher.matching_process(record, inventory, dict(pid=42, created=100.0)) == inventory[0]
+
+
 def test_resume_does_not_restart_abandoned_jobs(job, launch_record):
     _, record = launch_record
     output = Path(record['output'])

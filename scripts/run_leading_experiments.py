@@ -69,6 +69,7 @@ class Process:
     pid: int
     created: float
     command: tuple
+    parent_pid: int = None
 
 
 def utc_now():
@@ -202,11 +203,11 @@ def available_gpu(devices, selected, reserved, memory_limit=4096, utilization_li
 def process_inventory():
     # Container nvidia-smi process IDs are deliberately never queried.
     processes = []
-    for process in psutil.process_iter(['pid', 'create_time', 'cmdline', 'status']):
+    for process in psutil.process_iter(['pid', 'ppid', 'create_time', 'cmdline', 'status']):
         try:
             info = process.info
             if info['cmdline'] and info['status'] != psutil.STATUS_ZOMBIE:
-                processes.append(Process(info['pid'], info['create_time'], tuple(info['cmdline'])))
+                processes.append(Process(info['pid'], info['create_time'], tuple(info['cmdline']), info['ppid']))
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             continue
     return processes
@@ -228,17 +229,52 @@ def process_targets_output(process, output):
 
 
 def matching_process(record, processes, identity=None):
+    """Match the trainer master; forked DataLoader descendants inherit its argv."""
+    by_pid = {process.pid: process for process in processes}
+
+    def descendant(process, master):
+        seen = {process.pid}
+        while process.parent_pid in by_pid and process.parent_pid not in seen:
+            parent = by_pid[process.parent_pid]
+            # A younger parent indicates a reused PID, not proven ancestry.
+            if parent.created > process.created:
+                return False
+            if parent.pid == master.pid:
+                return True
+            seen.add(parent.pid)
+            process = parent
+        return False
+
     candidates = [process for process in processes if process_targets_output(process, Path(record['output']))]
-    if any(list(process.command) != record['command'] for process in candidates):
-        raise ValueError('A different command is using this output directory')
-    if len(candidates) > 1:
-        raise ValueError('Multiple processes are using this output directory')
-    if not candidates:
-        return None
-    process = candidates[0]
-    if identity and (process.pid != identity['pid'] or abs(process.created - identity['created']) > 0.01):
-        raise ValueError('Recorded process identity changed; refusing PID reuse')
-    return process
+    if len({process.pid for process in candidates}) != len(candidates):
+        raise ValueError('Multiple processes have duplicate inventory PID entries')
+    if identity:
+        master = by_pid.get(identity['pid'])
+        if master is None:
+            if candidates:
+                raise ValueError('Recorded process identity is absent; refusing to adopt workers or unrelated masters')
+            return None
+        if abs(master.created - identity['created']) > 0.01:
+            raise ValueError('Recorded process identity changed; refusing PID reuse')
+        if list(master.command) != record['command']:
+            raise ValueError('A different command is using the recorded trainer PID')
+    else:
+        if not candidates:
+            return None
+        masters = [process for process in candidates
+                   if not any(other.pid != process.pid and descendant(process, other) for other in candidates)]
+        if len(masters) != 1:
+            raise ValueError('Multiple processes are unrelated masters using this output directory')
+        master = masters[0]
+        if list(master.command) != record['command']:
+            raise ValueError('A different command is using this output directory')
+    for process in candidates:
+        if process.pid == master.pid or descendant(process, master):
+            continue
+        if list(process.command) != record['command']:
+            raise ValueError('A different command is using this output directory')
+        raise ValueError('Multiple processes are unrelated masters using this output directory')
+    return master
 
 
 def validate_record(record, plan, job, output):
