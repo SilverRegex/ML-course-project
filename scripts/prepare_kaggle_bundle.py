@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,6 +58,14 @@ def main():
         destination = dataset / name
         destination.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT / name, destination)
+    # Kaggle datasets create skips subdirectories by default. Package project
+    # modules as a top-level archive so every required module is uploaded.
+    with zipfile.ZipFile(dataset / 'code.zip', 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+        for name in sorted(source_paths):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(info, (dataset / name).read_bytes())
+    shutil.rmtree(dataset / 'src')
     if args.kind == 'reference':
         shutil.copyfile(ROOT / 'research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py',
                         dataset / 'champion_source.py')

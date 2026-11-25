@@ -112,5 +112,6 @@
     "validation_prediction_sha256": "1bbca4f7c74ef768b63772682241817f1b90be0cc7fb4b1c77170e75324ce18a"
   },
   "same_gpu_repeat_predictions_identical": true,
-  "purpose": "Pipeline and determinism verification; tiny training subsets, not performance evidence."
+  "purpose": "Pipeline and determinism verification; tiny training subsets, not performance evidence.",
+  "gru_same_hardware_repeat_predictions_identical": true
 }

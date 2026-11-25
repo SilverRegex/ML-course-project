@@ -29,10 +29,11 @@ Stage the completed all-week model with the actual account username:
 ```
 
 The generated model dataset contains its pinned champion source, required
-project modules, checkpoint, training conditions and checksums. The notebook
+project modules in a top-level `code.zip`, checkpoint, training conditions and checksums. The notebook
 metadata requests a private GPU kernel with Internet disabled. Dataset creation
 is private by default. Preserve attribution to the archived author and verify
 the dataset metadata's license selection before any public redistribution.
+The top-level archive avoids the CLI's default behavior of skipping subdirectories.
 
 Verify locally in a fresh output directory, using the official public gateway:
 

@@ -1,0 +1,14 @@
+{
+  "purpose": "Official local gateway with packaged source code, selected temporal-validation checkpoint",
+  "rows": 5837,
+  "columns": [
+    "id",
+    "x",
+    "y"
+  ],
+  "exact_request_id_set": true,
+  "finite": true,
+  "checkpoint_sha256": "933ec6edacc7e7ae4d22f87337110d2dffb6c86eed4c26a11879091dfb46bc56",
+  "submission_sha256": "c51e290bf8fdce9913ed2441d03a62366c65a747e23c56e2f1cafff1d6662343",
+  "official_score": null
+}

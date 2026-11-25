@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import zipfile
 
 os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
 os.environ.setdefault('no_grpc_proxy', 'localhost,127.0.0.1,::1')
@@ -31,7 +32,15 @@ def locate_bundle():
 
 
 BUNDLE, MANIFEST = locate_bundle()
-sys.path.insert(0, str(BUNDLE / 'src'))
+runtime_code = Path.cwd() / 'nfl_runtime_code'
+runtime_code.mkdir(exist_ok=True)
+with zipfile.ZipFile(BUNDLE / 'code.zip') as archive:
+    for name in archive.namelist():
+        member = Path(name)
+        if member.is_absolute() or '..' in member.parts or member.parts[0] != 'src':
+            raise ValueError(f'Unexpected code archive member: {name}')
+    archive.extractall(runtime_code)
+sys.path.insert(0, str(runtime_code / 'src'))
 device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
 torch.set_num_threads(4)
 torch.use_deterministic_algorithms(True)

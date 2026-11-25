@@ -234,7 +234,7 @@ def caption(figure, text, timestamp):
 def plot_learning_curves(runs, output, timestamp):
     panels = panel_groups(runs)
     figure, axes = plt.subplots(1, len(panels), figsize=(7.4 * len(panels), 6.8), squeeze=False,
-                                sharex=True, sharey=True)
+                                sharex=False, sharey=True)
     for axis, (title, group) in zip(axes[0], panels):
         for index, run in enumerate(group):
             color = "#B66A17" if run.reference else COLORS[index % len(COLORS)]
@@ -248,18 +248,13 @@ def plot_learning_curves(runs, output, timestamp):
         axis.set_xlabel("Actual training dataset passes")
         axis.xaxis.set_major_locator(MaxNLocator(integer=True))
         axis.set_ylim(bottom=0)
-        axis.grid(True)
-        axis.legend(loc="upper right", frameon=True, framealpha=0.9)
-    # Set shared limits only after all lines have been plotted; setting a limit
-    # in the first panel disables autoscaling before the longer reference arrives.
-    maximum_pass = max(run.passes[-1] for run in runs)
-    axes[0, 0].set_xlim(0, maximum_pass * 1.04)
-    for axis in axes[0]:
+        maximum_pass = max(run.passes[-1] for run in group)
+        axis.set_xlim(0, maximum_pass * 1.04)
         lower, upper = axis.get_xlim()
         if lower > 1 or upper < maximum_pass:
-            raise RuntimeError("Learning-curve x limits clip the logged dataset passes")
-    print(f"Learning-curve x limits: {lower:g} to {upper:g}; "
-          f"maximum pass in the frozen log snapshot: {maximum_pass:g}")
+            raise RuntimeError('Learning-curve x limits clip the logged dataset passes')
+        axis.grid(True)
+        axis.legend(loc="upper right", frameon=True, framealpha=0.9)
     axes[0, 0].set_ylabel("Validation pooled coordinate RMSE (yards)")
     figure.suptitle("Neural learning curves" + (" — interim snapshot" if any(not r.complete for r in runs) else ""), fontsize=16)
     caption(figure, "Controls: one pass per epoch. Reference: actual_pass, six passes per source logical epoch. "

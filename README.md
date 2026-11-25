@@ -4,6 +4,11 @@ Public solution sources are archived with versioned hashes in
 `research/public_solutions/manifest.json`. The ongoing neural comparison uses
 `docs/neural_reproduction_protocol.md`; results from these new experiments
 are separate from the original report and saved baselines below.
+Completed neural results and their limits are in `docs/neural_experiment_results.md`.
+The original champion numerical pipeline reaches validation RMSE 0.480041 yards
+on all weeks-17–18 targets after training on weeks 1–16, with its best checkpoint
+at pass 97. The final submission fit uses weeks 1–18 and that fixed pass count;
+official Kaggle scoring requires the separate workflow in `docs/kaggle_submission.md`.
 
 Mid-term milestone (weeks 6–9): split confirmed, data audited, both baselines
 implemented, mid-term report delivered.
