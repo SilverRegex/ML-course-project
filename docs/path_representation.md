@@ -1,0 +1,201 @@
+# Path functions and latent switching dynamics
+
+This is an implemented research hypothesis with CPU correctness evidence and a
+separate label-informed representation diagnostic. There is no trained model,
+forecast validation score, demonstrated improvement, or novelty claim. The
+shared `ObservedPlayEncoder` is a comparison scaffold rather than a faithful
+reconstruction of an existing champion architecture. The coordinator owns
+adapter, trainer and launcher integration; this implementation edits none of
+those shared files or any reference sources, data or checkpoints.
+
+## Public interface and observations
+
+`src/nfl_path_models.py` exports:
+
+```python
+PathTrajectoryModel(
+    hidden_dim=128, horizon=48, representation='direct',
+    num_controls=10, num_modes=3, phase='physical_time',
+    known_forecast_horizon=False, local_residual=0.,
+    max_acceleration=12., spatial=True, heads=4,
+)
+path_objective(output, batch)  # {'loss', 'position_mse_yards2'}
+cubic_bspline_basis(time, num_controls, duration=4.8, derivative=0)
+decode_bspline(controls, basis)
+integrate_accelerations(initial_velocity, accelerations, dt=0.1)
+```
+
+`forward(batch)` filters its input through `observation_inputs`, consumes
+observed dynamic/static features and masks, and uses the common encoder.
+Switching additionally reads the last valid observed physical velocity.
+`requested_player_mask` and `forecast_horizon` validate the inference request
+and determine `forecast_mask`. Forward cannot consume `target`, `target_mask`,
+future coordinates or tactic labels. Non-target real players remain observed
+context; they never receive invented zero future supervision.
+
+For batch size `B`, player slots `P` and forecast capacity `H`, physical
+displacements and `mean` have shape `[B,P,H,2]`. Here displacement is canonical
+future x/y minus the last observed x/y, measured in yards. The public mean is
+standardized exactly once as `(displacement - target_mean) / target_std` with
+the existing fixed source statistics. Those statistics' fitting provenance
+remains unknown; this module estimates no new statistics. Predictions outside
+the request encode physical zero, so their standardized means can be nonzero.
+
+`raw_variance[B,P,H,2]`, `auxiliary_mean[B,P,H,4]`, and
+`auxiliary_raw_variance[B,P,H,4]` are declared untrained compatibility zeros.
+They provide no uncertainty or motion-supervision claim. `path_objective`
+calculates pooled physical coordinate mean squared error in yards squared,
+using the explicit supervision mask and restoring anisotropic scales once.
+It permits missing supervision within the request but rejects labels outside
+the request. It removes poisoned padding before arithmetic; masked target and
+prediction gradients are zero. There is no auxiliary, switching, spline,
+smoothness or other hidden objective. Integration must call this objective or
+an equivalent physical point loss, not infer a Gaussian objective from dummy
+variance fields.
+
+## Representations and clocks
+
+`direct` predicts all `H` physical x/y displacements independently through one
+linear head from the encoded context. At `H=48`, that is 96 scalar outputs per
+player. It is the larger unconstrained representation control.
+
+`bspline` predicts `K-1` free physical x/y control points, where `K` means
+`num_controls` **including** the first control. The first control is an exact
+physical zero, not a standardized zero or an estimated release position. The
+linear decoder uses a clamped uniform cubic B-spline with four repeated knots
+at each endpoint and `K-4` uniformly spaced interior knots. It preserves the
+partition of unity, constant controls and linear trajectories represented at
+Greville abscissae (each control's three following knot locations averaged).
+Anchoring excludes a nonzero constant displacement at release. Future frames
+1–48 are evaluated at 0.1–4.8 physical seconds; the release frame at zero is
+implicit and exact. Derivative orders 1 and 2 return basis derivatives per
+second and per second squared, respectively. Beyond a supplied arrival
+duration, the spline holds its endpoint; derivative helpers return zero there.
+Only requested frames are scored. Smooth cubic paths cannot exactly reproduce
+an arbitrary sharp velocity corner, as the analytic counterexample checks.
+
+`local_residual=0` disables residual parameters entirely. A positive value
+adds a scalar-weighted direct head over every future frame. That option is a
+larger representation and must be reported separately; it is not a same-capacity
+spline comparison. Its implicit release residual is zero, and its first
+predicted residual occurs at 0.1 seconds.
+
+`switching` predicts a small number of context-dependent acceleration vectors
+in yards per second squared. A learned context-and-phase network produces
+softmax probabilities for those latent modes at every future frame. Their
+weighted acceleration is integrated using
+`d_next = d + v*0.1 + 0.5*a*0.1**2` and `v_next = v + a*0.1`, starting at
+physical displacement zero and the last valid observed velocity. These steps
+are exact for piecewise-constant acceleration. Each acceleration component is
+bounded by `max_acceleration*tanh(raw)`; the default 12 is a declared modeling
+choice with no empirical selection evidence. The default is three modes, with
+one mode providing a fixed-acceleration control. There are no observed tactic
+labels, sampled discrete states, hidden Markov transitions, or state-dependent
+feedback. Mode probabilities describe a deterministic soft acceleration path;
+they do not establish uncertainty calibration or a mixture of complete paths.
+
+The default `phase='physical_time'`, `known_forecast_horizon=False` uses a
+fixed **4.8-second** spline basis even with a shorter model capacity or request.
+Changing requested length changes masking alone and cannot change overlapping
+predictions. `phase='arrival_progress'` uses physical time divided by the known
+arrival duration, equivalently frame index divided by requested horizon. It
+requires `known_forecast_horizon=True`; absent metadata fails. That flag adds
+explicit horizon conditioning to every representation. For direct prediction,
+arrival conditioning supplies the length to the context, while the head still
+returns one output per physical future frame. Switching may condition its mode
+probabilities on arrival progress, but integration always uses 0.1 **physical
+seconds**. No horizon is inferred from labels or label masks.
+
+Diagnostic output fields include `physical_displacement`, `forecast_mask`,
+`physical_time`, and `phase_values`; splines also expose `controls_physical`
+and `basis`; switching exposes `mode_probabilities`, `mode_accelerations`,
+`accelerations`, and `velocities`. Physical trajectories, velocities and
+accelerations are masked by the request. Basis and mode parameters are
+observation-derived diagnostics; they are not supervision masks.
+
+## CPU implementation acceptance
+
+The exact launch commands, source SHA-256 hashes, environment and outcomes are
+in `research/implementation_phase/path_models_acceptance.json`; ordinary output
+is `logs/reproduction/implementation_path_models_tests.log`. The focused suite
+uses `.venv-neural/bin/python`, empty `CUDA_VISIBLE_DEVICES`, disabled bytecode,
+four OpenMP threads, one OpenBLAS thread and **one torch thread**. Temporary
+test files are restricted to `tests/.tmp/implementation_path_models`.
+
+The final suite checks analytic Bernstein values and derivatives, partition
+and endpoints, constant/linear reproduction, a sharp-turn representation
+counterexample, exact inertial and accelerated paths, last-valid velocity,
+switching versus the best fixed acceleration, poisoned missing history,
+permutation equivariance, anisotropic normalization, supervision gaps and zero
+masked gradients, known-request-only phase conditioning, and raw float64
+label rebasing. Five tiny synthetic configurations each take one CPU optimizer
+step, including the optional residual and arrival-conditioned variants. These
+steps test autograd and parameter updates only; there is no full training.
+
+## Oracle diagnostic and evidence
+
+`scripts/audit_path_representation.py` checksum-verifies
+`data/cache/leading_reference/data.pkl` before trusted local pickle loading.
+It fits each target path's coefficients against that path's future labels
+**only as a representation diagnostic**. Knots are fixed, not learned from
+training or validation. It reports all predeclared `K=[6,10,16]` configurations
+on both clocks, selects no hyperparameter, and keeps training weeks 1–16
+separate from validation weeks 17–18. Validation is the existing temporal
+selection set, not an untouched test set.
+
+The authoritative split contains 12,544 training plays, 240 games, 40,981
+target trajectories and 498,849 target rows; validation contains 1,559 plays,
+32 games, 5,038 target trajectories and 62,758 rows. Together these are
+561,607 rows. Context players with no labels are omitted. The diagnostic uses
+raw float64 `o_df[x,y] - o_df[x_last,y_last]` and checks alignment with the
+reference absolute `o_data - last i_data` convention. It never defines its
+floor from stored float32 labels or anchors. The maximum raw-versus-stored
+displacement difference was 0.000007324219 yards.
+
+Pooled coordinate oracle reconstruction RMSE, in physical yards:
+
+| Clock | Controls including zero anchor | Training weeks 1–16 | Validation weeks 17–18 |
+|---|---:|---:|---:|
+| Fixed 4.8-second physical time | 6 | 0.01517261 | 0.01381906 |
+| Fixed 4.8-second physical time | 10 | 0.00657035 | 0.00448186 |
+| Fixed 4.8-second physical time | 16 | 0.00431468 | 0.00302742 |
+| Known arrival progress | 6 | 0.00674080 | 0.00505705 |
+| Known arrival progress | 10 | 0.00329202 | 0.00221457 |
+| Known arrival progress | 16 | 0.00201893 | 0.00118738 |
+
+These numbers come from per-path float64 least squares with a pseudoinverse
+relative cutoff of `1e-12`, fixed cubic knots, an exact release anchor, 0.1-second
+frames, four CPU torch threads and one OpenBLAS thread. The completed audit
+took 51.36 seconds. A direct oracle has zero reconstruction error by allocating
+two independent parameters per supplied future row; that is only a capacity
+reference. A low spline floor does not show that an observation-conditioned
+model can predict the required coefficients.
+
+Arrival scaling places all knots within each request; fixed-time paths use a
+prefix of the 48-frame basis. Thus equal control counts can differ in effective
+rank, knot resolution and available parameters on short paths. The audit
+records effective design ranks for every horizon. These curves are not a
+matched effective-capacity or horizon-information experiment.
+
+The sharp-turn slice is predeclared as at least 45 degrees between adjacent
+future displacement steps, with both speeds at least 1 yard/second, including
+the zero release anchor. It contains only **76 training paths / 877 rows** and
+**3 validation paths / 28 rows**, so its estimates are sparse. For the fixed
+clock and 10 controls, validation sharp-turn RMSE is 0.01480623 yards versus
+0.00448186 overall. The worst 1% of validation row errors (628 rows, selected
+separately for this configuration) have coordinate RMSE 0.01753934 yards.
+The 16-control arrival representation interpolates the three short validation
+sharp-turn paths to numerical precision because it has enough effective
+capacity; this is not evidence of forecasting sharp turns.
+
+`research/implementation_phase/path_representation_audit/result.json` includes
+each week, horizon, sharp-turn and other-path slice with exact target/row
+counts, 1%/5%/10% row and trajectory tails, design ranks, split/key hashes,
+cache/source provenance and CPU environment. `predeclaration.json` records
+conditions; `summary.md` is the compact table; `artifacts.json` hashes these
+artifacts; `audit.log` preserves progress. No large cache is created.
+
+Observation-conditioned training, seed/game variation, matched encoder and
+head-capacity controls, realistic velocity/turn behavior, computational cost,
+and eventual physical forecast RMSE remain untested. All GPU use remains
+forbidden pending explicit approval.

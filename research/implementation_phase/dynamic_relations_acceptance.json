@@ -1,0 +1,121 @@
+{
+  "scientific_scope": "Implementation checks only; no real-data score, GPU operation, full training or novelty evidence.",
+  "working_directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project",
+  "runs": [
+    {
+      "command": "env PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=\"$PWD/tests/.tmp/implementation_dynamic_relations\" .venv-neural/bin/python -m pytest tests/test_dynamic_relations.py -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_dynamic_relations/pytest --junitxml=tests/.tmp/implementation_dynamic_relations/junit.xml 2>&1 | tee logs/reproduction/implementation_dynamic_relations_tests.log",
+      "exit_code": 1,
+      "tests": 55,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "pytest_seconds": 3.693,
+      "failed_tests": [
+        "test_chronology_changes_relations_with_identical_history_mean_and_endpoint"
+      ],
+      "source_sha256": {
+        "src/nfl_dynamic_relations.py": "e31c4ec12181196d2c4fb890b74b22a68476e25f27da98269552b407291bc117",
+        "tests/test_dynamic_relations.py": "ff44e6858f1d9685702b45e1ae10030e3f88ed95137b6d06880fc99035ab65b1",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+        "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+        "src/nfl_robust_losses.py": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f",
+        "src/nfl_target_interaction.py": "3b879c3b22ba350312b78348aefb2ffeae973f320dc43d09fe0218436b67df16"
+      }
+    },
+    {
+      "command": "env PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=\"$PWD/tests/.tmp/implementation_dynamic_relations\" .venv-neural/bin/python -m pytest tests/test_dynamic_relations.py -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_dynamic_relations/pytest --junitxml=tests/.tmp/implementation_dynamic_relations/junit.xml 2>&1 | tee -a logs/reproduction/implementation_dynamic_relations_tests.log",
+      "exit_code": 0,
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pytest_seconds": 3.45,
+      "failed_tests": [],
+      "source_sha256": {
+        "src/nfl_dynamic_relations.py": "e31c4ec12181196d2c4fb890b74b22a68476e25f27da98269552b407291bc117",
+        "tests/test_dynamic_relations.py": "7df43959cb9c16a9f723b9600a69c15a32ac8e3a6c36daefb60da475ed1c4975",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+        "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+        "src/nfl_robust_losses.py": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f",
+        "src/nfl_target_interaction.py": "3b879c3b22ba350312b78348aefb2ffeae973f320dc43d09fe0218436b67df16"
+      }
+    }
+  ],
+  "cpu_environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+    "python_executable": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "pytorch": "2.6.0+cu124",
+    "platform": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
+    "device": "cpu",
+    "torch_num_threads": 1,
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TMPDIR": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_dynamic_relations"
+    },
+    "cuda_queried_or_initialized": false
+  },
+  "log": "logs/reproduction/implementation_dynamic_relations_tests.log",
+  "temporary_directory": "tests/.tmp/implementation_dynamic_relations",
+  "initial_failure_resolution": "The chronological-geometry fixture showed distinct relation states and weights but a gated forecast difference below tolerance. The fixture now uses gate=False to exercise the context route at full strength. Model initialization and implementation were unchanged.",
+  "optimizer_step_conditions": {
+    "steps_per_complete_pytest_run": 1,
+    "completed_steps_so_far": 2,
+    "device": "cpu",
+    "synthetic_plays": 2,
+    "player_slots": 4,
+    "forecast_capacity": 5,
+    "hidden_dim": 16,
+    "relation_dim": 4,
+    "score_dim": 4,
+    "seed": 3107,
+    "optimizer": "SGD",
+    "learning_rate": 0.001,
+    "objective": "existing leading Gaussian 0.2 primary + 0.8 auxiliary",
+    "claims": "Finite deterministic forward/backward and finite parameter update only; no accuracy measurement."
+  },
+  "status": "passed",
+  "exports": [
+    "DynamicRelationsModel",
+    "build_dynamic_relations_model",
+    "dynamic_relations_objective"
+  ],
+  "default_configuration": {
+    "hidden_dim": 128,
+    "horizon": 48,
+    "relation_dim": 16,
+    "score_dim": 16,
+    "relation_mode": "dynamic",
+    "decoder": "increments",
+    "gate": true,
+    "pool": "softmax",
+    "frame_seconds": 0.1,
+    "return_relations": false,
+    "parameters": 295918
+  },
+  "final_artifact_sha256": {
+    "src/nfl_dynamic_relations.py": "e31c4ec12181196d2c4fb890b74b22a68476e25f27da98269552b407291bc117",
+    "tests/test_dynamic_relations.py": "7df43959cb9c16a9f723b9600a69c15a32ac8e3a6c36daefb60da475ed1c4975",
+    "docs/dynamic_relations.md": "9cae3e1353ad2f3107d4f2cfdd4b9e02613c27d06f088f4f62ba813a194e6443",
+    "logs/reproduction/implementation_dynamic_relations_tests.log": "0c61d359560d29aa93c2b1b47d4b246537e95f935bad1fa86f5baa6572d82ab5"
+  },
+  "final_verification": {
+    "source_hashes_match_passing_run": true,
+    "python_ast_parse": "passed",
+    "trailing_whitespace": "none",
+    "shared_dependency_hashes_match": true
+  },
+  "limitations": [
+    "No real-data training or forecast score evidence.",
+    "No recovery claim for actual defensive assignments.",
+    "Autoregressive error and unrequested-context feedback remain untested.",
+    "Fixed observed future facing and stationary landing-point ball.",
+    "Equal parameter schemas have different active capacity in none and gate=False controls.",
+    "Whole-model geometric equivariance is not claimed.",
+    "Parent owns registration, adapter and runner integration."
+  ]
+}

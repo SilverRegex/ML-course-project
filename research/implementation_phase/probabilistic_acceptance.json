@@ -1,0 +1,66 @@
+{
+  "scope": "CPU implementation acceptance only; no dataset score or calibration evidence",
+  "cpu_environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+    "python_command": ".venv-neural/bin/python",
+    "torch": "2.6.0+cu124",
+    "platform": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
+    "cuda_visible_devices": "",
+    "pythondontwritebytecode": "1",
+    "omp_num_threads": "4",
+    "openblas_num_threads": "1",
+    "torch_threads": 1,
+    "execution_device": "cpu",
+    "cuda_apis_queried": false
+  },
+  "attempts": [
+    {
+      "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -m pytest tests/test_probabilistic.py -q --override-ini cache_dir=tests/.tmp/implementation_probabilistic/pytest_cache --basetemp=tests/.tmp/implementation_probabilistic/pytest_temp --junitxml=tests/.tmp/implementation_probabilistic/junit.xml > logs/reproduction/implementation_probabilistic_tests.log 2>&1",
+      "exit_code": 1,
+      "tests": 67,
+      "failures": 7,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 2.724,
+      "source_sha256": {
+        "src/nfl_probabilistic.py": "65b8d2f1ebbe9b2e13978cee05c29e8cbabca72874ce9cb9fa7a4015eba046c1",
+        "tests/test_probabilistic.py": "abf098095d229ec59e0530cc5c979e18e7d44440aee0725549109c068e682538",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d"
+      },
+      "failed_cases": [
+        "test_student_t_matches_distribution_value_gradients_and_scale_not_variance[2.0001]",
+        "test_student_t_matches_distribution_value_gradients_and_scale_not_variance[3.0]",
+        "test_student_t_matches_distribution_value_gradients_and_scale_not_variance[7.0]",
+        "test_student_t_matches_distribution_value_gradients_and_scale_not_variance[50.0]",
+        "test_student_t_matches_distribution_value_gradients_and_scale_not_variance[1000.0]",
+        "test_student_t_rejects_invalid_or_nonfinite_df[inf]",
+        "test_student_t_rejects_invalid_or_nonfinite_df[nan]"
+      ],
+      "failure_explanation": "Five reference fixtures mixed StudentT float32 df with float64 scales; two regex assertions failed to match finite-validation messages. Correct fixture dtype and assertions.",
+      "passed": 60,
+      "synthetic_optimizer_steps": 1
+    },
+    {
+      "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -m pytest tests/test_probabilistic.py -q --override-ini cache_dir=tests/.tmp/implementation_probabilistic/pytest_cache --override-ini junit_family=legacy --basetemp=tests/.tmp/implementation_probabilistic/pytest_temp --junitxml=tests/.tmp/implementation_probabilistic/junit.xml >> logs/reproduction/implementation_probabilistic_tests.log 2>&1",
+      "exit_code": 0,
+      "tests": 76,
+      "passed": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 2.655,
+      "source_sha256": {
+        "src/nfl_probabilistic.py": "65b8d2f1ebbe9b2e13978cee05c29e8cbabca72874ce9cb9fa7a4015eba046c1",
+        "tests/test_probabilistic.py": "3b67cb0c9edad3f2db75f7d220c959475acb990e4efc714a40225c4dda9f3570",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d"
+      },
+      "failed_cases": [],
+      "source_hash_note": "Historical test hash reconstructed in memory by reversing the exact subsequent metadata-snapshot and two-frame-fixture patch.",
+      "synthetic_optimizer_steps": 1
+    }
+  ],
+  "logs": "logs/reproduction/implementation_probabilistic_tests.log",
+  "temporary_artifacts": "tests/.tmp/implementation_probabilistic"
+}

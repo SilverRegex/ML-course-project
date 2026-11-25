@@ -1,0 +1,35 @@
+........................................................................ [ 69%]
+...F............................                                         [100%]
+=================================== FAILURES ===================================
+__________ test_optional_training_settings_validate_and_reach_command __________
+
+job = Job(name='champion_seed3', model='champion', seed=3, epochs=120, controls={}, hidden_dim=128, limit_train_plays=None, ...eduler=None, minimum_learning_rate=None, huber_delta_yards=None, time_decay=None, ema_start=None, mean_mse_weight=None)
+launch_record = ({'plan_id': 'test-plan', 'settings': {'root': '/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementa...ml/ML-course-project/tests/.tmp/implementation_shared_final/test_optional_training_setting0/runs/champion_seed3', ...})
+
+    def test_optional_training_settings_validate_and_reach_command(job, launch_record):
+        _, record = launch_record
+        settings = dict(name='delta_seed4', model='recurrent_delta', seed=4, loss='temporal_huber',
+                        optimizer='adamw', ema_decay=0.999, learning_rate=3e-4,
+                        transformer_learning_rate=5e-5, scheduler='cosine', minimum_learning_rate=1e-5,
+                        weight_decay=1e-4, clip_norm=1.0, huber_delta_yards=0.5, time_decay=0.03, ema_start=30)
+        method = launcher.validate_jobs([settings])[0]
+        assert launcher.job_spec(method)['loss'] == 'temporal_huber'
+        command = launcher.build_command(method, launch_record[0]['settings'], 2)
+        for field in launcher.OPTIONAL_TRAINING_FIELDS:
+>           assert launcher.command_option(command, '--' + field.replace('_', '-')) == str(settings[field])
+                                                                                           ^^^^^^^^^^^^^^^
+E           KeyError: 'mean_mse_weight'
+
+tests/test_leading_launcher.py:410: KeyError
+=============================== warnings summary ===============================
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+  /DATA/disk0/zuocy/miniconda3/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=148463) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_leading_launcher.py::test_optional_training_settings_validate_and_reach_command
+1 failed, 103 passed, 4 warnings in 2.69s

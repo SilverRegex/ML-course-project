@@ -1,0 +1,16 @@
+{
+  "requested_surface": "Independent tasks visible in the connected Codex interface",
+  "previous_surface": "Background codex exec --ephemeral workers, not interface-created tasks",
+  "previous_surface_limitation": "Ephemeral sessions do not persist session files; do not present them as visible Codex tasks",
+  "create_thread_tool_discovered": true,
+  "create_thread_attempts": 1,
+  "successful_visible_threads": 0,
+  "failure": "Local Codex MCP transport endpoint http://127.0.0.1:38945/mcp was unreachable",
+  "read_only_verification": {"http_probe": "ConnectionError", "matching_listener": false},
+  "old_cli_workers": "Stopped after saving per-direction handoffs under research/implementation_phase/ui_handoff/; no duplicate writer remains",
+  "global_configuration_changed": false,
+  "service_restarted": false,
+  "gpu_policy": "No GPU use until explicit user approval",
+  "next_required_external_change": "Restore the connected Codex thread-control service, then create visible tasks from the saved handoffs",
+  "task_status": "Implementation files and CPU test evidence preserved; visible task handoff has not succeeded"
+}

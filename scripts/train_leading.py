@@ -25,6 +25,7 @@ from nfl_leading_objectives import leading_objective
 from nfl_reference_predict import _load_reference
 from nfl_sequence import sha256
 from nfl_training_state import save_training_state, load_training_state, restore_training_state
+from nfl_exploration_common import observation_inputs
 from run_leading_experiments import Job, training_source_hashes
 from train_neural import set_seed, atomic_json
 import train_champion_reference as reference_runner
@@ -57,6 +58,24 @@ def make_model(name, hidden_dim=128, **controls):
     if name == 'dual_auxiliary':
         from nfl_dual_auxiliary import DualAuxiliaryModel
         return DualAuxiliaryModel(hidden_dim=hidden_dim, **controls)
+    if name == 'dynamic_relations':
+        from nfl_dynamic_relations import DynamicRelationsModel
+        return DynamicRelationsModel(hidden_dim=hidden_dim, **controls)
+    if name == 'geometric':
+        from nfl_geometric import GeometricTrajectoryModel
+        return GeometricTrajectoryModel(hidden_dim=hidden_dim, **controls)
+    if name == 'probabilistic':
+        from nfl_probabilistic import ProbabilisticTrajectoryModel
+        return ProbabilisticTrajectoryModel(hidden_dim=hidden_dim, **controls)
+    if name == 'generative':
+        from nfl_generative import GenerativeTrajectoryModel
+        return GenerativeTrajectoryModel(hidden_dim=hidden_dim, **controls)
+    if name == 'path':
+        from nfl_path_models import PathTrajectoryModel
+        return PathTrajectoryModel(hidden_dim=hidden_dim, **controls)
+    if name == 'engineered':
+        from nfl_engineered import EngineeredTrajectoryModel
+        return EngineeredTrajectoryModel(hidden_dim=hidden_dim, **controls)
     raise ValueError(f'Unknown model: {name}')
 
 
@@ -68,8 +87,7 @@ def evaluate(model, loader, dataset, device):
     predictions = []
     with torch.inference_mode():
         for batch in loader:
-            inputs = {key: value.to(device) for key, value in batch.items()
-                      if key not in ('target', 'auxiliary_target', 'target_mask', 'index')}
+            inputs = {key: value.to(device) for key, value in observation_inputs(batch).items()}
             mean = model(inputs)['mean'].float().cpu().numpy()
             if mean.shape != (len(batch['index']), 22, 48, 2) or not np.isfinite(mean).all():
                 raise ValueError('Invalid validation output shape or coordinates')
@@ -90,7 +108,9 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--model', choices=['champion', 'target_interaction', 'spatiotemporal',
                                           'coarse_to_fine', 'selective', 'recurrent_delta',
-                                          'rope_recurrent', 'dual_auxiliary'], required=True)
+                                          'rope_recurrent', 'dual_auxiliary', 'dynamic_relations',
+                                          'geometric', 'probabilistic', 'generative', 'path',
+                                          'engineered'], required=True)
     parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
     parser.add_argument('--epochs', type=int, default=120)
     parser.add_argument('--seed', type=int, default=0)
@@ -101,7 +121,9 @@ def main():
     parser.add_argument('--threads', type=int, default=4)
     parser.add_argument('--ema-start', type=int, default=30)
     parser.add_argument('--ema-decay', type=float, default=0.9995)
-    parser.add_argument('--loss', choices=['gaussian', 'temporal_huber', 'dual_auxiliary'], default='gaussian')
+    parser.add_argument('--loss', choices=['gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary',
+                                         'probabilistic', 'generative'], default='gaussian')
+    parser.add_argument('--mean-mse-weight', type=float, default=0., help='Explicit point-mean MSE weight for probability-distribution training')
     parser.add_argument('--huber-delta-yards', type=float, default=0.5)
     parser.add_argument('--time-decay', type=float, default=0.03)
     parser.add_argument('--optimizer', choices=['radam', 'adamw'], default='radam')
@@ -132,6 +154,14 @@ def main():
         raise ValueError('Dense auxiliary loss requires the matching multi-head model')
     if args.model == 'dual_auxiliary' and args.loss == 'gaussian':
         raise ValueError('Dual-path model has placeholder variance fields; use its physical Huber objectives')
+    if args.loss in ('probabilistic', 'generative') and args.model != args.loss:
+        raise ValueError('Distribution/generative objective requires its matching model')
+    if args.model == 'generative' and args.loss != 'generative':
+        raise ValueError('Generative model requires its declared transport/denoising objective')
+    if args.model in ('geometric', 'path') and args.loss == 'gaussian':
+        raise ValueError('This exploration model has compatibility fields; use an explicit physical point objective')
+    if not math.isfinite(args.mean_mse_weight) or args.mean_mse_weight < 0:
+        raise ValueError('mean-mse-weight must be finite and nonnegative')
     if args.stop_after_pass is not None and not 1 <= args.stop_after_pass <= args.epochs:
         raise ValueError('stop-after-pass must lie within the training budget')
     output = args.output.resolve()
@@ -230,6 +260,9 @@ def main():
                   'training_identity': training_identity,
                   'loss': {'gaussian': '0.2 masked coordinate-mean Gaussian NLL + 0.8 masked auxiliary-coordinate-mean Gaussian NLL',
                            'temporal_huber': 'Position Huber in physical yards, once-weighted time numerator, unweighted valid-coordinate count',
+                           'physical_mse': 'Unweighted coordinate-mean squared physical displacement error in yards',
+                           'probabilistic': 'Declared trajectory-distribution likelihood plus optional physical conditional-mean MSE',
+                           'generative': 'Declared conditional flow velocity matching or diffusion noise prediction on the known requested coordinate layout',
                            'dual_auxiliary': 'Physical position Huber plus masked input-pair/endpoint/dense correspondence terms, weights 1/1/0.1/0.1'}[args.loss],
                   'augmentation': 'Source numerics; index/pass-seeded frame shift, rotation, reflection, translation',
                   'optimizer': {'name': args.optimizer, 'learning_rate': args.learning_rate,
@@ -301,13 +334,25 @@ def main():
         for batch in train_loader:
             data = {key: value.to(device, non_blocking=True) for key, value in batch.items()}
             optimizer.zero_grad(set_to_none=True)
-            inputs = {key: value for key, value in data.items()
-                      if key not in ('target', 'auxiliary_target', 'target_mask', 'index')}
+            inputs = observation_inputs(data)
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == 'cuda'):
-                prediction = model(inputs)
-            components = leading_objective(prediction, data, kind=args.loss,
-                                           delta_yards=args.huber_delta_yards,
-                                           time_decay=args.time_decay)
+                if args.loss == 'generative':
+                    # Explicit objective receives labels; observation-only
+                    # forward/sample never do. Its noise RNG is isolated and
+                    # reproducible by experiment/pass/batch identity.
+                    noise_generator = torch.Generator(device='cpu').manual_seed(
+                        args.seed * 1_000_000_000 + epoch * 1_000_000 + batches)
+                    components = model.training_objective(data, generator=noise_generator)
+                    prediction = None
+                else:
+                    prediction = model(inputs)
+            if args.loss == 'probabilistic':
+                from nfl_probabilistic import probabilistic_objective
+                components = probabilistic_objective(prediction, data, mean_mse_weight=args.mean_mse_weight)
+            elif args.loss != 'generative':
+                components = leading_objective(prediction, data, kind=args.loss,
+                                               delta_yards=args.huber_delta_yards,
+                                               time_decay=args.time_decay)
             loss = components['loss']
             if not torch.isfinite(loss):
                 raise FloatingPointError(f'Nonfinite loss pass={epoch} batch={batches}')

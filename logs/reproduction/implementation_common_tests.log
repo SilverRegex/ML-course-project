@@ -1,0 +1,169 @@
+........FFF......................                                        [100%]
+=================================== FAILURES ===================================
+__________ test_encoder_permutation_repeat_and_zero_padded_gradients ___________
+
+batch = {'dynamic': tensor([[[[ 1.7650e+00,  6.6374e-02, -7.0585e-02,  ..., -1.0210e+00,
+            2.2896e+00,  4.1673e-01],...lse, False, False, False, False,
+         False, False, False, False, False, False, False, False, False,  True]]), ...}
+
+    def test_encoder_permutation_repeat_and_zero_padded_gradients(batch):
+        model = ObservedPlayEncoder(hidden_dim=16).cpu().eval()
+        permutation = torch.tensor([2, 0, 1])
+        permuted = copy.deepcopy(batch)
+        for name in ('dynamic', 'static', 'player_mask', 'positions', 'velocities', 'orientation', 'requested_player_mask'):
+            permuted[name] = batch[name][:, permutation]
+>       output = model(batch)
+                 ^^^^^^^^^^^^
+
+tests/test_exploration_common.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/torch/nn/modules/module.py:1739: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/torch/nn/modules/module.py:1750: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ObservedPlayEncoder(
+  (projection): Linear(in_features=22, out_features=16, bias=True)
+  (gru): GRU(16, 16, batch_fir...n_features=16, out_features=16, bias=True)
+  )
+  (context_norm): LayerNorm((16,), eps=1e-05, elementwise_affine=True)
+)
+batch = {'dynamic': tensor([[[[ 1.7650e+00,  6.6374e-02, -7.0585e-02,  ..., -1.0210e+00,
+            2.2896e+00,  4.1673e-01],...lse, False, False, False, False,
+         False, False, False, False, False, False, False, False, False,  True]]), ...}
+
+    def forward(self, batch):
+        clean, active, observed = validate_observations(batch)
+        b, p, t, _ = clean['dynamic'].shape
+        x = torch.cat((clean['dynamic'], clean['static'][:, :, None].expand(b, p, t, 12)), -1)
+        x = self.projection(x).masked_fill(~observed[..., None], 0.)
+>       order = (~batch['history_mask']).long().argsort(1, stable=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: argsort() received an invalid combination of arguments - got (int, stable=bool), but expected one of:
+E        * (*, bool stable, int dim = -1, bool descending = False)
+E        * (int dim = -1, bool descending = False)
+E             didn't match because some of the keywords were incorrect: stable
+E        * (name dim, bool descending = False)
+E             didn't match because some of the keywords were incorrect: stable
+
+src/nfl_exploration_common.py:115: TypeError
+_____________ test_gapped_history_compacts_in_chronological_order ______________
+
+batch = {'dynamic': tensor([[[[ 1.7650e+00,  6.6374e-02, -7.0585e-02,  ..., -1.0210e+00,
+            2.2896e+00,  4.1673e-01],...lse, False, False, False, False,
+         False, False, False, False, False, False, False, False, False,  True]]), ...}
+
+    def test_gapped_history_compacts_in_chronological_order(batch):
+        model = ObservedPlayEncoder(hidden_dim=16, spatial=False).cpu().eval()
+        first = copy.deepcopy(batch)
+        second = copy.deepcopy(batch)
+        first['history_mask'][:] = False
+        second['history_mask'][:] = False
+        first['history_mask'][:, [4, 10, 19]] = True
+        second['history_mask'][:, [17, 18, 19]] = True
+        for name in ('dynamic', 'positions', 'velocities', 'orientation'):
+            values = first[name][:, :, [4, 10, 19]].clone()
+            first[name].zero_()
+            second[name].zero_()
+            first[name][:, :, [4, 10, 19]] = values
+            second[name][:, :, [17, 18, 19]] = values
+>       torch.testing.assert_close(model(first)['context'], model(second)['context'], rtol=0, atol=0)
+                                   ^^^^^^^^^^^^
+
+tests/test_exploration_common.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/torch/nn/modules/module.py:1739: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/torch/nn/modules/module.py:1750: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ObservedPlayEncoder(
+  (projection): Linear(in_features=22, out_features=16, bias=True)
+  (gru): GRU(16, 16, batch_fir...orm((16,), eps=1e-05, elementwise_affine=True)
+  (context_norm): LayerNorm((16,), eps=1e-05, elementwise_affine=True)
+)
+batch = {'dynamic': tensor([[[[ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
+          [ 0.0000,  0.0000,  0.00...lse, False, False, False, False,
+          True, False, False, False, False, False, False, False, False,  True]]), ...}
+
+    def forward(self, batch):
+        clean, active, observed = validate_observations(batch)
+        b, p, t, _ = clean['dynamic'].shape
+        x = torch.cat((clean['dynamic'], clean['static'][:, :, None].expand(b, p, t, 12)), -1)
+        x = self.projection(x).masked_fill(~observed[..., None], 0.)
+>       order = (~batch['history_mask']).long().argsort(1, stable=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: argsort() received an invalid combination of arguments - got (int, stable=bool), but expected one of:
+E        * (*, bool stable, int dim = -1, bool descending = False)
+E        * (int dim = -1, bool descending = False)
+E             didn't match because some of the keywords were incorrect: stable
+E        * (name dim, bool descending = False)
+E             didn't match because some of the keywords were incorrect: stable
+
+src/nfl_exploration_common.py:115: TypeError
+______________________ test_empty_history_has_no_context _______________________
+
+batch = {'dynamic': tensor([[[[ 1.7650e+00,  6.6374e-02, -7.0585e-02,  ..., -1.0210e+00,
+            2.2896e+00,  4.1673e-01],...lse, False, False, False, False,
+         False, False, False, False, False, False, False, False, False, False]]), ...}
+
+    def test_empty_history_has_no_context(batch):
+        batch['history_mask'][:] = False
+>       output = ObservedPlayEncoder(hidden_dim=16).cpu().eval()(batch)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_exploration_common.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/torch/nn/modules/module.py:1739: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/torch/nn/modules/module.py:1750: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ObservedPlayEncoder(
+  (projection): Linear(in_features=22, out_features=16, bias=True)
+  (gru): GRU(16, 16, batch_fir...n_features=16, out_features=16, bias=True)
+  )
+  (context_norm): LayerNorm((16,), eps=1e-05, elementwise_affine=True)
+)
+batch = {'dynamic': tensor([[[[ 1.7650e+00,  6.6374e-02, -7.0585e-02,  ..., -1.0210e+00,
+            2.2896e+00,  4.1673e-01],...lse, False, False, False, False,
+         False, False, False, False, False, False, False, False, False, False]]), ...}
+
+    def forward(self, batch):
+        clean, active, observed = validate_observations(batch)
+        b, p, t, _ = clean['dynamic'].shape
+        x = torch.cat((clean['dynamic'], clean['static'][:, :, None].expand(b, p, t, 12)), -1)
+        x = self.projection(x).masked_fill(~observed[..., None], 0.)
+>       order = (~batch['history_mask']).long().argsort(1, stable=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: argsort() received an invalid combination of arguments - got (int, stable=bool), but expected one of:
+E        * (*, bool stable, int dim = -1, bool descending = False)
+E        * (int dim = -1, bool descending = False)
+E             didn't match because some of the keywords were incorrect: stable
+E        * (name dim, bool descending = False)
+E             didn't match because some of the keywords were incorrect: stable
+
+src/nfl_exploration_common.py:115: TypeError
+=============================== warnings summary ===============================
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+  /DATA/disk0/zuocy/miniconda3/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=131334) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_exploration_common.py::test_encoder_permutation_repeat_and_zero_padded_gradients
+FAILED tests/test_exploration_common.py::test_gapped_history_compacts_in_chronological_order
+FAILED tests/test_exploration_common.py::test_empty_history_has_no_context - ...
+3 failed, 30 passed, 4 warnings in 2.26s

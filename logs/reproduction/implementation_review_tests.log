@@ -1,0 +1,41 @@
+........................................................................ [ 19%]
+........................................................................ [ 39%]
+........................................................................ [ 59%]
+...............FF....................................................... [ 79%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_checkpoint_sampler_configuration_seed_and_generator_state_roundtrip[flow_matching] _
+
+batch = {'dynamic': tensor([[[[-0.8201,  0.3956,  0.8989,  ..., -0.8937,  0.9265, -0.5355],
+          [-1.1597, -0.4602,  0.70...lse, False, False, False, False,
+         False, False, False, False, False, False, False,  True,  True,  True]]), ...}
+algorithm = 'flow_matching'
+tmp_path = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_review/test_checkpoint_sampler_config0')
+
+    @pytest.mark.parametrize('algorithm', ALGORITHMS)
+    def test_checkpoint_sampler_configuration_seed_and_generator_state_roundtrip(batch, algorithm, tmp_path):
+>       assert 'tests/.tmp/implementation_generative' in str(tmp_path)
+E       AssertionError: assert 'tests/.tmp/implementation_generative' in '/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_review/test_checkpoint_sampler_config0'
+E        +  where '/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_review/test_checkpoint_sampler_config0' = str(PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_review/test_checkpoint_sampler_config0'))
+
+tests/test_generative.py:433: AssertionError
+_ test_checkpoint_sampler_configuration_seed_and_generator_state_roundtrip[diffusion] _
+
+batch = {'dynamic': tensor([[[[-0.8201,  0.3956,  0.8989,  ..., -0.8937,  0.9265, -0.5355],
+          [-1.1597, -0.4602,  0.70...lse, False, False, False, False,
+         False, False, False, False, False, False, False,  True,  True,  True]]), ...}
+algorithm = 'diffusion'
+tmp_path = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_review/test_checkpoint_sampler_config1')
+
+    @pytest.mark.parametrize('algorithm', ALGORITHMS)
+    def test_checkpoint_sampler_configuration_seed_and_generator_state_roundtrip(batch, algorithm, tmp_path):
+>       assert 'tests/.tmp/implementation_generative' in str(tmp_path)
+E       AssertionError: assert 'tests/.tmp/implementation_generative' in '/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_review/test_checkpoint_sampler_config1'
+E        +  where '/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_review/test_checkpoint_sampler_config1' = str(PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_review/test_checkpoint_sampler_config1'))
+
+tests/test_generative.py:433: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_generative.py::test_checkpoint_sampler_configuration_seed_and_generator_state_roundtrip[flow_matching]
+FAILED tests/test_generative.py::test_checkpoint_sampler_configuration_seed_and_generator_state_roundtrip[diffusion]
+2 failed, 359 passed in 8.70s

@@ -1,0 +1,14 @@
+{
+  "predeclaration.json": {
+    "sha256": "02072f8c450d7e6d44e92208b01ca3044c58346cd8f1192a15dfc77e02aed0b1",
+    "bytes": 965
+  },
+  "result.json": {
+    "sha256": "e581bb7dab0e40e85f506af96ea2a2b719aece1e7aa4cb95b4919564e2ad3ea1",
+    "bytes": 135550
+  },
+  "summary.md": {
+    "sha256": "fb44e1b05bb59023f36423097f106426f3c6bc7292278ed3718c0db67a637063",
+    "bytes": 1605
+  }
+}

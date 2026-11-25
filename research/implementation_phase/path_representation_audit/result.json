@@ -1,0 +1,4446 @@
+{
+  "status": "complete",
+  "completed_at_utc": "2026-11-25T10:51:21.836555+00:00",
+  "scientific_scope": "Per-path label-informed oracle approximation only; no learned basis, predictor, score improvement or novelty evidence",
+  "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B scripts/audit_path_representation.py --cache data/cache/leading_reference --output research/implementation_phase/path_representation_audit --command 'CUDA_VISIBLE_DEVICES='\"'\"''\"'\"' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B scripts/audit_path_representation.py --cache data/cache/leading_reference --output research/implementation_phase/path_representation_audit' > research/implementation_phase/path_representation_audit/audit.log 2>&1",
+  "conditions": {
+    "num_controls_including_exact_zero_anchor": [
+      6,
+      10,
+      16
+    ],
+    "phases": [
+      "physical_time",
+      "arrival_progress"
+    ],
+    "physical_frame_interval_seconds": 0.1,
+    "physical_time_duration_seconds": 4.8,
+    "forecast_capacity": 48,
+    "least_squares_pseudoinverse_relative_cutoff": 1e-12,
+    "training_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "validation_weeks": [
+      17,
+      18
+    ],
+    "sharp_turn": "Any adjacent future displacement steps differ by >=45 degrees, both speeds >=1 yard/second; release displacement zero included",
+    "horizon_slices": [
+      "1-8",
+      "9-16",
+      "17-32",
+      "33-48"
+    ],
+    "tails": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "selection": "Report every predeclared configuration; select none",
+    "scope": "Per-path label-informed oracle approximation only; no learned basis, predictor, score improvement or novelty evidence"
+  },
+  "split_counts": {
+    "training": {
+      "plays": 12544,
+      "games": 240,
+      "target_trajectories": 40981,
+      "target_rows": 498849,
+      "sharp_turn_trajectories": 76,
+      "sharp_turn_rows": 877,
+      "coordinate_count": 997698,
+      "target_keys_sha256": "dee206cc3b062cdea8a363d262ec04f7c7b5ed25feb51187e23d471b4b88a300",
+      "target_path_keys_sha256": "df8051a3c10f96049818bb4eed35af1aaffbf3d901c9e1cdaafc83190c56c72f",
+      "split_keys_sha256": "0ac3871aba53af67fad1c0854c8f7fbd41a7c5e931a2b84d449007a995862d8c",
+      "horizon_target_trajectory_counts": {
+        "5": 230,
+        "6": 1545,
+        "7": 4124,
+        "8": 5114,
+        "9": 4905,
+        "10": 4555,
+        "11": 3527,
+        "12": 2867,
+        "13": 2378,
+        "14": 1852,
+        "15": 1499,
+        "16": 1313,
+        "17": 988,
+        "18": 859,
+        "19": 685,
+        "20": 702,
+        "21": 524,
+        "22": 480,
+        "23": 526,
+        "24": 457,
+        "25": 328,
+        "26": 315,
+        "27": 303,
+        "28": 287,
+        "29": 254,
+        "30": 107,
+        "31": 124,
+        "32": 47,
+        "33": 42,
+        "34": 27,
+        "36": 10,
+        "40": 7
+      }
+    },
+    "validation": {
+      "plays": 1559,
+      "games": 32,
+      "target_trajectories": 5038,
+      "target_rows": 62758,
+      "sharp_turn_trajectories": 3,
+      "sharp_turn_rows": 28,
+      "coordinate_count": 125516,
+      "target_keys_sha256": "576053c4658d773e35dcba8420098f3822422de3f20ea6abafbf4e1bb32a2e9c",
+      "target_path_keys_sha256": "d58aab2492965092934d05c91949fb38add6a284ad6e04ec09113e7a3ee88a7a",
+      "split_keys_sha256": "3d64a33919da42728979622ea7a4779253efca586165c0ffc041b812bf982139",
+      "horizon_target_trajectory_counts": {
+        "5": 24,
+        "6": 204,
+        "7": 476,
+        "8": 660,
+        "9": 536,
+        "10": 561,
+        "11": 388,
+        "12": 317,
+        "13": 260,
+        "14": 245,
+        "15": 194,
+        "16": 131,
+        "17": 147,
+        "18": 160,
+        "19": 97,
+        "20": 67,
+        "21": 104,
+        "22": 118,
+        "23": 64,
+        "24": 48,
+        "25": 48,
+        "26": 27,
+        "27": 59,
+        "28": 33,
+        "29": 40,
+        "30": 4,
+        "31": 17,
+        "32": 9
+      }
+    }
+  },
+  "combined_target_rows": 561607,
+  "combined_sorted_target_keys_sha256": "5e8874426987e8d00391d56ed99f9be4d59cc79aee0d2152e23ecace2c7d045d",
+  "results": [
+    {
+      "split": "training",
+      "phase": "physical_time",
+      "num_controls": 6,
+      "free_parameters_per_target": 10,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 40981,
+          "target_rows": 498849,
+          "coordinate_count": 997698,
+          "rmse_yards": 0.015172614373035779,
+          "x_rmse_yards": 0.01534005722916186,
+          "y_rmse_yards": 0.015003302904085575,
+          "squared_error_sum_yards2": 229.67828757449848
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 11013,
+          "target_rows": 80200,
+          "coordinate_count": 160400,
+          "rmse_yards": 0.004161443345266926,
+          "x_rmse_yards": 0.004023110712832306,
+          "y_rmse_yards": 0.004295323226955882,
+          "squared_error_sum_yards2": 2.7777447588249675
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 6986,
+          "target_rows": 152474,
+          "coordinate_count": 304948,
+          "rmse_yards": 0.023379009450031542,
+          "x_rmse_yards": 0.023659869710754768,
+          "y_rmse_yards": 0.023094733836947278,
+          "squared_error_sum_yards2": 166.67789321341363
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 86,
+          "target_rows": 2944,
+          "coordinate_count": 5888,
+          "rmse_yards": 0.03566475344820034,
+          "x_rmse_yards": 0.035019141227750995,
+          "y_rmse_yards": 0.036298884620779556,
+          "squared_error_sum_yards2": 7.489386671611165
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 22896,
+          "target_rows": 263231,
+          "coordinate_count": 526462,
+          "rmse_yards": 0.010008265265641164,
+          "x_rmse_yards": 0.01015137749752594,
+          "y_rmse_yards": 0.009863076708492272,
+          "squared_error_sum_yards2": 52.733262930649
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 40905,
+          "target_rows": 497972,
+          "coordinate_count": 995944,
+          "rmse_yards": 0.015122537642486535,
+          "x_rmse_yards": 0.015293829860512203,
+          "y_rmse_yards": 0.014949282848837587,
+          "squared_error_sum_yards2": 227.76357346532257
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 76,
+          "target_rows": 877,
+          "coordinate_count": 1754,
+          "rmse_yards": 0.03303978208485016,
+          "x_rmse_yards": 0.032239897119242425,
+          "y_rmse_yards": 0.03382075448847105,
+          "squared_error_sum_yards2": 1.9147141091760318
+        },
+        {
+          "slice": "week_01",
+          "target_trajectories": 2665,
+          "target_rows": 31258,
+          "coordinate_count": 62516,
+          "rmse_yards": 0.015753822177336098,
+          "x_rmse_yards": 0.016256145072195655,
+          "y_rmse_yards": 0.015234945808304737,
+          "squared_error_sum_yards2": 15.515403001306534
+        },
+        {
+          "slice": "week_02",
+          "target_trajectories": 2758,
+          "target_rows": 32180,
+          "coordinate_count": 64360,
+          "rmse_yards": 0.01347588077520007,
+          "x_rmse_yards": 0.013424848842913246,
+          "y_rmse_yards": 0.01352672018191197,
+          "squared_error_sum_yards2": 11.687734981274305
+        },
+        {
+          "slice": "week_03",
+          "target_trajectories": 2959,
+          "target_rows": 36080,
+          "coordinate_count": 72160,
+          "rmse_yards": 0.014721293761897672,
+          "x_rmse_yards": 0.014710045195820367,
+          "y_rmse_yards": 0.014732533739486117,
+          "squared_error_sum_yards2": 15.638261920138142
+        },
+        {
+          "slice": "week_04",
+          "target_trajectories": 2517,
+          "target_rows": 30147,
+          "coordinate_count": 60294,
+          "rmse_yards": 0.013362325809680482,
+          "x_rmse_yards": 0.014111325414735061,
+          "y_rmse_yards": 0.012568770708687413,
+          "squared_error_sum_yards2": 10.76559927745014
+        },
+        {
+          "slice": "week_05",
+          "target_trajectories": 2449,
+          "target_rows": 29319,
+          "coordinate_count": 58638,
+          "rmse_yards": 0.012709122727974104,
+          "x_rmse_yards": 0.012744029577267904,
+          "y_rmse_yards": 0.012674119739182551,
+          "squared_error_sum_yards2": 9.471315338581446
+        },
+        {
+          "slice": "week_06",
+          "target_trajectories": 2608,
+          "target_rows": 31162,
+          "coordinate_count": 62324,
+          "rmse_yards": 0.014216590003769056,
+          "x_rmse_yards": 0.014120797099386665,
+          "y_rmse_yards": 0.014311741751040843,
+          "squared_error_sum_yards2": 12.596392846539134
+        },
+        {
+          "slice": "week_07",
+          "target_trajectories": 2292,
+          "target_rows": 27443,
+          "coordinate_count": 54886,
+          "rmse_yards": 0.013258512931121742,
+          "x_rmse_yards": 0.01329250412417121,
+          "y_rmse_yards": 0.01322443436969371,
+          "squared_error_sum_yards2": 9.648309232133236
+        },
+        {
+          "slice": "week_08",
+          "target_trajectories": 2705,
+          "target_rows": 33017,
+          "coordinate_count": 66034,
+          "rmse_yards": 0.015161682633816004,
+          "x_rmse_yards": 0.015164396549492842,
+          "y_rmse_yards": 0.01515896823226585,
+          "squared_error_sum_yards2": 15.179672744134628
+        },
+        {
+          "slice": "week_09",
+          "target_trajectories": 2281,
+          "target_rows": 28291,
+          "coordinate_count": 56582,
+          "rmse_yards": 0.01448841906590445,
+          "x_rmse_yards": 0.01439789565075176,
+          "y_rmse_yards": 0.01457838039319151,
+          "squared_error_sum_yards2": 11.877370188689792
+        },
+        {
+          "slice": "week_10",
+          "target_trajectories": 2365,
+          "target_rows": 29008,
+          "coordinate_count": 58016,
+          "rmse_yards": 0.0136286650456393,
+          "x_rmse_yards": 0.013688884064237584,
+          "y_rmse_yards": 0.013568178762395609,
+          "squared_error_sum_yards2": 10.775921481896187
+        },
+        {
+          "slice": "week_11",
+          "target_trajectories": 2298,
+          "target_rows": 27623,
+          "coordinate_count": 55246,
+          "rmse_yards": 0.013195278458462032,
+          "x_rmse_yards": 0.012811659134624653,
+          "y_rmse_yards": 0.013568055771218402,
+          "squared_error_sum_yards2": 9.61917792970407
+        },
+        {
+          "slice": "week_12",
+          "target_trajectories": 2704,
+          "target_rows": 32142,
+          "coordinate_count": 64284,
+          "rmse_yards": 0.013636683476061675,
+          "x_rmse_yards": 0.014398835852705103,
+          "y_rmse_yards": 0.012829333518910526,
+          "squared_error_sum_yards2": 11.954197113171052
+        },
+        {
+          "slice": "week_13",
+          "target_trajectories": 2240,
+          "target_rows": 29568,
+          "coordinate_count": 59136,
+          "rmse_yards": 0.02641664828025917,
+          "x_rmse_yards": 0.02700838210732248,
+          "y_rmse_yards": 0.02581135232161814,
+          "squared_error_sum_yards2": 41.26742522107762
+        },
+        {
+          "slice": "week_14",
+          "target_trajectories": 2608,
+          "target_rows": 32828,
+          "coordinate_count": 65656,
+          "rmse_yards": 0.014604374179556392,
+          "x_rmse_yards": 0.013781729445160235,
+          "y_rmse_yards": 0.015383088891812016,
+          "squared_error_sum_yards2": 14.003620197307853
+        },
+        {
+          "slice": "week_15",
+          "target_trajectories": 2613,
+          "target_rows": 32715,
+          "coordinate_count": 65430,
+          "rmse_yards": 0.014707348026069007,
+          "x_rmse_yards": 0.015172743002207443,
+          "y_rmse_yards": 0.014226736860882643,
+          "squared_error_sum_yards2": 14.152907204357298
+        },
+        {
+          "slice": "week_16",
+          "target_trajectories": 2919,
+          "target_rows": 36068,
+          "coordinate_count": 72136,
+          "rmse_yards": 0.01467031641319705,
+          "x_rmse_yards": 0.015139869529893844,
+          "y_rmse_yards": 0.014185228864718027,
+          "squared_error_sum_yards2": 15.524978896737164
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 4989,
+          "tail_coordinate_rmse_yards": 0.08614024634258197,
+          "total_squared_error_share": 0.32235601395588104,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 410,
+          "path_rmse_tail_mean_yards": 0.052521090706492225,
+          "path_rmse_max_yards": 0.570034101817498
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 24943,
+          "tail_coordinate_rmse_yards": 0.051483846246175115,
+          "total_squared_error_share": 0.5757059396384192,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 2050,
+          "path_rmse_tail_mean_yards": 0.03387199561104896,
+          "path_rmse_max_yards": 0.570034101817498
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 49885,
+          "tail_coordinate_rmse_yards": 0.04068047944261794,
+          "total_squared_error_share": 0.7188729730963548,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 4099,
+          "path_rmse_tail_mean_yards": 0.027115917682999664,
+          "path_rmse_max_yards": 0.570034101817498
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 3,
+          "target_trajectories": 230
+        },
+        {
+          "horizon": 6,
+          "rank": 3,
+          "target_trajectories": 1545
+        },
+        {
+          "horizon": 7,
+          "rank": 3,
+          "target_trajectories": 4124
+        },
+        {
+          "horizon": 8,
+          "rank": 3,
+          "target_trajectories": 5114
+        },
+        {
+          "horizon": 9,
+          "rank": 3,
+          "target_trajectories": 4905
+        },
+        {
+          "horizon": 10,
+          "rank": 3,
+          "target_trajectories": 4555
+        },
+        {
+          "horizon": 11,
+          "rank": 3,
+          "target_trajectories": 3527
+        },
+        {
+          "horizon": 12,
+          "rank": 3,
+          "target_trajectories": 2867
+        },
+        {
+          "horizon": 13,
+          "rank": 3,
+          "target_trajectories": 2378
+        },
+        {
+          "horizon": 14,
+          "rank": 3,
+          "target_trajectories": 1852
+        },
+        {
+          "horizon": 15,
+          "rank": 3,
+          "target_trajectories": 1499
+        },
+        {
+          "horizon": 16,
+          "rank": 3,
+          "target_trajectories": 1313
+        },
+        {
+          "horizon": 17,
+          "rank": 4,
+          "target_trajectories": 988
+        },
+        {
+          "horizon": 18,
+          "rank": 4,
+          "target_trajectories": 859
+        },
+        {
+          "horizon": 19,
+          "rank": 4,
+          "target_trajectories": 685
+        },
+        {
+          "horizon": 20,
+          "rank": 4,
+          "target_trajectories": 702
+        },
+        {
+          "horizon": 21,
+          "rank": 4,
+          "target_trajectories": 524
+        },
+        {
+          "horizon": 22,
+          "rank": 4,
+          "target_trajectories": 480
+        },
+        {
+          "horizon": 23,
+          "rank": 4,
+          "target_trajectories": 526
+        },
+        {
+          "horizon": 24,
+          "rank": 4,
+          "target_trajectories": 457
+        },
+        {
+          "horizon": 25,
+          "rank": 4,
+          "target_trajectories": 328
+        },
+        {
+          "horizon": 26,
+          "rank": 4,
+          "target_trajectories": 315
+        },
+        {
+          "horizon": 27,
+          "rank": 4,
+          "target_trajectories": 303
+        },
+        {
+          "horizon": 28,
+          "rank": 4,
+          "target_trajectories": 287
+        },
+        {
+          "horizon": 29,
+          "rank": 4,
+          "target_trajectories": 254
+        },
+        {
+          "horizon": 30,
+          "rank": 4,
+          "target_trajectories": 107
+        },
+        {
+          "horizon": 31,
+          "rank": 4,
+          "target_trajectories": 124
+        },
+        {
+          "horizon": 32,
+          "rank": 4,
+          "target_trajectories": 47
+        },
+        {
+          "horizon": 33,
+          "rank": 5,
+          "target_trajectories": 42
+        },
+        {
+          "horizon": 34,
+          "rank": 5,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 36,
+          "rank": 5,
+          "target_trajectories": 10
+        },
+        {
+          "horizon": 40,
+          "rank": 5,
+          "target_trajectories": 7
+        }
+      ]
+    },
+    {
+      "split": "training",
+      "phase": "physical_time",
+      "num_controls": 10,
+      "free_parameters_per_target": 18,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 40981,
+          "target_rows": 498849,
+          "coordinate_count": 997698,
+          "rmse_yards": 0.006570352182843596,
+          "x_rmse_yards": 0.0068410909672712095,
+          "y_rmse_yards": 0.006287967079328219,
+          "squared_error_sum_yards2": 43.07015155358681
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 11013,
+          "target_rows": 80200,
+          "coordinate_count": 160400,
+          "rmse_yards": 0.0032472549570059885,
+          "x_rmse_yards": 0.0031691651351775135,
+          "y_rmse_yards": 0.00332351047201227,
+          "squared_error_sum_yards2": 1.6913642268303142
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 6986,
+          "target_rows": 152474,
+          "coordinate_count": 304948,
+          "rmse_yards": 0.009815819509592249,
+          "x_rmse_yards": 0.010529456190804972,
+          "y_rmse_yards": 0.009046058678546279,
+          "squared_error_sum_yards2": 29.381835140434468
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 86,
+          "target_rows": 2944,
+          "coordinate_count": 5888,
+          "rmse_yards": 0.007000325187027042,
+          "x_rmse_yards": 0.007132236424004735,
+          "y_rmse_yards": 0.006865880063061876,
+          "squared_error_sum_yards2": 0.28853880643964913
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 22896,
+          "target_rows": 263231,
+          "coordinate_count": 526462,
+          "rmse_yards": 0.004715910007976772,
+          "x_rmse_yards": 0.004565375358221809,
+          "y_rmse_yards": 0.004861785911083709,
+          "squared_error_sum_yards2": 11.708413379882405
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 40905,
+          "target_rows": 497972,
+          "coordinate_count": 995944,
+          "rmse_yards": 0.006522903471896576,
+          "x_rmse_yards": 0.006806052615921023,
+          "y_rmse_yards": 0.006226892258315973,
+          "squared_error_sum_yards2": 42.37569392176228
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 76,
+          "target_rows": 877,
+          "coordinate_count": 1754,
+          "rmse_yards": 0.019897938443214032,
+          "x_rmse_yards": 0.01784134536822967,
+          "y_rmse_yards": 0.0217610271823602,
+          "squared_error_sum_yards2": 0.6944576318245457
+        },
+        {
+          "slice": "week_01",
+          "target_trajectories": 2665,
+          "target_rows": 31258,
+          "coordinate_count": 62516,
+          "rmse_yards": 0.007701897544458412,
+          "x_rmse_yards": 0.008367787328322785,
+          "y_rmse_yards": 0.006972702976509873,
+          "squared_error_sum_yards2": 3.7084007191959723
+        },
+        {
+          "slice": "week_02",
+          "target_trajectories": 2758,
+          "target_rows": 32180,
+          "coordinate_count": 64360,
+          "rmse_yards": 0.00477882775106926,
+          "x_rmse_yards": 0.004750639138937456,
+          "y_rmse_yards": 0.004806851060764723,
+          "squared_error_sum_yards2": 1.4698018492437197
+        },
+        {
+          "slice": "week_03",
+          "target_trajectories": 2959,
+          "target_rows": 36080,
+          "coordinate_count": 72160,
+          "rmse_yards": 0.005929035817808959,
+          "x_rmse_yards": 0.005839448718110452,
+          "y_rmse_yards": 0.006017289267293145,
+          "squared_error_sum_yards2": 2.5366740869946494
+        },
+        {
+          "slice": "week_04",
+          "target_trajectories": 2517,
+          "target_rows": 30147,
+          "coordinate_count": 60294,
+          "rmse_yards": 0.005058491402443098,
+          "x_rmse_yards": 0.005217105947697253,
+          "y_rmse_yards": 0.0048947396322668105,
+          "squared_error_sum_yards2": 1.5428230866844101
+        },
+        {
+          "slice": "week_05",
+          "target_trajectories": 2449,
+          "target_rows": 29319,
+          "coordinate_count": 58638,
+          "rmse_yards": 0.004431704856192846,
+          "x_rmse_yards": 0.004513599698131067,
+          "y_rmse_yards": 0.004348267888462903,
+          "squared_error_sum_yards2": 1.1516507851402615
+        },
+        {
+          "slice": "week_06",
+          "target_trajectories": 2608,
+          "target_rows": 31162,
+          "coordinate_count": 62324,
+          "rmse_yards": 0.0050358063615603575,
+          "x_rmse_yards": 0.0052243988997940265,
+          "y_rmse_yards": 0.004839870613776209,
+          "squared_error_sum_yards2": 1.5804958621005762
+        },
+        {
+          "slice": "week_07",
+          "target_trajectories": 2292,
+          "target_rows": 27443,
+          "coordinate_count": 54886,
+          "rmse_yards": 0.004443953016612245,
+          "x_rmse_yards": 0.0044783260562363605,
+          "y_rmse_yards": 0.004409312028168184,
+          "squared_error_sum_yards2": 1.0839281588629592
+        },
+        {
+          "slice": "week_08",
+          "target_trajectories": 2705,
+          "target_rows": 33017,
+          "coordinate_count": 66034,
+          "rmse_yards": 0.00578354275882126,
+          "x_rmse_yards": 0.005588560353291675,
+          "y_rmse_yards": 0.005972162662205718,
+          "squared_error_sum_yards2": 2.2087954901181788
+        },
+        {
+          "slice": "week_09",
+          "target_trajectories": 2281,
+          "target_rows": 28291,
+          "coordinate_count": 56582,
+          "rmse_yards": 0.0046309437623014375,
+          "x_rmse_yards": 0.004648546053484866,
+          "y_rmse_yards": 0.004613274308755925,
+          "squared_error_sum_yards2": 1.2134372098129476
+        },
+        {
+          "slice": "week_10",
+          "target_trajectories": 2365,
+          "target_rows": 29008,
+          "coordinate_count": 58016,
+          "rmse_yards": 0.004544468042899002,
+          "x_rmse_yards": 0.004664229371945204,
+          "y_rmse_yards": 0.004421464005478754,
+          "squared_error_sum_yards2": 1.1981574430266435
+        },
+        {
+          "slice": "week_11",
+          "target_trajectories": 2298,
+          "target_rows": 27623,
+          "coordinate_count": 55246,
+          "rmse_yards": 0.004539332769592065,
+          "x_rmse_yards": 0.004492175180535285,
+          "y_rmse_yards": 0.004586005465933016,
+          "squared_error_sum_yards2": 1.1383737729503807
+        },
+        {
+          "slice": "week_12",
+          "target_trajectories": 2704,
+          "target_rows": 32142,
+          "coordinate_count": 64284,
+          "rmse_yards": 0.004836680654672616,
+          "x_rmse_yards": 0.004846307426212126,
+          "y_rmse_yards": 0.00482703468406949,
+          "squared_error_sum_yards2": 1.5038264525886973
+        },
+        {
+          "slice": "week_13",
+          "target_trajectories": 2240,
+          "target_rows": 29568,
+          "coordinate_count": 59136,
+          "rmse_yards": 0.017346208689821608,
+          "x_rmse_yards": 0.01883136698608304,
+          "y_rmse_yards": 0.01572137173586157,
+          "squared_error_sum_yards2": 17.79348756874359
+        },
+        {
+          "slice": "week_14",
+          "target_trajectories": 2608,
+          "target_rows": 32828,
+          "coordinate_count": 65656,
+          "rmse_yards": 0.005162279976857468,
+          "x_rmse_yards": 0.004870473580673492,
+          "y_rmse_yards": 0.005438451638002181,
+          "squared_error_sum_yards2": 1.749675578636138
+        },
+        {
+          "slice": "week_15",
+          "target_trajectories": 2613,
+          "target_rows": 32715,
+          "coordinate_count": 65430,
+          "rmse_yards": 0.004980752365821432,
+          "x_rmse_yards": 0.004802519915888774,
+          "y_rmse_yards": 0.005152823567401009,
+          "squared_error_sum_yards2": 1.6231805129020698
+        },
+        {
+          "slice": "week_16",
+          "target_trajectories": 2919,
+          "target_rows": 36068,
+          "coordinate_count": 72136,
+          "rmse_yards": 0.004661437297570845,
+          "x_rmse_yards": 0.0046436855349747345,
+          "y_rmse_yards": 0.004679121713594931,
+          "squared_error_sum_yards2": 1.5674429765856588
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 4989,
+          "tail_coordinate_rmse_yards": 0.049665030832471674,
+          "total_squared_error_share": 0.5714372123570339,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 410,
+          "path_rmse_tail_mean_yards": 0.022373313399546686,
+          "path_rmse_max_yards": 0.39864998422342895
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 24943,
+          "tail_coordinate_rmse_yards": 0.024263019322248978,
+          "total_squared_error_share": 0.6818549074965962,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 2050,
+          "path_rmse_tail_mean_yards": 0.011555114678529706,
+          "path_rmse_max_yards": 0.39864998422342895
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 49885,
+          "tail_coordinate_rmse_yards": 0.01803467615145451,
+          "total_squared_error_share": 0.7534254193026537,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 4099,
+          "path_rmse_tail_mean_yards": 0.009036689062004093,
+          "path_rmse_max_yards": 0.39864998422342895
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 3,
+          "target_trajectories": 230
+        },
+        {
+          "horizon": 6,
+          "rank": 3,
+          "target_trajectories": 1545
+        },
+        {
+          "horizon": 7,
+          "rank": 4,
+          "target_trajectories": 4124
+        },
+        {
+          "horizon": 8,
+          "rank": 4,
+          "target_trajectories": 5114
+        },
+        {
+          "horizon": 9,
+          "rank": 4,
+          "target_trajectories": 4905
+        },
+        {
+          "horizon": 10,
+          "rank": 4,
+          "target_trajectories": 4555
+        },
+        {
+          "horizon": 11,
+          "rank": 4,
+          "target_trajectories": 3527
+        },
+        {
+          "horizon": 12,
+          "rank": 4,
+          "target_trajectories": 2867
+        },
+        {
+          "horizon": 13,
+          "rank": 4,
+          "target_trajectories": 2378
+        },
+        {
+          "horizon": 14,
+          "rank": 5,
+          "target_trajectories": 1852
+        },
+        {
+          "horizon": 15,
+          "rank": 5,
+          "target_trajectories": 1499
+        },
+        {
+          "horizon": 16,
+          "rank": 5,
+          "target_trajectories": 1313
+        },
+        {
+          "horizon": 17,
+          "rank": 5,
+          "target_trajectories": 988
+        },
+        {
+          "horizon": 18,
+          "rank": 5,
+          "target_trajectories": 859
+        },
+        {
+          "horizon": 19,
+          "rank": 5,
+          "target_trajectories": 685
+        },
+        {
+          "horizon": 20,
+          "rank": 5,
+          "target_trajectories": 702
+        },
+        {
+          "horizon": 21,
+          "rank": 6,
+          "target_trajectories": 524
+        },
+        {
+          "horizon": 22,
+          "rank": 6,
+          "target_trajectories": 480
+        },
+        {
+          "horizon": 23,
+          "rank": 6,
+          "target_trajectories": 526
+        },
+        {
+          "horizon": 24,
+          "rank": 6,
+          "target_trajectories": 457
+        },
+        {
+          "horizon": 25,
+          "rank": 6,
+          "target_trajectories": 328
+        },
+        {
+          "horizon": 26,
+          "rank": 6,
+          "target_trajectories": 315
+        },
+        {
+          "horizon": 27,
+          "rank": 6,
+          "target_trajectories": 303
+        },
+        {
+          "horizon": 28,
+          "rank": 7,
+          "target_trajectories": 287
+        },
+        {
+          "horizon": 29,
+          "rank": 7,
+          "target_trajectories": 254
+        },
+        {
+          "horizon": 30,
+          "rank": 7,
+          "target_trajectories": 107
+        },
+        {
+          "horizon": 31,
+          "rank": 7,
+          "target_trajectories": 124
+        },
+        {
+          "horizon": 32,
+          "rank": 7,
+          "target_trajectories": 47
+        },
+        {
+          "horizon": 33,
+          "rank": 7,
+          "target_trajectories": 42
+        },
+        {
+          "horizon": 34,
+          "rank": 7,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 36,
+          "rank": 8,
+          "target_trajectories": 10
+        },
+        {
+          "horizon": 40,
+          "rank": 8,
+          "target_trajectories": 7
+        }
+      ]
+    },
+    {
+      "split": "training",
+      "phase": "physical_time",
+      "num_controls": 16,
+      "free_parameters_per_target": 30,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 40981,
+          "target_rows": 498849,
+          "coordinate_count": 997698,
+          "rmse_yards": 0.004314676500806902,
+          "x_rmse_yards": 0.004606870927834818,
+          "y_rmse_yards": 0.004001200678234091,
+          "squared_error_sum_yards2": 18.57357827714347
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 11013,
+          "target_rows": 80200,
+          "coordinate_count": 160400,
+          "rmse_yards": 0.0026373970504623948,
+          "x_rmse_yards": 0.002572928613641495,
+          "y_rmse_yards": 0.002700326786276122,
+          "squared_error_sum_yards2": 1.1157204575667534
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 6986,
+          "target_rows": 152474,
+          "coordinate_count": 304948,
+          "rmse_yards": 0.006020228881183207,
+          "x_rmse_yards": 0.006813895330571259,
+          "y_rmse_yards": 0.005104619671208032,
+          "squared_error_sum_yards2": 11.052277869358228
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 86,
+          "target_rows": 2944,
+          "coordinate_count": 5888,
+          "rmse_yards": 0.003800412217745086,
+          "x_rmse_yards": 0.0038336105247305354,
+          "y_rmse_yards": 0.003766921341659195,
+          "squared_error_sum_yards2": 0.08504116724994068
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 22896,
+          "target_rows": 263231,
+          "coordinate_count": 526462,
+          "rmse_yards": 0.0034649225831716443,
+          "x_rmse_yards": 0.003338448970886252,
+          "y_rmse_yards": 0.003586939570655497,
+          "squared_error_sum_yards2": 6.32053878296853
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 40905,
+          "target_rows": 497972,
+          "coordinate_count": 995944,
+          "rmse_yards": 0.004265296667353911,
+          "x_rmse_yards": 0.0045779516764450365,
+          "y_rmse_yards": 0.0039278327063680864,
+          "squared_error_sum_yards2": 18.11896584358123
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 76,
+          "target_rows": 877,
+          "coordinate_count": 1754,
+          "rmse_yards": 0.016099257997629575,
+          "x_rmse_yards": 0.013116581984464703,
+          "y_rmse_yards": 0.018609876227242767,
+          "squared_error_sum_yards2": 0.45461243356221653
+        },
+        {
+          "slice": "week_01",
+          "target_trajectories": 2665,
+          "target_rows": 31258,
+          "coordinate_count": 62516,
+          "rmse_yards": 0.00552480464099166,
+          "x_rmse_yards": 0.005784969497998284,
+          "y_rmse_yards": 0.005251767373891901,
+          "squared_error_sum_yards2": 1.9082050205313243
+        },
+        {
+          "slice": "week_02",
+          "target_trajectories": 2758,
+          "target_rows": 32180,
+          "coordinate_count": 64360,
+          "rmse_yards": 0.0032470084113517647,
+          "x_rmse_yards": 0.003222077348713132,
+          "y_rmse_yards": 0.003271749502282834,
+          "squared_error_sum_yards2": 0.6785515748013231
+        },
+        {
+          "slice": "week_03",
+          "target_trajectories": 2959,
+          "target_rows": 36080,
+          "coordinate_count": 72160,
+          "rmse_yards": 0.004271943494356538,
+          "x_rmse_yards": 0.004253810294062522,
+          "y_rmse_yards": 0.004290000048960141,
+          "squared_error_sum_yards2": 1.3168840079612467
+        },
+        {
+          "slice": "week_04",
+          "target_trajectories": 2517,
+          "target_rows": 30147,
+          "coordinate_count": 60294,
+          "rmse_yards": 0.003588808753623788,
+          "x_rmse_yards": 0.003746000322856812,
+          "y_rmse_yards": 0.003424409163831057,
+          "squared_error_sum_yards2": 0.7765594833966092
+        },
+        {
+          "slice": "week_05",
+          "target_trajectories": 2449,
+          "target_rows": 29319,
+          "coordinate_count": 58638,
+          "rmse_yards": 0.0030401857127606885,
+          "x_rmse_yards": 0.0030955826250833596,
+          "y_rmse_yards": 0.002983760470853927,
+          "squared_error_sum_yards2": 0.5419751529575358
+        },
+        {
+          "slice": "week_06",
+          "target_trajectories": 2608,
+          "target_rows": 31162,
+          "coordinate_count": 62324,
+          "rmse_yards": 0.0034758867226904037,
+          "x_rmse_yards": 0.0035295475452710267,
+          "y_rmse_yards": 0.003421384389924952,
+          "squared_error_sum_yards2": 0.7529853870333849
+        },
+        {
+          "slice": "week_07",
+          "target_trajectories": 2292,
+          "target_rows": 27443,
+          "coordinate_count": 54886,
+          "rmse_yards": 0.0030048990638247134,
+          "x_rmse_yards": 0.0030146524280404135,
+          "y_rmse_yards": 0.002995113938677345,
+          "squared_error_sum_yards2": 0.49558865741185487
+        },
+        {
+          "slice": "week_08",
+          "target_trajectories": 2705,
+          "target_rows": 33017,
+          "coordinate_count": 66034,
+          "rmse_yards": 0.004053036942562473,
+          "x_rmse_yards": 0.00379654475279049,
+          "y_rmse_yards": 0.004294236236586352,
+          "squared_error_sum_yards2": 1.0847476799007907
+        },
+        {
+          "slice": "week_09",
+          "target_trajectories": 2281,
+          "target_rows": 28291,
+          "coordinate_count": 56582,
+          "rmse_yards": 0.0030323137600578496,
+          "x_rmse_yards": 0.0030523324789323123,
+          "y_rmse_yards": 0.0030121620004454064,
+          "squared_error_sum_yards2": 0.5202673447707775
+        },
+        {
+          "slice": "week_10",
+          "target_trajectories": 2365,
+          "target_rows": 29008,
+          "coordinate_count": 58016,
+          "rmse_yards": 0.0031033358856008475,
+          "x_rmse_yards": 0.0031792505779761077,
+          "y_rmse_yards": 0.003025516980642246,
+          "squared_error_sum_yards2": 0.5587343209916654
+        },
+        {
+          "slice": "week_11",
+          "target_trajectories": 2298,
+          "target_rows": 27623,
+          "coordinate_count": 55246,
+          "rmse_yards": 0.003106305843396142,
+          "x_rmse_yards": 0.0031133588346260784,
+          "y_rmse_yards": 0.003099236801583542,
+          "squared_error_sum_yards2": 0.5330761670536444
+        },
+        {
+          "slice": "week_12",
+          "target_trajectories": 2704,
+          "target_rows": 32142,
+          "coordinate_count": 64284,
+          "rmse_yards": 0.003377671415222203,
+          "x_rmse_yards": 0.0033033614779807187,
+          "y_rmse_yards": 0.0034503813302606654,
+          "squared_error_sum_yards2": 0.7333945687391216
+        },
+        {
+          "slice": "week_13",
+          "target_trajectories": 2240,
+          "target_rows": 29568,
+          "coordinate_count": 59136,
+          "rmse_yards": 0.010352128632439936,
+          "x_rmse_yards": 0.012343680270376658,
+          "y_rmse_yards": 0.007871892518821606,
+          "squared_error_sum_yards2": 6.337402119274653
+        },
+        {
+          "slice": "week_14",
+          "target_trajectories": 2608,
+          "target_rows": 32828,
+          "coordinate_count": 65656,
+          "rmse_yards": 0.003711860185992181,
+          "x_rmse_yards": 0.0033149109243212067,
+          "y_rmse_yards": 0.004070279799291904,
+          "squared_error_sum_yards2": 0.9046021989854762
+        },
+        {
+          "slice": "week_15",
+          "target_trajectories": 2613,
+          "target_rows": 32715,
+          "coordinate_count": 65430,
+          "rmse_yards": 0.0033662146818316686,
+          "x_rmse_yards": 0.0032289216123818952,
+          "y_rmse_yards": 0.0034981234668678097,
+          "squared_error_sum_yards2": 0.7414135860238373
+        },
+        {
+          "slice": "week_16",
+          "target_trajectories": 2919,
+          "target_rows": 36068,
+          "coordinate_count": 72136,
+          "rmse_yards": 0.003090962759947849,
+          "x_rmse_yards": 0.0031346751853863057,
+          "y_rmse_yards": 0.0030466232206973315,
+          "squared_error_sum_yards2": 0.6891910073102188
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 4989,
+          "tail_coordinate_rmse_yards": 0.03215579684323667,
+          "total_squared_error_share": 0.5554774990760757,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 410,
+          "path_rmse_tail_mean_yards": 0.01648428499939372,
+          "path_rmse_max_yards": 0.25207504608410936
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 24943,
+          "tail_coordinate_rmse_yards": 0.01564588642225247,
+          "total_squared_error_share": 0.6574813655087679,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 2050,
+          "path_rmse_tail_mean_yards": 0.007921575115647719,
+          "path_rmse_max_yards": 0.25207504608410936
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 49885,
+          "tail_coordinate_rmse_yards": 0.011628173282219018,
+          "total_squared_error_share": 0.7263189608186407,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 4099,
+          "path_rmse_tail_mean_yards": 0.006053402292545928,
+          "path_rmse_max_yards": 0.25207504608410936
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 4,
+          "target_trajectories": 230
+        },
+        {
+          "horizon": 6,
+          "rank": 4,
+          "target_trajectories": 1545
+        },
+        {
+          "horizon": 7,
+          "rank": 4,
+          "target_trajectories": 4124
+        },
+        {
+          "horizon": 8,
+          "rank": 5,
+          "target_trajectories": 5114
+        },
+        {
+          "horizon": 9,
+          "rank": 5,
+          "target_trajectories": 4905
+        },
+        {
+          "horizon": 10,
+          "rank": 5,
+          "target_trajectories": 4555
+        },
+        {
+          "horizon": 11,
+          "rank": 5,
+          "target_trajectories": 3527
+        },
+        {
+          "horizon": 12,
+          "rank": 6,
+          "target_trajectories": 2867
+        },
+        {
+          "horizon": 13,
+          "rank": 6,
+          "target_trajectories": 2378
+        },
+        {
+          "horizon": 14,
+          "rank": 6,
+          "target_trajectories": 1852
+        },
+        {
+          "horizon": 15,
+          "rank": 7,
+          "target_trajectories": 1499
+        },
+        {
+          "horizon": 16,
+          "rank": 7,
+          "target_trajectories": 1313
+        },
+        {
+          "horizon": 17,
+          "rank": 7,
+          "target_trajectories": 988
+        },
+        {
+          "horizon": 18,
+          "rank": 7,
+          "target_trajectories": 859
+        },
+        {
+          "horizon": 19,
+          "rank": 8,
+          "target_trajectories": 685
+        },
+        {
+          "horizon": 20,
+          "rank": 8,
+          "target_trajectories": 702
+        },
+        {
+          "horizon": 21,
+          "rank": 8,
+          "target_trajectories": 524
+        },
+        {
+          "horizon": 22,
+          "rank": 8,
+          "target_trajectories": 480
+        },
+        {
+          "horizon": 23,
+          "rank": 9,
+          "target_trajectories": 526
+        },
+        {
+          "horizon": 24,
+          "rank": 9,
+          "target_trajectories": 457
+        },
+        {
+          "horizon": 25,
+          "rank": 9,
+          "target_trajectories": 328
+        },
+        {
+          "horizon": 26,
+          "rank": 10,
+          "target_trajectories": 315
+        },
+        {
+          "horizon": 27,
+          "rank": 10,
+          "target_trajectories": 303
+        },
+        {
+          "horizon": 28,
+          "rank": 10,
+          "target_trajectories": 287
+        },
+        {
+          "horizon": 29,
+          "rank": 10,
+          "target_trajectories": 254
+        },
+        {
+          "horizon": 30,
+          "rank": 11,
+          "target_trajectories": 107
+        },
+        {
+          "horizon": 31,
+          "rank": 11,
+          "target_trajectories": 124
+        },
+        {
+          "horizon": 32,
+          "rank": 11,
+          "target_trajectories": 47
+        },
+        {
+          "horizon": 33,
+          "rank": 11,
+          "target_trajectories": 42
+        },
+        {
+          "horizon": 34,
+          "rank": 12,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 36,
+          "rank": 12,
+          "target_trajectories": 10
+        },
+        {
+          "horizon": 40,
+          "rank": 13,
+          "target_trajectories": 7
+        }
+      ]
+    },
+    {
+      "split": "training",
+      "phase": "arrival_progress",
+      "num_controls": 6,
+      "free_parameters_per_target": 10,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 40981,
+          "target_rows": 498849,
+          "coordinate_count": 997698,
+          "rmse_yards": 0.006740796756597793,
+          "x_rmse_yards": 0.006873493497638396,
+          "y_rmse_yards": 0.006605434805176822,
+          "squared_error_sum_yards2": 45.33374185297586
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 11013,
+          "target_rows": 80200,
+          "coordinate_count": 160400,
+          "rmse_yards": 0.002308450447545005,
+          "x_rmse_yards": 0.002225867286713095,
+          "y_rmse_yards": 0.0023881795911283457,
+          "squared_error_sum_yards2": 0.8547625323908257
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 6986,
+          "target_rows": 152474,
+          "coordinate_count": 304948,
+          "rmse_yards": 0.010633870847379193,
+          "x_rmse_yards": 0.011035926843732766,
+          "y_rmse_yards": 0.010216003969129058,
+          "squared_error_sum_yards2": 34.48327868673769
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 86,
+          "target_rows": 2944,
+          "coordinate_count": 5888,
+          "rmse_yards": 0.018909958759984465,
+          "x_rmse_yards": 0.01792897847967717,
+          "y_rmse_yards": 0.0198425001268464,
+          "squared_error_sum_yards2": 2.1054695493117963
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 22896,
+          "target_rows": 263231,
+          "coordinate_count": 526462,
+          "rmse_yards": 0.0038713402841208935,
+          "x_rmse_yards": 0.003725930325029543,
+          "y_rmse_yards": 0.004011482818602085,
+          "squared_error_sum_yards2": 7.8902310845356105
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 40905,
+          "target_rows": 497972,
+          "coordinate_count": 995944,
+          "rmse_yards": 0.006705010616765229,
+          "x_rmse_yards": 0.006845222428180995,
+          "y_rmse_yards": 0.00656180346022317,
+          "squared_error_sum_yards2": 44.77482110007793
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 76,
+          "target_rows": 877,
+          "coordinate_count": 1754,
+          "rmse_yards": 0.017850908470919424,
+          "x_rmse_yards": 0.016354420798030914,
+          "y_rmse_yards": 0.019231297065856464,
+          "squared_error_sum_yards2": 0.5589207528979485
+        },
+        {
+          "slice": "week_01",
+          "target_trajectories": 2665,
+          "target_rows": 31258,
+          "coordinate_count": 62516,
+          "rmse_yards": 0.0075757975396714555,
+          "x_rmse_yards": 0.008132145816135,
+          "y_rmse_yards": 0.006975214774421084,
+          "squared_error_sum_yards2": 3.5879625559645483
+        },
+        {
+          "slice": "week_02",
+          "target_trajectories": 2758,
+          "target_rows": 32180,
+          "coordinate_count": 64360,
+          "rmse_yards": 0.005739920668639299,
+          "x_rmse_yards": 0.00582017876811742,
+          "y_rmse_yards": 0.0056585243369363025,
+          "squared_error_sum_yards2": 2.1204489222070655
+        },
+        {
+          "slice": "week_03",
+          "target_trajectories": 2959,
+          "target_rows": 36080,
+          "coordinate_count": 72160,
+          "rmse_yards": 0.00629885866106052,
+          "x_rmse_yards": 0.006394532639295554,
+          "y_rmse_yards": 0.0062017088926374225,
+          "squared_error_sum_yards2": 2.8629927703743556
+        },
+        {
+          "slice": "week_04",
+          "target_trajectories": 2517,
+          "target_rows": 30147,
+          "coordinate_count": 60294,
+          "rmse_yards": 0.005255424542332568,
+          "x_rmse_yards": 0.00524460249439234,
+          "y_rmse_yards": 0.005266224351099809,
+          "squared_error_sum_yards2": 1.665289356422413
+        },
+        {
+          "slice": "week_05",
+          "target_trajectories": 2449,
+          "target_rows": 29319,
+          "coordinate_count": 58638,
+          "rmse_yards": 0.004561334180021043,
+          "x_rmse_yards": 0.0045174776242635495,
+          "y_rmse_yards": 0.004604773058244526,
+          "squared_error_sum_yards2": 1.2200087120482046
+        },
+        {
+          "slice": "week_06",
+          "target_trajectories": 2608,
+          "target_rows": 31162,
+          "coordinate_count": 62324,
+          "rmse_yards": 0.005439590360561588,
+          "x_rmse_yards": 0.005483282601839188,
+          "y_rmse_yards": 0.005395544318212646,
+          "squared_error_sum_yards2": 1.8441137664504934
+        },
+        {
+          "slice": "week_07",
+          "target_trajectories": 2292,
+          "target_rows": 27443,
+          "coordinate_count": 54886,
+          "rmse_yards": 0.004751969083681454,
+          "x_rmse_yards": 0.004585811576778199,
+          "y_rmse_yards": 0.004912509799157225,
+          "squared_error_sum_yards2": 1.2393923015149015
+        },
+        {
+          "slice": "week_08",
+          "target_trajectories": 2705,
+          "target_rows": 33017,
+          "coordinate_count": 66034,
+          "rmse_yards": 0.0062527298588986886,
+          "x_rmse_yards": 0.00612652229294466,
+          "y_rmse_yards": 0.006376439913523733,
+          "squared_error_sum_yards2": 2.5817069108753765
+        },
+        {
+          "slice": "week_09",
+          "target_trajectories": 2281,
+          "target_rows": 28291,
+          "coordinate_count": 56582,
+          "rmse_yards": 0.005235035665099419,
+          "x_rmse_yards": 0.004942416515835443,
+          "y_rmse_yards": 0.005512142579226599,
+          "squared_error_sum_yards2": 1.5506635695097732
+        },
+        {
+          "slice": "week_10",
+          "target_trajectories": 2365,
+          "target_rows": 29008,
+          "coordinate_count": 58016,
+          "rmse_yards": 0.005215361710407557,
+          "x_rmse_yards": 0.005221490652426962,
+          "y_rmse_yards": 0.005209225557353832,
+          "squared_error_sum_yards2": 1.5780350706466704
+        },
+        {
+          "slice": "week_11",
+          "target_trajectories": 2298,
+          "target_rows": 27623,
+          "coordinate_count": 55246,
+          "rmse_yards": 0.005082773601305171,
+          "x_rmse_yards": 0.004881495987316352,
+          "y_rmse_yards": 0.005276378671974164,
+          "squared_error_sum_yards2": 1.4272576200374636
+        },
+        {
+          "slice": "week_12",
+          "target_trajectories": 2704,
+          "target_rows": 32142,
+          "coordinate_count": 64284,
+          "rmse_yards": 0.005019560154270761,
+          "x_rmse_yards": 0.005028505000828347,
+          "y_rmse_yards": 0.005010599339533119,
+          "squared_error_sum_yards2": 1.6196986446063586
+        },
+        {
+          "slice": "week_13",
+          "target_trajectories": 2240,
+          "target_rows": 29568,
+          "coordinate_count": 59136,
+          "rmse_yards": 0.01625266954815589,
+          "x_rmse_yards": 0.01751542193992611,
+          "y_rmse_yards": 0.014883162605758987,
+          "squared_error_sum_yards2": 15.620731079423724
+        },
+        {
+          "slice": "week_14",
+          "target_trajectories": 2608,
+          "target_rows": 32828,
+          "coordinate_count": 65656,
+          "rmse_yards": 0.005748713741546992,
+          "x_rmse_yards": 0.0050782784732739455,
+          "y_rmse_yards": 0.006348740592620309,
+          "squared_error_sum_yards2": 2.1697804268978858
+        },
+        {
+          "slice": "week_15",
+          "target_trajectories": 2613,
+          "target_rows": 32715,
+          "coordinate_count": 65430,
+          "rmse_yards": 0.005475298367088851,
+          "x_rmse_yards": 0.005428131916920099,
+          "y_rmse_yards": 0.005522061961786104,
+          "squared_error_sum_yards2": 1.9615189172116967
+        },
+        {
+          "slice": "week_16",
+          "target_trajectories": 2919,
+          "target_rows": 36068,
+          "coordinate_count": 72136,
+          "rmse_yards": 0.005627110559631696,
+          "x_rmse_yards": 0.005050629616979921,
+          "y_rmse_yards": 0.006149787555088577,
+          "squared_error_sum_yards2": 2.284141228784978
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 4989,
+          "tail_coordinate_rmse_yards": 0.04940626233543436,
+          "total_squared_error_share": 0.5372617624614562,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 410,
+          "path_rmse_tail_mean_yards": 0.024660613943694044,
+          "path_rmse_max_yards": 0.3534879476698867
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 24943,
+          "tail_coordinate_rmse_yards": 0.02542008968170521,
+          "total_squared_error_share": 0.7110682247776143,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 2050,
+          "path_rmse_tail_mean_yards": 0.013284898491696699,
+          "path_rmse_max_yards": 0.3534879476698867
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 49885,
+          "tail_coordinate_rmse_yards": 0.019024827286563944,
+          "total_squared_error_share": 0.7965624878973686,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 4099,
+          "path_rmse_tail_mean_yards": 0.01002446929195057,
+          "path_rmse_max_yards": 0.3534879476698867
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 5,
+          "target_trajectories": 230
+        },
+        {
+          "horizon": 6,
+          "rank": 5,
+          "target_trajectories": 1545
+        },
+        {
+          "horizon": 7,
+          "rank": 5,
+          "target_trajectories": 4124
+        },
+        {
+          "horizon": 8,
+          "rank": 5,
+          "target_trajectories": 5114
+        },
+        {
+          "horizon": 9,
+          "rank": 5,
+          "target_trajectories": 4905
+        },
+        {
+          "horizon": 10,
+          "rank": 5,
+          "target_trajectories": 4555
+        },
+        {
+          "horizon": 11,
+          "rank": 5,
+          "target_trajectories": 3527
+        },
+        {
+          "horizon": 12,
+          "rank": 5,
+          "target_trajectories": 2867
+        },
+        {
+          "horizon": 13,
+          "rank": 5,
+          "target_trajectories": 2378
+        },
+        {
+          "horizon": 14,
+          "rank": 5,
+          "target_trajectories": 1852
+        },
+        {
+          "horizon": 15,
+          "rank": 5,
+          "target_trajectories": 1499
+        },
+        {
+          "horizon": 16,
+          "rank": 5,
+          "target_trajectories": 1313
+        },
+        {
+          "horizon": 17,
+          "rank": 5,
+          "target_trajectories": 988
+        },
+        {
+          "horizon": 18,
+          "rank": 5,
+          "target_trajectories": 859
+        },
+        {
+          "horizon": 19,
+          "rank": 5,
+          "target_trajectories": 685
+        },
+        {
+          "horizon": 20,
+          "rank": 5,
+          "target_trajectories": 702
+        },
+        {
+          "horizon": 21,
+          "rank": 5,
+          "target_trajectories": 524
+        },
+        {
+          "horizon": 22,
+          "rank": 5,
+          "target_trajectories": 480
+        },
+        {
+          "horizon": 23,
+          "rank": 5,
+          "target_trajectories": 526
+        },
+        {
+          "horizon": 24,
+          "rank": 5,
+          "target_trajectories": 457
+        },
+        {
+          "horizon": 25,
+          "rank": 5,
+          "target_trajectories": 328
+        },
+        {
+          "horizon": 26,
+          "rank": 5,
+          "target_trajectories": 315
+        },
+        {
+          "horizon": 27,
+          "rank": 5,
+          "target_trajectories": 303
+        },
+        {
+          "horizon": 28,
+          "rank": 5,
+          "target_trajectories": 287
+        },
+        {
+          "horizon": 29,
+          "rank": 5,
+          "target_trajectories": 254
+        },
+        {
+          "horizon": 30,
+          "rank": 5,
+          "target_trajectories": 107
+        },
+        {
+          "horizon": 31,
+          "rank": 5,
+          "target_trajectories": 124
+        },
+        {
+          "horizon": 32,
+          "rank": 5,
+          "target_trajectories": 47
+        },
+        {
+          "horizon": 33,
+          "rank": 5,
+          "target_trajectories": 42
+        },
+        {
+          "horizon": 34,
+          "rank": 5,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 36,
+          "rank": 5,
+          "target_trajectories": 10
+        },
+        {
+          "horizon": 40,
+          "rank": 5,
+          "target_trajectories": 7
+        }
+      ]
+    },
+    {
+      "split": "training",
+      "phase": "arrival_progress",
+      "num_controls": 10,
+      "free_parameters_per_target": 18,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 40981,
+          "target_rows": 498849,
+          "coordinate_count": 997698,
+          "rmse_yards": 0.0032920234932550386,
+          "x_rmse_yards": 0.003553940503036848,
+          "y_rmse_yards": 0.0030073816287861455,
+          "squared_error_sum_yards2": 10.812470942341417
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 11013,
+          "target_rows": 80200,
+          "coordinate_count": 160400,
+          "rmse_yards": 8.174730562169626e-16,
+          "x_rmse_yards": 5.644676963394912e-16,
+          "y_rmse_yards": 1.0089106080672314e-15,
+          "squared_error_sum_yards2": 1.071892565015685e-25
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 6986,
+          "target_rows": 152474,
+          "coordinate_count": 304948,
+          "rmse_yards": 0.005299623271482421,
+          "x_rmse_yards": 0.005863311521419817,
+          "y_rmse_yards": 0.004668360701794764,
+          "squared_error_sum_yards2": 8.56477160763498
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 86,
+          "target_rows": 2944,
+          "coordinate_count": 5888,
+          "rmse_yards": 0.004502808763221303,
+          "x_rmse_yards": 0.00462928808488963,
+          "y_rmse_yards": 0.0043726725630195565,
+          "squared_error_sum_yards2": 0.11938088843194336
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 22896,
+          "target_rows": 263231,
+          "coordinate_count": 526462,
+          "rmse_yards": 0.002010642183697648,
+          "x_rmse_yards": 0.0019449932179115147,
+          "y_rmse_yards": 0.0020742143968276528,
+          "squared_error_sum_yards2": 2.128318446274478
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 40905,
+          "target_rows": 497972,
+          "coordinate_count": 995944,
+          "rmse_yards": 0.0032676447443598412,
+          "x_rmse_yards": 0.00353757035804509,
+          "y_rmse_yards": 0.002973314701232569,
+          "squared_error_sum_yards2": 10.634194226519304
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 76,
+          "target_rows": 877,
+          "coordinate_count": 1754,
+          "rmse_yards": 0.010081670934827503,
+          "x_rmse_yards": 0.008862695468313149,
+          "y_rmse_yards": 0.011168384248056334,
+          "squared_error_sum_yards2": 0.17827671582210747
+        },
+        {
+          "slice": "week_01",
+          "target_trajectories": 2665,
+          "target_rows": 31258,
+          "coordinate_count": 62516,
+          "rmse_yards": 0.0045188935978488515,
+          "x_rmse_yards": 0.0050921672314873595,
+          "y_rmse_yards": 0.003861428697247309,
+          "squared_error_sum_yards2": 1.2766016856820377
+        },
+        {
+          "slice": "week_02",
+          "target_trajectories": 2758,
+          "target_rows": 32180,
+          "coordinate_count": 64360,
+          "rmse_yards": 0.0022876754660838628,
+          "x_rmse_yards": 0.0023049521193024896,
+          "y_rmse_yards": 0.0022702673419593114,
+          "squared_error_sum_yards2": 0.3368254236935331
+        },
+        {
+          "slice": "week_03",
+          "target_trajectories": 2959,
+          "target_rows": 36080,
+          "coordinate_count": 72160,
+          "rmse_yards": 0.0030113815424133886,
+          "x_rmse_yards": 0.003163912875639612,
+          "y_rmse_yards": 0.002850700423288627,
+          "squared_error_sum_yards2": 0.6543771001741768
+        },
+        {
+          "slice": "week_04",
+          "target_trajectories": 2517,
+          "target_rows": 30147,
+          "coordinate_count": 60294,
+          "rmse_yards": 0.002598414400436111,
+          "x_rmse_yards": 0.002779523211218919,
+          "y_rmse_yards": 0.002403698298681176,
+          "squared_error_sum_yards2": 0.40709046045816505
+        },
+        {
+          "slice": "week_05",
+          "target_trajectories": 2449,
+          "target_rows": 29319,
+          "coordinate_count": 58638,
+          "rmse_yards": 0.0021043576779051767,
+          "x_rmse_yards": 0.002156545563203864,
+          "y_rmse_yards": 0.002050842194549026,
+          "squared_error_sum_yards2": 0.25966790066931544
+        },
+        {
+          "slice": "week_06",
+          "target_trajectories": 2608,
+          "target_rows": 31162,
+          "coordinate_count": 62324,
+          "rmse_yards": 0.0025545296284666917,
+          "x_rmse_yards": 0.0025364193619792333,
+          "y_rmse_yards": 0.002572512403391907,
+          "squared_error_sum_yards2": 0.4067028420140381
+        },
+        {
+          "slice": "week_07",
+          "target_trajectories": 2292,
+          "target_rows": 27443,
+          "coordinate_count": 54886,
+          "rmse_yards": 0.002133889533402054,
+          "x_rmse_yards": 0.002141746565067377,
+          "y_rmse_yards": 0.002126003464848485,
+          "squared_error_sum_yards2": 0.24992255250430898
+        },
+        {
+          "slice": "week_08",
+          "target_trajectories": 2705,
+          "target_rows": 33017,
+          "coordinate_count": 66034,
+          "rmse_yards": 0.0027724800981521213,
+          "x_rmse_yards": 0.0027619383603648333,
+          "y_rmse_yards": 0.002782981904871896,
+          "squared_error_sum_yards2": 0.5075799750072915
+        },
+        {
+          "slice": "week_09",
+          "target_trajectories": 2281,
+          "target_rows": 28291,
+          "coordinate_count": 56582,
+          "rmse_yards": 0.0022576048091632298,
+          "x_rmse_yards": 0.002289531930860474,
+          "y_rmse_yards": 0.0022252196489974192,
+          "squared_error_sum_yards2": 0.28838597621806455
+        },
+        {
+          "slice": "week_10",
+          "target_trajectories": 2365,
+          "target_rows": 29008,
+          "coordinate_count": 58016,
+          "rmse_yards": 0.0023389373833955724,
+          "x_rmse_yards": 0.002458838433139597,
+          "y_rmse_yards": 0.002212548242774892,
+          "squared_error_sum_yards2": 0.31738395888916404
+        },
+        {
+          "slice": "week_11",
+          "target_trajectories": 2298,
+          "target_rows": 27623,
+          "coordinate_count": 55246,
+          "rmse_yards": 0.0022533886358337345,
+          "x_rmse_yards": 0.0022855085383115662,
+          "y_rmse_yards": 0.0022208042258412075,
+          "squared_error_sum_yards2": 0.28052594797040376
+        },
+        {
+          "slice": "week_12",
+          "target_trajectories": 2704,
+          "target_rows": 32142,
+          "coordinate_count": 64284,
+          "rmse_yards": 0.0022067196501946865,
+          "x_rmse_yards": 0.0022251020935566434,
+          "y_rmse_yards": 0.002188182785409062,
+          "squared_error_sum_yards2": 0.3130381130300767
+        },
+        {
+          "slice": "week_13",
+          "target_trajectories": 2240,
+          "target_rows": 29568,
+          "coordinate_count": 59136,
+          "rmse_yards": 0.008392690441981165,
+          "x_rmse_yards": 0.009711276026633011,
+          "y_rmse_yards": 0.0068239009110908815,
+          "squared_error_sum_yards2": 4.165377384828667
+        },
+        {
+          "slice": "week_14",
+          "target_trajectories": 2608,
+          "target_rows": 32828,
+          "coordinate_count": 65656,
+          "rmse_yards": 0.002860884795266508,
+          "x_rmse_yards": 0.0024327001813873508,
+          "y_rmse_yards": 0.003232846029592521,
+          "squared_error_sum_yards2": 0.5373721559146931
+        },
+        {
+          "slice": "week_15",
+          "target_trajectories": 2613,
+          "target_rows": 32715,
+          "coordinate_count": 65430,
+          "rmse_yards": 0.002508966118681781,
+          "x_rmse_yards": 0.00237469122310348,
+          "y_rmse_yards": 0.002636411114432182,
+          "squared_error_sum_yards2": 0.41187602572847093
+        },
+        {
+          "slice": "week_16",
+          "target_trajectories": 2919,
+          "target_rows": 36068,
+          "coordinate_count": 72136,
+          "rmse_yards": 0.0023540443690173614,
+          "x_rmse_yards": 0.0024481047037177863,
+          "y_rmse_yards": 0.0022560658550316174,
+          "squared_error_sum_yards2": 0.39974343955898606
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 4989,
+          "tail_coordinate_rmse_yards": 0.025974338593863004,
+          "total_squared_error_share": 0.6225977421762313,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 410,
+          "path_rmse_tail_mean_yards": 0.01157921875472855,
+          "path_rmse_max_yards": 0.17872882355585346
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 24943,
+          "tail_coordinate_rmse_yards": 0.012615390076342086,
+          "total_squared_error_share": 0.7342688365719281,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 2050,
+          "path_rmse_tail_mean_yards": 0.005616452586815411,
+          "path_rmse_max_yards": 0.17872882355585346
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 49885,
+          "tail_coordinate_rmse_yards": 0.009361966336408635,
+          "total_squared_error_share": 0.8087404571895145,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 4099,
+          "path_rmse_tail_mean_yards": 0.004391629029012438,
+          "path_rmse_max_yards": 0.17872882355585346
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 5,
+          "target_trajectories": 230
+        },
+        {
+          "horizon": 6,
+          "rank": 6,
+          "target_trajectories": 1545
+        },
+        {
+          "horizon": 7,
+          "rank": 7,
+          "target_trajectories": 4124
+        },
+        {
+          "horizon": 8,
+          "rank": 8,
+          "target_trajectories": 5114
+        },
+        {
+          "horizon": 9,
+          "rank": 9,
+          "target_trajectories": 4905
+        },
+        {
+          "horizon": 10,
+          "rank": 9,
+          "target_trajectories": 4555
+        },
+        {
+          "horizon": 11,
+          "rank": 9,
+          "target_trajectories": 3527
+        },
+        {
+          "horizon": 12,
+          "rank": 9,
+          "target_trajectories": 2867
+        },
+        {
+          "horizon": 13,
+          "rank": 9,
+          "target_trajectories": 2378
+        },
+        {
+          "horizon": 14,
+          "rank": 9,
+          "target_trajectories": 1852
+        },
+        {
+          "horizon": 15,
+          "rank": 9,
+          "target_trajectories": 1499
+        },
+        {
+          "horizon": 16,
+          "rank": 9,
+          "target_trajectories": 1313
+        },
+        {
+          "horizon": 17,
+          "rank": 9,
+          "target_trajectories": 988
+        },
+        {
+          "horizon": 18,
+          "rank": 9,
+          "target_trajectories": 859
+        },
+        {
+          "horizon": 19,
+          "rank": 9,
+          "target_trajectories": 685
+        },
+        {
+          "horizon": 20,
+          "rank": 9,
+          "target_trajectories": 702
+        },
+        {
+          "horizon": 21,
+          "rank": 9,
+          "target_trajectories": 524
+        },
+        {
+          "horizon": 22,
+          "rank": 9,
+          "target_trajectories": 480
+        },
+        {
+          "horizon": 23,
+          "rank": 9,
+          "target_trajectories": 526
+        },
+        {
+          "horizon": 24,
+          "rank": 9,
+          "target_trajectories": 457
+        },
+        {
+          "horizon": 25,
+          "rank": 9,
+          "target_trajectories": 328
+        },
+        {
+          "horizon": 26,
+          "rank": 9,
+          "target_trajectories": 315
+        },
+        {
+          "horizon": 27,
+          "rank": 9,
+          "target_trajectories": 303
+        },
+        {
+          "horizon": 28,
+          "rank": 9,
+          "target_trajectories": 287
+        },
+        {
+          "horizon": 29,
+          "rank": 9,
+          "target_trajectories": 254
+        },
+        {
+          "horizon": 30,
+          "rank": 9,
+          "target_trajectories": 107
+        },
+        {
+          "horizon": 31,
+          "rank": 9,
+          "target_trajectories": 124
+        },
+        {
+          "horizon": 32,
+          "rank": 9,
+          "target_trajectories": 47
+        },
+        {
+          "horizon": 33,
+          "rank": 9,
+          "target_trajectories": 42
+        },
+        {
+          "horizon": 34,
+          "rank": 9,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 36,
+          "rank": 9,
+          "target_trajectories": 10
+        },
+        {
+          "horizon": 40,
+          "rank": 9,
+          "target_trajectories": 7
+        }
+      ]
+    },
+    {
+      "split": "training",
+      "phase": "arrival_progress",
+      "num_controls": 16,
+      "free_parameters_per_target": 30,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 40981,
+          "target_rows": 498849,
+          "coordinate_count": 997698,
+          "rmse_yards": 0.0020189264475649433,
+          "x_rmse_yards": 0.002132773690182557,
+          "y_rmse_yards": 0.0018982635190666977,
+          "squared_error_sum_yards2": 4.0666809013476435
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 11013,
+          "target_rows": 80200,
+          "coordinate_count": 160400,
+          "rmse_yards": 8.230667410858699e-16,
+          "x_rmse_yards": 5.802148061290275e-16,
+          "y_rmse_yards": 1.0090730891823862e-15,
+          "squared_error_sum_yards2": 1.0866119318918699e-25
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 6986,
+          "target_rows": 152474,
+          "coordinate_count": 304948,
+          "rmse_yards": 0.003607058443070846,
+          "x_rmse_yards": 0.0038150302568284505,
+          "y_rmse_yards": 0.0033863380461703458,
+          "squared_error_sum_yards2": 3.9676389713054356
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 86,
+          "target_rows": 2944,
+          "coordinate_count": 5888,
+          "rmse_yards": 0.0032675185307023255,
+          "x_rmse_yards": 0.0032997763479485323,
+          "y_rmse_yards": 0.0032349390644161456,
+          "squared_error_sum_yards2": 0.06286427622786839
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 22896,
+          "target_rows": 263231,
+          "coordinate_count": 526462,
+          "rmse_yards": 0.0002621420459621043,
+          "x_rmse_yards": 0.00026072876260474243,
+          "y_rmse_yards": 0.0002635477506506095,
+          "squared_error_sum_yards2": 0.03617765381433481
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 40905,
+          "target_rows": 497972,
+          "coordinate_count": 995944,
+          "rmse_yards": 0.002009391941912105,
+          "x_rmse_yards": 0.002124179222027689,
+          "y_rmse_yards": 0.0018876373023302014,
+          "squared_error_sum_yards2": 4.021279243581747
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 76,
+          "target_rows": 877,
+          "coordinate_count": 1754,
+          "rmse_yards": 0.005087694914915857,
+          "x_rmse_yards": 0.005032183403704816,
+          "y_rmse_yards": 0.005142607245940444,
+          "squared_error_sum_yards2": 0.04540165776589522
+        },
+        {
+          "slice": "week_01",
+          "target_trajectories": 2665,
+          "target_rows": 31258,
+          "coordinate_count": 62516,
+          "rmse_yards": 0.0030201849365436,
+          "x_rmse_yards": 0.003691410655005091,
+          "y_rmse_yards": 0.002148609196192882,
+          "squared_error_sum_yards2": 0.5702407599556191
+        },
+        {
+          "slice": "week_02",
+          "target_trajectories": 2758,
+          "target_rows": 32180,
+          "coordinate_count": 64360,
+          "rmse_yards": 0.0011716428165905448,
+          "x_rmse_yards": 0.0012164060570830156,
+          "y_rmse_yards": 0.001125100032720736,
+          "squared_error_sum_yards2": 0.08834998981904696
+        },
+        {
+          "slice": "week_03",
+          "target_trajectories": 2959,
+          "target_rows": 36080,
+          "coordinate_count": 72160,
+          "rmse_yards": 0.0015134391785942719,
+          "x_rmse_yards": 0.0016821689470395318,
+          "y_rmse_yards": 0.0013233684023068258,
+          "squared_error_sum_yards2": 0.16528234630946415
+        },
+        {
+          "slice": "week_04",
+          "target_trajectories": 2517,
+          "target_rows": 30147,
+          "coordinate_count": 60294,
+          "rmse_yards": 0.001145700976584877,
+          "x_rmse_yards": 0.0011476089065403047,
+          "y_rmse_yards": 0.0011437898640591498,
+          "squared_error_sum_yards2": 0.07914375709881022
+        },
+        {
+          "slice": "week_05",
+          "target_trajectories": 2449,
+          "target_rows": 29319,
+          "coordinate_count": 58638,
+          "rmse_yards": 0.0010474917901336569,
+          "x_rmse_yards": 0.0010529659552152373,
+          "y_rmse_yards": 0.0010419888665204099,
+          "squared_error_sum_yards2": 0.0643399034372035
+        },
+        {
+          "slice": "week_06",
+          "target_trajectories": 2608,
+          "target_rows": 31162,
+          "coordinate_count": 62324,
+          "rmse_yards": 0.0012227735604127049,
+          "x_rmse_yards": 0.001213773656869159,
+          "y_rmse_yards": 0.0012317077047657022,
+          "squared_error_sum_yards2": 0.09318529792108485
+        },
+        {
+          "slice": "week_07",
+          "target_trajectories": 2292,
+          "target_rows": 27443,
+          "coordinate_count": 54886,
+          "rmse_yards": 0.001060701368172541,
+          "x_rmse_yards": 0.0010798275656982129,
+          "y_rmse_yards": 0.0010412239015910423,
+          "squared_error_sum_yards2": 0.061751546621632
+        },
+        {
+          "slice": "week_08",
+          "target_trajectories": 2705,
+          "target_rows": 33017,
+          "coordinate_count": 66034,
+          "rmse_yards": 0.0012728670583027955,
+          "x_rmse_yards": 0.0013278967895562419,
+          "y_rmse_yards": 0.001215348185711013,
+          "squared_error_sum_yards2": 0.10698766265405504
+        },
+        {
+          "slice": "week_09",
+          "target_trajectories": 2281,
+          "target_rows": 28291,
+          "coordinate_count": 56582,
+          "rmse_yards": 0.0011997820031971653,
+          "x_rmse_yards": 0.001212451464649808,
+          "y_rmse_yards": 0.0011869773191852237,
+          "squared_error_sum_yards2": 0.0814484794206889
+        },
+        {
+          "slice": "week_10",
+          "target_trajectories": 2365,
+          "target_rows": 29008,
+          "coordinate_count": 58016,
+          "rmse_yards": 0.0012197994148753024,
+          "x_rmse_yards": 0.0012846005024344542,
+          "y_rmse_yards": 0.0011513569273710947,
+          "squared_error_sum_yards2": 0.08632262209654804
+        },
+        {
+          "slice": "week_11",
+          "target_trajectories": 2298,
+          "target_rows": 27623,
+          "coordinate_count": 55246,
+          "rmse_yards": 0.0012139569155168602,
+          "x_rmse_yards": 0.0012487216326269395,
+          "y_rmse_yards": 0.0011781668259087626,
+          "squared_error_sum_yards2": 0.08141555468282838
+        },
+        {
+          "slice": "week_12",
+          "target_trajectories": 2704,
+          "target_rows": 32142,
+          "coordinate_count": 64284,
+          "rmse_yards": 0.0010953231911273265,
+          "x_rmse_yards": 0.0011034151589761339,
+          "y_rmse_yards": 0.0010871709952828825,
+          "squared_error_sum_yards2": 0.07712362929498445
+        },
+        {
+          "slice": "week_13",
+          "target_trajectories": 2240,
+          "target_rows": 29568,
+          "coordinate_count": 59136,
+          "rmse_yards": 0.006036794051803601,
+          "x_rmse_yards": 0.00622285920752916,
+          "y_rmse_yards": 0.0058448086479415415,
+          "squared_error_sum_yards2": 2.155086295019238
+        },
+        {
+          "slice": "week_14",
+          "target_trajectories": 2608,
+          "target_rows": 32828,
+          "coordinate_count": 65656,
+          "rmse_yards": 0.0014931809677156186,
+          "x_rmse_yards": 0.0012828846556395585,
+          "y_rmse_yards": 0.001677315046442043,
+          "squared_error_sum_yards2": 0.1463859218005702
+        },
+        {
+          "slice": "week_15",
+          "target_trajectories": 2613,
+          "target_rows": 32715,
+          "coordinate_count": 65430,
+          "rmse_yards": 0.0011882496152871673,
+          "x_rmse_yards": 0.0012181488286505215,
+          "y_rmse_yards": 0.0011575783894482328,
+          "squared_error_sum_yards2": 0.09238304760869552
+        },
+        {
+          "slice": "week_16",
+          "target_trajectories": 2919,
+          "target_rows": 36068,
+          "coordinate_count": 72136,
+          "rmse_yards": 0.001274826038964277,
+          "x_rmse_yards": 0.0013518232617940906,
+          "y_rmse_yards": 0.001192869116087378,
+          "squared_error_sum_yards2": 0.11723408760716558
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 4989,
+          "tail_coordinate_rmse_yards": 0.01748994261056668,
+          "total_squared_error_share": 0.7505509385214443,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 410,
+          "path_rmse_tail_mean_yards": 0.005596736860863466,
+          "path_rmse_max_yards": 0.15705389729133795
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 24943,
+          "tail_coordinate_rmse_yards": 0.008386681530010279,
+          "total_squared_error_share": 0.862817390083454,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 2050,
+          "path_rmse_tail_mean_yards": 0.0030677884469806536,
+          "path_rmse_max_yards": 0.15705389729133795
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 49885,
+          "tail_coordinate_rmse_yards": 0.0061668234747184105,
+          "total_squared_error_share": 0.9330027201961535,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 4099,
+          "path_rmse_tail_mean_yards": 0.002489507860457372,
+          "path_rmse_max_yards": 0.15705389729133795
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 5,
+          "target_trajectories": 230
+        },
+        {
+          "horizon": 6,
+          "rank": 6,
+          "target_trajectories": 1545
+        },
+        {
+          "horizon": 7,
+          "rank": 7,
+          "target_trajectories": 4124
+        },
+        {
+          "horizon": 8,
+          "rank": 8,
+          "target_trajectories": 5114
+        },
+        {
+          "horizon": 9,
+          "rank": 9,
+          "target_trajectories": 4905
+        },
+        {
+          "horizon": 10,
+          "rank": 10,
+          "target_trajectories": 4555
+        },
+        {
+          "horizon": 11,
+          "rank": 11,
+          "target_trajectories": 3527
+        },
+        {
+          "horizon": 12,
+          "rank": 12,
+          "target_trajectories": 2867
+        },
+        {
+          "horizon": 13,
+          "rank": 13,
+          "target_trajectories": 2378
+        },
+        {
+          "horizon": 14,
+          "rank": 14,
+          "target_trajectories": 1852
+        },
+        {
+          "horizon": 15,
+          "rank": 15,
+          "target_trajectories": 1499
+        },
+        {
+          "horizon": 16,
+          "rank": 15,
+          "target_trajectories": 1313
+        },
+        {
+          "horizon": 17,
+          "rank": 15,
+          "target_trajectories": 988
+        },
+        {
+          "horizon": 18,
+          "rank": 15,
+          "target_trajectories": 859
+        },
+        {
+          "horizon": 19,
+          "rank": 15,
+          "target_trajectories": 685
+        },
+        {
+          "horizon": 20,
+          "rank": 15,
+          "target_trajectories": 702
+        },
+        {
+          "horizon": 21,
+          "rank": 15,
+          "target_trajectories": 524
+        },
+        {
+          "horizon": 22,
+          "rank": 15,
+          "target_trajectories": 480
+        },
+        {
+          "horizon": 23,
+          "rank": 15,
+          "target_trajectories": 526
+        },
+        {
+          "horizon": 24,
+          "rank": 15,
+          "target_trajectories": 457
+        },
+        {
+          "horizon": 25,
+          "rank": 15,
+          "target_trajectories": 328
+        },
+        {
+          "horizon": 26,
+          "rank": 15,
+          "target_trajectories": 315
+        },
+        {
+          "horizon": 27,
+          "rank": 15,
+          "target_trajectories": 303
+        },
+        {
+          "horizon": 28,
+          "rank": 15,
+          "target_trajectories": 287
+        },
+        {
+          "horizon": 29,
+          "rank": 15,
+          "target_trajectories": 254
+        },
+        {
+          "horizon": 30,
+          "rank": 15,
+          "target_trajectories": 107
+        },
+        {
+          "horizon": 31,
+          "rank": 15,
+          "target_trajectories": 124
+        },
+        {
+          "horizon": 32,
+          "rank": 15,
+          "target_trajectories": 47
+        },
+        {
+          "horizon": 33,
+          "rank": 15,
+          "target_trajectories": 42
+        },
+        {
+          "horizon": 34,
+          "rank": 15,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 36,
+          "rank": 15,
+          "target_trajectories": 10
+        },
+        {
+          "horizon": 40,
+          "rank": 15,
+          "target_trajectories": 7
+        }
+      ]
+    },
+    {
+      "split": "validation",
+      "phase": "physical_time",
+      "num_controls": 6,
+      "free_parameters_per_target": 10,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 5038,
+          "target_rows": 62758,
+          "coordinate_count": 125516,
+          "rmse_yards": 0.013819063724255391,
+          "x_rmse_yards": 0.014043760064268343,
+          "y_rmse_yards": 0.013590652952942482,
+          "squared_error_sum_yards2": 23.969354002341866
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 1364,
+          "target_rows": 9956,
+          "coordinate_count": 19912,
+          "rmse_yards": 0.0035537238828180708,
+          "x_rmse_yards": 0.0036681398767322185,
+          "y_rmse_yards": 0.0034354994855697527,
+          "squared_error_sum_yards2": 0.2514677208039235
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 1042,
+          "target_rows": 22480,
+          "coordinate_count": 44960,
+          "rmse_yards": 0.020108580386693956,
+          "x_rmse_yards": 0.02031699731905461,
+          "y_rmse_yards": 0.019897980557679548,
+          "squared_error_sum_yards2": 18.17980103235925
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 0,
+          "target_rows": 0,
+          "coordinate_count": 0,
+          "rmse_yards": null,
+          "x_rmse_yards": null,
+          "y_rmse_yards": null,
+          "squared_error_sum_yards2": 0.0
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 2632,
+          "target_rows": 30322,
+          "coordinate_count": 60644,
+          "rmse_yards": 0.009556214706436436,
+          "x_rmse_yards": 0.009887436185814663,
+          "y_rmse_yards": 0.009213093112655857,
+          "squared_error_sum_yards2": 5.538085249178709
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 5035,
+          "target_rows": 62730,
+          "coordinate_count": 125460,
+          "rmse_yards": 0.01381820036633664,
+          "x_rmse_yards": 0.014043596316439776,
+          "y_rmse_yards": 0.013589066385492834,
+          "squared_error_sum_yards2": 23.9556662947558
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 3,
+          "target_rows": 28,
+          "coordinate_count": 56,
+          "rmse_yards": 0.015634044574300128,
+          "x_rmse_yards": 0.014405941310205393,
+          "y_rmse_yards": 0.01677246417403609,
+          "squared_error_sum_yards2": 0.013687707586067379
+        },
+        {
+          "slice": "week_17",
+          "target_trajectories": 2651,
+          "target_rows": 33076,
+          "coordinate_count": 66152,
+          "rmse_yards": 0.013885407331064413,
+          "x_rmse_yards": 0.014459907241050104,
+          "y_rmse_yards": 0.01328608881798483,
+          "squared_error_sum_yards2": 12.754405715058041
+        },
+        {
+          "slice": "week_18",
+          "target_trajectories": 2387,
+          "target_rows": 29682,
+          "coordinate_count": 59364,
+          "rmse_yards": 0.013744756788805263,
+          "x_rmse_yards": 0.013564996975129022,
+          "y_rmse_yards": 0.013922195783408491,
+          "squared_error_sum_yards2": 11.214948287283853
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 628,
+          "tail_coordinate_rmse_yards": 0.059885724788878915,
+          "total_squared_error_share": 0.18792299707461985,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 51,
+          "path_rmse_tail_mean_yards": 0.043552878564949826,
+          "path_rmse_max_yards": 0.05699416208437919
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 3138,
+          "tail_coordinate_rmse_yards": 0.04260100137810026,
+          "total_squared_error_share": 0.47518882725298434,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 252,
+          "path_rmse_tail_mean_yards": 0.031741172553179944,
+          "path_rmse_max_yards": 0.05699416208437919
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 6276,
+          "tail_coordinate_rmse_yards": 0.03518061113176546,
+          "total_squared_error_share": 0.6481318442840734,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 504,
+          "path_rmse_tail_mean_yards": 0.026146168156118334,
+          "path_rmse_max_yards": 0.05699416208437919
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 3,
+          "target_trajectories": 24
+        },
+        {
+          "horizon": 6,
+          "rank": 3,
+          "target_trajectories": 204
+        },
+        {
+          "horizon": 7,
+          "rank": 3,
+          "target_trajectories": 476
+        },
+        {
+          "horizon": 8,
+          "rank": 3,
+          "target_trajectories": 660
+        },
+        {
+          "horizon": 9,
+          "rank": 3,
+          "target_trajectories": 536
+        },
+        {
+          "horizon": 10,
+          "rank": 3,
+          "target_trajectories": 561
+        },
+        {
+          "horizon": 11,
+          "rank": 3,
+          "target_trajectories": 388
+        },
+        {
+          "horizon": 12,
+          "rank": 3,
+          "target_trajectories": 317
+        },
+        {
+          "horizon": 13,
+          "rank": 3,
+          "target_trajectories": 260
+        },
+        {
+          "horizon": 14,
+          "rank": 3,
+          "target_trajectories": 245
+        },
+        {
+          "horizon": 15,
+          "rank": 3,
+          "target_trajectories": 194
+        },
+        {
+          "horizon": 16,
+          "rank": 3,
+          "target_trajectories": 131
+        },
+        {
+          "horizon": 17,
+          "rank": 4,
+          "target_trajectories": 147
+        },
+        {
+          "horizon": 18,
+          "rank": 4,
+          "target_trajectories": 160
+        },
+        {
+          "horizon": 19,
+          "rank": 4,
+          "target_trajectories": 97
+        },
+        {
+          "horizon": 20,
+          "rank": 4,
+          "target_trajectories": 67
+        },
+        {
+          "horizon": 21,
+          "rank": 4,
+          "target_trajectories": 104
+        },
+        {
+          "horizon": 22,
+          "rank": 4,
+          "target_trajectories": 118
+        },
+        {
+          "horizon": 23,
+          "rank": 4,
+          "target_trajectories": 64
+        },
+        {
+          "horizon": 24,
+          "rank": 4,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 25,
+          "rank": 4,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 26,
+          "rank": 4,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 27,
+          "rank": 4,
+          "target_trajectories": 59
+        },
+        {
+          "horizon": 28,
+          "rank": 4,
+          "target_trajectories": 33
+        },
+        {
+          "horizon": 29,
+          "rank": 4,
+          "target_trajectories": 40
+        },
+        {
+          "horizon": 30,
+          "rank": 4,
+          "target_trajectories": 4
+        },
+        {
+          "horizon": 31,
+          "rank": 4,
+          "target_trajectories": 17
+        },
+        {
+          "horizon": 32,
+          "rank": 4,
+          "target_trajectories": 9
+        }
+      ]
+    },
+    {
+      "split": "validation",
+      "phase": "physical_time",
+      "num_controls": 10,
+      "free_parameters_per_target": 18,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 5038,
+          "target_rows": 62758,
+          "coordinate_count": 125516,
+          "rmse_yards": 0.004481863823545005,
+          "x_rmse_yards": 0.004508817801412142,
+          "y_rmse_yards": 0.004454746760397484,
+          "squared_error_sum_yards2": 2.5212528619199066
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 1364,
+          "target_rows": 9956,
+          "coordinate_count": 19912,
+          "rmse_yards": 0.0028972980939893627,
+          "x_rmse_yards": 0.0030104008160052017,
+          "y_rmse_yards": 0.0027795969883895044,
+          "squared_error_sum_yards2": 0.16714802331908965
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 1042,
+          "target_rows": 22480,
+          "coordinate_count": 44960,
+          "rmse_yards": 0.005432597095709449,
+          "x_rmse_yards": 0.005429837601627871,
+          "y_rmse_yards": 0.00543535518881421,
+          "squared_error_sum_yards2": 1.3269094797458107
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 0,
+          "target_rows": 0,
+          "coordinate_count": 0,
+          "rmse_yards": null,
+          "x_rmse_yards": null,
+          "y_rmse_yards": null,
+          "squared_error_sum_yards2": 0.0
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 2632,
+          "target_rows": 30322,
+          "coordinate_count": 60644,
+          "rmse_yards": 0.00411559475141671,
+          "x_rmse_yards": 0.00415241091269362,
+          "y_rmse_yards": 0.004078446263949113,
+          "squared_error_sum_yards2": 1.0271953588550067
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 5035,
+          "target_rows": 62730,
+          "coordinate_count": 125460,
+          "rmse_yards": 0.004471936590775427,
+          "x_rmse_yards": 0.0045007436178783776,
+          "y_rmse_yards": 0.004442942789408767,
+          "squared_error_sum_yards2": 2.5089762887506
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 3,
+          "target_rows": 28,
+          "coordinate_count": 56,
+          "rmse_yards": 0.014806232501229784,
+          "x_rmse_yards": 0.013538976614828693,
+          "y_rmse_yards": 0.015973263723612286,
+          "squared_error_sum_yards2": 0.0122765731693065
+        },
+        {
+          "slice": "week_17",
+          "target_trajectories": 2651,
+          "target_rows": 33076,
+          "coordinate_count": 66152,
+          "rmse_yards": 0.00448154309752583,
+          "x_rmse_yards": 0.004519299693690658,
+          "y_rmse_yards": 0.004443465691166112,
+          "squared_error_sum_yards2": 1.3286118860460898
+        },
+        {
+          "slice": "week_18",
+          "target_trajectories": 2387,
+          "target_rows": 29682,
+          "coordinate_count": 59364,
+          "rmse_yards": 0.004482221196071471,
+          "x_rmse_yards": 0.004497108571727333,
+          "y_rmse_yards": 0.004467284208008406,
+          "squared_error_sum_yards2": 1.1926409758738163
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 628,
+          "tail_coordinate_rmse_yards": 0.017539340770061734,
+          "total_squared_error_share": 0.15324974737524028,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 51,
+          "path_rmse_tail_mean_yards": 0.01276762744062477,
+          "path_rmse_max_yards": 0.02659988993084642
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 3138,
+          "tail_coordinate_rmse_yards": 0.011875294295636201,
+          "total_squared_error_share": 0.3510389388732932,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 252,
+          "path_rmse_tail_mean_yards": 0.008763777119293083,
+          "path_rmse_max_yards": 0.02659988993084642
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 6276,
+          "tail_coordinate_rmse_yards": 0.00993717669511132,
+          "total_squared_error_share": 0.4916120854392516,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 504,
+          "path_rmse_tail_mean_yards": 0.00740686768131248,
+          "path_rmse_max_yards": 0.02659988993084642
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 3,
+          "target_trajectories": 24
+        },
+        {
+          "horizon": 6,
+          "rank": 3,
+          "target_trajectories": 204
+        },
+        {
+          "horizon": 7,
+          "rank": 4,
+          "target_trajectories": 476
+        },
+        {
+          "horizon": 8,
+          "rank": 4,
+          "target_trajectories": 660
+        },
+        {
+          "horizon": 9,
+          "rank": 4,
+          "target_trajectories": 536
+        },
+        {
+          "horizon": 10,
+          "rank": 4,
+          "target_trajectories": 561
+        },
+        {
+          "horizon": 11,
+          "rank": 4,
+          "target_trajectories": 388
+        },
+        {
+          "horizon": 12,
+          "rank": 4,
+          "target_trajectories": 317
+        },
+        {
+          "horizon": 13,
+          "rank": 4,
+          "target_trajectories": 260
+        },
+        {
+          "horizon": 14,
+          "rank": 5,
+          "target_trajectories": 245
+        },
+        {
+          "horizon": 15,
+          "rank": 5,
+          "target_trajectories": 194
+        },
+        {
+          "horizon": 16,
+          "rank": 5,
+          "target_trajectories": 131
+        },
+        {
+          "horizon": 17,
+          "rank": 5,
+          "target_trajectories": 147
+        },
+        {
+          "horizon": 18,
+          "rank": 5,
+          "target_trajectories": 160
+        },
+        {
+          "horizon": 19,
+          "rank": 5,
+          "target_trajectories": 97
+        },
+        {
+          "horizon": 20,
+          "rank": 5,
+          "target_trajectories": 67
+        },
+        {
+          "horizon": 21,
+          "rank": 6,
+          "target_trajectories": 104
+        },
+        {
+          "horizon": 22,
+          "rank": 6,
+          "target_trajectories": 118
+        },
+        {
+          "horizon": 23,
+          "rank": 6,
+          "target_trajectories": 64
+        },
+        {
+          "horizon": 24,
+          "rank": 6,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 25,
+          "rank": 6,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 26,
+          "rank": 6,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 27,
+          "rank": 6,
+          "target_trajectories": 59
+        },
+        {
+          "horizon": 28,
+          "rank": 7,
+          "target_trajectories": 33
+        },
+        {
+          "horizon": 29,
+          "rank": 7,
+          "target_trajectories": 40
+        },
+        {
+          "horizon": 30,
+          "rank": 7,
+          "target_trajectories": 4
+        },
+        {
+          "horizon": 31,
+          "rank": 7,
+          "target_trajectories": 17
+        },
+        {
+          "horizon": 32,
+          "rank": 7,
+          "target_trajectories": 9
+        }
+      ]
+    },
+    {
+      "split": "validation",
+      "phase": "physical_time",
+      "num_controls": 16,
+      "free_parameters_per_target": 30,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 5038,
+          "target_rows": 62758,
+          "coordinate_count": 125516,
+          "rmse_yards": 0.0030274159145325485,
+          "x_rmse_yards": 0.003069960850470458,
+          "y_rmse_yards": 0.002984264501633291,
+          "squared_error_sum_yards2": 1.1503851574593138
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 1364,
+          "target_rows": 9956,
+          "coordinate_count": 19912,
+          "rmse_yards": 0.0023520250373631163,
+          "x_rmse_yards": 0.002413881031406398,
+          "y_rmse_yards": 0.0022884977428396826,
+          "squared_error_sum_yards2": 0.11015361761133767
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 1042,
+          "target_rows": 22480,
+          "coordinate_count": 44960,
+          "rmse_yards": 0.003316730281949155,
+          "x_rmse_yards": 0.0033695429826024717,
+          "y_rmse_yards": 0.0032630629192204495,
+          "squared_error_sum_yards2": 0.49459146135340554
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 0,
+          "target_rows": 0,
+          "coordinate_count": 0,
+          "rmse_yards": null,
+          "x_rmse_yards": null,
+          "y_rmse_yards": null,
+          "squared_error_sum_yards2": 0.0
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 2632,
+          "target_rows": 30322,
+          "coordinate_count": 60644,
+          "rmse_yards": 0.002999571453502332,
+          "x_rmse_yards": 0.0030291499878180948,
+          "y_rmse_yards": 0.0029696983282201947,
+          "squared_error_sum_yards2": 0.5456400784945705
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 5035,
+          "target_rows": 62730,
+          "coordinate_count": 125460,
+          "rmse_yards": 0.0030211858775450687,
+          "x_rmse_yards": 0.0030632523153746784,
+          "y_rmse_yards": 0.0029785253844322374,
+          "squared_error_sum_yards2": 1.1451441928237927
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 3,
+          "target_rows": 28,
+          "coordinate_count": 56,
+          "rmse_yards": 0.009674122916612809,
+          "x_rmse_yards": 0.010079874798496709,
+          "y_rmse_yards": 0.009250590924805674,
+          "squared_error_sum_yards2": 0.005240964635521053
+        },
+        {
+          "slice": "week_17",
+          "target_trajectories": 2651,
+          "target_rows": 33076,
+          "coordinate_count": 66152,
+          "rmse_yards": 0.003033730219713012,
+          "x_rmse_yards": 0.0030894059451159503,
+          "y_rmse_yards": 0.0029770134360264724,
+          "squared_error_sum_yards2": 0.6088311919309894
+        },
+        {
+          "slice": "week_18",
+          "target_trajectories": 2387,
+          "target_rows": 29682,
+          "coordinate_count": 59364,
+          "rmse_yards": 0.003020364046700803,
+          "x_rmse_yards": 0.003048146168705315,
+          "y_rmse_yards": 0.0029923239937234094,
+          "squared_error_sum_yards2": 0.5415539655283237
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 628,
+          "tail_coordinate_rmse_yards": 0.012055993518349696,
+          "total_squared_error_share": 0.1586910308583809,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 51,
+          "path_rmse_tail_mean_yards": 0.009189368127009745,
+          "path_rmse_max_yards": 0.020521813241514433
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 3138,
+          "tail_coordinate_rmse_yards": 0.007781707323209385,
+          "total_squared_error_share": 0.3303615159903293,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 252,
+          "path_rmse_tail_mean_yards": 0.005794408400382488,
+          "path_rmse_max_yards": 0.020521813241514433
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 6276,
+          "tail_coordinate_rmse_yards": 0.006491550787267068,
+          "total_squared_error_share": 0.4597974720992386,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 504,
+          "path_rmse_tail_mean_yards": 0.004867985331683819,
+          "path_rmse_max_yards": 0.020521813241514433
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 4,
+          "target_trajectories": 24
+        },
+        {
+          "horizon": 6,
+          "rank": 4,
+          "target_trajectories": 204
+        },
+        {
+          "horizon": 7,
+          "rank": 4,
+          "target_trajectories": 476
+        },
+        {
+          "horizon": 8,
+          "rank": 5,
+          "target_trajectories": 660
+        },
+        {
+          "horizon": 9,
+          "rank": 5,
+          "target_trajectories": 536
+        },
+        {
+          "horizon": 10,
+          "rank": 5,
+          "target_trajectories": 561
+        },
+        {
+          "horizon": 11,
+          "rank": 5,
+          "target_trajectories": 388
+        },
+        {
+          "horizon": 12,
+          "rank": 6,
+          "target_trajectories": 317
+        },
+        {
+          "horizon": 13,
+          "rank": 6,
+          "target_trajectories": 260
+        },
+        {
+          "horizon": 14,
+          "rank": 6,
+          "target_trajectories": 245
+        },
+        {
+          "horizon": 15,
+          "rank": 7,
+          "target_trajectories": 194
+        },
+        {
+          "horizon": 16,
+          "rank": 7,
+          "target_trajectories": 131
+        },
+        {
+          "horizon": 17,
+          "rank": 7,
+          "target_trajectories": 147
+        },
+        {
+          "horizon": 18,
+          "rank": 7,
+          "target_trajectories": 160
+        },
+        {
+          "horizon": 19,
+          "rank": 8,
+          "target_trajectories": 97
+        },
+        {
+          "horizon": 20,
+          "rank": 8,
+          "target_trajectories": 67
+        },
+        {
+          "horizon": 21,
+          "rank": 8,
+          "target_trajectories": 104
+        },
+        {
+          "horizon": 22,
+          "rank": 8,
+          "target_trajectories": 118
+        },
+        {
+          "horizon": 23,
+          "rank": 9,
+          "target_trajectories": 64
+        },
+        {
+          "horizon": 24,
+          "rank": 9,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 25,
+          "rank": 9,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 26,
+          "rank": 10,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 27,
+          "rank": 10,
+          "target_trajectories": 59
+        },
+        {
+          "horizon": 28,
+          "rank": 10,
+          "target_trajectories": 33
+        },
+        {
+          "horizon": 29,
+          "rank": 10,
+          "target_trajectories": 40
+        },
+        {
+          "horizon": 30,
+          "rank": 11,
+          "target_trajectories": 4
+        },
+        {
+          "horizon": 31,
+          "rank": 11,
+          "target_trajectories": 17
+        },
+        {
+          "horizon": 32,
+          "rank": 11,
+          "target_trajectories": 9
+        }
+      ]
+    },
+    {
+      "split": "validation",
+      "phase": "arrival_progress",
+      "num_controls": 6,
+      "free_parameters_per_target": 10,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 5038,
+          "target_rows": 62758,
+          "coordinate_count": 125516,
+          "rmse_yards": 0.005057046226812601,
+          "x_rmse_yards": 0.004956745821449933,
+          "y_rmse_yards": 0.00515539561447788,
+          "squared_error_sum_yards2": 3.209910605249647
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 1364,
+          "target_rows": 9956,
+          "coordinate_count": 19912,
+          "rmse_yards": 0.0020421521095740818,
+          "x_rmse_yards": 0.0020831134466549484,
+          "y_rmse_yards": 0.0020003521804025123,
+          "squared_error_sum_yards2": 0.0830407108717573
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 1042,
+          "target_rows": 22480,
+          "coordinate_count": 44960,
+          "rmse_yards": 0.007409085154862598,
+          "x_rmse_yards": 0.00720066637987885,
+          "y_rmse_yards": 0.00761179935033058,
+          "squared_error_sum_yards2": 2.468058645726959
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 0,
+          "target_rows": 0,
+          "coordinate_count": 0,
+          "rmse_yards": null,
+          "x_rmse_yards": null,
+          "y_rmse_yards": null,
+          "squared_error_sum_yards2": 0.0
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 2632,
+          "target_rows": 30322,
+          "coordinate_count": 60644,
+          "rmse_yards": 0.0032959952971039373,
+          "x_rmse_yards": 0.003314627248020981,
+          "y_rmse_yards": 0.00327725742103659,
+          "squared_error_sum_yards2": 0.6588112486509305
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 5035,
+          "target_rows": 62730,
+          "coordinate_count": 125460,
+          "rmse_yards": 0.005054088022758889,
+          "x_rmse_yards": 0.004954396250204939,
+          "y_rmse_yards": 0.005151851053703412,
+          "squared_error_sum_yards2": 3.204725868365583
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 3,
+          "target_rows": 28,
+          "coordinate_count": 56,
+          "rmse_yards": 0.009622088505902491,
+          "x_rmse_yards": 0.008760158616939783,
+          "y_rmse_yards": 0.010412914838646157,
+          "squared_error_sum_yards2": 0.005184736884063566
+        },
+        {
+          "slice": "week_17",
+          "target_trajectories": 2651,
+          "target_rows": 33076,
+          "coordinate_count": 66152,
+          "rmse_yards": 0.0051874010288240095,
+          "x_rmse_yards": 0.00518358629310472,
+          "y_rmse_yards": 0.0051912129613054464,
+          "squared_error_sum_yards2": 1.7800927303076743
+        },
+        {
+          "slice": "week_18",
+          "target_trajectories": 2387,
+          "target_rows": 29682,
+          "coordinate_count": 59364,
+          "rmse_yards": 0.004907708766035437,
+          "x_rmse_yards": 0.004691062761180351,
+          "y_rmse_yards": 0.005115187272730992,
+          "squared_error_sum_yards2": 1.4298178749419717
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 628,
+          "tail_coordinate_rmse_yards": 0.02529712849546696,
+          "total_squared_error_share": 0.2504027852337629,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 51,
+          "path_rmse_tail_mean_yards": 0.01720155364050186,
+          "path_rmse_max_yards": 0.031144478419623773
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 3138,
+          "tail_coordinate_rmse_yards": 0.016059536143316896,
+          "total_squared_error_share": 0.5042617092507314,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 252,
+          "path_rmse_tail_mean_yards": 0.011019434862562946,
+          "path_rmse_max_yards": 0.031144478419623773
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 6276,
+          "tail_coordinate_rmse_yards": 0.012817599685942227,
+          "total_squared_error_share": 0.6424412233784986,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 504,
+          "path_rmse_tail_mean_yards": 0.00874325125148152,
+          "path_rmse_max_yards": 0.031144478419623773
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 5,
+          "target_trajectories": 24
+        },
+        {
+          "horizon": 6,
+          "rank": 5,
+          "target_trajectories": 204
+        },
+        {
+          "horizon": 7,
+          "rank": 5,
+          "target_trajectories": 476
+        },
+        {
+          "horizon": 8,
+          "rank": 5,
+          "target_trajectories": 660
+        },
+        {
+          "horizon": 9,
+          "rank": 5,
+          "target_trajectories": 536
+        },
+        {
+          "horizon": 10,
+          "rank": 5,
+          "target_trajectories": 561
+        },
+        {
+          "horizon": 11,
+          "rank": 5,
+          "target_trajectories": 388
+        },
+        {
+          "horizon": 12,
+          "rank": 5,
+          "target_trajectories": 317
+        },
+        {
+          "horizon": 13,
+          "rank": 5,
+          "target_trajectories": 260
+        },
+        {
+          "horizon": 14,
+          "rank": 5,
+          "target_trajectories": 245
+        },
+        {
+          "horizon": 15,
+          "rank": 5,
+          "target_trajectories": 194
+        },
+        {
+          "horizon": 16,
+          "rank": 5,
+          "target_trajectories": 131
+        },
+        {
+          "horizon": 17,
+          "rank": 5,
+          "target_trajectories": 147
+        },
+        {
+          "horizon": 18,
+          "rank": 5,
+          "target_trajectories": 160
+        },
+        {
+          "horizon": 19,
+          "rank": 5,
+          "target_trajectories": 97
+        },
+        {
+          "horizon": 20,
+          "rank": 5,
+          "target_trajectories": 67
+        },
+        {
+          "horizon": 21,
+          "rank": 5,
+          "target_trajectories": 104
+        },
+        {
+          "horizon": 22,
+          "rank": 5,
+          "target_trajectories": 118
+        },
+        {
+          "horizon": 23,
+          "rank": 5,
+          "target_trajectories": 64
+        },
+        {
+          "horizon": 24,
+          "rank": 5,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 25,
+          "rank": 5,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 26,
+          "rank": 5,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 27,
+          "rank": 5,
+          "target_trajectories": 59
+        },
+        {
+          "horizon": 28,
+          "rank": 5,
+          "target_trajectories": 33
+        },
+        {
+          "horizon": 29,
+          "rank": 5,
+          "target_trajectories": 40
+        },
+        {
+          "horizon": 30,
+          "rank": 5,
+          "target_trajectories": 4
+        },
+        {
+          "horizon": 31,
+          "rank": 5,
+          "target_trajectories": 17
+        },
+        {
+          "horizon": 32,
+          "rank": 5,
+          "target_trajectories": 9
+        }
+      ]
+    },
+    {
+      "split": "validation",
+      "phase": "arrival_progress",
+      "num_controls": 10,
+      "free_parameters_per_target": 18,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 5038,
+          "target_rows": 62758,
+          "coordinate_count": 125516,
+          "rmse_yards": 0.002214567122660667,
+          "x_rmse_yards": 0.002244541623344062,
+          "y_rmse_yards": 0.00218418130717555,
+          "squared_error_sum_yards2": 0.6155690652872303
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 1364,
+          "target_rows": 9956,
+          "coordinate_count": 19912,
+          "rmse_yards": 8.352155521103248e-16,
+          "x_rmse_yards": 5.543034167069111e-16,
+          "y_rmse_yards": 1.0430329617039693e-15,
+          "squared_error_sum_yards2": 1.389031288811224e-26
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 1042,
+          "target_rows": 22480,
+          "coordinate_count": 44960,
+          "rmse_yards": 0.003124745573912389,
+          "x_rmse_yards": 0.0031831040502526722,
+          "y_rmse_yards": 0.0030652762369214235,
+          "squared_error_sum_yards2": 0.4389910091797605
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 0,
+          "target_rows": 0,
+          "coordinate_count": 0,
+          "rmse_yards": null,
+          "x_rmse_yards": null,
+          "y_rmse_yards": null,
+          "squared_error_sum_yards2": 0.0
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 2632,
+          "target_rows": 30322,
+          "coordinate_count": 60644,
+          "rmse_yards": 0.0017063748685628884,
+          "x_rmse_yards": 0.0017074659988459192,
+          "y_rmse_yards": 0.0017052830401171344,
+          "squared_error_sum_yards2": 0.17657805610746946
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 5035,
+          "target_rows": 62730,
+          "coordinate_count": 125460,
+          "rmse_yards": 0.002213359628986198,
+          "x_rmse_yards": 0.0022427725737519406,
+          "y_rmse_yards": 0.002183550520798165,
+          "squared_error_sum_yards2": 0.614623627892964
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 3,
+          "target_rows": 28,
+          "coordinate_count": 56,
+          "rmse_yards": 0.004108869748714345,
+          "x_rmse_yards": 0.00477729551353232,
+          "y_rmse_yards": 0.003308030955142915,
+          "squared_error_sum_yards2": 0.0009454373942663938
+        },
+        {
+          "slice": "week_17",
+          "target_trajectories": 2651,
+          "target_rows": 33076,
+          "coordinate_count": 66152,
+          "rmse_yards": 0.002178780848577863,
+          "x_rmse_yards": 0.0021952116589898808,
+          "y_rmse_yards": 0.0021622251835769187,
+          "squared_error_sum_yards2": 0.3140292321544501
+        },
+        {
+          "slice": "week_18",
+          "target_trajectories": 2387,
+          "target_rows": 29682,
+          "coordinate_count": 59364,
+          "rmse_yards": 0.002253776088279623,
+          "x_rmse_yards": 0.0022982652334400926,
+          "y_rmse_yards": 0.002208390868701135,
+          "squared_error_sum_yards2": 0.30153983313277966
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 628,
+          "tail_coordinate_rmse_yards": 0.009534809709738723,
+          "total_squared_error_share": 0.18549700962488275,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 51,
+          "path_rmse_tail_mean_yards": 0.006146860502652591,
+          "path_rmse_max_yards": 0.013589484508744991
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 3138,
+          "tail_coordinate_rmse_yards": 0.006270808221262738,
+          "total_squared_error_share": 0.4009158131401412,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 252,
+          "path_rmse_tail_mean_yards": 0.004223690460701112,
+          "path_rmse_max_yards": 0.013589484508744991
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 6276,
+          "tail_coordinate_rmse_yards": 0.005236559044304785,
+          "total_squared_error_share": 0.5591497735156606,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 504,
+          "path_rmse_tail_mean_yards": 0.003653548218830011,
+          "path_rmse_max_yards": 0.013589484508744991
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 5,
+          "target_trajectories": 24
+        },
+        {
+          "horizon": 6,
+          "rank": 6,
+          "target_trajectories": 204
+        },
+        {
+          "horizon": 7,
+          "rank": 7,
+          "target_trajectories": 476
+        },
+        {
+          "horizon": 8,
+          "rank": 8,
+          "target_trajectories": 660
+        },
+        {
+          "horizon": 9,
+          "rank": 9,
+          "target_trajectories": 536
+        },
+        {
+          "horizon": 10,
+          "rank": 9,
+          "target_trajectories": 561
+        },
+        {
+          "horizon": 11,
+          "rank": 9,
+          "target_trajectories": 388
+        },
+        {
+          "horizon": 12,
+          "rank": 9,
+          "target_trajectories": 317
+        },
+        {
+          "horizon": 13,
+          "rank": 9,
+          "target_trajectories": 260
+        },
+        {
+          "horizon": 14,
+          "rank": 9,
+          "target_trajectories": 245
+        },
+        {
+          "horizon": 15,
+          "rank": 9,
+          "target_trajectories": 194
+        },
+        {
+          "horizon": 16,
+          "rank": 9,
+          "target_trajectories": 131
+        },
+        {
+          "horizon": 17,
+          "rank": 9,
+          "target_trajectories": 147
+        },
+        {
+          "horizon": 18,
+          "rank": 9,
+          "target_trajectories": 160
+        },
+        {
+          "horizon": 19,
+          "rank": 9,
+          "target_trajectories": 97
+        },
+        {
+          "horizon": 20,
+          "rank": 9,
+          "target_trajectories": 67
+        },
+        {
+          "horizon": 21,
+          "rank": 9,
+          "target_trajectories": 104
+        },
+        {
+          "horizon": 22,
+          "rank": 9,
+          "target_trajectories": 118
+        },
+        {
+          "horizon": 23,
+          "rank": 9,
+          "target_trajectories": 64
+        },
+        {
+          "horizon": 24,
+          "rank": 9,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 25,
+          "rank": 9,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 26,
+          "rank": 9,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 27,
+          "rank": 9,
+          "target_trajectories": 59
+        },
+        {
+          "horizon": 28,
+          "rank": 9,
+          "target_trajectories": 33
+        },
+        {
+          "horizon": 29,
+          "rank": 9,
+          "target_trajectories": 40
+        },
+        {
+          "horizon": 30,
+          "rank": 9,
+          "target_trajectories": 4
+        },
+        {
+          "horizon": 31,
+          "rank": 9,
+          "target_trajectories": 17
+        },
+        {
+          "horizon": 32,
+          "rank": 9,
+          "target_trajectories": 9
+        }
+      ]
+    },
+    {
+      "split": "validation",
+      "phase": "arrival_progress",
+      "num_controls": 16,
+      "free_parameters_per_target": 30,
+      "slices": [
+        {
+          "slice": "all",
+          "target_trajectories": 5038,
+          "target_rows": 62758,
+          "coordinate_count": 125516,
+          "rmse_yards": 0.001187379962548027,
+          "x_rmse_yards": 0.0011969250664028506,
+          "y_rmse_yards": 0.0011777575031973431,
+          "squared_error_sum_yards2": 0.17696139045910692
+        },
+        {
+          "slice": "horizon_1-8",
+          "target_trajectories": 1364,
+          "target_rows": 9956,
+          "coordinate_count": 19912,
+          "rmse_yards": 8.421688466048692e-16,
+          "x_rmse_yards": 5.694870661523989e-16,
+          "y_rmse_yards": 1.0460311725128868e-15,
+          "squared_error_sum_yards2": 1.412255346761064e-26
+        },
+        {
+          "slice": "horizon_17-32",
+          "target_trajectories": 1042,
+          "target_rows": 22480,
+          "coordinate_count": 44960,
+          "rmse_yards": 0.0019696688950756663,
+          "x_rmse_yards": 0.001986332001095472,
+          "y_rmse_yards": 0.0019528636137429694,
+          "squared_error_sum_yards2": 0.17442661620803768
+        },
+        {
+          "slice": "horizon_33-48",
+          "target_trajectories": 0,
+          "target_rows": 0,
+          "coordinate_count": 0,
+          "rmse_yards": null,
+          "x_rmse_yards": null,
+          "y_rmse_yards": null,
+          "squared_error_sum_yards2": 0.0
+        },
+        {
+          "slice": "horizon_9-16",
+          "target_trajectories": 2632,
+          "target_rows": 30322,
+          "coordinate_count": 60644,
+          "rmse_yards": 0.0002044446375889627,
+          "x_rmse_yards": 0.00020007552746136457,
+          "y_rmse_yards": 0.00020872231071167581,
+          "squared_error_sum_yards2": 0.0025347742510691777
+        },
+        {
+          "slice": "other_paths",
+          "target_trajectories": 5035,
+          "target_rows": 62730,
+          "coordinate_count": 125460,
+          "rmse_yards": 0.0011876449309029468,
+          "x_rmse_yards": 0.001197192164784001,
+          "y_rmse_yards": 0.0011780203242638591,
+          "squared_error_sum_yards2": 0.17696139045910692
+        },
+        {
+          "slice": "sharp_turn",
+          "target_trajectories": 3,
+          "target_rows": 28,
+          "coordinate_count": 56,
+          "rmse_yards": 6.690846742402915e-16,
+          "x_rmse_yards": 4.3751709444653626e-16,
+          "y_rmse_yards": 8.390038108814135e-16,
+          "squared_error_sum_yards2": 2.5069760872981273e-29
+        },
+        {
+          "slice": "week_17",
+          "target_trajectories": 2651,
+          "target_rows": 33076,
+          "coordinate_count": 66152,
+          "rmse_yards": 0.0011790795742918263,
+          "x_rmse_yards": 0.0011913003755988916,
+          "y_rmse_yards": 0.0011667307744815548,
+          "squared_error_sum_yards2": 0.09196640515946669
+        },
+        {
+          "slice": "week_18",
+          "target_trajectories": 2387,
+          "target_rows": 29682,
+          "coordinate_count": 59364,
+          "rmse_yards": 0.0011965616330085853,
+          "x_rmse_yards": 0.0012031619381211044,
+          "y_rmse_yards": 0.0011899247177166346,
+          "squared_error_sum_yards2": 0.08499498529964025
+        }
+      ],
+      "tails": [
+        {
+          "fraction": 0.01,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 628,
+          "tail_coordinate_rmse_yards": 0.0056047659556506405,
+          "total_squared_error_share": 0.22295955110981552,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 51,
+          "path_rmse_tail_mean_yards": 0.003444481428262585,
+          "path_rmse_max_yards": 0.007883054069353744
+        },
+        {
+          "fraction": 0.05,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 3138,
+          "tail_coordinate_rmse_yards": 0.003906921126519712,
+          "total_squared_error_share": 0.5413444644996451,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 252,
+          "path_rmse_tail_mean_yards": 0.002620960729262424,
+          "path_rmse_max_yards": 0.007883054069353744
+        },
+        {
+          "fraction": 0.1,
+          "row_selection": "Largest per-row x/y squared-error sum for this oracle configuration",
+          "target_rows": 6276,
+          "tail_coordinate_rmse_yards": 0.00326290345069344,
+          "total_squared_error_share": 0.7551667416515078,
+          "path_selection": "Largest per-trajectory coordinate RMSE for this oracle configuration",
+          "target_trajectories": 504,
+          "path_rmse_tail_mean_yards": 0.002300923696450551,
+          "path_rmse_max_yards": 0.007883054069353744
+        }
+      ],
+      "effective_design_rank_by_horizon": [
+        {
+          "horizon": 5,
+          "rank": 5,
+          "target_trajectories": 24
+        },
+        {
+          "horizon": 6,
+          "rank": 6,
+          "target_trajectories": 204
+        },
+        {
+          "horizon": 7,
+          "rank": 7,
+          "target_trajectories": 476
+        },
+        {
+          "horizon": 8,
+          "rank": 8,
+          "target_trajectories": 660
+        },
+        {
+          "horizon": 9,
+          "rank": 9,
+          "target_trajectories": 536
+        },
+        {
+          "horizon": 10,
+          "rank": 10,
+          "target_trajectories": 561
+        },
+        {
+          "horizon": 11,
+          "rank": 11,
+          "target_trajectories": 388
+        },
+        {
+          "horizon": 12,
+          "rank": 12,
+          "target_trajectories": 317
+        },
+        {
+          "horizon": 13,
+          "rank": 13,
+          "target_trajectories": 260
+        },
+        {
+          "horizon": 14,
+          "rank": 14,
+          "target_trajectories": 245
+        },
+        {
+          "horizon": 15,
+          "rank": 15,
+          "target_trajectories": 194
+        },
+        {
+          "horizon": 16,
+          "rank": 15,
+          "target_trajectories": 131
+        },
+        {
+          "horizon": 17,
+          "rank": 15,
+          "target_trajectories": 147
+        },
+        {
+          "horizon": 18,
+          "rank": 15,
+          "target_trajectories": 160
+        },
+        {
+          "horizon": 19,
+          "rank": 15,
+          "target_trajectories": 97
+        },
+        {
+          "horizon": 20,
+          "rank": 15,
+          "target_trajectories": 67
+        },
+        {
+          "horizon": 21,
+          "rank": 15,
+          "target_trajectories": 104
+        },
+        {
+          "horizon": 22,
+          "rank": 15,
+          "target_trajectories": 118
+        },
+        {
+          "horizon": 23,
+          "rank": 15,
+          "target_trajectories": 64
+        },
+        {
+          "horizon": 24,
+          "rank": 15,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 25,
+          "rank": 15,
+          "target_trajectories": 48
+        },
+        {
+          "horizon": 26,
+          "rank": 15,
+          "target_trajectories": 27
+        },
+        {
+          "horizon": 27,
+          "rank": 15,
+          "target_trajectories": 59
+        },
+        {
+          "horizon": 28,
+          "rank": 15,
+          "target_trajectories": 33
+        },
+        {
+          "horizon": 29,
+          "rank": 15,
+          "target_trajectories": 40
+        },
+        {
+          "horizon": 30,
+          "rank": 15,
+          "target_trajectories": 4
+        },
+        {
+          "horizon": 31,
+          "rank": 15,
+          "target_trajectories": 17
+        },
+        {
+          "horizon": 32,
+          "rank": 15,
+          "target_trajectories": 9
+        }
+      ]
+    }
+  ],
+  "direct_oracle": "Independent physical x/y parameter per future frame reconstructs every supplied label exactly; a capacity reference, not prediction evidence",
+  "anchor": "Exact physical displacement zero at release; raw float64 canonical o_df[x,y] minus raw float64 o_df[x_last,y_last]",
+  "max_absolute_storage_displacement_difference_yards": 7.32421875682121e-06,
+  "capacity_confound": "Fixed48 splines use only a prefix of knots on shorter requests; arrival-scaled splines use the full basis. Same K can have different effective rank and local resolution. Oracle floor does not establish generalization.",
+  "label_policy": "Only real target paths in o_df; absent future context players ignored. All coefficients use their own future labels ONLY for this oracle diagnostic.",
+  "normalization": "Physical float64 labels, no source standardization or statistics fitting",
+  "provenance": {
+    "cache_path": "data/cache/leading_reference/data.pkl",
+    "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+    "cache_bytes": 199476094,
+    "cache_manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+    "cache_source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+    "cache_source_version": 13,
+    "source_files": {
+      "scripts/audit_path_representation.py": "40d8a763190234b6c8018fe64169302203f95a66f61e31a4f50329a7f2d0afcf",
+      "src/nfl_path_models.py": "a2c8e0e913a38cfe4a806fde5efa922531ab0039ef6397bcf5124e2824cd85f3",
+      "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888"
+    },
+    "predeclaration_sha256": "02072f8c450d7e6d44e92208b01ca3044c58346cd8f1192a15dfc77e02aed0b1"
+  },
+  "cpu_environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+    "executable": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "platform": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "torch_threads": 4,
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "gpu_operations": 0,
+    "model_training_steps": 0
+  },
+  "elapsed_seconds": 51.35530263185501
+}

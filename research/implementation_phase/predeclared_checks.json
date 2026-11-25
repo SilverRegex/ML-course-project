@@ -1,0 +1,63 @@
+{
+  "status": "implementation_and_cpu_verification_only",
+  "gpu_authorization": "FORBIDDEN until explicit user approval; prior GPU jobs remain terminated",
+  "future_gpu_scope_if_approved": [0, 1],
+  "common_data": "Existing checksum-pinned leading_reference cache; no rebuild or new data acquisition",
+  "cpu_acceptance": "Analytic synthetic tests, exact masks/units/RNG and bounded cached-data optimizer checks; no generalization scores",
+  "directions": [
+    {
+      "name": "dynamic_relations",
+      "class": "DynamicRelationsModel",
+      "source": "src/nfl_dynamic_relations.py",
+      "question": "Does updating target-specific player/ball/null relationships from predicted future states help?",
+      "controls": ["dynamic vs frozen relation", "learned player relation vs none with ball access retained", "direct vs increments"]
+    },
+    {
+      "name": "geometric",
+      "class": "GeometricTrajectoryModel",
+      "source": "src/nfl_geometric.py",
+      "question": "Can invariant scalar gates acting on physical vectors provide appropriate geometric behavior?",
+      "controls": ["player interaction enabled/disabled with self and ball access retained", "direct vs recursive displacement"],
+      "acceptance": "Prove mean O(2) equivariance and translation invariance for declared input semantics; no full NFL symmetry claim"
+    },
+    {
+      "name": "probabilistic",
+      "class": "ProbabilisticTrajectoryModel",
+      "source": "src/nfl_probabilistic.py",
+      "question": "Do trajectory covariance, heavy tails or multiple modes improve a conditional-mean forecast?",
+      "controls": ["diagonal Gaussian", "low-rank trajectory Gaussian", "Student-t", "trajectory mixture"],
+      "acceptance": "Analytic likelihood/marginal and conditional-mean parity; no best-mode oracle selection"
+    },
+    {
+      "name": "generative",
+      "class": "GenerativeTrajectoryModel",
+      "source": "src/nfl_generative.py",
+      "question": "Can conditional transport/denoising represent the requested joint future distribution?",
+      "controls": ["linear conditional flow matching", "conditional diffusion epsilon prediction", "fixed seeded sample-mean counts"],
+      "acceptance": "Known request layout without future-label conditioning; isolated RNG; analytic sampler fixtures"
+    },
+    {
+      "name": "path",
+      "class": "PathTrajectoryModel",
+      "source": "src/nfl_path_models.py",
+      "question": "Do path-function coefficients or switching dynamics simplify coherent prediction?",
+      "controls": ["direct", "cubic B-spline K=6/10/16 representation diagnostics", "switching dynamics", "physical vs arrival-progress clock"],
+      "acceptance": "Training-only basis definitions; per-path oracle fit is a representation floor, not forecast performance"
+    },
+    {
+      "name": "engineered",
+      "class": "EngineeredTrajectoryModel",
+      "source": "src/nfl_engineered.py",
+      "question": "Can champion encoders/decoder and controlled target pooling be combined without changing feature access?",
+      "controls": ["champion parity with no late context", "softmax vs Entmax", "ball node", "null", "gate", "player attention", "direct vs increments"],
+      "acceptance": "Exact valid-coordinate champion parity after state copy; feature access preserved across controls"
+    }
+  ],
+  "scientific_limits": [
+    "No neural-model accuracy improvements are claimed in this implementation phase.",
+    "Existing selected temporal validation is not an untouched final test.",
+    "Each direction is an independent candidate; engineering, original mechanisms and model-family alternatives are equally valid.",
+    "CPU checks do not certify CUDA execution or training stability.",
+    "Full experiments require later GPU approval, coherent commits, pinned sources/configuration and grouped/seed validation."
+  ]
+}

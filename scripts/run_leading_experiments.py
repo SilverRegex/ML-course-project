@@ -43,11 +43,18 @@ MODELS = {
     'recurrent_delta': None,
     'rope_recurrent': None,
     'dual_auxiliary': None,
+    'dynamic_relations': None,
+    'geometric': None,
+    'probabilistic': None,
+    'generative': None,
+    'path': None,
+    'engineered': None,
 }
 OPTIONAL_TRAINING_FIELDS = (
     'loss', 'ema_decay', 'optimizer', 'learning_rate', 'transformer_learning_rate',
     'weight_decay', 'clip_norm', 'scheduler', 'minimum_learning_rate',
     'huber_delta_yards', 'time_decay', 'ema_start',
+    'mean_mse_weight',
 )
 SNAPSHOT_SECONDS = 15.0
 TRAINING_ENVIRONMENT = (
@@ -78,6 +85,7 @@ class Job:
     huber_delta_yards: float = None
     time_decay: float = None
     ema_start: int = None
+    mean_mse_weight: float = None
 
 
 @dataclass(frozen=True)
@@ -177,7 +185,8 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
             json.dumps(values['controls'], allow_nan=False)
         except (ValueError, TypeError) as error:
             raise ValueError(f'{name}: controls must contain finite JSON values') from error
-        for field, choices in [('loss', ('gaussian', 'temporal_huber', 'dual_auxiliary')),
+        for field, choices in [('loss', ('gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary',
+                                         'probabilistic', 'generative')),
                                ('optimizer', ('radam', 'adamw')),
                                ('scheduler', ('constant', 'cosine'))]:
             value = values.get(field)
@@ -196,6 +205,14 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
                     or field in ('weight_decay', 'time_decay') and value < 0
                     or field not in ('ema_decay', 'weight_decay', 'time_decay') and value <= 0):
                 raise ValueError(f'{name}: invalid {field} range')
+        if values.get('mean_mse_weight') is not None:
+            value = values['mean_mse_weight']
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+                raise ValueError(f'{name}: mean_mse_weight must be finite and nonnegative')
+        if values.get('loss') in ('probabilistic', 'generative') and model != values['loss']:
+            raise ValueError(f'{name}: distribution objective requires its matching model')
+        if model == 'generative' and values.get('loss') != 'generative':
+            raise ValueError(f'{name}: generative model requires its declared objective')
         value = values.get('ema_start')
         if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
             raise ValueError(f'{name}: ema_start must be a nonnegative integer')

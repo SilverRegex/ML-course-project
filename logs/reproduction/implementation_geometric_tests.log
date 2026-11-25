@@ -1,0 +1,70 @@
+CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric --junitxml=tests/.tmp/implementation_geometric/results.xml
+F
+=================================== FAILURES ===================================
+_ test_physical_equivariance_scalar_weights_and_reconstructed_labels[False-True-increments] _
+
+decoder = 'increments', interaction = True, reflection = False
+
+    @pytest.mark.parametrize('decoder', ['increments', 'direct'])
+    @pytest.mark.parametrize('interaction', [True, False])
+    @pytest.mark.parametrize('reflection', [False, True])
+    def test_physical_equivariance_scalar_weights_and_reconstructed_labels(decoder, interaction, reflection):
+        batch, model = fixture_batch(), small_model(decoder=decoder, interaction=interaction)
+>       base = model(batch)
+               ^^^^^^^^^^^^
+
+tests/test_geometric.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/torch/nn/modules/module.py:1739: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/torch/nn/modules/module.py:1750: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/nfl_geometric.py:279: in forward
+    context = self._context(clean)
+              ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = GeometricTrajectoryModel(
+  (invariant_projection): Sequential(
+    (0): Linear(in_features=17, out_features=12, bias=... out_features=12, bias=True)
+      (1): SiLU()
+      (2): Linear(in_features=12, out_features=3, bias=True)
+    )
+  )
+)
+clean = {'positions': tensor([[[[ 0.0000,  0.0000],
+          [ 0.0000,  0.0000],
+          [ 0.0000,  0.0000],
+          [ 0....0., 0., 0., 0., 0.],
+         [0., 0., 1., 0., 0., 0.],
+         [0., 0., 0., 1., 0., 0.]]], dtype=torch.float64), ...}
+
+    def _context(self, clean):
+        features = self._history_invariants(clean)
+        encoded = self.invariant_projection(features).masked_fill(~clean['observed'][..., None], 0.)
+        b, p, t, d = encoded.shape
+        if self.temporal_gru is not None:
+>           order = (~clean['history_mask']).long().argsort(1, stable=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: argsort() received an invalid combination of arguments - got (int, stable=bool), but expected one of:
+E            * (*, bool stable, int dim = -1, bool descending = False)
+E            * (int dim = -1, bool descending = False)
+E                 didn't match because some of the keywords were incorrect: stable
+E            * (name dim, bool descending = False)
+E                 didn't match because some of the keywords were incorrect: stable
+
+src/nfl_geometric.py:259: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_geometric.py::test_physical_equivariance_scalar_weights_and_reconstructed_labels[False-True-increments]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 1.41s
+CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric --junitxml=tests/.tmp/implementation_geometric/results.xml
+.........................................                                [100%]
+41 passed in 2.90s
+CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -k 'not tiny_cpu_optimizer_step' -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric --junitxml=tests/.tmp/implementation_geometric/results.xml
+.............................................                            [100%]
+45 passed, 1 deselected in 2.35s
+FINAL ACCEPTANCE: 45 final-source checks passed; one prior optimizer acceptance passed; 154897 default parameters; exactly one synthetic CPU optimizer step total.
+Python AST/trailing whitespace checks passed; final source/document hashes match final passing run.

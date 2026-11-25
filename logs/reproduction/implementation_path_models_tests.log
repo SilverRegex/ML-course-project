@@ -1,0 +1,40 @@
+.................F.........                                              [100%]
+=================================== FAILURES ===================================
+________ test_physical_objective_analytic_mask_gaps_and_zero_gradients _________
+
+    def test_physical_objective_analytic_mask_gaps_and_zero_gradients():
+        mean = torch.tensor([[[[1., 2.], [float('nan'), float('nan')], [3., 4.]]]], requires_grad=True)
+        target = torch.tensor([[[[0., 0.], [float('inf'), float('inf')], [2., 2.]]]], requires_grad=True)
+        mask = torch.tensor([[[True, False, True]]])
+        observations = dict(target=target, target_mask=mask, target_std=torch.tensor([4., 0.5]))
+        output = dict(mean=mean, forecast_mask=torch.ones_like(mask))
+        objective = path_objective(output, observations)
+>       assert objective['loss'] == pytest.approx((16 + 1 + 16 + 1) / 4)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_path_models.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/_pytest/python_api.py:449: in __eq__
+    asarray = _as_numpy_array(actual)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/python_api.py:921: in _as_numpy_array
+    return np.asarray(obj)
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = tensor(8.5000, grad_fn=<DivBackward0>), dtype = None
+
+    def __array__(self, dtype=None):
+        if has_torch_function_unary(self):
+            return handle_torch_function(Tensor.__array__, (self,), self, dtype=dtype)
+        if dtype is None:
+>           return self.numpy()
+                   ^^^^^^^^^^^^
+E           RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead.
+
+.venv-neural/lib/python3.13/site-packages/torch/_tensor.py:1194: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/test_path_models.py::test_physical_objective_analytic_mask_gaps_and_zero_gradients
+1 failed, 26 passed in 2.58s
+..............................                                           [100%]
+30 passed in 2.62s

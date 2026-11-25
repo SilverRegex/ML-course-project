@@ -27,6 +27,7 @@ tests/.tmp-historical/
 # Detailed independent-thread event streams remain local; acceptance summaries
 # and durable experiment logs are tracked.
 logs/reproduction/cpu_thread_*.jsonl
+logs/reproduction/implementation_thread_*.jsonl
 
 # Archived results from the earlier run, kept locally for rollback only.
 out_prev/

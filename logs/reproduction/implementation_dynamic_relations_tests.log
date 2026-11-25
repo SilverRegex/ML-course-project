@@ -1,0 +1,39 @@
+...F...................................................                  [100%]
+=================================== FAILURES ===================================
+__ test_chronology_changes_relations_with_identical_history_mean_and_endpoint __
+
+batch = {'dynamic': tensor([[[[-3.7214e-01,  1.2861e-01, -2.8034e-01,  ..., -2.2769e-01,
+           -1.5940e+00, -8.7066e-01],...       [ 2.5600e+00, -2.4671e+00],
+          [ 2.8694e+00, -2.4857e-01],
+          [-7.6188e-01,  3.2382e+00]]]]), ...}
+
+    def test_chronology_changes_relations_with_identical_history_mean_and_endpoint(batch):
+        changed = clone(batch)
+        # Only reorder observed historical geometry; final geometry and all encoded
+        # source features remain identical. A mean/final-geometry-only pool fails.
+        slots = torch.tensor([15, 17, 18])
+        reversed_slots = slots.flip(0)
+        for name in ('positions', 'velocities', 'orientation'):
+            changed[name][0, 1, slots] = batch[name][0, 1, reversed_slots]
+            torch.testing.assert_close(changed[name][0, 1, slots].mean(0),
+                                       batch[name][0, 1, slots].mean(0))
+            torch.testing.assert_close(changed[name][..., -1, :], batch[name][..., -1, :])
+        model = small_model()
+        with torch.no_grad():
+            original = model(batch)
+            actual = model(changed)
+        assert not torch.allclose(original['observed_relation_state'][0, 0, 1],
+                                  actual['observed_relation_state'][0, 0, 1], atol=1e-7, rtol=1e-6)
+        assert not torch.allclose(original['relation_weights'][0, 0, :, 0],
+                                  actual['relation_weights'][0, 0, :, 0], atol=1e-7, rtol=1e-6)
+>       assert not torch.allclose(original['mean'][0, 0], actual['mean'][0, 0], atol=1e-7, rtol=1e-6)
+E       assert not True
+E        +  where True = <built-in method allclose of type object at 0x7fd4dc61df60>(tensor([[-0.4850,  0.1920],\n        [-0.5819,  0.1561],\n        [-0.6673,  0.1237],\n        [-0.7418,  0.0879],\n        [-0.8083,  0.0485]]), tensor([[-0.4850,  0.1920],\n        [-0.5819,  0.1561],\n        [-0.6673,  0.1237],\n        [-0.7418,  0.0879],\n        [-0.8083,  0.0485]]), atol=1e-07, rtol=1e-06)
+E        +    where <built-in method allclose of type object at 0x7fd4dc61df60> = torch.allclose
+
+tests/test_dynamic_relations.py:171: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_dynamic_relations.py::test_chronology_changes_relations_with_identical_history_mean_and_endpoint
+1 failed, 54 passed in 3.69s
+.......................................................                  [100%]
+55 passed in 3.45s

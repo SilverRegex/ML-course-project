@@ -1,0 +1,6 @@
+{
+  "pid": 168421,
+  "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B scripts/audit_path_representation.py --cache data/cache/leading_reference --output research/implementation_phase/path_representation_audit --command 'CUDA_VISIBLE_DEVICES='\"'\"''\"'\"' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B scripts/audit_path_representation.py --cache data/cache/leading_reference --output research/implementation_phase/path_representation_audit' > research/implementation_phase/path_representation_audit/audit.log 2>&1",
+  "log": "research/implementation_phase/path_representation_audit/audit.log",
+  "status": "running"
+}

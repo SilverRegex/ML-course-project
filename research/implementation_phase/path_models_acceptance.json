@@ -1,0 +1,42 @@
+{
+  "status": "model_tests_complete_audit_pending",
+  "scientific_scope": "CPU implementation checks only; no learned prediction accuracy or novelty evidence",
+  "exact_test_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B -m pytest -q -o addopts= -p no:cacheprovider --basetemp=tests/.tmp/implementation_path_models tests/test_path_models.py >> logs/reproduction/implementation_path_models_tests.log 2>&1",
+  "test_results": {
+    "collected": 30,
+    "passed": 30,
+    "failed": 0,
+    "elapsed_seconds": 2.62,
+    "device": "cpu",
+    "torch_threads": 1,
+    "synthetic_optimizer_steps": 5,
+    "full_training": false
+  },
+  "prior_attempts": [
+    {
+      "passed": 26,
+      "failed": 1,
+      "cause": "Test assertion attempted NumPy conversion of a gradient-bearing scalar; fixed with item()"
+    }
+  ],
+  "implementation_source_sha256": {
+    "src/nfl_path_models.py": "a2c8e0e913a38cfe4a806fde5efa922531ab0039ef6397bcf5124e2824cd85f3",
+    "tests/test_path_models.py": "ec2e7c155e6751532353471039a7f01f951b78998e3a6c42d965294e2ddb90f7",
+    "scripts/audit_path_representation.py": "40d8a763190234b6c8018fe64169302203f95a66f61e31a4f50329a7f2d0afcf",
+    "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888"
+  },
+  "cpu_environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+    "executable": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "platform": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "torch_threads": 1,
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "gpu_operations": 0
+  },
+  "test_log": "logs/reproduction/implementation_path_models_tests.log"
+}

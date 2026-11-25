@@ -137,6 +137,8 @@ def test_geometry_reconstructs_every_source_scaled_dynamic_channel(synthetic, tr
         seen_positive_shift |= frames < item['i_data'].shape[1]
         assert sample['history_mask'].tolist() == [False] * (20 - length) + [True] * length
         assert sample['player_mask'].tolist() == [True] * players + [False] * (22 - players)
+        assert sample['forecast_horizon'].item() == sample['target_mask'].any(0).sum().item()
+        torch.testing.assert_close(sample['requested_player_mask'], sample['target_mask'].any(1))
         np.testing.assert_array_equal(sample['positions'][:players, -length:].numpy(), window[..., :2])
         np.testing.assert_array_equal(sample['raw_motion'][:players, -length:].numpy(), window)
         assert torch.count_nonzero(sample['raw_motion'][players:]) == 0

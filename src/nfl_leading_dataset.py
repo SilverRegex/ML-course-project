@@ -82,6 +82,10 @@ class LeadingPlayDataset(Dataset):
                 'target_mask': sample['target_mask'][0].bool(),
                 'target_mean': torch.from_numpy(self.target_mean.astype(np.float32)),
                 'target_std': torch.from_numpy(self.target_std.astype(np.float32)),
+                # Requested players/horizon are known evaluation metadata. They
+                # permit conditional generative layouts without reading labels.
+                'requested_player_mask': torch.arange(22) < int(sample['num_player_output']),
+                'forecast_horizon': sample['num_frame_output'].long(),
                 'index': torch.tensor(index)}
 
 

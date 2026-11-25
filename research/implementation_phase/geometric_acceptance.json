@@ -1,0 +1,215 @@
+{
+  "scope": "CPU implementation checks only; no training/score/novelty evidence",
+  "runs": [
+    {
+      "command": [
+        ".venv-neural/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_geometric.py",
+        "-x",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=tests/.tmp/implementation_geometric",
+        "--junitxml=tests/.tmp/implementation_geometric/results.xml"
+      ],
+      "command_shell": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric --junitxml=tests/.tmp/implementation_geometric/results.xml",
+      "started_utc": "2026-11-25T10:48:28.631819+00:00",
+      "source_sha256": {
+        "src/nfl_geometric.py": "51f94ff8fd4bbd3bb0ebb0d755de85fd1fbc1bc4b1a88919ecb58db0a858465b",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "tests/test_geometric.py": "4608a7f5aba2b042d9be030e3cb9588ed4ca605200dc45bb3d356ea51199ebf1"
+      },
+      "cpu_environment": {
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TMPDIR": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric"
+        },
+        "torch_version": "2.6.0+cu124",
+        "python_version": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "torch_threads": 1,
+        "device": "cpu",
+        "cuda_queried_or_initialized": false
+      },
+      "elapsed_seconds": 1.8447469994425774,
+      "exit_code": 1,
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failure_nodes": [
+        {
+          "test": "test_physical_equivariance_scalar_weights_and_reconstructed_labels[False-True-increments]",
+          "message": "TypeError: argsort() received an invalid combination of arguments - got (int, stable=bool), but expected one of:\n * (*, bool stable, int dim = -1, bool descending = False)\n * (int dim = -1, bool descending = False)\n      didn't match because some of the keywords were incorrect: stable\n * (name dim, bool descending = False)\n      didn't match because some of the keywords were incorrect: stable"
+        }
+      ]
+    },
+    {
+      "command": [
+        ".venv-neural/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_geometric.py",
+        "-x",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=tests/.tmp/implementation_geometric",
+        "--junitxml=tests/.tmp/implementation_geometric/results.xml"
+      ],
+      "command_shell": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric --junitxml=tests/.tmp/implementation_geometric/results.xml",
+      "started_utc": "2026-11-25T10:49:10.096956+00:00",
+      "source_sha256": {
+        "src/nfl_geometric.py": "e0a3367db11bd6281eec7f776feb582325be9285765d4a0cef58c2a98174d10f",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "tests/test_geometric.py": "4608a7f5aba2b042d9be030e3cb9588ed4ca605200dc45bb3d356ea51199ebf1"
+      },
+      "cpu_environment": {
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TMPDIR": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric"
+        },
+        "torch_version": "2.6.0+cu124",
+        "python_version": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "torch_threads": 1,
+        "device": "cpu",
+        "cuda_queried_or_initialized": false
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 3.5840530954301357,
+      "counts": {
+        "tests": 41,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failure_nodes": []
+    },
+    {
+      "command": [
+        ".venv-neural/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_geometric.py",
+        "-k",
+        "not tiny_cpu_optimizer_step",
+        "-x",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=tests/.tmp/implementation_geometric",
+        "--junitxml=tests/.tmp/implementation_geometric/results.xml"
+      ],
+      "command_shell": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric .venv-neural/bin/python -m pytest tests/test_geometric.py -k 'not tiny_cpu_optimizer_step' -x -q -p no:cacheprovider --basetemp=tests/.tmp/implementation_geometric --junitxml=tests/.tmp/implementation_geometric/results.xml",
+      "started_utc": "2026-11-25T10:52:03.708158+00:00",
+      "source_sha256": {
+        "src/nfl_geometric.py": "20ea839a1b483b16aeb3fcb6f4d9a323a3fd30dd2f0e67a5850dda719c964f96",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "tests/test_geometric.py": "06db49665788ff35de653c44e18067984e8723cab75f15e761f388bf835d1d4d",
+        "docs/geometric_interaction.md": "613bd5612f63788311a7af59d3f8a65cc3898aafb4a3bcc54ca86af38a686ab9"
+      },
+      "cpu_environment": {
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TMPDIR": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_geometric"
+        },
+        "torch_version": "2.6.0+cu124",
+        "python_version": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+        "torch_threads": 1,
+        "device": "cpu",
+        "cuda_queried_or_initialized": false
+      },
+      "scope": "All final implementation checks except the already-passed tiny optimizer test; avoid a second optimizer step.",
+      "exit_code": 0,
+      "elapsed_seconds": 2.8724024407565594,
+      "counts": {
+        "tests": 45,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failure_nodes": []
+    }
+  ],
+  "status": "accepted_cpu_implementation_only",
+  "summary": {
+    "current_test_cases": 46,
+    "final_run_passed": 45,
+    "final_run_failures": 0,
+    "final_run_errors": 0,
+    "final_run_deselected": 1,
+    "optimizer_acceptance": {
+      "test": "test_tiny_cpu_optimizer_step_and_default_parameter_bound",
+      "passed_in_run_index": 1,
+      "synthetic_optimizer_steps_executed_total": 1,
+      "dtype": "float32",
+      "hidden_dim": 12,
+      "batch_size": 2,
+      "player_slots": 4,
+      "history_frames": 20,
+      "forecast_capacity": 5,
+      "optimizer": "SGD",
+      "learning_rate": 0.001,
+      "final_source_change_after_this_test": "Only removal of unused Tensor import; no model computation change."
+    },
+    "default_parameter_count": 154897,
+    "final_source_sha256": {
+      "src/nfl_geometric.py": "20ea839a1b483b16aeb3fcb6f4d9a323a3fd30dd2f0e67a5850dda719c964f96",
+      "tests/test_geometric.py": "06db49665788ff35de653c44e18067984e8723cab75f15e761f388bf835d1d4d",
+      "docs/geometric_interaction.md": "613bd5612f63788311a7af59d3f8a65cc3898aafb4a3bcc54ca86af38a686ab9"
+    },
+    "final_run_pytest_seconds": 2.35,
+    "numerical_conditions": {
+      "analytic_geometry_dtype": "float64",
+      "analytic_output_atol": 2e-10,
+      "analytic_output_rtol": 2e-10,
+      "gradient_atol": 3e-09,
+      "gradient_rtol": 3e-09,
+      "default_capacity_reflection_dtype": "float32",
+      "default_capacity_reflection_atol": 0.0001,
+      "default_capacity_reflection_rtol": 0.0001,
+      "source_target_mean": [
+        0.37,
+        -0.81
+      ],
+      "source_target_std": [
+        1.7,
+        4.3
+      ],
+      "analytic_batch_size": 2,
+      "analytic_player_slots": 4,
+      "history_frames": 20,
+      "analytic_forecast_capacity": 5,
+      "default_forecast_capacity": 48,
+      "torch_threads": 1
+    },
+    "initial_failure_fixed": "stable argsort requires keyword dim=1 on installed Torch; first fail-fast run recorded one failure.",
+    "static_review": "Python AST parsing and trailing whitespace checks passed for exclusive source/tests; final tested hashes match current files.",
+    "shared_file_write_count": 0,
+    "gpu_use": false,
+    "gpu_queries_or_initialization": false,
+    "packages_installed": false,
+    "git_commits_created": false,
+    "real_data_or_full_training": false,
+    "score_evidence": null,
+    "novelty_claim": null,
+    "parent_interface_needs": [
+      "Default forward requires no shared API change.",
+      "For nonzero frame offsets, explicitly preserve optional forecast_shift[B] integer request metadata.",
+      "For geometric_residual, provide physical displacement paths for every observed context player, including unrequested players.",
+      "Use geometric_objective for the mean-only model; variance and auxiliary outputs are dummy compatibility fields."
+    ]
+  }
+}

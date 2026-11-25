@@ -1,0 +1,258 @@
+..........FFFFF...FF...............................................      [100%]
+=================================== FAILURES ===================================
+_ test_student_t_matches_distribution_value_gradients_and_scale_not_variance[2.0001] _
+
+df = 2.0001
+
+    @pytest.mark.parametrize('df', [2.0001, 3., 7., 50., 1000.])
+    def test_student_t_matches_distribution_value_gradients_and_scale_not_variance(df):
+        output, batch = objective_fixture('student_t')
+        output['degrees_of_freedom'].fill_(df)
+        for name in ('mean', 'raw_scale_squared', 'degrees_of_freedom'):
+            output[name].requires_grad_()
+        actual = probabilistic_objective(output, batch)['normalized_nll']
+        mask = batch['target_mask']
+        scales = (F.softplus(output['raw_scale_squared'][mask]) + .001).sqrt()
+        expected = -StudentT(output['degrees_of_freedom'][mask], output['mean'][mask], scales).log_prob(
+            batch['target'][mask]).mean()
+        torch.testing.assert_close(actual, expected, rtol=2e-11, atol=2e-12)
+        params = tuple(output[name] for name in ('mean', 'raw_scale_squared', 'degrees_of_freedom'))
+        actual_grads = torch.autograd.grad(actual, params, retain_graph=True)
+        expected_grads = torch.autograd.grad(expected, params)
+        for actual_grad, expected_grad in zip(actual_grads, expected_grads):
+            torch.testing.assert_close(actual_grad, expected_grad, rtol=2e-10, atol=2e-12)
+>       torch.testing.assert_close(StudentT(torch.tensor(df), scale=scales).variance, scales.square() * df / (df - 2))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_probabilistic.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = StudentT(df: torch.Size([2, 2]), loc: torch.Size([2, 2]), scale: torch.Size([2, 2]))
+
+    @property
+    def variance(self):
+        m = self.df.clone(memory_format=torch.contiguous_format)
+>       m[self.df > 2] = (
+        ^^^^^^^^^^^^^^
+            self.scale[self.df > 2].pow(2)
+            * self.df[self.df > 2]
+            / (self.df[self.df > 2] - 2)
+        )
+E       RuntimeError: Index put requires the source and destination dtypes match, got Float for the destination and Double for the source.
+
+.venv-neural/lib/python3.13/site-packages/torch/distributions/studentT.py:53: RuntimeError
+_ test_student_t_matches_distribution_value_gradients_and_scale_not_variance[3.0] _
+
+df = 3.0
+
+    @pytest.mark.parametrize('df', [2.0001, 3., 7., 50., 1000.])
+    def test_student_t_matches_distribution_value_gradients_and_scale_not_variance(df):
+        output, batch = objective_fixture('student_t')
+        output['degrees_of_freedom'].fill_(df)
+        for name in ('mean', 'raw_scale_squared', 'degrees_of_freedom'):
+            output[name].requires_grad_()
+        actual = probabilistic_objective(output, batch)['normalized_nll']
+        mask = batch['target_mask']
+        scales = (F.softplus(output['raw_scale_squared'][mask]) + .001).sqrt()
+        expected = -StudentT(output['degrees_of_freedom'][mask], output['mean'][mask], scales).log_prob(
+            batch['target'][mask]).mean()
+        torch.testing.assert_close(actual, expected, rtol=2e-11, atol=2e-12)
+        params = tuple(output[name] for name in ('mean', 'raw_scale_squared', 'degrees_of_freedom'))
+        actual_grads = torch.autograd.grad(actual, params, retain_graph=True)
+        expected_grads = torch.autograd.grad(expected, params)
+        for actual_grad, expected_grad in zip(actual_grads, expected_grads):
+            torch.testing.assert_close(actual_grad, expected_grad, rtol=2e-10, atol=2e-12)
+>       torch.testing.assert_close(StudentT(torch.tensor(df), scale=scales).variance, scales.square() * df / (df - 2))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_probabilistic.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = StudentT(df: torch.Size([2, 2]), loc: torch.Size([2, 2]), scale: torch.Size([2, 2]))
+
+    @property
+    def variance(self):
+        m = self.df.clone(memory_format=torch.contiguous_format)
+>       m[self.df > 2] = (
+        ^^^^^^^^^^^^^^
+            self.scale[self.df > 2].pow(2)
+            * self.df[self.df > 2]
+            / (self.df[self.df > 2] - 2)
+        )
+E       RuntimeError: Index put requires the source and destination dtypes match, got Float for the destination and Double for the source.
+
+.venv-neural/lib/python3.13/site-packages/torch/distributions/studentT.py:53: RuntimeError
+_ test_student_t_matches_distribution_value_gradients_and_scale_not_variance[7.0] _
+
+df = 7.0
+
+    @pytest.mark.parametrize('df', [2.0001, 3., 7., 50., 1000.])
+    def test_student_t_matches_distribution_value_gradients_and_scale_not_variance(df):
+        output, batch = objective_fixture('student_t')
+        output['degrees_of_freedom'].fill_(df)
+        for name in ('mean', 'raw_scale_squared', 'degrees_of_freedom'):
+            output[name].requires_grad_()
+        actual = probabilistic_objective(output, batch)['normalized_nll']
+        mask = batch['target_mask']
+        scales = (F.softplus(output['raw_scale_squared'][mask]) + .001).sqrt()
+        expected = -StudentT(output['degrees_of_freedom'][mask], output['mean'][mask], scales).log_prob(
+            batch['target'][mask]).mean()
+        torch.testing.assert_close(actual, expected, rtol=2e-11, atol=2e-12)
+        params = tuple(output[name] for name in ('mean', 'raw_scale_squared', 'degrees_of_freedom'))
+        actual_grads = torch.autograd.grad(actual, params, retain_graph=True)
+        expected_grads = torch.autograd.grad(expected, params)
+        for actual_grad, expected_grad in zip(actual_grads, expected_grads):
+            torch.testing.assert_close(actual_grad, expected_grad, rtol=2e-10, atol=2e-12)
+>       torch.testing.assert_close(StudentT(torch.tensor(df), scale=scales).variance, scales.square() * df / (df - 2))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_probabilistic.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = StudentT(df: torch.Size([2, 2]), loc: torch.Size([2, 2]), scale: torch.Size([2, 2]))
+
+    @property
+    def variance(self):
+        m = self.df.clone(memory_format=torch.contiguous_format)
+>       m[self.df > 2] = (
+        ^^^^^^^^^^^^^^
+            self.scale[self.df > 2].pow(2)
+            * self.df[self.df > 2]
+            / (self.df[self.df > 2] - 2)
+        )
+E       RuntimeError: Index put requires the source and destination dtypes match, got Float for the destination and Double for the source.
+
+.venv-neural/lib/python3.13/site-packages/torch/distributions/studentT.py:53: RuntimeError
+_ test_student_t_matches_distribution_value_gradients_and_scale_not_variance[50.0] _
+
+df = 50.0
+
+    @pytest.mark.parametrize('df', [2.0001, 3., 7., 50., 1000.])
+    def test_student_t_matches_distribution_value_gradients_and_scale_not_variance(df):
+        output, batch = objective_fixture('student_t')
+        output['degrees_of_freedom'].fill_(df)
+        for name in ('mean', 'raw_scale_squared', 'degrees_of_freedom'):
+            output[name].requires_grad_()
+        actual = probabilistic_objective(output, batch)['normalized_nll']
+        mask = batch['target_mask']
+        scales = (F.softplus(output['raw_scale_squared'][mask]) + .001).sqrt()
+        expected = -StudentT(output['degrees_of_freedom'][mask], output['mean'][mask], scales).log_prob(
+            batch['target'][mask]).mean()
+        torch.testing.assert_close(actual, expected, rtol=2e-11, atol=2e-12)
+        params = tuple(output[name] for name in ('mean', 'raw_scale_squared', 'degrees_of_freedom'))
+        actual_grads = torch.autograd.grad(actual, params, retain_graph=True)
+        expected_grads = torch.autograd.grad(expected, params)
+        for actual_grad, expected_grad in zip(actual_grads, expected_grads):
+            torch.testing.assert_close(actual_grad, expected_grad, rtol=2e-10, atol=2e-12)
+>       torch.testing.assert_close(StudentT(torch.tensor(df), scale=scales).variance, scales.square() * df / (df - 2))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_probabilistic.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = StudentT(df: torch.Size([2, 2]), loc: torch.Size([2, 2]), scale: torch.Size([2, 2]))
+
+    @property
+    def variance(self):
+        m = self.df.clone(memory_format=torch.contiguous_format)
+>       m[self.df > 2] = (
+        ^^^^^^^^^^^^^^
+            self.scale[self.df > 2].pow(2)
+            * self.df[self.df > 2]
+            / (self.df[self.df > 2] - 2)
+        )
+E       RuntimeError: Index put requires the source and destination dtypes match, got Float for the destination and Double for the source.
+
+.venv-neural/lib/python3.13/site-packages/torch/distributions/studentT.py:53: RuntimeError
+_ test_student_t_matches_distribution_value_gradients_and_scale_not_variance[1000.0] _
+
+df = 1000.0
+
+    @pytest.mark.parametrize('df', [2.0001, 3., 7., 50., 1000.])
+    def test_student_t_matches_distribution_value_gradients_and_scale_not_variance(df):
+        output, batch = objective_fixture('student_t')
+        output['degrees_of_freedom'].fill_(df)
+        for name in ('mean', 'raw_scale_squared', 'degrees_of_freedom'):
+            output[name].requires_grad_()
+        actual = probabilistic_objective(output, batch)['normalized_nll']
+        mask = batch['target_mask']
+        scales = (F.softplus(output['raw_scale_squared'][mask]) + .001).sqrt()
+        expected = -StudentT(output['degrees_of_freedom'][mask], output['mean'][mask], scales).log_prob(
+            batch['target'][mask]).mean()
+        torch.testing.assert_close(actual, expected, rtol=2e-11, atol=2e-12)
+        params = tuple(output[name] for name in ('mean', 'raw_scale_squared', 'degrees_of_freedom'))
+        actual_grads = torch.autograd.grad(actual, params, retain_graph=True)
+        expected_grads = torch.autograd.grad(expected, params)
+        for actual_grad, expected_grad in zip(actual_grads, expected_grads):
+            torch.testing.assert_close(actual_grad, expected_grad, rtol=2e-10, atol=2e-12)
+>       torch.testing.assert_close(StudentT(torch.tensor(df), scale=scales).variance, scales.square() * df / (df - 2))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_probabilistic.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = StudentT(df: torch.Size([2, 2]), loc: torch.Size([2, 2]), scale: torch.Size([2, 2]))
+
+    @property
+    def variance(self):
+        m = self.df.clone(memory_format=torch.contiguous_format)
+>       m[self.df > 2] = (
+        ^^^^^^^^^^^^^^
+            self.scale[self.df > 2].pow(2)
+            * self.df[self.df > 2]
+            / (self.df[self.df > 2] - 2)
+        )
+E       RuntimeError: Index put requires the source and destination dtypes match, got Float for the destination and Double for the source.
+
+.venv-neural/lib/python3.13/site-packages/torch/distributions/studentT.py:53: RuntimeError
+_____________ test_student_t_rejects_invalid_or_nonfinite_df[inf] ______________
+
+df = inf
+
+    @pytest.mark.parametrize('df', [0., 1.5, 2., float('inf'), float('nan')])
+    def test_student_t_rejects_invalid_or_nonfinite_df(df):
+        output, batch = objective_fixture('student_t')
+        output['degrees_of_freedom'][batch['target_mask']] = df
+>       with pytest.raises(ValueError, match='Student t'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'Student t'
+E         Actual message: 'degrees_of_freedom must be floating point and finite on valid coordinates'
+
+tests/test_probabilistic.py:208: AssertionError
+_____________ test_student_t_rejects_invalid_or_nonfinite_df[nan] ______________
+
+df = nan
+
+    @pytest.mark.parametrize('df', [0., 1.5, 2., float('inf'), float('nan')])
+    def test_student_t_rejects_invalid_or_nonfinite_df(df):
+        output, batch = objective_fixture('student_t')
+        output['degrees_of_freedom'][batch['target_mask']] = df
+>       with pytest.raises(ValueError, match='Student t'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'Student t'
+E         Actual message: 'degrees_of_freedom must be floating point and finite on valid coordinates'
+
+tests/test_probabilistic.py:208: AssertionError
+=============================== warnings summary ===============================
+tests/test_probabilistic.py::test_tiny_synthetic_optimizer_step_and_comparison_capacity
+  tests/test_probabilistic.py:486: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tiny_synthetic_optimizer_step_and_comparison_capacity(record_property):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_probabilistic.py::test_student_t_matches_distribution_value_gradients_and_scale_not_variance[2.0001]
+FAILED tests/test_probabilistic.py::test_student_t_matches_distribution_value_gradients_and_scale_not_variance[3.0]
+FAILED tests/test_probabilistic.py::test_student_t_matches_distribution_value_gradients_and_scale_not_variance[7.0]
+FAILED tests/test_probabilistic.py::test_student_t_matches_distribution_value_gradients_and_scale_not_variance[50.0]
+FAILED tests/test_probabilistic.py::test_student_t_matches_distribution_value_gradients_and_scale_not_variance[1000.0]
+FAILED tests/test_probabilistic.py::test_student_t_rejects_invalid_or_nonfinite_df[inf]
+FAILED tests/test_probabilistic.py::test_student_t_rejects_invalid_or_nonfinite_df[nan]
+7 failed, 60 passed, 1 warning in 2.73s
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 2.65s
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed in 2.82s

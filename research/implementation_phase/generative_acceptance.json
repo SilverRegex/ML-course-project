@@ -1,0 +1,180 @@
+{
+  "objective": "Bounded synthetic CPU correctness tests, not forecasting score evaluation",
+  "cwd": "/DATA/disk0/zuocy/workspace/ml/ML-course-project",
+  "commands": [
+    {
+      "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/DATA/disk0/zuocy/workspace/ml/ML-course-project/src TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative /DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python -m pytest -q -ra --tb=short -p no:cacheprovider --basetemp=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/pytest --junitxml=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/junit.xml tests/test_generative.py",
+      "exit_code": 1,
+      "duration_seconds": 3.677,
+      "tests": {
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 71,
+        "tests": 72
+      },
+      "failure_details": [
+        "test_exact_beta_cumulative_schedule_and_ddim_identity: AssertionError: Tensor-likes are not close!\n\nMismatched elements: 1 / 5 (20.0%)\nGreatest absolute difference: 1.1102230246251565e-16 at index (2,) (up to 1e-16 allowed)\nGreatest relative difference: 1.5419764230904951e-16 at index (2,) (up to 0 allowed)"
+      ],
+      "implementation_source_hashes_sha256": {
+        "src/nfl_generative.py": "9e7cd631e79ffd0d0455219243d6aee9428b792ff335605a07b1165c701e151f",
+        "tests/test_generative.py": "4041d1607e8c331a2ec7befa3d8b09a727a0f040c4186426bdf5c5ee841cc1a6",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888"
+      },
+      "torch_intraop_threads": 1,
+      "torch_interop_threads": 80
+    },
+    {
+      "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/DATA/disk0/zuocy/workspace/ml/ML-course-project/src TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative /DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python -m pytest -q -ra --tb=short -p no:cacheprovider --basetemp=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/pytest --junitxml=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/junit.xml tests/test_generative.py",
+      "exit_code": 0,
+      "duration_seconds": 3.861,
+      "tests": {
+        "tests": 80,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 80
+      },
+      "implementation_source_hashes_sha256": {
+        "src/nfl_generative.py": "7776a1aa37a3e3de24b63680f468d5e2e79bfce919c79d30277636f5014deeb8",
+        "tests/test_generative.py": "0cbfdd7d47d973399078e50e21e926aa0ab5defc16d465133aaa4f826d4b00e0",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888"
+      },
+      "failure_details": [],
+      "torch_intraop_threads": 1,
+      "torch_interop_threads": 80
+    },
+    {
+      "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/DATA/disk0/zuocy/workspace/ml/ML-course-project/src TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative /DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python -m pytest -q -ra --tb=short -p no:cacheprovider --basetemp=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/pytest --junitxml=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/junit.xml tests/test_generative.py",
+      "exit_code": 0,
+      "duration_seconds": 4.094,
+      "tests": {
+        "tests": 80,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 80
+      },
+      "torch_intraop_threads": 1,
+      "torch_interop_threads": 1,
+      "implementation_source_hashes_sha256": {
+        "src/nfl_generative.py": "7776a1aa37a3e3de24b63680f468d5e2e79bfce919c79d30277636f5014deeb8",
+        "tests/test_generative.py": "3acb73c24e94f0bbbfc2a40c1ebb59227fec519c54ac60a199cd37cf1e0bbf51",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "docs/generative_trajectory.md": "fb47f53a589e9bfdbbc9c1858fa479ade6f7f9d1751ef7af33aa6f2c79f6976d"
+      },
+      "failure_details": []
+    }
+  ],
+  "implementation_source_hashes_sha256": {
+    "src/nfl_generative.py": "7776a1aa37a3e3de24b63680f468d5e2e79bfce919c79d30277636f5014deeb8",
+    "tests/test_generative.py": "3acb73c24e94f0bbbfc2a40c1ebb59227fec519c54ac60a199cd37cf1e0bbf51",
+    "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+    "docs/generative_trajectory.md": "fb47f53a589e9bfdbbc9c1858fa479ade6f7f9d1751ef7af33aa6f2c79f6976d"
+  },
+  "environment": {
+    "python_executable": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "python_version": "3.13.11",
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "torch_test_threads": 1,
+    "device": "cpu",
+    "torch_version": "2.6.0+cu124",
+    "platform": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
+    "cpu_interop_threads": 1,
+    "cpu_intraop_threads": 1,
+    "floating_dtypes_tested": [
+      "float32",
+      "float64"
+    ],
+    "CUDA_operations_requested": false,
+    "cuda_build_suffix_is_installed_package_metadata_only": true
+  },
+  "log_path": "logs/reproduction/implementation_generative_tests.log",
+  "temporary_directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative",
+  "tests": {
+    "tests": 80,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 80
+  },
+  "scope": "implementation checks only; no training/validation score evidence",
+  "default_model": {
+    "parameter_count": 567298,
+    "hidden_dim": 128,
+    "horizon": 48,
+    "sample_count": 8,
+    "sampling_steps": 8,
+    "transport_depth": 2,
+    "heads": 4,
+    "diffusion_steps": 1000,
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "algorithms": [
+      "flow_matching",
+      "diffusion"
+    ]
+  },
+  "optimizer_evidence": {
+    "fixture_shape": {
+      "B": 2,
+      "P": 4,
+      "H": 7,
+      "history": 20
+    },
+    "hidden_dim": 16,
+    "transport_depth": 1,
+    "dtype": "float32",
+    "optimizer": "SGD",
+    "learning_rate": 0.001,
+    "steps_per_algorithm_per_test_run": 1,
+    "algorithms": [
+      "flow_matching",
+      "diffusion"
+    ],
+    "scope": "Finite loss, finite gradients, finite updated parameters; no training-score evidence"
+  },
+  "public_exports": [
+    "GenerativeTrajectoryModel",
+    "training_objective",
+    "ddim_step"
+  ],
+  "status": "passed_cpu_implementation_acceptance",
+  "score_evidence": null,
+  "limitations": [
+    "CPU-only current policy; no GPU execution",
+    "No trained checkpoints or forecasting validation/Kaggle score",
+    "Sampling means are finite-K estimates, not proven conditional means",
+    "Variance and auxiliary common fields are declared zero compatibility dummies",
+    "No Diffusion Forcing, classifier-free guidance, or calibration claim",
+    "Coordinator owns dataset request metadata and model/objective/runner integration"
+  ],
+  "reference_documentation": [
+    "https://github.com/pytorch/pytorch/blob/v2.6.0/docs/source/notes/randomness.rst"
+  ],
+  "review_checks": {
+    "final_recorded_hashes_match": true,
+    "shared_encoder_hash_unchanged_during_work": true,
+    "owned_text_has_no_trailing_whitespace": true,
+    "shared_files_edited": false,
+    "git_commit_created": false,
+    "git_diff_check_exit_code": 0
+  },
+  "final_pytest_duration_seconds": 3.22,
+  "final_process_duration_seconds": 4.094,
+  "bounded_default_sampling_fixture": {
+    "batch": 1,
+    "players": 22,
+    "horizon": 48,
+    "num_samples": 2,
+    "steps": 2,
+    "hidden_dim": 128,
+    "algorithms": [
+      "flow_matching",
+      "diffusion"
+    ]
+  }
+}

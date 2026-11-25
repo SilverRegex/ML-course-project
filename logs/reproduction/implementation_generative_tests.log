@@ -1,0 +1,27 @@
+COMMAND: CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/DATA/disk0/zuocy/workspace/ml/ML-course-project/src TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative /DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python -m pytest -q -ra --tb=short -p no:cacheprovider --basetemp=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/pytest --junitxml=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/junit.xml tests/test_generative.py
+CPU torch threads: 1 in tests; OMP_NUM_THREADS=4; OPENBLAS_NUM_THREADS=1
+....F................................................................... [100%]
+=================================== FAILURES ===================================
+____________ test_exact_beta_cumulative_schedule_and_ddim_identity _____________
+tests/test_generative.py:165: in test_exact_beta_cumulative_schedule_and_ddim_identity
+    torch.testing.assert_close(small.diffusion_alpha_bar, alpha, rtol=0, atol=1e-16)
+E   AssertionError: Tensor-likes are not close!
+E   
+E   Mismatched elements: 1 / 5 (20.0%)
+E   Greatest absolute difference: 1.1102230246251565e-16 at index (2,) (up to 1e-16 allowed)
+E   Greatest relative difference: 1.5419764230904951e-16 at index (2,) (up to 0 allowed)
+=========================== short test summary info ============================
+FAILED tests/test_generative.py::test_exact_beta_cumulative_schedule_and_ddim_identity
+1 failed, 71 passed in 2.96s
+
+COMMAND: CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/DATA/disk0/zuocy/workspace/ml/ML-course-project/src TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative /DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python -m pytest -q -ra --tb=short -p no:cacheprovider --basetemp=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/pytest --junitxml=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/junit.xml tests/test_generative.py
+CPU torch threads: 1; float32/float64 tests; bounded synthetic fixtures
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed in 3.23s
+
+COMMAND: CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/DATA/disk0/zuocy/workspace/ml/ML-course-project/src TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative /DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python -m pytest -q -ra --tb=short -p no:cacheprovider --basetemp=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/pytest --junitxml=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative/junit.xml tests/test_generative.py
+CPU Torch intra-op and inter-op threads: 1; final implementation acceptance
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed in 3.22s

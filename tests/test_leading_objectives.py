@@ -50,6 +50,15 @@ def test_temporal_huber_accepts_mixed_precision_heads():
     assert torch.isfinite(output['mean'].grad).all()
 
 
+def test_physical_mse_matches_raw_coordinate_squared_error_and_padding():
+    output, batch = fixture()
+    loss = leading_objective(output, batch, kind='physical_mse')['loss']
+    # Same source-normalized unit error becomes [2,4] yards.
+    torch.testing.assert_close(loss, loss.new_tensor((2 ** 2 + 4 ** 2) / 2))
+    loss.backward()
+    assert torch.count_nonzero(output['mean'].grad[:, 1]) == 0
+
+
 @pytest.mark.parametrize('kwargs', [{'kind': 'unknown'}, {'delta_yards': 0},
                                    {'time_decay': -1}, {'delta_yards': float('nan')}])
 def test_invalid_objective_conditions_fail(kwargs):

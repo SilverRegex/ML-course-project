@@ -28,7 +28,7 @@ third-place-inspired input pairs, endpoints and dense correspondences with
 weights 1, 0.1, 0.1 to the physical position term. Its heads and mask contracts
 are owned by nfl_dual_auxiliary; historical-data pretraining is not implied.
 """
-    if kind not in ('gaussian', 'temporal_huber', 'dual_auxiliary'):
+    if kind not in ('gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary'):
         raise ValueError(f'Unknown leading objective: {kind}')
     if not math.isfinite(delta_yards) or delta_yards <= 0:
         raise ValueError('delta_yards must be finite and positive')
@@ -36,6 +36,25 @@ are owned by nfl_dual_auxiliary; historical-data pretraining is not implied.
         raise ValueError('time_decay must be finite and nonnegative')
     if kind == 'gaussian':
         return {'loss': 0.2 * trajectory_loss(output, batch, auxiliary_weight=4.0)}
+    if kind == 'physical_mse':
+        mask = batch['target_mask']
+        prediction, target = output['mean'], batch['target']
+        if (target.ndim != 4 or target.shape[-1] != 2 or mask.dtype != torch.bool
+                or mask.shape != target.shape[:-1] or prediction.shape != target.shape or not mask.any()
+                or mask.device != target.device or prediction.device != target.device):
+            raise ValueError('Physical MSE requires matching predictions/targets and nonempty valid masks')
+        scale = batch['target_std']
+        if (scale.shape != (2,) or scale.device != target.device or not scale.is_floating_point()
+                or not torch.isfinite(scale).all() or (scale <= 0).any() or scale.requires_grad):
+            raise ValueError('Physical MSE requires fixed positive coordinate scales')
+        # Select before arithmetic, so padded NaNs never enter loss/autograd.
+        error = (prediction[mask].float() - target[mask].float()) * batch['target_std'].float()
+        if not torch.isfinite(error).all():
+            raise FloatingPointError('Nonfinite valid physical error')
+        position = error.square().mean()
+        if not torch.isfinite(position):
+            raise FloatingPointError('Physical MSE overflow')
+        return {'loss': position, 'position_loss': position}
     # Autocast heads may be float16, while source targets remain float32.
     position = temporal_huber_loss(
         output['mean'].float(), batch['target'].float(), batch['target_mask'],
