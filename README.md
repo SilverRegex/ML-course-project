@@ -5,7 +5,32 @@ implemented, mid-term report delivered.
 
 **Report:** `reports/midterm_report.pdf`
 
-## Headline results (held-out weeks 17–18, official pooled coordinate RMSE)
+## Correctness fixes
+
+The corrected pipeline fits categorical labels on training rows and stores that
+mapping in each coordinate model. Validation and serving use the same mapping
+and the same early-stopping-selected trees. History windows contain at most
+5, 10 or 20 tracking frames including release, with paths measured within each
+window and circular standard deviation for heading angles.
+
+Target assembly validates every future key `1..H` in both directions. Inference
+preserves request order and rejects duplicate, unmatched and out-of-horizon
+requests. Models and caches carry feature version 2. Rebuild caches and retrain
+the coordinate models before using `scripts/predict_test.py` with this version.
+
+The full dataset passes coverage validation for all 562,936 targets. The test
+suite covers the identified regressions and the normal pipeline entry points.
+The real-data check trains a seeded 24-round CPU model on 64 training plays and
+checks 16 validation plays. Its metrics, exact sampled play keys, source hashes,
+dependency versions and serving checks are recorded in
+`out/correctness/verification.json`. See `docs/correctness_fixes.md` for commands
+and the validation results.
+
+## Original saved results (weeks 17–18, pooled coordinate RMSE)
+
+These results and the report were generated with the original implementation
+at commit `c6cffc0`. Full baseline and ablation scores for the corrected
+implementation require new training runs.
 
 | Model | RMSE (yd) |
 |---|---|
@@ -34,7 +59,7 @@ mock test set). Consolidated to `data/clean/{input,output}.parquet`:
 Input `frame_id` is the **absolute play clock** (release ≈ frame 26), while output
 `frame_id` **restarts at 1** and counts the horizon. A join on the frame column
 alone silently pairs release-frame features with future targets. `src/nfl_data.py`
-renames both clocks explicitly and asserts the invariant.
+renames both clocks explicitly and validates exact future coverage.
 
 ## Split
 
@@ -43,6 +68,16 @@ test games share no `game_id` with the labelled data, so a week-based split is t
 closest analogue to the real test.
 
 ## Reproduce, in order
+
+Python 3.13 and `requirements.txt` provide the core data, tree-model and test
+dependencies. Install them in a virtual environment before running the pipeline.
+Report generation additionally uses Matplotlib and ReportLab.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest -q
+```
 
 The Kaggle API token is read from the `KAGGLE_KEY` environment variable, so the
 download step needs it set (and a Kaggle account with access to the competition):
@@ -55,6 +90,7 @@ export KAGGLE_KEY=<your Kaggle API token>   # from kaggle.com -> Account -> Crea
 export https_proxy=192.168.48.27:18000 http_proxy=192.168.48.27:18000  # if needed
 python3 dl.py                     # download (if data/raw is empty)
 python3 scripts/build_parquet.py  # raw CSV weeks -> parquet      (~90 s)
+python3 scripts/audit_stats.py    # future-key coverage audit
 python3 scripts/build_cache.py    # features + targets per split  (~15 s)
 python3 scripts/baseline_cv.py    # Baseline 1 + reference points (~20 s)
 python3 scripts/baseline_xgb.py   # Baseline 2, saves models      (~10 min)
@@ -75,13 +111,18 @@ src/nfl_feats.py    release-frame features, history windows, neighbour/team shap
 src/nfl_data.py     split assembly, target join, constant-velocity path
 src/nfl_eval.py     official metric, Eq. 4
 src/nfl_xgb.py      design matrix and feature groups
-src/nfl_predict.py  inference (gateway-compatible, no post-release input)
+src/nfl_predict.py  request-based inference from release features
 scripts/            one script per pipeline stage
 out/                metrics (JSON), models, predictions, submissions
 reports/            report PDF and figures
 ```
 
-## Feature-group ablations (Baseline 2)
+## Original saved feature-group ablations (Baseline 2)
+
+The original history controls retained unintended history columns. The corrected
+controls use 94 features for no history, 105 for five-frame history only, 40 for
+neither history nor interactions, and 115 for no landing geometry. The table
+below records the original runs with their original feature counts.
 
 | Variant | feats | RMSE | Δ |
 |---|---|---|---|
@@ -92,8 +133,8 @@ reports/            report PDF and figures
 | neither history nor interaction | 49 | 0.787 | +0.037 |
 | no landing-point geometry | 114 | 1.000 | +0.250 |
 
-The supplied landing point dominates; interaction features help modestly; long
-motion history is largely redundant beyond a short window.
+History and interaction conclusions need reassessment using the corrected
+controls and categorical encoding.
 
 ## Next (weeks 10–12)
 

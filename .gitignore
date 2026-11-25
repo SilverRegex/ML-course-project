@@ -3,6 +3,14 @@
 data/raw/
 data/clean/
 data/cache/
+data/*.aria2
+
+# Verification models and mock submissions are recreated by check_correctness.py.
+out/correctness/xgb_*.json
+out/correctness/submission_*.csv
+
+.venv/
+.pytest_cache/
 
 # Archived results from the earlier run, kept locally for rollback only.
 out_prev/

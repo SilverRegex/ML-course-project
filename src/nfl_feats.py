@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 DT = 0.1          # tracking sample period, seconds
-HIST_FULL = 10    # frames used for full summaries (also compare 5 / 20)
+FEATURE_VERSION = 2
 
 KIN = ['x', 'y', 's', 'a', 'dir', 'o']
 
@@ -24,14 +24,36 @@ def _sin_cos(deg):
 
 def build_play_frame(inp: pd.DataFrame) -> pd.DataFrame:
     """One row per observed player in play, carrying features at pass release."""
-    d = inp.sort_values(['game_id', 'play_id', 'nfl_id', 'frame_id']).copy()
-    g = d.groupby(['game_id', 'play_id', 'nfl_id'], sort=False)
+    key = ['game_id', 'play_id', 'nfl_id']
+    frame_key = key + ['frame_id']
+    if inp[frame_key].isna().any().any() or inp.duplicated(frame_key).any():
+        raise ValueError('History must have non-null, unique player-frame keys')
+    frames = inp.frame_id.to_numpy()
+    if not np.isfinite(frames).all() or (frames < 1).any() or (frames % 1 != 0).any():
+        raise ValueError('Historical frame_id must contain positive integers')
+    if not np.isfinite(inp[KIN + ['ball_land_x', 'ball_land_y']].to_numpy()).all():
+        raise ValueError('History kinematics and landing coordinates must be finite')
+    if not inp.player_to_predict.isin([True, False]).all():
+        raise ValueError('player_to_predict must contain Boolean prediction flags')
+    horizons = inp.num_frames_output.to_numpy()
+    if (not np.isfinite(horizons).all() or (horizons < 1).any()
+            or (horizons % 1 != 0).any()):
+        raise ValueError('Prediction horizons must contain positive integers')
+    d = inp.sort_values(frame_key).copy()
+    g = d.groupby(key, sort=False)
+    if g[['player_to_predict', 'num_frames_output']].nunique(dropna=False).gt(1).any().any():
+        raise ValueError('Prediction flags and horizons must be constant within a player history')
+    release = g.frame_id.max().reset_index()
+    if release.groupby(['game_id', 'play_id']).frame_id.nunique().gt(1).any():
+        raise ValueError('All observed players in a play must share the release frame')
 
     d['dx'] = g.x.diff()
     d['dy'] = g.y.diff()
     d['dist_step'] = np.hypot(d['dx'], d['dy'])
     d['n_obs'] = g.x.transform('size')
     d['frame_rel'] = d.frame_id - g.frame_id.transform('max')   # 0 at release
+    d['_heading_sin'] = np.sin(np.deg2rad(d['dir'].astype(np.float64)))
+    d['_heading_cos'] = np.cos(np.deg2rad(d['dir'].astype(np.float64)))
 
     last = d[d.frame_rel == 0].copy()
 
@@ -49,19 +71,28 @@ def build_play_frame(inp: pd.DataFrame) -> pd.DataFrame:
 
     # ---- history window summaries -------------------------------------
     for W in (5, 10, 20):
-        w = d[d.frame_rel >= -W]
-        gg = w.groupby(['game_id', 'play_id', 'nfl_id'], sort=False)
+        # W tracking frames, including release. The first step starts inside
+        # this window, so an observation outside it cannot add to the path.
+        w = d[d.frame_rel > -W].copy()
+        gg = w.groupby(key, sort=False)
+        w['window_step'] = np.hypot(gg.x.diff(), gg.y.diff())
         agg = gg.agg(**{
             f's_mean_{W}': ('s', 'mean'),
             f's_max_{W}': ('s', 'max'),
             f'a_mean_{W}': ('a', 'mean'),
             f'a_max_{W}': ('a', 'max'),
-            f'path_{W}': ('dist_step', 'sum'),
-            f'dir_std_{W}': ('dir', 'std'),
+            f'path_{W}': ('window_step', 'sum'),
+            'heading_sin': ('_heading_sin', 'mean'),
+            'heading_cos': ('_heading_cos', 'mean'),
             f'n_{W}': ('s', 'size'),
             f'x_old_{W}': ('x', 'first'),
             f'y_old_{W}': ('y', 'first'),
         })
+        # Circular standard deviation in degrees, sqrt(-2 log R). Clipping
+        # avoids roundoff above R=1 and infinite values for opposing headings.
+        resultant = np.hypot(agg.pop('heading_sin'), agg.pop('heading_cos'))
+        agg[f'dir_std_{W}'] = np.rad2deg(np.sqrt(
+            -2 * np.log(resultant.clip(np.finfo(np.float64).eps, 1.0))))
         # net displacement over the window and straightness ratio
         agg = agg.rename(columns={f'x_old_{W}': f'x_start_{W}', f'y_old_{W}': f'y_start_{W}'})
         last = last.merge(agg, left_on=['game_id', 'play_id', 'nfl_id'],
@@ -93,7 +124,8 @@ def build_play_frame(inp: pd.DataFrame) -> pd.DataFrame:
     last['depth_from_yardline'] = (last['x'] - last['absolute_yardline_number']) * pm
     last['land_from_yardline'] = (last['ball_land_x'] - last['absolute_yardline_number']) * pm
 
-    return last.reset_index(drop=True)
+    last['feature_version'] = FEATURE_VERSION
+    return last.drop(columns=['_heading_sin', '_heading_cos']).reset_index(drop=True)
 
 
 def add_neighbour_feats(last: pd.DataFrame, k: int = 3) -> pd.DataFrame:

@@ -2,6 +2,12 @@
 import sys, json; sys.path.insert(0, 'src')
 import numpy as np, pandas as pd
 import nfl_eval as ne
+import nfl_data as nd
+
+
+def elapsed_seconds(frame_id):
+    """Tracking is sampled at 10 Hz and forecast frame 1 is 0.1 seconds."""
+    return frame_id.astype(np.float64) * nd.DT
 
 def err(df, p):
     return np.sqrt(((df[p+'_x']-df.x)**2 + (df[p+'_y']-df.y)**2)/2)
@@ -10,20 +16,34 @@ def main():
     va = pd.read_parquet('data/cache/targets_val.parquet').reset_index(drop=True)
     pr = pd.read_parquet('out/xgb_val_preds.parquet')
     key = ['game_id', 'play_id', 'nfl_id', 'frame_id']
-    out = va.drop(columns=['x','y','cv_x','cv_y']).merge(pr, on=key, validate='one_to_one')
-    assert len(out) == len(va)
+    nd.validate_frame_keys(va)
+    nd.validate_frame_keys(pr)
+    out = va.drop(columns=['x','y','cv_x','cv_y']).merge(
+        pr, on=key, how='outer', indicator=True, validate='one_to_one')
+    if out['_merge'].ne('both').any():
+        raise ValueError('Saved predictions must exactly match validation player-frame keys')
+    out = out.drop(columns='_merge')
+    truth = va[key + ['x','y','cv_x','cv_y']].merge(pr, on=key, validate='one_to_one',
+                                                 suffixes=('_cached', ''))
+    for column in ('x', 'y', 'cv_x', 'cv_y'):
+        if not np.array_equal(truth[column + '_cached'].to_numpy(), truth[column].to_numpy()):
+            raise ValueError('Saved prediction targets differ from the current validation cache')
+    if not np.isfinite(out[['x','y','cv_x','cv_y','xgb_x','xgb_y']].to_numpy()).all():
+        raise ValueError('Error analysis requires finite targets and predictions')
     out['e_cv'] = err(out, 'cv'); out['e_xgb'] = err(out, 'xgb')
-    out['t'] = out.frame_id.astype(np.float32)
+    out['elapsed_s'] = elapsed_seconds(out.frame_id)
     res = {}
     def bucket(col, bins, label=None):
-        k = pd.cut(out[col], bins, labels=label)
+        k = pd.cut(out[col], bins, labels=label, include_lowest=True)
         g = out.groupby(k, observed=True)
         return {str(i): dict(n=int(len(v)),
                              rmse_cv=ne.rmse(v.cv_x, v.cv_y, v.x, v.y),
                              rmse_xgb=ne.rmse(v.xgb_x, v.xgb_y, v.x, v.y))
                 for i, v in g}
     res['horizon'] = bucket('frame_id', [0,2,4,6,8,10,15,20,200])
-    res['elapsed_s'] = bucket('t', [0.05,0.5,1,1.5,2,3,4,10])
+    res['elapsed_s'] = bucket('elapsed_s', [0,0.5,1,1.5,2,3,4,np.inf])
+    if sum(v['n'] for v in res['elapsed_s'].values()) != len(out):
+        raise ValueError('Elapsed-time buckets must cover every validation row')
     res['nfo'] = bucket('num_frames_output', [0,7,10,13,20,100])
     res['speed'] = bucket('s', [-.01,1,2,3,4,5,6,20])
     res['role'] = {r: dict(n=int(len(v)), rmse_cv=ne.rmse(v.cv_x,v.cv_y,v.x,v.y),
@@ -80,4 +100,5 @@ def main():
     print('concentration', res['error_concentration'])
     print('worst plays', [(w['game_id'], w['play_id'], round(w['rmse_xgb'],2), w['n']) for w in res['worst_plays'][:5]])
 
-main()
+if __name__ == '__main__':
+    main()

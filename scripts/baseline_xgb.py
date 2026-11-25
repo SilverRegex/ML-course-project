@@ -21,8 +21,7 @@ def main():
     print('train rows', len(tr), 'val rows', len(va), flush=True)
 
     Xtr, cats = nx.design_matrix(tr)
-    Xva, _ = nx.design_matrix(va)
-    Xva = nx.align_cats(Xva, cats)
+    Xva, _ = nx.design_matrix(va, cats=cats)
     dtr = xgb.DMatrix(Xtr, label=(tr.x - tr.cv_x).to_numpy(np.float32), feature_names=list(Xtr.columns))
     dva = xgb.DMatrix(Xva, feature_names=list(Xtr.columns))
 
@@ -35,11 +34,12 @@ def main():
                         evals=[(dva, 'val')], early_stopping_rounds=60, verbose_eval=100)
         preds[axis] = bst
         print(axis, 'best_iter', bst.best_iteration, f'{time.time()-t0:.0f}s', flush=True)
+        nx.attach_model_metadata(bst, cats)
         bst.save_model(f'out/xgb_{axis}.json')
 
     out = va.copy()
     for axis in ('x', 'y'):
-        r = preds[axis].predict(dva, iteration_range=(0, preds[axis].best_iteration + 1))
+        r = nx.predict_residual(preds[axis], Xva)
         out['xgb_' + axis] = out['cv_' + axis].to_numpy(np.float32) + r
 
     res = {'n_train': int(len(tr)), 'n_val': int(len(va)),
@@ -63,4 +63,5 @@ def main():
     json.dump(res, open('out/baseline_xgb.json','w'), indent=1)
     out[['game_id','play_id','nfl_id','frame_id','x','y','cv_x','cv_y','xgb_x','xgb_y']].to_parquet('out/xgb_val_preds.parquet')
 
-main()
+if __name__ == '__main__':
+    main()

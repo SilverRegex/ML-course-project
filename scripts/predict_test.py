@@ -17,23 +17,18 @@ def main():
     print('test plays', test.groupby(['game_id','play_id']).ngroups,
           'requested rows', len(req))
 
-    cv = npd.predict_cv(feats, req)
-    assert len(cv) == len(req) and np.isfinite(cv[['x','y']].values).all()
-    assert list(cv.drop(columns=['id']).columns) == ['x','y']
-    cv.drop(columns=['id']).to_csv('out/submission_cv.csv', index=False)
+    models = {a: xgb.Booster() for a in ('x', 'y')}
+    for a in models:
+        models[a].load_model(f'out/xgb_{a}.json')
+    nx.categories_from_models(models)
+    cv = npd.predict_cv(feats, req).drop(columns=['id'], errors='ignore')
+    sub = npd.predict_xgb(feats, req, models).drop(columns=['id'], errors='ignore')
+    os.makedirs('out', exist_ok=True)
+    cv.to_csv('out/submission_cv.csv', index=False)
     print('cv submission ok', cv.shape, '-> gate format (x,y) only')
-
-    p = npd.expand_rows(feats, req)
-    X, cats = nx.design_matrix(p)
-    models = {a: xgb.Booster() for a in ('x','y')}
-    for a in models: models[a].load_model(f'out/xgb_{a}.json')
-    pm = p.copy()
-    for a in ('x','y'):
-        pm['xgb_'+a] = pm['cv_'+a].to_numpy(np.float32) + models[a].predict(xgb.DMatrix(X))
-    sub = pd.DataFrame({'id': p.id.to_numpy(), 'x': pm.xgb_x.to_numpy(np.float32), 'y': pm.xgb_y.to_numpy(np.float32)})
-    assert len(sub) == len(req) and np.isfinite(sub[['x','y']].values).all()
-    sub.drop(columns=['id']).to_csv('out/submission_xgb.csv', index=False)
+    sub.to_csv('out/submission_xgb.csv', index=False)
     print('xgb submission ok', sub.shape, '-> gate format (x,y) only')
     print(sub.describe().to_string())
 
-main()
+if __name__ == '__main__':
+    main()

@@ -15,13 +15,13 @@ ab = json.load(open('out/ablation_xgb.json'))
 
 def pretty(k):
     """'(0, 2]' -> '0-2' for axis labels."""
-    lo, hi = k.strip('(]').split(',')
+    lo, hi = k.strip('()[]').split(',')
     return f'{float(lo):g}-{float(hi):g}'
 
 
 def band(d, key, x):
     ks = list(d[key].keys())
-    xs = [float(k.strip('(]').split(',')[0]) for k in ks]
+    xs = [float(k.strip('()[]').split(',')[0]) for k in ks]
     yc = [d[key][k]['rmse_cv'] if 'rmse_cv' in d[key][k] else d[key][k][0] for k in ks]
     yg = [d[key][k]['rmse_xgb'] if 'rmse_xgb' in d[key][k] else d[key][k][1] for k in ks]
     return ks, yc, yg

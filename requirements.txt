@@ -1,0 +1,5 @@
+numpy==2.5.5
+pandas==2.3.3
+pyarrow==22.0.0
+xgboost-cpu==2.1.4
+pytest==9.1.1

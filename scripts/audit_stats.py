@@ -1,6 +1,7 @@
 """Numeric appendix of the data audit, written to out/audit.json."""
 import sys, json; sys.path.insert(0, 'src')
 import numpy as np, pandas as pd
+import nfl_data as nd
 
 inp = pd.read_parquet('data/clean/input.parquet')
 out = pd.read_parquet('data/clean/output.parquet')
@@ -30,14 +31,9 @@ st['nan_cols_input'] = inp.isna().sum()[inp.isna().sum() > 0].to_dict()
 st['nan_cols_output'] = out.isna().sum()[out.isna().sum() > 0].to_dict()
 k = ['game_id','play_id','nfl_id','frame_id']
 st['dup_input'] = int(inp.duplicated(k).sum()); st['dup_output'] = int(out.duplicated(k).sum())
-# coverage: every prediction player-frame in output?
-tgt = inp[inp.player_to_predict][k].drop_duplicates()
-m = tgt.merge(out, on=k, how='left', indicator=True)
-st['pred_frames_total'] = int(len(m)); st['pred_frames_unmatched'] = int((m._merge=='left_only').sum())
-# output frames outside 1..nfo
-nfo_map = inp[inp.player_to_predict].groupby(['game_id','play_id','nfl_id']).num_frames_output.first()
-oo = out.set_index(['game_id','play_id','nfl_id']).join(nfo_map, rsuffix='_r')
-st['out_rows_beyond_nfo'] = int((oo.frame_id > oo.num_frames_output).sum())
+# Coverage uses future frames 1..H, independently of the historical clock.
+players = inp[nd.PLAYER_KEY + ['player_to_predict', 'num_frames_output']].drop_duplicates()
+st.update(nd.validate_target_coverage(players, out))
 st['out_frame_min'] = int(out.frame_id.min())
 # coordinate ranges
 st['x_range'] = [float(inp.x.min()), float(inp.x.max())]

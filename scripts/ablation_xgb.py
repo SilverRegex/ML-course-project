@@ -20,19 +20,16 @@ VARIANTS = {
 
 def columns_for(v, all_cols):
     drop = set()
-    if not v['hist']:
-        drop |= {c for c in all_cols if any(c.startswith(p) for p in
-                 ('s_mean_', 's_max_', 'a_mean_', 'a_max_', 'path_', 'dir_std_', 's_acc_', 'straight_'))}
     if v.get('last_frame'):
-        # keep the shortest (5-frame) summaries only; the longest window is the "full history" signal
-        drop |= {c for c in all_cols if c.endswith('_10') or c.endswith('_20')}
+        # Retain every summary from the shortest window, including its motion.
+        drop.update(c for c in nx.HIST if not c.endswith('_5'))
+    elif not v['hist']:
+        drop.update(nx.HIST)
     if not v['nbr']:
-        drop |= {c for c in all_cols if c.startswith(('tm1_','tm2_','tm3_','op1_','op2_','op3_','n_tm','n_op',
-                                                      'off_','def_','grp_','oth_','sep_'))}
+        drop.update(nx.NBR)
     if not v['land']:
-        drop |= {c for c in all_cols if c in ('b_dist','b_ang_sin','b_ang_cos','bx','by','closing','b_perp',
-                                              't_to_land','reach_at_H','b_covers','x_from_land','y_from_land',
-                                              'land_from_yardline')}
+        # reach_at_H uses speed and horizon only, so it belongs to kinematics.
+        drop.update(nx.LAND)
     return [c for c in all_cols if c not in drop]
 
 
@@ -40,8 +37,7 @@ def run(name, v):
     tr = pd.read_parquet('data/cache/targets_train.parquet')
     va = pd.read_parquet('data/cache/targets_val.parquet')
     Xtr, cats = nx.design_matrix(tr)
-    Xva, _ = nx.design_matrix(va)
-    Xva = nx.align_cats(Xva, cats)
+    Xva, _ = nx.design_matrix(va, cats=cats)
     keep = columns_for(v, list(Xtr.columns))
     Xtr, Xva = Xtr[keep], Xva[keep]
     dtr = xgb.DMatrix(Xtr, feature_names=keep)
@@ -55,7 +51,7 @@ def run(name, v):
         bst = xgb.train(PARAMS, dtr, num_boost_round=NROUND, evals=[(dva, 'val')],
                         early_stopping_rounds=ESR, verbose_eval=False)
         iters[axis] = int(bst.best_iteration)
-        r = bst.predict(dva, iteration_range=(0, bst.best_iteration + 1))
+        r = nx.predict_residual(bst, Xva)
         out['p' + axis] = out['cv_' + axis].to_numpy(np.float32) + r
     res = {'variant': name, 'n_features': len(keep), 'best_iter': iters,
            'rmse': ne.rmse(out.px, out.py, out.x, out.y),
