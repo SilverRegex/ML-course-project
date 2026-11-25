@@ -1,0 +1,33 @@
+{
+  "retrieved_at_utc": "2026-11-25T09:15:30.845210+00:00",
+  "scope": "Read-only authenticated official competition file metadata only",
+  "artifacts": [
+    {
+      "competition": "nfl-big-data-bowl-2021",
+      "path": "research/leading_sources/historical_metadata/nfl-big-data-bowl-2021.json",
+      "sha256": "b6f45824f219880f8647c2f377c81ead132ae5b488517b53d22ca6610d6046a8",
+      "status": "success",
+      "file_count": 20,
+      "total_bytes": 2334575123,
+      "complete": true
+    },
+    {
+      "competition": "nfl-big-data-bowl-2023",
+      "path": "research/leading_sources/historical_metadata/nfl-big-data-bowl-2023.json",
+      "sha256": "d3b317d793a8e052aa748d792c22cca579e7ceaabf69630596edd9760e9a22dd",
+      "status": "success",
+      "file_count": 12,
+      "total_bytes": 965072781,
+      "complete": true
+    },
+    {
+      "competition": "nfl-big-data-bowl-2026-prediction",
+      "path": "research/leading_sources/historical_metadata/nfl-big-data-bowl-2026-prediction.json",
+      "sha256": "5a7efbc7be6639167e2df12578c5b827e8edd9d6dbd85ae8736d55b710bb7a38",
+      "status": "success",
+      "file_count": 49,
+      "total_bytes": 864820234,
+      "complete": true
+    }
+  ]
+}

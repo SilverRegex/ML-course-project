@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-25T10:10:57.211684+00:00",
+  "status": "cpu_synthetic_accepted_real_source_access_required",
+  "repository": "/DATA/disk0/zuocy/workspace/ml/ML-course-project",
+  "source_edition_contract": "nfl-big-data-bowl-2021",
+  "historical_season_contract": 2018,
+  "partition": "training_only",
+  "real_data_acquired": false,
+  "real_schema_observed": false,
+  "real_data_training_ready": false,
+  "source_evidence": {
+    "pilot_manifest_path": "research/leading_sources/historical_pilot_manifest.json",
+    "sha256": "f7866f54db2efed8c5076bbf38e7b09090f7c82122ac71f79d16a5f120f5a826",
+    "official_listing_obtained_in_prior_attempt": true,
+    "prior_download_http_statuses": [
+      403,
+      403,
+      403,
+      403
+    ],
+    "requests_repeated_in_this_audit": false,
+    "agreements_accepted": false,
+    "schema_status": "expected NFL 2021 schemas; only synthetic headers observed in this audit",
+    "upstream_version_checksum": "not independently available; local hashes identify bytes only",
+    "official_payload_transport_and_compression": "unknown; no successful payload response"
+  },
+  "changed_paths": [
+    "src/nfl_historical.py",
+    "scripts/build_historical.py",
+    "scripts/fetch_historical.py",
+    "tests/test_historical.py",
+    "tests/test_historical_acquisition.py",
+    "docs/historical_data_reconstruction_plan.md",
+    "docs/historical_acquisition.md",
+    "research/cpu_phase/historical_acceptance.json",
+    "logs/reproduction/cpu_historical_tests.log"
+  ],
+  "changed_source_hashes": {
+    "src/nfl_historical.py": "c68627ebada795b7584c84f07d224ef7f0a3eb4c4ac3af1cf9ee5b51dac29360",
+    "scripts/build_historical.py": "f47d2b379ec07f19ded582aee12366827d17c089900199adc5c71ea8baf9d6a8",
+    "scripts/fetch_historical.py": "aee557368e9fc322786b47565caaf072a8df9dc6be51e163e3944b5bbf058173",
+    "tests/test_historical.py": "4c9f508d694c35985eb005ee7b5aa233f00f95c754cf2c7e77a8776a6eafb1b5",
+    "tests/test_historical_acquisition.py": "5ac2026a624dbdd1bdde2c5f9a15835e51fec017b718f3aff3f86ebb1cb2097b",
+    "docs/historical_data_reconstruction_plan.md": "e2c73c604f385c0ddd7d42a72ce18e207c95f04a69b29e72a1f1f96dfaa19473",
+    "docs/historical_acquisition.md": "f5bc78e6c70663e86e1d52a4baaffe136917a9ef14c828162cd4a913db6f536e"
+  },
+  "test_log": {
+    "path": "logs/reproduction/cpu_historical_tests.log",
+    "sha256": "1ed25a3a9771ddd8aa4eabb1dfc54e5ea009e3b972bac01e7a91b2cac47e67b1"
+  },
+  "acceptance_self_hash": "omitted to avoid a recursive self-hash; all changed source/doc files and log hashed above",
+  "test_runs": [
+    {
+      "stage": "original reconstruction baseline",
+      "exact_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B -m pytest -q -o addopts= -p no:cacheprovider --basetemp=tests/.tmp/cpu_historical_thread tests/test_historical.py > logs/reproduction/cpu_historical_tests.log 2>&1",
+      "exit_code": 0,
+      "passed": 28,
+      "failed": 0,
+      "reported_duration_seconds": 1.52,
+      "inputs": "local synthetic pandas/CSV/ZIP fixtures and mocked HTTP payload responses",
+      "conditions": {
+        "python": ".venv-neural/bin/python",
+        "CUDA_VISIBLE_DEVICES": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OMP_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1",
+        "external_requests": false
+      }
+    },
+    {
+      "stage": "reconstruction and acquisition counterexamples",
+      "exact_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B -m pytest -q -o addopts= -p no:cacheprovider --basetemp=tests/.tmp/cpu_historical_thread tests/test_historical.py tests/test_historical_acquisition.py >> logs/reproduction/cpu_historical_tests.log 2>&1",
+      "exit_code": 0,
+      "passed": 107,
+      "failed": 0,
+      "reported_duration_seconds": 2.7,
+      "inputs": "local synthetic pandas/CSV/ZIP fixtures and mocked HTTP payload responses",
+      "conditions": {
+        "python": ".venv-neural/bin/python",
+        "CUDA_VISIBLE_DEVICES": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OMP_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1",
+        "external_requests": false
+      }
+    },
+    {
+      "stage": "source snapshot/split/header counterexamples",
+      "exact_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B -m pytest -q -o addopts= -p no:cacheprovider --basetemp=tests/.tmp/cpu_historical_thread tests/test_historical.py tests/test_historical_acquisition.py >> logs/reproduction/cpu_historical_tests.log 2>&1",
+      "exit_code": 0,
+      "passed": 120,
+      "failed": 0,
+      "reported_duration_seconds": 2.95,
+      "inputs": "local synthetic pandas/CSV/ZIP fixtures and mocked HTTP payload responses",
+      "conditions": {
+        "python": ".venv-neural/bin/python",
+        "CUDA_VISIBLE_DEVICES": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OMP_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1",
+        "external_requests": false
+      }
+    },
+    {
+      "stage": "final reserved-ID precision/direction/week counterexamples",
+      "exact_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B -m pytest -q -o addopts= -p no:cacheprovider --basetemp=tests/.tmp/cpu_historical_thread tests/test_historical.py tests/test_historical_acquisition.py >> logs/reproduction/cpu_historical_tests.log 2>&1",
+      "exit_code": 0,
+      "passed": 126,
+      "failed": 0,
+      "reported_duration_seconds": 3.04,
+      "inputs": "local synthetic pandas/CSV/ZIP fixtures and mocked HTTP payload responses",
+      "conditions": {
+        "python": ".venv-neural/bin/python",
+        "CUDA_VISIBLE_DEVICES": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OMP_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1",
+        "external_requests": false
+      }
+    }
+  ],
+  "other_checks": [
+    {
+      "exact_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B - <<'PY' >> logs/reproduction/cpu_historical_tests.log 2>&1\nimport ast\nfrom pathlib import Path\npython_paths = ['src/nfl_historical.py', 'scripts/build_historical.py', 'scripts/fetch_historical.py', 'tests/test_historical.py', 'tests/test_historical_acquisition.py']\npaths = python_paths + ['docs/historical_data_reconstruction_plan.md', 'docs/historical_acquisition.md']\nfor name in python_paths:\n    ast.parse(Path(name).read_text(), filename=name)\nfor name in paths:\n    text = Path(name).read_text()\n    assert text.endswith('\\n'), name\n    assert all(line == line.rstrip() for line in text.splitlines()), name\nprint('AST syntax: 5 files passed; whitespace/newline checks: 7 files passed; no bytecode generated')\nPY",
+      "exit_code": 0,
+      "result": "AST syntax: 5 files passed; whitespace/newline checks: 7 files passed; no bytecode generated"
+    },
+    {
+      "exact_command": "git diff --check -- src/nfl_historical.py scripts/build_historical.py scripts/fetch_historical.py tests/test_historical.py tests/test_historical_acquisition.py docs/historical_data_reconstruction_plan.md docs/historical_acquisition.md",
+      "exit_code": 0,
+      "limitation": "assigned source/doc paths were initially untracked; explicit whitespace checks also covered their contents"
+    }
+  ],
+  "dependencies": {
+    "python": "3.13.11",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0",
+    "pytest": "9.1.1",
+    "requests": "2.34.2"
+  },
+  "concrete_findings_and_fixes": [
+    "Reserved game IDs previously passed through int(), admitting booleans and fractional values; strict scalar validation now rejects these and textual fractions without float rounding.",
+    "Validation iterators were consumed repeatedly across weekly builds and manifest recording; IDs are now materialized once and deterministically sorted/deduplicated.",
+    "Directory API previously bypassed the CLI workspace check; library output and downloader JSON/log/payload/range/extraction paths now reject workspace and existing symlink escapes.",
+    "Canonical array targets were sorted but returned o_df preserved caller row order; output rows now align exactly with flattened o_data.",
+    "Canonical array adapter previously accepted fractional IDs/clocks, non-Boolean flags, changing side/position/week/direction metadata and mismatched source clocks; these now fail explicitly.",
+    "Raw NFL headings are transformed once; raw builders reject canonical markers and adapters preserve right/left/cardinal mathematical headings.",
+    "Equal snap/release frames now report invalid event order; snap < release < arrival is explicit and future source_frame_id equals release + future frame.",
+    "Football rows carrying player IDs, missing directions, blank positions/possession teams and games weeks outside 1..17 are rejected.",
+    "Metadata source hashes were previously captured after parsing; hashes and exact headers are now snapshotted before parsing and rechecked before completion.",
+    "Duplicate CSV headers could be silently renamed by pandas; direct raw-header checks now reject them before parsing.",
+    "CLI previously rewrote the completion manifest to add split provenance; split matching/hashes are now included in one exclusive completion write, and source/split mutation prevents completion.",
+    "Round-trip CSV parsing and float64 parquet preserve supplied numeric precision; optional arrays explicitly convert to float32. Successful local manifests retain unverified source/authenticity status.",
+    "Downloader ordinary streaming now checks initial status/length/encoding, detects short/oversized bodies, closes responses and refuses existing destinations without retries.",
+    "Parallel byte counts alone could mix source versions; every range now requires exact offsets, lengths and matching strong ETag or Last-Modified with identity content encoding.",
+    "CSV parser previously treated missing row fields as nulls; short rows, blank/duplicate headers and malformed quoting now fail while explicit empty fields remain counted nulls.",
+    "ZIP basename checks admitted nested/traversal member names; members must exactly match the approved filename, and corrupted CRC/listed size failures never publish a CSV.",
+    "Identical existing canonical CSVs previously were replaced; they now retain inode/metadata, while different bytes are refused."
+  ],
+  "audited_behavior_retained": [
+    "One unique snap/release/arrival event frame; events repeated on player rows are deduplicated and ball-only event labels are supported.",
+    "Every tracked player has exact snap..arrival coverage with no interpolation, duplicate player/ball frames or changing teams; horizon excess excludes whole plays.",
+    "Possession maps explicitly to distinct home/visitor teams; missing player/game/play metadata are audited exclusions without guessed aliases.",
+    "Exactly one offensive QB is passer; non-QB offensive player nearest arrival landing is receiver with smallest nflId resolving exact ties.",
+    "Both explicit target policies preserve all tracked context; validation games are excluded before future role inference.",
+    "Shuffled tracking rows produce deterministic tables; week disagreement, cross-week duplicate plays and immutable output directories fail.",
+    "Builder never downloads or trains; rejected/changed-source builds do not publish completion manifests."
+  ],
+  "remaining_real_source_requirements": [
+    "An actual historical access-state change and verified local games.csv, players.csv, plays.csv and week1.csv; do not repeat unchanged HTTP 403 requests or accept agreements automatically.",
+    "Inspect authentic real headers, row/key/null distributions and edition/season metadata; expected schemas are not observed real-data evidence.",
+    "Verify official payload status, content encoding/compression, actual transfer size and range validators against the source; mocks do not establish official transport behavior.",
+    "Audit real retained/excluded event chains, complete-player coverage, game/possession aliases and QB/receiver identities before accepting historical data for training.",
+    "Independently establish source/version/licensing provenance where available; local content hashes are not upstream release verification.",
+    "Parent-owned adapter/normalization and training controls remain separate; older NFL 2023-edition ball imputation and pseudo-labeling are unimplemented."
+  ],
+  "restrictions_observed": {
+    "gpu_used": false,
+    "model_training": false,
+    "kaggle_submission": false,
+    "subagents_spawned": false,
+    "global_configuration_changed": false,
+    "token_values_inspected": false,
+    "git_commits_created": false,
+    "files_written_outside_workspace": false,
+    "persistent_writes": "exclusive assigned paths only; disposable fixtures under requested tests/.tmp/cpu_historical_thread"
+  },
+  "git_note": "No branch switch or commit in the shared checkout; assigned paths were initially untracked and other threads edit disjoint paths."
+}

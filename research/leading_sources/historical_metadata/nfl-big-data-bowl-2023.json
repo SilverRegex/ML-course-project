@@ -1,0 +1,91 @@
+{
+  "competition": "nfl-big-data-bowl-2023",
+  "operation": "kaggle.api.competition_list_files",
+  "requested_alias": "competitions_files",
+  "page_size": 100,
+  "maximum_pages": 3,
+  "wall_timeout_seconds": 35,
+  "retrieved_at_utc": "2026-11-25T09:15:27.802097+00:00",
+  "sdk_version": "2.2.5",
+  "authentication": "configured SDK; no credential values read or logged",
+  "data_downloaded": false,
+  "status": "success",
+  "files": [
+    {
+      "name": "games.csv",
+      "total_bytes": 6737,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:07.746000"
+    },
+    {
+      "name": "pffScoutingData.csv",
+      "total_bytes": 13014038,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:08.119000"
+    },
+    {
+      "name": "players.csv",
+      "total_bytes": 103891,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:07.806000"
+    },
+    {
+      "name": "plays.csv",
+      "total_bytes": 2347966,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:07.854000"
+    },
+    {
+      "name": "week1.csv",
+      "total_bytes": 127778518,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:11.549000"
+    },
+    {
+      "name": "week2.csv",
+      "total_bytes": 119135555,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:12.175000"
+    },
+    {
+      "name": "week3.csv",
+      "total_bytes": 128060109,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:12.865000"
+    },
+    {
+      "name": "week4.csv",
+      "total_bytes": 122748857,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:13.517000"
+    },
+    {
+      "name": "week5.csv",
+      "total_bytes": 125396978,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:14.890000"
+    },
+    {
+      "name": "week6.csv",
+      "total_bytes": 111226019,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:15.179000"
+    },
+    {
+      "name": "week7.csv",
+      "total_bytes": 103419710,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:15.658000"
+    },
+    {
+      "name": "week8.csv",
+      "total_bytes": 111834403,
+      "description": "",
+      "creation_date": "2022-10-20T19:55:16.686000"
+    }
+  ],
+  "pages": 1,
+  "complete": true,
+  "file_count": 12,
+  "total_bytes": 965072781
+}

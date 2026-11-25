@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-11-25T09:31:52.256132+00:00",
+  "competition": "nfl-big-data-bowl-2021",
+  "competition_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2021",
+  "data_season": 2018,
+  "approved_pilot_files": [
+    "games.csv",
+    "players.csv",
+    "plays.csv",
+    "week1.csv"
+  ],
+  "requested_files": [
+    "games.csv",
+    "players.csv",
+    "plays.csv"
+  ],
+  "source_git_commit": "7dab03b468c9426fd4c65fd772817ab780f11fde",
+  "script_sha256": "c5fd916628f83e497cd6f91e5cf7b2b7f62ea7fc47390b36020b732c86b850ab",
+  "kaggle_package_version": "2.2.5",
+  "credentials": "SDK-managed; token/config values never read or logged",
+  "rules_accepted_by_script": false,
+  "files": [
+    {
+      "state": "failed",
+      "name": "plays.csv",
+      "error_type": "HTTPError",
+      "http_status": 403,
+      "reason": "HTTP 403 access denied; cause unconfirmed; no agreement accepted"
+    },
+    {
+      "state": "failed",
+      "name": "players.csv",
+      "error_type": "HTTPError",
+      "http_status": 403,
+      "reason": "HTTP 403 access denied; cause unconfirmed; no agreement accepted"
+    },
+    {
+      "state": "failed",
+      "name": "games.csv",
+      "error_type": "HTTPError",
+      "http_status": 403,
+      "reason": "HTTP 403 access denied; cause unconfirmed; no agreement accepted"
+    },
+    {
+      "name": "week1.csv",
+      "state": "failed",
+      "operation": "authenticated SDK download_data_file preflight",
+      "error_type": "HTTPError",
+      "http_status": 403,
+      "reason": "HTTP 403 access denied before transport headers; cause unconfirmed; no agreement accepted",
+      "retry_performed": false,
+      "actual_transfer_bytes": null,
+      "schema": null,
+      "sha256": null
+    }
+  ],
+  "official_listing": {
+    "state": "complete",
+    "retrieved_at_utc": "2026-11-25T09:31:54.853020+00:00",
+    "competition": "nfl-big-data-bowl-2021",
+    "canonical_listing_url": "https://www.kaggle.com/api/v1/competitions/data/list/nfl-big-data-bowl-2021",
+    "files": [
+      {
+        "name": "games.csv",
+        "listed_uncompressed_bytes": 10451,
+        "creation_date": "2020-10-09 18:41:02.477000",
+        "description": "",
+        "canonical_source_url": "https://www.kaggle.com/api/v1/competitions/data/download/nfl-big-data-bowl-2021/games.csv"
+      },
+      {
+        "name": "players.csv",
+        "listed_uncompressed_bytes": 71358,
+        "creation_date": "2020-10-09 18:41:02.526000",
+        "description": "",
+        "canonical_source_url": "https://www.kaggle.com/api/v1/competitions/data/download/nfl-big-data-bowl-2021/players.csv"
+      },
+      {
+        "name": "plays.csv",
+        "listed_uncompressed_bytes": 4979613,
+        "creation_date": "2020-10-09 18:41:02.567000",
+        "description": "",
+        "canonical_source_url": "https://www.kaggle.com/api/v1/competitions/data/download/nfl-big-data-bowl-2021/plays.csv"
+      },
+      {
+        "name": "week1.csv",
+        "listed_uncompressed_bytes": 125378352,
+        "creation_date": "2020-10-09 18:41:06.170000",
+        "description": "",
+        "canonical_source_url": "https://www.kaggle.com/api/v1/competitions/data/download/nfl-big-data-bowl-2021/week1.csv"
+      }
+    ],
+    "more_listing_pages": false,
+    "no_signed_urls_saved": true
+  },
+  "total_listed_uncompressed_bytes": 130439774,
+  "state": "incomplete",
+  "completed_at_utc": "2026-11-25T09:32:00.768851+00:00",
+  "approved_pilot_state": "incomplete; all four download/preflight requests returned HTTP 403",
+  "real_csv_schemas_ready": false,
+  "actual_server_compression_known": false,
+  "verification": {
+    "syntax": "passed",
+    "synthetic_zip_csv_ranges": "passed; artifacts only in ignored runtime and removed",
+    "official_transport": "not exercised; HTTP 403 before data response"
+  },
+  "prior_preflight_files": [
+    "week1.csv"
+  ],
+  "current_invocation_files": [
+    "games.csv",
+    "players.csv",
+    "plays.csv"
+  ],
+  "source_data_license": "Not independently established; competition rules apply; no agreement accepted by this task.",
+  "source_version": "No explicit upstream file version/checksum in obtained listing; creation date and listed size retained."
+}

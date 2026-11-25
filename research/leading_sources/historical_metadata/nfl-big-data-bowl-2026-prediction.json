@@ -1,0 +1,313 @@
+{
+  "competition": "nfl-big-data-bowl-2026-prediction",
+  "operation": "kaggle.api.competition_list_files",
+  "requested_alias": "competitions_files",
+  "page_size": 100,
+  "maximum_pages": 3,
+  "wall_timeout_seconds": 35,
+  "retrieved_at_utc": "2026-11-25T09:15:27.802305+00:00",
+  "sdk_version": "2.2.5",
+  "authentication": "configured SDK; no credential values read or logged",
+  "data_downloaded": false,
+  "status": "success",
+  "files": [
+    {
+      "name": "kaggle_evaluation/__init__.py",
+      "total_bytes": 0,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.267000"
+    },
+    {
+      "name": "kaggle_evaluation/core/__init__.py",
+      "total_bytes": 82,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.262000"
+    },
+    {
+      "name": "kaggle_evaluation/core/base_gateway.py",
+      "total_bytes": 23342,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.294000"
+    },
+    {
+      "name": "kaggle_evaluation/core/generated/__init__.py",
+      "total_bytes": 82,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.324000"
+    },
+    {
+      "name": "kaggle_evaluation/core/generated/kaggle_evaluation_pb2.py",
+      "total_bytes": 4074,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.255000"
+    },
+    {
+      "name": "kaggle_evaluation/core/generated/kaggle_evaluation_pb2_grpc.py",
+      "total_bytes": 2662,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.323000"
+    },
+    {
+      "name": "kaggle_evaluation/core/kaggle_evaluation.proto",
+      "total_bytes": 1789,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.358000"
+    },
+    {
+      "name": "kaggle_evaluation/core/relay.py",
+      "total_bytes": 18116,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.334000"
+    },
+    {
+      "name": "kaggle_evaluation/core/templates.py",
+      "total_bytes": 5103,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.333000"
+    },
+    {
+      "name": "kaggle_evaluation/nfl_gateway.py",
+      "total_bytes": 4250,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.279000"
+    },
+    {
+      "name": "kaggle_evaluation/nfl_inference_server.py",
+      "total_bytes": 298,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.301000"
+    },
+    {
+      "name": "test.csv",
+      "total_bytes": 177525,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.310000"
+    },
+    {
+      "name": "test_input.csv",
+      "total_bytes": 8509084,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.412000"
+    },
+    {
+      "name": "train/input_2023_w01.csv",
+      "total_bytes": 48950314,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:04.285000"
+    },
+    {
+      "name": "train/input_2023_w02.csv",
+      "total_bytes": 49485029,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:01.067000"
+    },
+    {
+      "name": "train/input_2023_w03.csv",
+      "total_bytes": 51062128,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:00.604000"
+    },
+    {
+      "name": "train/input_2023_w04.csv",
+      "total_bytes": 46685806,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:58.532000"
+    },
+    {
+      "name": "train/input_2023_w05.csv",
+      "total_bytes": 43574971,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:00.595000"
+    },
+    {
+      "name": "train/input_2023_w06.csv",
+      "total_bytes": 46320079,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:00.045000"
+    },
+    {
+      "name": "train/input_2023_w07.csv",
+      "total_bytes": 39972688,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:58.508000"
+    },
+    {
+      "name": "train/input_2023_w08.csv",
+      "total_bytes": 48114622,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:59.801000"
+    },
+    {
+      "name": "train/input_2023_w09.csv",
+      "total_bytes": 43224522,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:58.397000"
+    },
+    {
+      "name": "train/input_2023_w10.csv",
+      "total_bytes": 44660215,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:00.155000"
+    },
+    {
+      "name": "train/input_2023_w11.csv",
+      "total_bytes": 41687928,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:59.157000"
+    },
+    {
+      "name": "train/input_2023_w12.csv",
+      "total_bytes": 50591754,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:58.990000"
+    },
+    {
+      "name": "train/input_2023_w13.csv",
+      "total_bytes": 40083483,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:00.829000"
+    },
+    {
+      "name": "train/input_2023_w14.csv",
+      "total_bytes": 48010868,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:00.735000"
+    },
+    {
+      "name": "train/input_2023_w15.csv",
+      "total_bytes": 48234805,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:59.698000"
+    },
+    {
+      "name": "train/input_2023_w16.csv",
+      "total_bytes": 54152852,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:58.441000"
+    },
+    {
+      "name": "train/input_2023_w17.csv",
+      "total_bytes": 47524865,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:02.223000"
+    },
+    {
+      "name": "train/input_2023_w18.csv",
+      "total_bytes": 43583927,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:01.263000"
+    },
+    {
+      "name": "train/output_2023_w01.csv",
+      "total_bytes": 1149693,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:00.109000"
+    },
+    {
+      "name": "train/output_2023_w02.csv",
+      "total_bytes": 1151878,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:58.143000"
+    },
+    {
+      "name": "train/output_2023_w03.csv",
+      "total_bytes": 1290818,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:59.393000"
+    },
+    {
+      "name": "train/output_2023_w04.csv",
+      "total_bytes": 1079548,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:59.385000"
+    },
+    {
+      "name": "train/output_2023_w05.csv",
+      "total_bytes": 1049295,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:59.765000"
+    },
+    {
+      "name": "train/output_2023_w06.csv",
+      "total_bytes": 1115599,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:01.087000"
+    },
+    {
+      "name": "train/output_2023_w07.csv",
+      "total_bytes": 982134,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.862000"
+    },
+    {
+      "name": "train/output_2023_w08.csv",
+      "total_bytes": 1182503,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:00.689000"
+    },
+    {
+      "name": "train/output_2023_w09.csv",
+      "total_bytes": 1013617,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:59.379000"
+    },
+    {
+      "name": "train/output_2023_w10.csv",
+      "total_bytes": 1038748,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.876000"
+    },
+    {
+      "name": "train/output_2023_w11.csv",
+      "total_bytes": 988263,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:59.209000"
+    },
+    {
+      "name": "train/output_2023_w12.csv",
+      "total_bytes": 1149533,
+      "description": "",
+      "creation_date": "2025-10-24T17:09:00.378000"
+    },
+    {
+      "name": "train/output_2023_w13.csv",
+      "total_bytes": 1058825,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:58.142000"
+    },
+    {
+      "name": "train/output_2023_w14.csv",
+      "total_bytes": 1178663,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:57.869000"
+    },
+    {
+      "name": "train/output_2023_w15.csv",
+      "total_bytes": 1172906,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:58.677000"
+    },
+    {
+      "name": "train/output_2023_w16.csv",
+      "total_bytes": 1306552,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:59.413000"
+    },
+    {
+      "name": "train/output_2023_w17.csv",
+      "total_bytes": 1183218,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:59.391000"
+    },
+    {
+      "name": "train/output_2023_w18.csv",
+      "total_bytes": 1061178,
+      "description": "",
+      "creation_date": "2025-10-24T17:08:58.135000"
+    }
+  ],
+  "pages": 1,
+  "complete": true,
+  "file_count": 49,
+  "total_bytes": 864820234
+}

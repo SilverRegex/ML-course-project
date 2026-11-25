@@ -1,0 +1,139 @@
+{
+  "competition": "nfl-big-data-bowl-2021",
+  "operation": "kaggle.api.competition_list_files",
+  "requested_alias": "competitions_files",
+  "page_size": 100,
+  "maximum_pages": 3,
+  "wall_timeout_seconds": 35,
+  "retrieved_at_utc": "2026-11-25T09:15:27.801805+00:00",
+  "sdk_version": "2.2.5",
+  "authentication": "configured SDK; no credential values read or logged",
+  "data_downloaded": false,
+  "status": "success",
+  "files": [
+    {
+      "name": "games.csv",
+      "total_bytes": 10451,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:02.477000"
+    },
+    {
+      "name": "players.csv",
+      "total_bytes": 71358,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:02.526000"
+    },
+    {
+      "name": "plays.csv",
+      "total_bytes": 4979613,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:02.567000"
+    },
+    {
+      "name": "week1.csv",
+      "total_bytes": 125378352,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:06.170000"
+    },
+    {
+      "name": "week10.csv",
+      "total_bytes": 122774466,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:06.447000"
+    },
+    {
+      "name": "week11.csv",
+      "total_bytes": 118578223,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:06.760000"
+    },
+    {
+      "name": "week12.csv",
+      "total_bytes": 130340962,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:07.515000"
+    },
+    {
+      "name": "week13.csv",
+      "total_bytes": 149141557,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:08.582000"
+    },
+    {
+      "name": "week14.csv",
+      "total_bytes": 147823618,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:08.904000"
+    },
+    {
+      "name": "week15.csv",
+      "total_bytes": 137613898,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:09.309000"
+    },
+    {
+      "name": "week16.csv",
+      "total_bytes": 145614217,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:09.733000"
+    },
+    {
+      "name": "week17.csv",
+      "total_bytes": 133455817,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:10.046000"
+    },
+    {
+      "name": "week2.csv",
+      "total_bytes": 156777982,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:28.261000"
+    },
+    {
+      "name": "week3.csv",
+      "total_bytes": 148630299,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:28.996000"
+    },
+    {
+      "name": "week4.csv",
+      "total_bytes": 153463956,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:29.965000"
+    },
+    {
+      "name": "week5.csv",
+      "total_bytes": 149220235,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:30.488000"
+    },
+    {
+      "name": "week6.csv",
+      "total_bytes": 136472235,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:30.450000"
+    },
+    {
+      "name": "week7.csv",
+      "total_bytes": 124905285,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:30.548000"
+    },
+    {
+      "name": "week8.csv",
+      "total_bytes": 127376389,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:31.231000"
+    },
+    {
+      "name": "week9.csv",
+      "total_bytes": 121946210,
+      "description": "",
+      "creation_date": "2020-10-09T18:41:31.584000"
+    }
+  ],
+  "pages": 1,
+  "complete": true,
+  "file_count": 20,
+  "total_bytes": 2334575123
+}

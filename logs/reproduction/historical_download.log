@@ -1,0 +1,6 @@
+{"time_utc": "2026-11-25T09:31:52.265077+00:00", "event": "historical_pilot_started", "requested_files": ["games.csv", "players.csv", "plays.csv"], "metadata_only": false}
+{"time_utc": "2026-11-25T09:31:58.268491+00:00", "event": "file_failed", "name": "plays.csv", "error_type": "HTTPError", "http_status": 403, "reason": "HTTP 403 access denied; cause unconfirmed; no agreement accepted"}
+{"time_utc": "2026-11-25T09:31:59.768528+00:00", "event": "file_failed", "name": "players.csv", "error_type": "HTTPError", "http_status": 403, "reason": "HTTP 403 access denied; cause unconfirmed; no agreement accepted"}
+{"time_utc": "2026-11-25T09:32:00.768644+00:00", "event": "file_failed", "name": "games.csv", "error_type": "HTTPError", "http_status": 403, "reason": "HTTP 403 access denied; cause unconfirmed; no agreement accepted"}
+{"time_utc": "2026-11-25T09:32:00.769077+00:00", "event": "historical_pilot_finished", "state": "incomplete", "manifest": "research/leading_sources/historical_pilot_manifest.json"}
+{"event": "prior_week1_preflight_recorded", "name": "week1.csv", "http_status": 403, "retry_performed": false}

@@ -3,6 +3,8 @@
 data/raw/
 data/clean/
 data/cache/
+data/historical/raw/
+data/historical/clean/
 data/*.aria2
 
 # Verification models and mock submissions are recreated by check_correctness.py.
@@ -21,6 +23,10 @@ research/public_solutions/code/nfl2026-1st-place-train/
 research/public_solutions/code/nfl2026-1st-place-inference/
 .pytest_cache/
 tests/.tmp/
+tests/.tmp-historical/
+# Detailed independent-thread event streams remain local; acceptance summaries
+# and durable experiment logs are tracked.
+logs/reproduction/cpu_thread_*.jsonl
 
 # Archived results from the earlier run, kept locally for rollback only.
 out_prev/
