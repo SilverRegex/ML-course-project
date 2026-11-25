@@ -52,6 +52,214 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def verified_cache(cache_directory):
+    """Load the trusted local cache only after checksum and provenance checks."""
+    cache_directory = cache_directory.resolve()
+    if not cache_directory.is_relative_to(PROJECT):
+        raise ValueError('Cache must be inside workspace')
+    manifest_path, cache_path = cache_directory / 'manifest.json', cache_directory / 'data.pkl'
+    manifest = json.loads(manifest_path.read_text())
+    before = cache_path.stat()
+    digest = sha256(cache_path)
+    if digest != manifest['cache_sha256'] or before.st_size != manifest['cache_bytes']:
+        raise ValueError('Cache checksum/size mismatch before pickle deserialization')
+    with cache_path.open('rb') as stream:
+        cache = pickle.load(stream)
+    after = cache_path.stat()
+    if (before.st_size, before.st_mtime_ns, before.st_ino) != (after.st_size, after.st_mtime_ns, after.st_ino):
+        raise ValueError('Cache changed while reading')
+    if cache['source_sha256'] != manifest['source_sha256']:
+        raise ValueError('Cache source provenance differs from manifest')
+    return cache, manifest
+
+
+def verify_completed_oracle(cache_directory, audit_directory):
+    """Verify immutable saved evidence without redoing label-informed fits."""
+    artifacts = json.loads((audit_directory / 'artifacts.json').read_text())
+    for name in ('predeclaration.json', 'result.json', 'summary.md'):
+        path = audit_directory / name
+        if sha256(path) != artifacts[name]['sha256'] or path.stat().st_size != artifacts[name]['bytes']:
+            raise ValueError(f'Completed oracle artifact changed: {name}')
+    result = json.loads((audit_directory / 'result.json').read_text())
+    manifest = json.loads((cache_directory / 'manifest.json').read_text())
+    provenance = result['provenance']
+    if (result['status'] != 'complete' or result['conditions'] != PREDECLARATION or
+            provenance['cache_sha256'] != manifest['cache_sha256'] or
+            provenance['cache_bytes'] != manifest['cache_bytes'] or
+            provenance['cache_source_sha256'] != manifest['source_sha256'] or
+            provenance['cache_manifest_sha256'] != sha256(cache_directory / 'manifest.json')):
+        raise ValueError('Completed oracle conditions/cache provenance differ')
+    counts = result['split_counts']
+    if (counts['training']['plays'] != manifest['training_plays'] or
+            counts['validation']['plays'] != manifest['validation_plays'] or
+            result['combined_target_rows'] != sum(v['target_rows'] for v in counts.values())):
+        raise ValueError('Completed oracle counts differ')
+    return {'status': 'reused_verified_completed_oracle',
+            'result': str((audit_directory / 'result.json').relative_to(PROJECT)),
+            'artifacts': artifacts, 'split_counts': counts,
+            'combined_target_rows': result['combined_target_rows'],
+            'elapsed_seconds_original_audit': result['elapsed_seconds'],
+            'original_source_sha256': provenance['source_files'],
+            'source_changes': {name: {'original': digest, 'current': sha256(PROJECT / name)}
+                               for name, digest in provenance['source_files'].items()
+                               if sha256(PROJECT / name) != digest},
+            'basis_policy': 'Same fixed cubic knots/float64 oracle basis; current model builds its clock from integer frames'}
+
+
+def bounded_optimizer_check(cache_directory, output, command):
+    """A few existing-cache CPU updates, never a forecast performance experiment.
+
+    Two training plays (minimum/maximum requested horizon) are updated; two
+    validation plays are forward-only checks. Selection reads request layout,
+    not coordinates/errors. No epoch, worker, new cache or checkpoint is made.
+    """
+    if os.environ.get('CUDA_VISIBLE_DEVICES') != '':
+        raise ValueError('This check requires explicitly empty CUDA_VISIBLE_DEVICES')
+    output = output.resolve()
+    if not output.is_relative_to(PROJECT / 'tests/.tmp/implementation_path_models'):
+        raise ValueError('Optimizer-check output must remain in the owned test temporary directory')
+    torch.set_num_threads(1)
+    started = time.monotonic()
+    cache, manifest = verified_cache(cache_directory)
+    oracle = verify_completed_oracle(cache_directory, PROJECT / 'research/implementation_phase/path_representation_audit')
+    from nfl_leading_dataset import LeadingPlayDataset, leading_collate
+    from nfl_exploration_common import observation_inputs, request_mask
+    from nfl_leading_objectives import leading_objective
+    from nfl_path_models import PathTrajectoryModel, path_objective
+    from nfl_reference_predict import SOURCE, SOURCE_SHA256, _checkpoint_config, _load_reference
+    if SOURCE_SHA256 != manifest['source_sha256']:
+        raise ValueError('Cache differs from the checksum-pinned reference source')
+    reference, source_configuration = _load_reference(SOURCE)
+    configuration = _checkpoint_config(cache['source_configuration'], reference, source_configuration)
+    batches, selections = {}, {}
+    for split, augmented in [('training', True), ('validation', False)]:
+        frame = cache[split].sort_values(['game_id', 'play_id']).reset_index(drop=True)
+        if not (frame.week.between(1, 16).all() if augmented else frame.week.isin([17, 18]).all()):
+            raise ValueError('Cache temporal split differs')
+        horizons = [cache['data'][key]['o_data'].shape[1] for key in frame.game_play_id]
+        indices = sorted(set([int(np.argmin(horizons)), int(np.argmax(horizons))]))
+        selected = frame.iloc[indices].reset_index(drop=True)
+        dataset = LeadingPlayDataset(reference, configuration, selected, cache['data'], train=augmented, seed=531)
+        samples = [dataset[i] for i in range(len(dataset))]
+        current = leading_collate(samples)
+        if not torch.equal(request_mask(current, 48), current['target_mask']):
+            raise ValueError('Source-augmented request differs from supervision')
+        for i, row in enumerate(selected.itertuples(index=False)):
+            raw, _, _ = physical_paths(cache['data'][row.game_play_id], row.game_play_id, int(row.week))
+            if not augmented:
+                n, h = raw.shape[:2]
+                restored = (current['target'][i, :n, :h] * current['target_std'] + current['target_mean']).numpy()
+                np.testing.assert_allclose(restored, raw, atol=3e-5, rtol=0)
+        selections[split] = {
+            'source_augmentation': augmented, 'seed': 531,
+            'plays': [{'game_play_id': str(row.game_play_id), 'week': int(row.week),
+                       'original_horizon': int(horizons[indices[i]]),
+                       'effective_horizon': int(samples[i]['forecast_horizon']),
+                       'requested_players': int(samples[i]['requested_player_mask'].sum()),
+                       'target_rows': int(samples[i]['target_mask'].sum())}
+                      for i, row in enumerate(selected.itertuples(index=False))],
+            'target_rows': int(current['target_mask'].sum())}
+        batches[split] = current
+    if set(selected['game_id']) & set(cache['training'].game_id):
+        raise ValueError('Training/validation games overlap')
+    variants = [
+        ('direct', {}), ('direct', {'phase': 'arrival_progress', 'known_forecast_horizon': True}),
+        ('bspline', {}), ('bspline', {'phase': 'arrival_progress', 'known_forecast_horizon': True}),
+        ('bspline', {'local_residual': 0.2}), ('switching', {}),
+        ('switching', {'num_modes': 1}),
+        ('switching', {'phase': 'arrival_progress', 'known_forecast_horizon': True}),
+    ]
+    records = []
+    for representation, options in variants:
+        with torch.random.fork_rng(devices=[]):
+            torch.random.default_generator.manual_seed(531)
+            model = PathTrajectoryModel(hidden_dim=16, representation=representation, **options).cpu()
+        training = {key: value.clone() for key, value in batches['training'].items()}
+        # An internal supervision gap with poison verifies ignored future rows.
+        first = training['target_mask'].nonzero()[0]
+        training['target_mask'][tuple(first)] = False
+        training['target'] = training['target'].masked_fill(~training['target_mask'][..., None], float('nan')).requires_grad_()
+        training['dynamic'].requires_grad_()
+        training['static'].requires_grad_()
+        before = {name: p.detach().clone() for name, p in model.named_parameters()}
+        optimizer = torch.optim.SGD(model.parameters(), lr=1e-4)
+        losses, norms = [], []
+        for step in range(3):
+            optimizer.zero_grad(set_to_none=True)
+            for name in ('dynamic', 'static', 'target'):
+                training[name].grad = None
+            prediction = model(observation_inputs(training))
+            loss = path_objective(prediction, training)['loss']
+            torch.testing.assert_close(loss, leading_objective(prediction, training, kind='physical_mse')['loss'])
+            if not torch.isfinite(loss):
+                raise ValueError('Nonfinite cache objective')
+            loss.backward()
+            gradients = [p.grad for p in model.parameters()]
+            if any(g is None or not torch.isfinite(g).all() for g in gradients):
+                raise ValueError('Missing/nonfinite parameter gradient')
+            observed = training['player_mask'][..., None] & training['history_mask'][:, None]
+            for name, valid in [('dynamic', observed), ('static', training['player_mask']),
+                                ('target', training['target_mask'])]:
+                gradient = training[name].grad
+                if not torch.isfinite(gradient).all() or torch.count_nonzero(gradient[~valid]):
+                    raise ValueError(f'Invalid masked gradient: {name}')
+            norm = float(torch.stack([g.square().sum() for g in gradients]).sum().sqrt())
+            if norm <= 0:
+                raise ValueError('Zero optimizer gradient')
+            optimizer.step()
+            if any(not torch.isfinite(p).all() for p in model.parameters()):
+                raise ValueError('Nonfinite updated parameter')
+            losses.append(float(loss.detach()))
+            norms.append(norm)
+        if not any(not torch.equal(p, before[name]) for name, p in model.named_parameters()):
+            raise ValueError('Optimizer changed no parameter')
+        with torch.no_grad():
+            model.eval()
+            validation = batches['validation']
+            result = model(observation_inputs(validation))
+            contaminated = dict(validation, target=object(), target_mask=object(), auxiliary_target=object())
+            torch.testing.assert_close(model(contaminated)['mean'], result['mean'], atol=0, rtol=0)
+            validation_loss = path_objective(result, validation)['loss']
+            if not torch.isfinite(validation_loss) or not torch.isfinite(result['mean']).all():
+                raise ValueError('Nonfinite held-out forward check')
+        record = {'representation': representation, 'options': options, 'optimizer_steps': 3,
+                  'parameter_count': sum(p.numel() for p in model.parameters()),
+                  'training_supervised_rows_after_gap': int(training['target_mask'].sum()),
+                  'training_step_mse_yards2': losses, 'gradient_norms': norms,
+                  'validation_forward_only_mse_yards2': float(validation_loss),
+                  'finite_gradients': True, 'zero_masked_gradients': True,
+                  'parameters_changed': True, 'forward_label_independent': True,
+                  'shared_physical_mse_matches': True}
+        records.append(record)
+        print(json.dumps({'event': 'optimizer_configuration_complete', **record}), flush=True)
+    evidence = {'status': 'complete', 'command': command,
+                'scientific_scope': 'Bounded CPU autograd/interface checks only; losses are not forecasting score evidence',
+                'selection_policy': 'Minimum/maximum request horizon per split; sorted game/play breaks ties; no coordinate/error selection',
+                'completed_at_utc': datetime.now(timezone.utc).isoformat(),
+                'optimizer': {'name': 'SGD', 'learning_rate': 1e-4, 'steps_per_configuration': 3},
+                'configuration_count': len(records), 'total_optimizer_steps': 3 * len(records),
+                'validation_optimizer_steps': 0, 'full_training': False, 'loader_workers': 0,
+                'selection': selections, 'configurations': records, 'oracle_reuse': oracle,
+                'cache_sha256': manifest['cache_sha256'], 'cache_bytes': manifest['cache_bytes'],
+                'source_sha256': {str(path.relative_to(PROJECT)): sha256(path) for path in
+                                  [Path(__file__), PROJECT / 'src/nfl_path_models.py',
+                                   PROJECT / 'src/nfl_exploration_common.py', PROJECT / 'src/nfl_leading_dataset.py', SOURCE]},
+                'cpu_environment': {'python': sys.version, 'executable': sys.executable,
+                                    'torch': torch.__version__, 'numpy': np.__version__,
+                                    'platform': platform.platform(), 'torch_threads': torch.get_num_threads(),
+                                    **{name: os.environ.get(name) for name in
+                                       ('CUDA_VISIBLE_DEVICES', 'PYTHONDONTWRITEBYTECODE', 'OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS')},
+                                    'gpu_operations': 0},
+                'elapsed_seconds': time.monotonic() - started}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(evidence, indent=2, allow_nan=False) + '\n')
+    print(json.dumps({'event': 'complete', 'configurations': len(records),
+                      'optimizer_steps': evidence['total_optimizer_steps'],
+                      'elapsed_seconds': evidence['elapsed_seconds'],
+                      'output': str(output.relative_to(PROJECT))}), flush=True)
+    return evidence
+
+
 def physical_paths(item, play_key, week):
     """Raw float64 canonical o_df[x,y] minus raw o_df[x_last,y_last].
 
@@ -323,8 +531,13 @@ def main():
     parser.add_argument('--cache', type=Path, default=PROJECT / 'data/cache/leading_reference')
     parser.add_argument('--output', type=Path, default=PROJECT / 'research/implementation_phase/path_representation_audit')
     parser.add_argument('--command', required=True, help='Exact CPU launch command to retain')
+    parser.add_argument('--optimizer-check-output', type=Path,
+                        help='Reuse completed oracle and run only bounded cache optimizer checks; output under tests/.tmp/implementation_path_models')
     args = parser.parse_args()
-    run_audit(args.cache, args.output, args.command)
+    if args.optimizer_check_output is not None:
+        bounded_optimizer_check(args.cache, args.optimizer_check_output, args.command)
+    else:
+        run_audit(args.cache, args.output, args.command)
 
 
 if __name__ == '__main__':

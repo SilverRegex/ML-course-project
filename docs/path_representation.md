@@ -48,7 +48,10 @@ calculates pooled physical coordinate mean squared error in yards squared,
 using the explicit supervision mask and restoring anisotropic scales once.
 It permits missing supervision within the request but rejects labels outside
 the request. It removes poisoned padding before arithmetic; masked target and
-prediction gradients are zero. There is no auxiliary, switching, spline,
+prediction gradients are zero. Forecast masks must have the exact boolean
+layout, and coordinate scales must be floating point. Mixed/half precision
+losses accumulate in float32; float64 callers retain float64. Overflow fails
+explicitly. There is no auxiliary, switching, spline,
 smoothness or other hidden objective. Integration must call this objective or
 an equivalent physical point loss, not infer a Gaussian objective from dummy
 variance fields.
@@ -67,7 +70,9 @@ at each endpoint and `K-4` uniformly spaced interior knots. It preserves the
 partition of unity, constant controls and linear trajectories represented at
 Greville abscissae (each control's three following knot locations averaged).
 Anchoring excludes a nonzero constant displacement at release. Future frames
-1–48 are evaluated at 0.1–4.8 physical seconds; the release frame at zero is
+1–48 are evaluated at 0.1–4.8 physical seconds, computed from integer frame
+indices in the model dtype so double precision does not inherit a rounded
+single-precision clock; the release frame at zero is
 implicit and exact. Derivative orders 1 and 2 return basis derivatives per
 second and per second squared, respectively. Beyond a supplied arrival
 duration, the spline holds its endpoint; derivative helpers return zero there.
@@ -131,6 +136,67 @@ masked gradients, known-request-only phase conditioning, and raw float64
 label rebasing. Five tiny synthetic configurations each take one CPU optimizer
 step, including the optional residual and arrival-conditioned variants. These
 steps test autograd and parameter updates only; there is no full training.
+
+## Continuation acceptance and coordinator integration
+
+Continuation of checkpoint `1f9de80` preserves the completed oracle artifacts.
+The focused suite now contains 42 path checks, adding exact double-precision
+arrival endpoints (1/7/12/48 frames), fixed 4.8-second behavior at reduced
+capacity, an independent two-interval acceleration solution, malformed forecast
+mask rejection, and half-precision loss/overflow checks. The ordinary continuation
+log is `logs/reproduction/implementation_path_models_continuation_tests.log`.
+The acceptance JSON retains the exact final command, source hashes and outcomes.
+The final path/shared-observation/shared-dataset command passes 75 tests
+(42 path tests plus 33 shared checks) in 3.21 seconds with empty CUDA visibility,
+four OpenMP threads, one OpenBLAS thread and one torch thread in path tests.
+Four warnings come from the existing shared dataset test forking a
+multithreaded process. The final eight-configuration cache check takes
+4.93 seconds with one torch thread; all checks complete.
+
+The opt-in `--optimizer-check-output` mode of
+`scripts/audit_path_representation.py` checksum-verifies the existing cache,
+verifies hashes/conditions/counts of the completed oracle, and skips oracle
+fitting. It uses `LeadingPlayDataset`/`leading_collate` with unchanged source
+statistics. Within each split it selects the minimum and maximum given request
+horizons, breaking ties in sorted game/play order; coordinates/errors do not
+select plays. Seed 531 supplies the original source augmentation for training.
+The two training requests become 12 and 41 frames, with 2 and 7 targets: 311
+rows before one deliberately omitted supervision row, 310 after it. The two
+unaugmented validation requests have 5 and 32 frames with 1 and 5 targets,
+respectively: 165 rows. These validation plays are forward-only.
+
+Eight hidden-width-16 configurations each take three CPU SGD updates at learning
+rate 0.0001: direct with/without arrival conditioning; spline with/without
+arrival conditioning; spline with residual weight 0.2; switching with three
+modes; switching with one mode; arrival-conditioned three-mode switching.
+All 24 updates verify finite parameter gradients/updates, zero padded input and
+masked-label gradients, changed parameters, label-independent forward, and
+agreement with the shared physical MSE. This is an interface/autograd check,
+not an optimization comparison or forecasting score. The fixed one-mode
+switching run has substantially larger gradients and nonmonotonic step losses;
+three updates establish no convergence guarantee. Scaling/gradient clipping and
+matched optimizer controls require future authorized experiments.
+
+The rerunnable command is recorded in the acceptance JSON. Detailed intermediate
+evidence is `tests/.tmp/implementation_path_models/cache_optimizer_check.json`;
+its content is embedded in the persistent acceptance JSON because pytest can
+clean the temporary directory. Progress is logged to
+`logs/reproduction/implementation_path_models_cache_optimizer.log`. No worker,
+checkpoint, new cache, full training or GPU operation is launched by this check.
+Original oracle source hashes and current hashes remain distinct: the decoder's
+fixed cubic knots/float64 oracle basis are unchanged, while the model clock and
+objective validation were repaired. Original artifact hashes are preserved.
+
+The coordinator reports that its shared trainer now validates exact request
+versus supervision masks, dispatches physical objectives, and rejects
+placeholder/unsupported objectives before allocation. This thread changes no
+shared files. Integration should use `model='path'`, physical MSE, and explicit
+representation/clock controls. If supervision gaps are intentionally supported,
+`path_objective` allows them within the request, whereas the reported shared
+trainer policy requires equality. Dummy variance/auxiliary fields remain
+untrained. Registered clock state is now `frame_indices` (integer), replacing
+`physical_time`; older implementation state dicts would require coordinator
+migration before strict loading. No trained path checkpoint is produced here.
 
 ## Oracle diagnostic and evidence
 

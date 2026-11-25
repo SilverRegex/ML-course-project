@@ -1,36 +1,41 @@
 {
-  "status": "model_tests_complete_audit_pending",
-  "scientific_scope": "CPU implementation checks only; no learned prediction accuracy or novelty evidence",
-  "exact_test_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B -m pytest -q -o addopts= -p no:cacheprovider --basetemp=tests/.tmp/implementation_path_models tests/test_path_models.py >> logs/reproduction/implementation_path_models_tests.log 2>&1",
+  "status": "complete_cpu_checks_oracle_reused",
+  "base_commit": "1f9de80",
+  "completed_at_utc": "2026-11-25T11:25:53.609753+00:00",
+  "scientific_scope": "CPU implementation/interface/autograd checks and reused label-informed oracle capacity diagnostic only; no forecast improvement, convergence, full-training or novelty evidence",
+  "exact_test_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B -m pytest -q -o addopts= -p no:cacheprovider --basetemp=tests/.tmp/implementation_path_models tests/test_path_models.py tests/test_exploration_common.py tests/test_leading_dataset.py > logs/reproduction/implementation_path_models_continuation_tests.log 2>&1",
+  "exact_optimizer_check_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B scripts/audit_path_representation.py --cache data/cache/leading_reference --optimizer-check-output tests/.tmp/implementation_path_models/cache_optimizer_check.json --command 'CUDA_VISIBLE_DEVICES='\"'\"''\"'\"' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B scripts/audit_path_representation.py --cache data/cache/leading_reference --optimizer-check-output tests/.tmp/implementation_path_models/cache_optimizer_check.json' > logs/reproduction/implementation_path_models_cache_optimizer.log 2>&1",
   "test_results": {
-    "collected": 30,
-    "passed": 30,
+    "collected": 75,
+    "passed": 75,
     "failed": 0,
-    "elapsed_seconds": 2.62,
+    "path_checks": 42,
+    "shared_observation_and_dataset_checks": 33,
+    "warnings": 4,
+    "warning_reason": "Existing shared dataset test forks a process from a multithreaded Python process; four DeprecationWarning occurrences. No CLI worker or training launcher was used.",
+    "elapsed_seconds": 3.21,
     "device": "cpu",
-    "torch_threads": 1,
+    "torch_threads_path_tests": 1,
     "synthetic_optimizer_steps": 5,
     "full_training": false
   },
-  "prior_attempts": [
-    {
-      "passed": 26,
-      "failed": 1,
-      "cause": "Test assertion attempted NumPy conversion of a gradient-bearing scalar; fixed with item()"
-    }
-  ],
+  "test_log": "logs/reproduction/implementation_path_models_continuation_tests.log",
+  "optimizer_log": "logs/reproduction/implementation_path_models_cache_optimizer.log",
   "implementation_source_sha256": {
-    "src/nfl_path_models.py": "a2c8e0e913a38cfe4a806fde5efa922531ab0039ef6397bcf5124e2824cd85f3",
-    "tests/test_path_models.py": "ec2e7c155e6751532353471039a7f01f951b78998e3a6c42d965294e2ddb90f7",
-    "scripts/audit_path_representation.py": "40d8a763190234b6c8018fe64169302203f95a66f61e31a4f50329a7f2d0afcf",
-    "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888"
+    "src/nfl_path_models.py": "60205862b589a15a19fbcf03b82a275298d9dc8254407a9df4c8d993200b404e",
+    "tests/test_path_models.py": "c2517a16d33401eac2026b22d2bb0fc88e312fd9ef265d4635a457ce5b03023c",
+    "docs/path_representation.md": "b21e4d4895936bc11fc3efe17977dfd994319f053b200aa27f765038a65ac8f6",
+    "scripts/audit_path_representation.py": "bb3c07b45639a4273e2172923dcb63ec56caf797d92466d5c3bf6393cd5c099a",
+    "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+    "src/nfl_leading_dataset.py": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+    "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a"
   },
   "cpu_environment": {
     "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
     "executable": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
-    "platform": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
     "torch": "2.6.0+cu124",
     "numpy": "2.5.5",
+    "platform": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
     "torch_threads": 1,
     "CUDA_VISIBLE_DEVICES": "",
     "PYTHONDONTWRITEBYTECODE": "1",
@@ -38,5 +43,624 @@
     "OPENBLAS_NUM_THREADS": "1",
     "gpu_operations": 0
   },
-  "test_log": "logs/reproduction/implementation_path_models_tests.log"
+  "optimizer_check": {
+    "status": "complete",
+    "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B scripts/audit_path_representation.py --cache data/cache/leading_reference --optimizer-check-output tests/.tmp/implementation_path_models/cache_optimizer_check.json",
+    "scientific_scope": "Bounded CPU autograd/interface checks only; losses are not forecasting score evidence",
+    "selection_policy": "Minimum/maximum request horizon per split; sorted game/play breaks ties; no coordinate/error selection",
+    "completed_at_utc": "2026-11-25T11:24:37.679170+00:00",
+    "optimizer": {
+      "name": "SGD",
+      "learning_rate": 0.0001,
+      "steps_per_configuration": 3
+    },
+    "configuration_count": 8,
+    "total_optimizer_steps": 24,
+    "validation_optimizer_steps": 0,
+    "full_training": false,
+    "loader_workers": 0,
+    "selection": {
+      "training": {
+        "source_augmentation": true,
+        "seed": 531,
+        "plays": [
+          {
+            "game_play_id": "2023091000_2823",
+            "week": 1,
+            "original_horizon": 5,
+            "effective_horizon": 12,
+            "requested_players": 2,
+            "target_rows": 24
+          },
+          {
+            "game_play_id": "2023091711_4627",
+            "week": 2,
+            "original_horizon": 40,
+            "effective_horizon": 41,
+            "requested_players": 7,
+            "target_rows": 287
+          }
+        ],
+        "target_rows": 311
+      },
+      "validation": {
+        "source_augmentation": false,
+        "seed": 531,
+        "plays": [
+          {
+            "game_play_id": "2023122800_1141",
+            "week": 17,
+            "original_horizon": 5,
+            "effective_horizon": 5,
+            "requested_players": 1,
+            "target_rows": 5
+          },
+          {
+            "game_play_id": "2023123110_3507",
+            "week": 17,
+            "original_horizon": 32,
+            "effective_horizon": 32,
+            "requested_players": 5,
+            "target_rows": 160
+          }
+        ],
+        "target_rows": 165
+      }
+    },
+    "configurations": [
+      {
+        "representation": "direct",
+        "options": {},
+        "optimizer_steps": 3,
+        "parameter_count": 4784,
+        "training_supervised_rows_after_gap": 310,
+        "training_step_mse_yards2": [
+          95.24444580078125,
+          95.22592163085938,
+          95.20743560791016
+        ],
+        "gradient_norms": [
+          13.616499900817871,
+          13.600417137145996,
+          13.584027290344238
+        ],
+        "validation_forward_only_mse_yards2": 20.699071884155273,
+        "finite_gradients": true,
+        "zero_masked_gradients": true,
+        "parameters_changed": true,
+        "forward_label_independent": true,
+        "shared_physical_mse_matches": true
+      },
+      {
+        "representation": "direct",
+        "options": {
+          "phase": "arrival_progress",
+          "known_forecast_horizon": true
+        },
+        "optimizer_steps": 3,
+        "parameter_count": 5072,
+        "training_supervised_rows_after_gap": 310,
+        "training_step_mse_yards2": [
+          94.51380157470703,
+          94.50785064697266,
+          94.50189971923828
+        ],
+        "gradient_norms": [
+          7.709787845611572,
+          7.714413166046143,
+          7.719045639038086
+        ],
+        "validation_forward_only_mse_yards2": 21.201618194580078,
+        "finite_gradients": true,
+        "zero_masked_gradients": true,
+        "parameters_changed": true,
+        "forward_label_independent": true,
+        "shared_physical_mse_matches": true
+      },
+      {
+        "representation": "bspline",
+        "options": {},
+        "optimizer_steps": 3,
+        "parameter_count": 3458,
+        "training_supervised_rows_after_gap": 310,
+        "training_step_mse_yards2": [
+          98.19196319580078,
+          98.09115600585938,
+          97.989990234375
+        ],
+        "gradient_norms": [
+          31.734434127807617,
+          31.79485511779785,
+          31.851652145385742
+        ],
+        "validation_forward_only_mse_yards2": 22.1529598236084,
+        "finite_gradients": true,
+        "zero_masked_gradients": true,
+        "parameters_changed": true,
+        "forward_label_independent": true,
+        "shared_physical_mse_matches": true
+      },
+      {
+        "representation": "bspline",
+        "options": {
+          "phase": "arrival_progress",
+          "known_forecast_horizon": true
+        },
+        "optimizer_steps": 3,
+        "parameter_count": 3746,
+        "training_supervised_rows_after_gap": 310,
+        "training_step_mse_yards2": [
+          95.16069793701172,
+          95.13467407226562,
+          95.10868835449219
+        ],
+        "gradient_norms": [
+          16.134170532226562,
+          16.125865936279297,
+          16.117767333984375
+        ],
+        "validation_forward_only_mse_yards2": 20.92353057861328,
+        "finite_gradients": true,
+        "zero_masked_gradients": true,
+        "parameters_changed": true,
+        "forward_label_independent": true,
+        "shared_physical_mse_matches": true
+      },
+      {
+        "representation": "bspline",
+        "options": {
+          "local_residual": 0.2
+        },
+        "optimizer_steps": 3,
+        "parameter_count": 5090,
+        "training_supervised_rows_after_gap": 310,
+        "training_step_mse_yards2": [
+          98.3275146484375,
+          98.23016357421875,
+          98.13240051269531
+        ],
+        "gradient_norms": [
+          31.187166213989258,
+          31.24989891052246,
+          31.309724807739258
+        ],
+        "validation_forward_only_mse_yards2": 22.262157440185547,
+        "finite_gradients": true,
+        "zero_masked_gradients": true,
+        "parameters_changed": true,
+        "forward_label_independent": true,
+        "shared_physical_mse_matches": true
+      },
+      {
+        "representation": "switching",
+        "options": {},
+        "optimizer_steps": 3,
+        "parameter_count": 3593,
+        "training_supervised_rows_after_gap": 310,
+        "training_step_mse_yards2": [
+          63.00942611694336,
+          41.96173858642578,
+          35.74270248413086
+        ],
+        "gradient_norms": [
+          1262.93359375,
+          1032.6800537109375,
+          986.0156860351562
+        ],
+        "validation_forward_only_mse_yards2": 35.74049377441406,
+        "finite_gradients": true,
+        "zero_masked_gradients": true,
+        "parameters_changed": true,
+        "forward_label_independent": true,
+        "shared_physical_mse_matches": true
+      },
+      {
+        "representation": "switching",
+        "options": {
+          "num_modes": 1
+        },
+        "optimizer_steps": 3,
+        "parameter_count": 3491,
+        "training_supervised_rows_after_gap": 310,
+        "training_step_mse_yards2": [
+          178.7021484375,
+          1716.02685546875,
+          274.1463928222656
+        ],
+        "gradient_norms": [
+          4470.2568359375,
+          3179.47119140625,
+          3993.224853515625
+        ],
+        "validation_forward_only_mse_yards2": 230.7964324951172,
+        "finite_gradients": true,
+        "zero_masked_gradients": true,
+        "parameters_changed": true,
+        "forward_label_independent": true,
+        "shared_physical_mse_matches": true
+      },
+      {
+        "representation": "switching",
+        "options": {
+          "phase": "arrival_progress",
+          "known_forecast_horizon": true
+        },
+        "optimizer_steps": 3,
+        "parameter_count": 3881,
+        "training_supervised_rows_after_gap": 310,
+        "training_step_mse_yards2": [
+          28.165864944458008,
+          11.391491889953613,
+          5.738844871520996
+        ],
+        "gradient_norms": [
+          806.3632202148438,
+          513.3048095703125,
+          325.6883850097656
+        ],
+        "validation_forward_only_mse_yards2": 40.83392333984375,
+        "finite_gradients": true,
+        "zero_masked_gradients": true,
+        "parameters_changed": true,
+        "forward_label_independent": true,
+        "shared_physical_mse_matches": true
+      }
+    ],
+    "oracle_reuse": {
+      "status": "reused_verified_completed_oracle",
+      "result": "research/implementation_phase/path_representation_audit/result.json",
+      "artifacts": {
+        "predeclaration.json": {
+          "sha256": "02072f8c450d7e6d44e92208b01ca3044c58346cd8f1192a15dfc77e02aed0b1",
+          "bytes": 965
+        },
+        "result.json": {
+          "sha256": "e581bb7dab0e40e85f506af96ea2a2b719aece1e7aa4cb95b4919564e2ad3ea1",
+          "bytes": 135550
+        },
+        "summary.md": {
+          "sha256": "fb44e1b05bb59023f36423097f106426f3c6bc7292278ed3718c0db67a637063",
+          "bytes": 1605
+        }
+      },
+      "split_counts": {
+        "training": {
+          "plays": 12544,
+          "games": 240,
+          "target_trajectories": 40981,
+          "target_rows": 498849,
+          "sharp_turn_trajectories": 76,
+          "sharp_turn_rows": 877,
+          "coordinate_count": 997698,
+          "target_keys_sha256": "dee206cc3b062cdea8a363d262ec04f7c7b5ed25feb51187e23d471b4b88a300",
+          "target_path_keys_sha256": "df8051a3c10f96049818bb4eed35af1aaffbf3d901c9e1cdaafc83190c56c72f",
+          "split_keys_sha256": "0ac3871aba53af67fad1c0854c8f7fbd41a7c5e931a2b84d449007a995862d8c",
+          "horizon_target_trajectory_counts": {
+            "5": 230,
+            "6": 1545,
+            "7": 4124,
+            "8": 5114,
+            "9": 4905,
+            "10": 4555,
+            "11": 3527,
+            "12": 2867,
+            "13": 2378,
+            "14": 1852,
+            "15": 1499,
+            "16": 1313,
+            "17": 988,
+            "18": 859,
+            "19": 685,
+            "20": 702,
+            "21": 524,
+            "22": 480,
+            "23": 526,
+            "24": 457,
+            "25": 328,
+            "26": 315,
+            "27": 303,
+            "28": 287,
+            "29": 254,
+            "30": 107,
+            "31": 124,
+            "32": 47,
+            "33": 42,
+            "34": 27,
+            "36": 10,
+            "40": 7
+          }
+        },
+        "validation": {
+          "plays": 1559,
+          "games": 32,
+          "target_trajectories": 5038,
+          "target_rows": 62758,
+          "sharp_turn_trajectories": 3,
+          "sharp_turn_rows": 28,
+          "coordinate_count": 125516,
+          "target_keys_sha256": "576053c4658d773e35dcba8420098f3822422de3f20ea6abafbf4e1bb32a2e9c",
+          "target_path_keys_sha256": "d58aab2492965092934d05c91949fb38add6a284ad6e04ec09113e7a3ee88a7a",
+          "split_keys_sha256": "3d64a33919da42728979622ea7a4779253efca586165c0ffc041b812bf982139",
+          "horizon_target_trajectory_counts": {
+            "5": 24,
+            "6": 204,
+            "7": 476,
+            "8": 660,
+            "9": 536,
+            "10": 561,
+            "11": 388,
+            "12": 317,
+            "13": 260,
+            "14": 245,
+            "15": 194,
+            "16": 131,
+            "17": 147,
+            "18": 160,
+            "19": 97,
+            "20": 67,
+            "21": 104,
+            "22": 118,
+            "23": 64,
+            "24": 48,
+            "25": 48,
+            "26": 27,
+            "27": 59,
+            "28": 33,
+            "29": 40,
+            "30": 4,
+            "31": 17,
+            "32": 9
+          }
+        }
+      },
+      "combined_target_rows": 561607,
+      "elapsed_seconds_original_audit": 51.35530263185501,
+      "original_source_sha256": {
+        "scripts/audit_path_representation.py": "40d8a763190234b6c8018fe64169302203f95a66f61e31a4f50329a7f2d0afcf",
+        "src/nfl_path_models.py": "a2c8e0e913a38cfe4a806fde5efa922531ab0039ef6397bcf5124e2824cd85f3",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888"
+      },
+      "source_changes": {
+        "scripts/audit_path_representation.py": {
+          "original": "40d8a763190234b6c8018fe64169302203f95a66f61e31a4f50329a7f2d0afcf",
+          "current": "bb3c07b45639a4273e2172923dcb63ec56caf797d92466d5c3bf6393cd5c099a"
+        },
+        "src/nfl_path_models.py": {
+          "original": "a2c8e0e913a38cfe4a806fde5efa922531ab0039ef6397bcf5124e2824cd85f3",
+          "current": "60205862b589a15a19fbcf03b82a275298d9dc8254407a9df4c8d993200b404e"
+        }
+      },
+      "basis_policy": "Same fixed cubic knots/float64 oracle basis; current model builds its clock from integer frames"
+    },
+    "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+    "cache_bytes": 199476094,
+    "source_sha256": {
+      "scripts/audit_path_representation.py": "bb3c07b45639a4273e2172923dcb63ec56caf797d92466d5c3bf6393cd5c099a",
+      "src/nfl_path_models.py": "60205862b589a15a19fbcf03b82a275298d9dc8254407a9df4c8d993200b404e",
+      "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+      "src/nfl_leading_dataset.py": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+      "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2"
+    },
+    "cpu_environment": {
+      "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+      "executable": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "torch": "2.6.0+cu124",
+      "numpy": "2.5.5",
+      "platform": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
+      "torch_threads": 1,
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "1",
+      "gpu_operations": 0
+    },
+    "elapsed_seconds": 4.926267828792334
+  },
+  "oracle_reuse": {
+    "status": "reused_verified_completed_oracle",
+    "result": "research/implementation_phase/path_representation_audit/result.json",
+    "artifacts": {
+      "predeclaration.json": {
+        "sha256": "02072f8c450d7e6d44e92208b01ca3044c58346cd8f1192a15dfc77e02aed0b1",
+        "bytes": 965
+      },
+      "result.json": {
+        "sha256": "e581bb7dab0e40e85f506af96ea2a2b719aece1e7aa4cb95b4919564e2ad3ea1",
+        "bytes": 135550
+      },
+      "summary.md": {
+        "sha256": "fb44e1b05bb59023f36423097f106426f3c6bc7292278ed3718c0db67a637063",
+        "bytes": 1605
+      }
+    },
+    "split_counts": {
+      "training": {
+        "plays": 12544,
+        "games": 240,
+        "target_trajectories": 40981,
+        "target_rows": 498849,
+        "sharp_turn_trajectories": 76,
+        "sharp_turn_rows": 877,
+        "coordinate_count": 997698,
+        "target_keys_sha256": "dee206cc3b062cdea8a363d262ec04f7c7b5ed25feb51187e23d471b4b88a300",
+        "target_path_keys_sha256": "df8051a3c10f96049818bb4eed35af1aaffbf3d901c9e1cdaafc83190c56c72f",
+        "split_keys_sha256": "0ac3871aba53af67fad1c0854c8f7fbd41a7c5e931a2b84d449007a995862d8c",
+        "horizon_target_trajectory_counts": {
+          "5": 230,
+          "6": 1545,
+          "7": 4124,
+          "8": 5114,
+          "9": 4905,
+          "10": 4555,
+          "11": 3527,
+          "12": 2867,
+          "13": 2378,
+          "14": 1852,
+          "15": 1499,
+          "16": 1313,
+          "17": 988,
+          "18": 859,
+          "19": 685,
+          "20": 702,
+          "21": 524,
+          "22": 480,
+          "23": 526,
+          "24": 457,
+          "25": 328,
+          "26": 315,
+          "27": 303,
+          "28": 287,
+          "29": 254,
+          "30": 107,
+          "31": 124,
+          "32": 47,
+          "33": 42,
+          "34": 27,
+          "36": 10,
+          "40": 7
+        }
+      },
+      "validation": {
+        "plays": 1559,
+        "games": 32,
+        "target_trajectories": 5038,
+        "target_rows": 62758,
+        "sharp_turn_trajectories": 3,
+        "sharp_turn_rows": 28,
+        "coordinate_count": 125516,
+        "target_keys_sha256": "576053c4658d773e35dcba8420098f3822422de3f20ea6abafbf4e1bb32a2e9c",
+        "target_path_keys_sha256": "d58aab2492965092934d05c91949fb38add6a284ad6e04ec09113e7a3ee88a7a",
+        "split_keys_sha256": "3d64a33919da42728979622ea7a4779253efca586165c0ffc041b812bf982139",
+        "horizon_target_trajectory_counts": {
+          "5": 24,
+          "6": 204,
+          "7": 476,
+          "8": 660,
+          "9": 536,
+          "10": 561,
+          "11": 388,
+          "12": 317,
+          "13": 260,
+          "14": 245,
+          "15": 194,
+          "16": 131,
+          "17": 147,
+          "18": 160,
+          "19": 97,
+          "20": 67,
+          "21": 104,
+          "22": 118,
+          "23": 64,
+          "24": 48,
+          "25": 48,
+          "26": 27,
+          "27": 59,
+          "28": 33,
+          "29": 40,
+          "30": 4,
+          "31": 17,
+          "32": 9
+        }
+      }
+    },
+    "combined_target_rows": 561607,
+    "elapsed_seconds_original_audit": 51.35530263185501,
+    "original_source_sha256": {
+      "scripts/audit_path_representation.py": "40d8a763190234b6c8018fe64169302203f95a66f61e31a4f50329a7f2d0afcf",
+      "src/nfl_path_models.py": "a2c8e0e913a38cfe4a806fde5efa922531ab0039ef6397bcf5124e2824cd85f3",
+      "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888"
+    },
+    "source_changes": {
+      "scripts/audit_path_representation.py": {
+        "original": "40d8a763190234b6c8018fe64169302203f95a66f61e31a4f50329a7f2d0afcf",
+        "current": "bb3c07b45639a4273e2172923dcb63ec56caf797d92466d5c3bf6393cd5c099a"
+      },
+      "src/nfl_path_models.py": {
+        "original": "a2c8e0e913a38cfe4a806fde5efa922531ab0039ef6397bcf5124e2824cd85f3",
+        "current": "60205862b589a15a19fbcf03b82a275298d9dc8254407a9df4c8d993200b404e"
+      }
+    },
+    "basis_policy": "Same fixed cubic knots/float64 oracle basis; current model builds its clock from integer frames",
+    "cubic_basis_ast_identical_to_base_commit": true,
+    "audit_rerun": false
+  },
+  "api": {
+    "model": "PathTrajectoryModel",
+    "representations": [
+      "direct",
+      "bspline",
+      "switching"
+    ],
+    "objective": "path_objective(output,batch): loss and position_mse_yards2; physical coordinate MSE",
+    "mean": "[B,P,H,2] = (physical displacement - fixed target_mean) / fixed anisotropic target_std",
+    "forward_inputs": "observation_inputs allowlist only; labels and target_mask excluded",
+    "dummy_untrained_outputs": [
+      "raw_variance",
+      "auxiliary_mean",
+      "auxiliary_raw_variance"
+    ]
+  },
+  "changes": [
+    "Integer frame clock constructed in context dtype fixes float64 arrival endpoint rounding",
+    "Exact forecast-mask shape/dtype/device and floating scales required before physical loss",
+    "Float32 loss accumulation for mixed/half precision with float64 retention and fail-fast overflow",
+    "Independent piecewise acceleration, short-capacity clock, endpoint and loss-boundary tests",
+    "Opt-in rerunnable existing-cache optimizer check reuses verified completed oracle evidence"
+  ],
+  "shared_interface_needs": [
+    "Coordinator owns end-to-end CLI acceptance; use path representation controls and supported physical objective.",
+    "Strict state dict loading from older untrained path artifacts would need physical_time -> frame_indices migration; no trained path checkpoint exists here.",
+    "path_objective supports supervision gaps within requests; coordinator-reported trainer intentionally requires request==target_mask.",
+    "Placeholder uncertainty/auxiliary fields must stay excluded from Gaussian or auxiliary supervision."
+  ],
+  "limitations": [
+    "Eight width16 configurations, two training plays, three SGD updates/configuration at 0.0001, seed531; not a matched performance/optimization experiment.",
+    "One-mode switching has large gradients and nonmonotonic losses; finite updates establish no convergence or safe full-training learning rate.",
+    "Two held-out validation plays are forward-only (165 rows), not a validation score estimate.",
+    "Oracle uses each path future labels only for representation capacity; fixed-time/arrival control counts have an effective-capacity confound.",
+    "Fixed source normalization fitting provenance remains unknown.",
+    "CPU-only; no GPU operation, downloads, submissions, large training, CLI workers, subagents or git mutations."
+  ],
+  "previous_acceptance_record": {
+    "status": "model_tests_complete_audit_pending",
+    "scientific_scope": "CPU implementation checks only; no learned prediction accuracy or novelty evidence",
+    "exact_test_command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -B -m pytest -q -o addopts= -p no:cacheprovider --basetemp=tests/.tmp/implementation_path_models tests/test_path_models.py >> logs/reproduction/implementation_path_models_tests.log 2>&1",
+    "test_results": {
+      "collected": 30,
+      "passed": 30,
+      "failed": 0,
+      "elapsed_seconds": 2.62,
+      "device": "cpu",
+      "torch_threads": 1,
+      "synthetic_optimizer_steps": 5,
+      "full_training": false
+    },
+    "prior_attempts": [
+      {
+        "passed": 26,
+        "failed": 1,
+        "cause": "Test assertion attempted NumPy conversion of a gradient-bearing scalar; fixed with item()"
+      }
+    ],
+    "implementation_source_sha256": {
+      "src/nfl_path_models.py": "a2c8e0e913a38cfe4a806fde5efa922531ab0039ef6397bcf5124e2824cd85f3",
+      "tests/test_path_models.py": "ec2e7c155e6751532353471039a7f01f951b78998e3a6c42d965294e2ddb90f7",
+      "scripts/audit_path_representation.py": "40d8a763190234b6c8018fe64169302203f95a66f61e31a4f50329a7f2d0afcf",
+      "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888"
+    },
+    "cpu_environment": {
+      "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+      "executable": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "platform": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
+      "torch": "2.6.0+cu124",
+      "numpy": "2.5.5",
+      "torch_threads": 1,
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "1",
+      "gpu_operations": 0
+    },
+    "test_log": "logs/reproduction/implementation_path_models_tests.log"
+  }
 }

@@ -134,7 +134,9 @@ class PathTrajectoryModel(nn.Module):
         self.max_acceleration, self.dt = max_acceleration, 0.1
         self.encoder = ObservedPlayEncoder(hidden_dim, spatial=spatial, heads=heads)
         self.horizon_conditioner = nn.Linear(hidden_dim + 1, hidden_dim) if known_forecast_horizon else None
-        self.register_buffer('physical_time', torch.arange(1, horizon + 1, dtype=torch.float32) * self.dt)
+        # Preserve frame indices across .float()/.double(): upcasting a rounded
+        # float32 clock would move arrival endpoints and derivative evaluation.
+        self.register_buffer('frame_indices', torch.arange(1, horizon + 1))
         if representation == 'direct':
             self.path_head = nn.Linear(hidden_dim, horizon * 2)
         elif representation == 'bspline':
@@ -151,7 +153,7 @@ class PathTrajectoryModel(nn.Module):
         mask = request_mask(observations, self.horizon)
         context = encoded['context']
         b, p = context.shape[:2]
-        time = self.physical_time.to(context.dtype)[None].expand(b, -1)
+        time = (self.frame_indices.to(context.dtype) * self.dt)[None].expand(b, -1)
         duration = context.new_full((b, 1), 4.8)
         if self.known_forecast_horizon:
             length = observations['forecast_horizon'].to(context.dtype)
@@ -200,18 +202,32 @@ def path_objective(output, batch):
     is discarded before arithmetic and has exactly zero gradient.
     """
     mean, target, mask = output['mean'], batch['target'], batch['target_mask']
-    if target.shape != mean.shape or mask.shape != mean.shape[:-1] or mask.dtype != torch.bool:
+    if (mean.ndim != 4 or mean.shape[-1] != 2 or not mean.is_floating_point() or
+            not target.is_floating_point() or target.shape != mean.shape or
+            mask.shape != mean.shape[:-1] or mask.dtype != torch.bool):
         raise ValueError('Target and supervision mask shapes disagree')
+    forecast = output['forecast_mask']
+    if (forecast.shape != mask.shape or forecast.dtype != torch.bool or
+            forecast.device != mean.device):
+        raise ValueError('Forecast mask must be boolean with the exact supervision shape and device')
     if mask.device != mean.device or target.device != mean.device or not mask.any():
         raise ValueError('Require nonempty supervision on the prediction device')
-    if (mask & ~output['forecast_mask']).any():
+    if (mask & ~forecast).any():
         raise ValueError('Supervision must lie within the explicit inference request')
     clean_mean = mean.masked_fill(~mask[..., None], 0.)
     clean_target = target.masked_fill(~mask[..., None], 0.)
     if not torch.isfinite(clean_mean).all() or not torch.isfinite(clean_target).all():
         raise ValueError('Nonfinite supervised predictions or targets')
-    scale = batch['target_std'].to(mean)
+    scale = batch['target_std']
+    if not scale.is_floating_point():
+        raise ValueError('Target standard deviation must be floating point')
     if scale.shape != (2,) or not torch.isfinite(scale).all() or (scale <= 0).any() or scale.requires_grad:
         raise ValueError('Target standard deviation must be fixed, finite and positive')
-    loss = (((clean_mean - clean_target) * scale) ** 2).sum() / (2 * mask.sum())
+    # Accumulate mixed/half precision heads in float32 while retaining float64
+    # analytic callers; a finite residual can otherwise overflow on reduction.
+    dtype = torch.float64 if torch.float64 in (mean.dtype, target.dtype) else torch.float32
+    error = (clean_mean.to(dtype) - clean_target.to(dtype)) * scale.to(device=mean.device, dtype=dtype)
+    loss = error.square().sum() / (2 * mask.sum())
+    if not torch.isfinite(loss):
+        raise FloatingPointError('Physical path objective overflow')
     return {'loss': loss, 'position_mse_yards2': loss}

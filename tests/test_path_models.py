@@ -125,6 +125,20 @@ def test_integrator_constant_velocity_acceleration_and_stability():
     assert path.abs().max() < 40
 
 
+def test_piecewise_acceleration_matches_independent_two_interval_solution():
+    initial = torch.tensor([3., -2.], dtype=torch.float64)
+    first = torch.tensor([2., 1.], dtype=torch.float64)
+    second = torch.tensor([-1., -3.], dtype=torch.float64)
+    accelerations = torch.stack([first] * 7 + [second] * 5)
+    path, velocity = integrate_accelerations(initial, accelerations)
+    t = torch.arange(1, 13, dtype=torch.float64) * 0.1
+    early, late = t.clamp_max(0.7)[:, None], (t - 0.7).clamp_min(0)[:, None]
+    expected = (initial * early + 0.5 * first * early.square() +
+                (initial + first * 0.7) * late + 0.5 * second * late.square())
+    torch.testing.assert_close(path, expected, atol=2e-15, rtol=0)
+    torch.testing.assert_close(velocity, initial + first * early + second * late, atol=2e-15, rtol=0)
+
+
 def test_switching_modes_allow_time_change_impossible_for_fixed_acceleration():
     m, observations = model('switching', num_modes=2, max_acceleration=2.), batch()
     with torch.no_grad():
@@ -276,6 +290,71 @@ def test_basis_batched_duration_and_residual_capacity_control():
     assert sum(p.numel() for p in enlarged.parameters()) > sum(p.numel() for p in default.parameters())
     with pytest.raises(ValueError, match='only for bspline'):
         model('direct', local_residual=0.2)
+
+
+@pytest.mark.parametrize('length', [1, 7, 12, 48])
+def test_double_precision_arrival_clock_reaches_exact_endpoint(length):
+    observations = batch(dtype=torch.float64)
+    observations['forecast_horizon'] = torch.tensor([length, length])
+    m = model('bspline', phase='arrival_progress', known_forecast_horizon=True).double()
+    output = m(observations)
+    expected = torch.arange(1, 49, dtype=torch.float64) * 0.1
+    torch.testing.assert_close(output['physical_time'][0], expected, atol=0, rtol=0)
+    assert output['phase_values'][0, length - 1].item() == 1.
+    torch.testing.assert_close(output['basis'][0, length - 1],
+                               torch.nn.functional.one_hot(torch.tensor(9), 10).double(), atol=0, rtol=0)
+    torch.testing.assert_close(output['physical_displacement'][0, 0, length - 1],
+                               output['controls_physical'][0, 0, -1], atol=0, rtol=0)
+
+
+@pytest.mark.parametrize('representation', ['bspline', 'switching'])
+def test_short_capacity_retains_fixed_physical_basis_and_switch_clock(representation):
+    observations = batch()
+    long = model(representation)
+    short = model(representation, horizon=12)
+    # These two heads have identical parameter shapes; only clock buffers differ.
+    parameters = dict(long.named_parameters())
+    with torch.no_grad():
+        for name, parameter in short.named_parameters():
+            parameter.copy_(parameters[name])
+    a, b = long(observations), short(observations)
+    torch.testing.assert_close(a['physical_displacement'][:, :, :12], b['physical_displacement'], atol=0, rtol=0)
+    if representation == 'bspline':
+        torch.testing.assert_close(a['basis'][:, :12], b['basis'], atol=0, rtol=0)
+        assert b['basis'][0, -1, -1] == 0  # 1.2 s is a prefix of 4.8 s.
+
+
+@pytest.mark.parametrize('malformation', ['broadcast', 'integer', 'coordinates', 'integer_scale'])
+def test_objective_rejects_ambiguous_layouts_and_integer_scales(malformation):
+    mask = torch.ones(1, 2, 3, dtype=torch.bool)
+    mean = torch.zeros(1, 2, 3, 2)
+    output = dict(mean=mean, forecast_mask=mask)
+    observations = dict(target=mean.clone(), target_mask=mask, target_std=torch.tensor([4., 0.5]))
+    if malformation == 'broadcast':
+        output['forecast_mask'] = mask[:, :1]
+    elif malformation == 'integer':
+        output['forecast_mask'] = mask.long()
+    elif malformation == 'coordinates':
+        output['mean'] = observations['target'] = torch.zeros(1, 2, 3, 1)
+    else:
+        observations['target_std'] = torch.tensor([4, 1])
+    with pytest.raises(ValueError):
+        path_objective(output, observations)
+
+
+def test_objective_half_precision_reduction_and_overflow_fail_fast():
+    mean = torch.full((1, 1, 3, 2), 200., dtype=torch.float16, requires_grad=True)
+    mask = torch.ones(1, 1, 3, dtype=torch.bool)
+    observations = dict(target=torch.zeros_like(mean), target_mask=mask, target_std=torch.ones(2))
+    output = dict(mean=mean, forecast_mask=mask)
+    loss = path_objective(output, observations)['loss']
+    assert loss.dtype == torch.float32 and loss.item() == 40000.
+    loss.backward()
+    assert torch.isfinite(mean.grad).all()
+    output['mean'] = torch.full_like(mean, 1e20, dtype=torch.float32)
+    observations['target'] = torch.zeros_like(output['mean'])
+    with pytest.raises(FloatingPointError, match='overflow'):
+        path_objective(output, observations)
 
 
 @pytest.mark.parametrize('scale', [[0., 1.], [1., -1.], [float('nan'), 1.]])
