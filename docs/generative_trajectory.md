@@ -13,13 +13,17 @@ changing the model family alone does not establish a better conditional mean.
   `GenerativeTrajectoryModel`, task function `training_objective`, and analytic
   helper `ddim_step`.
 - `tests/test_generative.py` contains synthetic analytic, masking, RNG,
-  permutation, checkpoint and optimizer checks.
+  permutation, checkpoint and optimizer checks, plus opt-in existing-cache
+  optimizer continuation checks.
 - `research/implementation_phase/generative_acceptance.json` records the exact
   commands, source SHA-256 hashes, CPU environment and outcomes, including the
   first run's float64 tolerance failure.
-- `logs/reproduction/implementation_generative_tests.log` retains ordinary test
-  output. Temporary checkpoints and JUnit output live only under
-  `tests/.tmp/implementation_generative`.
+- `logs/reproduction/implementation_generative_tests.log` retains the original
+  test output; `implementation_generative_handoff_tests.log` and
+  `implementation_generative_cache_checks.log` in the same directory retain
+  continuation evidence. Checkpoints use a dedicated temporary-directory
+  fixture under `tests/.tmp/implementation_generative`, independent of pytest's
+  caller-chosen workspace base directory. JUnit output uses that directory too.
 
 The coordinator owns registration, adapters, dataset metadata, trainer and
 launcher integration. No shared module or existing source/data/checkpoint was
@@ -30,6 +34,17 @@ requires the explicit request-derived mask to equal `target_mask[B,P,H]`
 exactly. This module never supplies metadata by inspecting labels. Requests with
 holes or differing per-player horizons require a future shared contract change;
 the current contract expresses one prefix horizon per play.
+
+The existing `LeadingPlayDataset` supplies both request fields from source
+request counts, and `leading_collate` retains normalization metadata as `[2]`.
+The coordinator has repaired `ReferenceEma` to handle dictionary-valued root
+and nested `_extra_state`; this module retains its sampler metadata rather
+than removing checkpoint configuration to accommodate a tensor-only EMA loop.
+CPU remains an explicit model restriction. Shared integration must dispatch
+`training_objective` with an isolated CPU generator and keep `forward` for
+evaluation; its compatibility output fields cannot train the transport.
+For Muon–AdamW, explicitly route `transport.output` to AdamW. Full trainer,
+EMA and training-state acceptance remains coordinator-owned.
 
 ```python
 from nfl_generative import GenerativeTrajectoryModel, training_objective
@@ -186,7 +201,9 @@ no inference throughput benefit is claimed.
 
 Acceptance uses Python 3.13.11 and PyTorch 2.6.0 with CPU execution, empty
 `CUDA_VISIBLE_DEVICES`, `OMP_NUM_THREADS=4`, `OPENBLAS_NUM_THREADS=1`, and one
-Torch intra-op/inter-op thread in the tests. The installed Torch package's CUDA
+Torch intra-op/inter-op thread in the recorded processes. The module fixture
+sets and restores only intra-op threads; the entry command sets inter-op threads
+once before testing, avoiding conflicts in combined suites. The installed Torch package's CUDA
 build suffix is package metadata, not GPU use. Final checks cover analytic
 constant and linear flow integration, exact noise/interpolation/MSE transforms,
 explicit diffusion schedule and DDIM identities, fixed-count mean arithmetic,
@@ -197,6 +214,27 @@ prefixes, extra player/capacity padding, checkpoint continuation, and finite
 float32/float64 CPU autograd. Each algorithm receives one tiny SGD step on
 `B=2,P=4,H=7`, width 16, one block, learning rate 0.001 per test run. A bounded
 default-size check samples two paths over two steps at `B=1,P=22,H=48`.
+
+Opt-in cache checks use `RUN_GENERATIVE_CACHE_CHECKS=1`. They verify the existing
+`data/cache/leading_reference/data.pkl` against its manifest before loading,
+then verify pinned source configuration. Each case uses the same first two
+training plays sorted lexically by `game_play_id`, width 16, one transport block,
+22 player slots and 48-frame capacity. Both flow matching and diffusion run
+with AdamW and Muon–AdamW, each with source augmentation disabled/enabled:
+eight cases, no validation-data sampling. Each takes two main optimizer steps
+and replays the second from a checkpoint containing model, optimizer and
+generator states. Exact loss, parameter, RNG and sampled-path continuation is
+required; masked target gradients are exactly zero despite poisoned padding.
+The sampler checkpoint test also restores a non-default evaluation seed 314.
+
+These checks use initialization seed 57, isolated training generator seed 101,
+dataset seed 101 at epoch 3, learning rate 0.001 and weight decay 0.0001. The
+transport uses two samples/two sampling steps; diffusion uses 16 noise steps
+and beta endpoints 0.01/0.08. Muon uses five Newton–Schulz iterations in float32,
+the existing original matrix-size adjustment and AdamW for `transport.output`.
+Exact play identities, observed horizons, scalar objective values and command
+timings are retained in the acceptance JSON and cache log. Objective values
+are implementation diagnostics, not forecasting scores or optimizer rankings.
 
 The acceptance JSON and ordinary log are the authoritative counts/durations and
 exact source hashes. The initial failure was a one-unit float64 rounding

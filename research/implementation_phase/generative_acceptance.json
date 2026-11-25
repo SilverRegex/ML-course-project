@@ -1,5 +1,5 @@
 {
-  "objective": "Bounded synthetic CPU correctness tests, not forecasting score evaluation",
+  "objective": "Bounded synthetic and existing-cache CPU correctness; no forecasting score evidence",
   "cwd": "/DATA/disk0/zuocy/workspace/ml/ML-course-project",
   "commands": [
     {
@@ -64,13 +64,48 @@
         "docs/generative_trajectory.md": "fb47f53a589e9bfdbbc9c1858fa479ade6f7f9d1751ef7af33aa6f2c79f6976d"
       },
       "failure_details": []
+    },
+    {
+      "command": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 RUN_GENERATIVE_CACHE_CHECKS=1 PYTHONPATH=/DATA/disk0/zuocy/workspace/ml/ML-course-project/src TMPDIR=/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative /DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python -c 'import sys, torch, pytest; torch.set_num_threads(1); torch.set_num_interop_threads(1); sys.exit(pytest.main(['\"'\"'-q'\"'\"', '\"'\"'-s'\"'\"', '\"'\"'-ra'\"'\"', '\"'\"'--tb=short'\"'\"', '\"'\"'-p'\"'\"', '\"'\"'no:cacheprovider'\"'\"', '\"'\"'--basetemp=tests/.tmp/generative_shared_acceptance'\"'\"', '\"'\"'--junitxml=tests/.tmp/implementation_generative/handoff_final.xml'\"'\"', '\"'\"'tests/test_exploration_common.py'\"'\"', '\"'\"'tests/test_training_state.py'\"'\"', '\"'\"'tests/test_generative.py'\"'\"']))'",
+      "exit_code": 0,
+      "duration_seconds": 9.917,
+      "tests": {
+        "tests": 109,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 109
+      },
+      "torch_intraop_threads": 1,
+      "torch_interop_threads": 1,
+      "implementation_source_hashes_sha256": {
+        "src/nfl_generative.py": "7776a1aa37a3e3de24b63680f468d5e2e79bfce919c79d30277636f5014deeb8",
+        "tests/test_generative.py": "2751acf018810701992a76592429c53e55974fccddc9e87d5a951e982d2994d9",
+        "docs/generative_trajectory.md": "dafd3ccba695cfd26c3356ace5b1b13036d86bad83f25271cb8be835e7617f3e",
+        "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
+        "src/nfl_leading_dataset.py": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+        "src/nfl_muon.py": "3feff08fb15799f440028cc67c0f90fa11f584a8ab1b7807a2e4f25ea8d78b99",
+        "scripts/train_champion_reference.py": "4cf3abbf67c4d6160eb181136af6a03610ab7b2a9616c2e0289ecee083ddd642",
+        "src/nfl_training_state.py": "3a901e875ddd369f07c5b47775a0d219948d64ceb3ff5030dfd1addc2578988a",
+        "tests/test_exploration_common.py": "9b5ae532cfa1c0895af289c35cf5bcbd2743180e22954c908c49de836415531e",
+        "tests/test_training_state.py": "1076b648df91e1b7360c1279a6df127f2e4f72b9d6b8080ba75d8d9d07f63225"
+      },
+      "junit_path": "tests/.tmp/implementation_generative/handoff_final.xml",
+      "log_path": "logs/reproduction/implementation_generative_handoff_tests.log",
+      "scope": "synthetic, bounded training-cache optimizer continuation and coordinator EMA/state integration"
     }
   ],
   "implementation_source_hashes_sha256": {
     "src/nfl_generative.py": "7776a1aa37a3e3de24b63680f468d5e2e79bfce919c79d30277636f5014deeb8",
-    "tests/test_generative.py": "3acb73c24e94f0bbbfc2a40c1ebb59227fec519c54ac60a199cd37cf1e0bbf51",
+    "tests/test_generative.py": "2751acf018810701992a76592429c53e55974fccddc9e87d5a951e982d2994d9",
+    "docs/generative_trajectory.md": "dafd3ccba695cfd26c3356ace5b1b13036d86bad83f25271cb8be835e7617f3e",
     "src/nfl_exploration_common.py": "c5caa9c490704fc1a4bf44147b8b6d13b0f6e2595f2c3e049d309b95bc36b888",
-    "docs/generative_trajectory.md": "fb47f53a589e9bfdbbc9c1858fa479ade6f7f9d1751ef7af33aa6f2c79f6976d"
+    "src/nfl_leading_dataset.py": "1e5a09930f2ddb3a1b15a1278f33b94803039ec1776094bdd6a7394fc1c3bb05",
+    "src/nfl_muon.py": "3feff08fb15799f440028cc67c0f90fa11f584a8ab1b7807a2e4f25ea8d78b99",
+    "scripts/train_champion_reference.py": "4cf3abbf67c4d6160eb181136af6a03610ab7b2a9616c2e0289ecee083ddd642",
+    "src/nfl_training_state.py": "3a901e875ddd369f07c5b47775a0d219948d64ceb3ff5030dfd1addc2578988a",
+    "tests/test_exploration_common.py": "9b5ae532cfa1c0895af289c35cf5bcbd2743180e22954c908c49de836415531e",
+    "tests/test_training_state.py": "1076b648df91e1b7360c1279a6df127f2e4f72b9d6b8080ba75d8d9d07f63225"
   },
   "environment": {
     "python_executable": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
@@ -90,16 +125,17 @@
       "float64"
     ],
     "CUDA_operations_requested": false,
-    "cuda_build_suffix_is_installed_package_metadata_only": true
+    "cuda_build_suffix_is_installed_package_metadata_only": true,
+    "RUN_GENERATIVE_CACHE_CHECKS": "1"
   },
-  "log_path": "logs/reproduction/implementation_generative_tests.log",
+  "log_path": "logs/reproduction/implementation_generative_handoff_tests.log",
   "temporary_directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/tests/.tmp/implementation_generative",
   "tests": {
-    "tests": 80,
+    "tests": 109,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "passed": 80
+    "passed": 109
   },
   "scope": "implementation checks only; no training/validation score evidence",
   "default_model": {
@@ -142,7 +178,7 @@
     "training_objective",
     "ddim_step"
   ],
-  "status": "passed_cpu_implementation_acceptance",
+  "status": "passed_cpu_continuation_acceptance",
   "score_evidence": null,
   "limitations": [
     "CPU-only current policy; no GPU execution",
@@ -161,10 +197,13 @@
     "owned_text_has_no_trailing_whitespace": true,
     "shared_files_edited": false,
     "git_commit_created": false,
-    "git_diff_check_exit_code": 0
+    "git_diff_check_exit_code": 0,
+    "full_suite_basetemp_has_no_old_required_substring": true,
+    "test_fixture_sets_interop_threads": false,
+    "sampler_extra_state_preserved": true
   },
-  "final_pytest_duration_seconds": 3.22,
-  "final_process_duration_seconds": 4.094,
+  "final_pytest_duration_seconds": 7.914,
+  "final_process_duration_seconds": 9.917,
   "bounded_default_sampling_fixture": {
     "batch": 1,
     "players": 22,
@@ -176,5 +215,388 @@
       "flow_matching",
       "diffusion"
     ]
+  },
+  "additional_log_paths": [
+    "logs/reproduction/implementation_generative_tests.log",
+    "logs/reproduction/implementation_generative_cache_checks.log"
+  ],
+  "cached_optimizer_evidence": [
+    {
+      "algorithm": "flow_matching",
+      "augmented": false,
+      "batch": 2,
+      "beta_end": 0.08,
+      "beta_start": 0.01,
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "dataset_epoch": 3,
+      "dataset_seed": 101,
+      "diffusion_steps": 16,
+      "exact_parameter_rng_sampler_continuation": true,
+      "forecast_horizon": [
+        12,
+        21
+      ],
+      "hidden_dim": 16,
+      "horizon": 48,
+      "initialization_seed": 57,
+      "learning_rate": 0.001,
+      "loss_continuation": 1.9844995737075806,
+      "loss_first_step": 2.104733943939209,
+      "main_steps": 2,
+      "observed_history_frames": [
+        20,
+        20
+      ],
+      "optimizer": "adamw",
+      "play_ids": [
+        "2023090700_1001",
+        "2023090700_101"
+      ],
+      "players": 22,
+      "replayed_steps": 1,
+      "requested_players": [
+        5,
+        3
+      ],
+      "sample_count": 2,
+      "sampling_steps": 2,
+      "scope": "finite CPU integration only; no forecasting-score evidence",
+      "training_rng_seed": 101,
+      "transport_depth": 1,
+      "valid_player_frames": 123,
+      "weight_decay": 0.0001
+    },
+    {
+      "algorithm": "diffusion",
+      "augmented": false,
+      "batch": 2,
+      "beta_end": 0.08,
+      "beta_start": 0.01,
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "dataset_epoch": 3,
+      "dataset_seed": 101,
+      "diffusion_steps": 16,
+      "exact_parameter_rng_sampler_continuation": true,
+      "forecast_horizon": [
+        12,
+        21
+      ],
+      "hidden_dim": 16,
+      "horizon": 48,
+      "initialization_seed": 57,
+      "learning_rate": 0.001,
+      "loss_continuation": 1.1640849113464355,
+      "loss_first_step": 0.9930101633071899,
+      "main_steps": 2,
+      "observed_history_frames": [
+        20,
+        20
+      ],
+      "optimizer": "adamw",
+      "play_ids": [
+        "2023090700_1001",
+        "2023090700_101"
+      ],
+      "players": 22,
+      "replayed_steps": 1,
+      "requested_players": [
+        5,
+        3
+      ],
+      "sample_count": 2,
+      "sampling_steps": 2,
+      "scope": "finite CPU integration only; no forecasting-score evidence",
+      "training_rng_seed": 101,
+      "transport_depth": 1,
+      "valid_player_frames": 123,
+      "weight_decay": 0.0001
+    },
+    {
+      "algorithm": "flow_matching",
+      "augmented": false,
+      "batch": 2,
+      "beta_end": 0.08,
+      "beta_start": 0.01,
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "dataset_epoch": 3,
+      "dataset_seed": 101,
+      "diffusion_steps": 16,
+      "exact_parameter_rng_sampler_continuation": true,
+      "forecast_horizon": [
+        12,
+        21
+      ],
+      "hidden_dim": 16,
+      "horizon": 48,
+      "initialization_seed": 57,
+      "learning_rate": 0.001,
+      "loss_continuation": 2.1279547214508057,
+      "loss_first_step": 2.104733943939209,
+      "main_steps": 2,
+      "observed_history_frames": [
+        20,
+        20
+      ],
+      "optimizer": "muon_adamw",
+      "play_ids": [
+        "2023090700_1001",
+        "2023090700_101"
+      ],
+      "players": 22,
+      "replayed_steps": 1,
+      "requested_players": [
+        5,
+        3
+      ],
+      "sample_count": 2,
+      "sampling_steps": 2,
+      "scope": "finite CPU integration only; no forecasting-score evidence",
+      "training_rng_seed": 101,
+      "transport_depth": 1,
+      "valid_player_frames": 123,
+      "weight_decay": 0.0001
+    },
+    {
+      "algorithm": "diffusion",
+      "augmented": false,
+      "batch": 2,
+      "beta_end": 0.08,
+      "beta_start": 0.01,
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "dataset_epoch": 3,
+      "dataset_seed": 101,
+      "diffusion_steps": 16,
+      "exact_parameter_rng_sampler_continuation": true,
+      "forecast_horizon": [
+        12,
+        21
+      ],
+      "hidden_dim": 16,
+      "horizon": 48,
+      "initialization_seed": 57,
+      "learning_rate": 0.001,
+      "loss_continuation": 1.1811134815216064,
+      "loss_first_step": 0.9930101633071899,
+      "main_steps": 2,
+      "observed_history_frames": [
+        20,
+        20
+      ],
+      "optimizer": "muon_adamw",
+      "play_ids": [
+        "2023090700_1001",
+        "2023090700_101"
+      ],
+      "players": 22,
+      "replayed_steps": 1,
+      "requested_players": [
+        5,
+        3
+      ],
+      "sample_count": 2,
+      "sampling_steps": 2,
+      "scope": "finite CPU integration only; no forecasting-score evidence",
+      "training_rng_seed": 101,
+      "transport_depth": 1,
+      "valid_player_frames": 123,
+      "weight_decay": 0.0001
+    },
+    {
+      "algorithm": "flow_matching",
+      "augmented": true,
+      "batch": 2,
+      "beta_end": 0.08,
+      "beta_start": 0.01,
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "dataset_epoch": 3,
+      "dataset_seed": 101,
+      "diffusion_steps": 16,
+      "exact_parameter_rng_sampler_continuation": true,
+      "forecast_horizon": [
+        12,
+        21
+      ],
+      "hidden_dim": 16,
+      "horizon": 48,
+      "initialization_seed": 57,
+      "learning_rate": 0.001,
+      "loss_continuation": 2.0050578117370605,
+      "loss_first_step": 2.1282482147216797,
+      "main_steps": 2,
+      "observed_history_frames": [
+        20,
+        20
+      ],
+      "optimizer": "adamw",
+      "play_ids": [
+        "2023090700_1001",
+        "2023090700_101"
+      ],
+      "players": 22,
+      "replayed_steps": 1,
+      "requested_players": [
+        5,
+        3
+      ],
+      "sample_count": 2,
+      "sampling_steps": 2,
+      "scope": "finite CPU integration only; no forecasting-score evidence",
+      "training_rng_seed": 101,
+      "transport_depth": 1,
+      "valid_player_frames": 123,
+      "weight_decay": 0.0001
+    },
+    {
+      "algorithm": "diffusion",
+      "augmented": true,
+      "batch": 2,
+      "beta_end": 0.08,
+      "beta_start": 0.01,
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "dataset_epoch": 3,
+      "dataset_seed": 101,
+      "diffusion_steps": 16,
+      "exact_parameter_rng_sampler_continuation": true,
+      "forecast_horizon": [
+        12,
+        21
+      ],
+      "hidden_dim": 16,
+      "horizon": 48,
+      "initialization_seed": 57,
+      "learning_rate": 0.001,
+      "loss_continuation": 1.1593562364578247,
+      "loss_first_step": 1.0004099607467651,
+      "main_steps": 2,
+      "observed_history_frames": [
+        20,
+        20
+      ],
+      "optimizer": "adamw",
+      "play_ids": [
+        "2023090700_1001",
+        "2023090700_101"
+      ],
+      "players": 22,
+      "replayed_steps": 1,
+      "requested_players": [
+        5,
+        3
+      ],
+      "sample_count": 2,
+      "sampling_steps": 2,
+      "scope": "finite CPU integration only; no forecasting-score evidence",
+      "training_rng_seed": 101,
+      "transport_depth": 1,
+      "valid_player_frames": 123,
+      "weight_decay": 0.0001
+    },
+    {
+      "algorithm": "flow_matching",
+      "augmented": true,
+      "batch": 2,
+      "beta_end": 0.08,
+      "beta_start": 0.01,
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "dataset_epoch": 3,
+      "dataset_seed": 101,
+      "diffusion_steps": 16,
+      "exact_parameter_rng_sampler_continuation": true,
+      "forecast_horizon": [
+        12,
+        21
+      ],
+      "hidden_dim": 16,
+      "horizon": 48,
+      "initialization_seed": 57,
+      "learning_rate": 0.001,
+      "loss_continuation": 2.154681444168091,
+      "loss_first_step": 2.1282482147216797,
+      "main_steps": 2,
+      "observed_history_frames": [
+        20,
+        20
+      ],
+      "optimizer": "muon_adamw",
+      "play_ids": [
+        "2023090700_1001",
+        "2023090700_101"
+      ],
+      "players": 22,
+      "replayed_steps": 1,
+      "requested_players": [
+        5,
+        3
+      ],
+      "sample_count": 2,
+      "sampling_steps": 2,
+      "scope": "finite CPU integration only; no forecasting-score evidence",
+      "training_rng_seed": 101,
+      "transport_depth": 1,
+      "valid_player_frames": 123,
+      "weight_decay": 0.0001
+    },
+    {
+      "algorithm": "diffusion",
+      "augmented": true,
+      "batch": 2,
+      "beta_end": 0.08,
+      "beta_start": 0.01,
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "dataset_epoch": 3,
+      "dataset_seed": 101,
+      "diffusion_steps": 16,
+      "exact_parameter_rng_sampler_continuation": true,
+      "forecast_horizon": [
+        12,
+        21
+      ],
+      "hidden_dim": 16,
+      "horizon": 48,
+      "initialization_seed": 57,
+      "learning_rate": 0.001,
+      "loss_continuation": 1.182685375213623,
+      "loss_first_step": 1.0004099607467651,
+      "main_steps": 2,
+      "observed_history_frames": [
+        20,
+        20
+      ],
+      "optimizer": "muon_adamw",
+      "play_ids": [
+        "2023090700_1001",
+        "2023090700_101"
+      ],
+      "players": 22,
+      "replayed_steps": 1,
+      "requested_players": [
+        5,
+        3
+      ],
+      "sample_count": 2,
+      "sampling_steps": 2,
+      "scope": "finite CPU integration only; no forecasting-score evidence",
+      "training_rng_seed": 101,
+      "transport_depth": 1,
+      "valid_player_frames": 123,
+      "weight_decay": 0.0001
+    }
+  ],
+  "shared_interface_needs": [
+    "Route transport.output to AdamW when using make_muon_groups.",
+    "Call training_objective with an isolated CPU generator; forward is deterministic evaluation only.",
+    "Retain sampler _extra_state; coordinator ReferenceEma now supports root and nested metadata.",
+    "CPU-only model restriction remains explicit; no GPU execution has been verified."
+  ],
+  "continuation_changes": [
+    "Checkpoint temp fixture no longer depends on pytest basetemp name.",
+    "Removed fixture-level inter-op thread mutation; recorded command sets it once.",
+    "Non-default evaluation seed 314 roundtrip added without changing sampler implementation.",
+    "Eight opt-in checksum-verified two-play cache optimizer and exact continuation cases added."
+  ],
+  "final_test_counts_by_module": {
+    "tests.test_exploration_common": 12,
+    "tests.test_training_state": 9,
+    "tests.test_generative": 88
   }
 }

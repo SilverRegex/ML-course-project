@@ -1,7 +1,13 @@
 """Bounded synthetic CPU correctness evidence, never forecasting-score evidence."""
 
 from collections.abc import Mapping
+import hashlib
+import json
 import math
+import os
+from pathlib import Path
+import pickle
+import tempfile
 
 import pytest
 import torch
@@ -24,9 +30,18 @@ def generator(seed=31):
 def cpu_threads():
     previous = torch.get_num_threads()
     torch.set_num_threads(1)
-    torch.set_num_interop_threads(1)
     yield
     torch.set_num_threads(previous)
+
+
+@pytest.fixture
+def checkpoint_directory():
+    # Independent of pytest's caller-chosen basetemp, with all checkpoints kept
+    # in this worker's workspace. No global tmp_path directory is instantiated.
+    root = Path(__file__).resolve().parents[1] / 'tests/.tmp/implementation_generative'
+    root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=root, prefix='checkpoint_') as directory:
+        yield Path(directory)
 
 
 @pytest.fixture(autouse=True)
@@ -429,12 +444,12 @@ def test_one_tiny_cpu_optimizer_step_finite_and_updates_parameters(batch, algori
 
 
 @pytest.mark.parametrize('algorithm', ALGORITHMS)
-def test_checkpoint_sampler_configuration_seed_and_generator_state_roundtrip(batch, algorithm, tmp_path):
-    assert 'tests/.tmp/implementation_generative' in str(tmp_path)
+def test_checkpoint_sampler_configuration_seed_and_generator_state_roundtrip(batch, algorithm, checkpoint_directory):
     small = model(algorithm, sample_count=5, sampling_steps=3)
+    small.evaluation_seed.fill_(314)
     g = generator(89)
     small.sample(batch, generator=g)
-    checkpoint = tmp_path / 'tiny_checkpoint.pt'
+    checkpoint = checkpoint_directory / 'tiny_checkpoint.pt'
     torch.save({'model': small.state_dict(), 'generator': g.get_state()}, checkpoint)
     expected = small.sample(batch, generator=g)
     expected_forward = small(batch)['mean']
@@ -442,6 +457,7 @@ def test_checkpoint_sampler_configuration_seed_and_generator_state_roundtrip(bat
     payload = torch.load(checkpoint, map_location='cpu', weights_only=True)
     restored.load_state_dict(payload['model'])
     assert restored.sample_count == 5 and restored.sampling_steps == 3
+    assert restored.evaluation_seed.item() == 314
     torch.testing.assert_close(restored(batch)['mean'], expected_forward, rtol=0, atol=0)
     resumed = generator(0).set_state(payload['generator'])
     torch.testing.assert_close(restored.sample(batch, generator=resumed), expected, rtol=0, atol=0)
@@ -577,3 +593,124 @@ def test_default_22_player_48_frame_grid_bounded_sampling(algorithm):
     actual = small.sample(data, num_samples=2, steps=2, generator=generator(73))
     assert actual.shape == (2, 1, 22, 48, 2)
     assert torch.isfinite(actual).all()
+
+
+@pytest.fixture(scope='module')
+def existing_cache():
+    """Opt-in integration evidence: checksum-pinned existing training data only."""
+    if os.environ.get('RUN_GENERATIVE_CACHE_CHECKS') != '1':
+        pytest.skip('Set RUN_GENERATIVE_CACHE_CHECKS=1 for bounded existing-cache checks')
+    from nfl_reference_predict import SOURCE, SOURCE_SHA256, _load_reference
+
+    root = Path(__file__).resolve().parents[1]
+    cache_path = root / 'data/cache/leading_reference/data.pkl'
+    manifest = json.loads(cache_path.with_name('manifest.json').read_text())
+    with cache_path.open('rb') as stream:
+        cache_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
+    assert cache_hash == manifest['cache_sha256'], 'Existing cache checksum mismatch'
+    assert manifest['source_sha256'] == SOURCE_SHA256
+    with cache_path.open('rb') as stream:
+        cache = pickle.load(stream)  # Existing local cache, verified before loading.
+    reference, configuration = _load_reference(SOURCE)
+    assert json.loads(json.dumps(dict(configuration))) == cache['source_configuration']
+    # The same two training plays are used for every mechanism/optimizer. No
+    # validation labels or full-season fitting enter these integration checks.
+    frame = cache['training'].sort_values('game_play_id', kind='stable').head(2)
+    assert len(frame) == 2
+    return reference, configuration, frame, cache['data'], cache_hash
+
+
+@pytest.mark.parametrize('algorithm', ALGORITHMS)
+@pytest.mark.parametrize('optimizer_name', ('adamw', 'muon_adamw'))
+@pytest.mark.parametrize('augmented', (False, True))
+def test_existing_cache_optimizer_and_exact_continuation(
+        existing_cache, algorithm, optimizer_name, augmented, checkpoint_directory):
+    from nfl_leading_dataset import LeadingPlayDataset, leading_collate
+    from nfl_muon import MuonAdamW, make_muon_groups
+
+    reference, configuration, frame, data, cache_hash = existing_cache
+    dataset = LeadingPlayDataset(reference, configuration, frame, data,
+                                 train=augmented, seed=101)
+    dataset.epoch = 3
+    cached_batch = leading_collate([dataset[index] for index in range(2)])
+    if augmented:
+        unaugmented = LeadingPlayDataset(reference, configuration, frame, data, train=False)
+        assert not torch.equal(cached_batch['positions'], leading_collate(
+            [unaugmented[index] for index in range(2)])['positions'])
+    small = model(algorithm, horizon=48, sample_count=2, sampling_steps=2)
+    valid = request_mask(cached_batch, 48)
+    assert torch.equal(valid, cached_batch['target_mask'])
+    assert (cached_batch['player_mask'] & ~cached_batch['requested_player_mask']).any()
+    # Source-missing futures remain unsupervised even when explicitly poisoned.
+    cached_batch['target'] = cached_batch['target'].masked_fill(
+        ~valid[..., None], float('nan')).requires_grad_()
+
+    def make_optimizer(network):
+        if optimizer_name == 'adamw':
+            return torch.optim.AdamW(network.parameters(), lr=1e-3, weight_decay=1e-4,
+                                     foreach=False, fused=False)
+        groups = make_muon_groups(network, muon_lr=1e-3, adamw_lr=1e-3,
+                                  muon_weight_decay=1e-4, adamw_weight_decay=1e-4,
+                                  adamw_module_names=('transport.output',))
+        assigned = [id(parameter) for group in groups for parameter in group['params']]
+        assert len(assigned) == len(set(assigned)) == len(list(network.parameters()))
+        assert {group['use_muon'] for group in groups} == {False, True}
+        return MuonAdamW(groups, ns_steps=5, ns_dtype='float32', adjustment='original')
+
+    def update(network, optimizer, rng):
+        optimizer.zero_grad(set_to_none=True)
+        cached_batch['target'].grad = None
+        loss = network.training_objective(cached_batch, generator=rng)['loss']
+        assert loss.ndim == 0 and torch.isfinite(loss)
+        loss.backward()
+        assert all(parameter.grad is not None and torch.isfinite(parameter.grad).all()
+                   for parameter in network.parameters())
+        assert torch.count_nonzero(cached_batch['target'].grad[~valid]) == 0
+        assert cached_batch['target'].grad[valid].abs().sum() > 0
+        optimizer.step()
+        assert all(torch.isfinite(parameter).all() for parameter in network.parameters())
+        return loss.detach()
+
+    optimizer = make_optimizer(small)
+    rng = generator(101)
+    before = small.transport.output.weight.detach().clone()
+    loss = update(small, optimizer, rng)
+    assert not torch.equal(before, small.transport.output.weight)
+    checkpoint = checkpoint_directory / 'cached_continuation.pt'
+    torch.save({'model': small.state_dict(), 'optimizer': optimizer.state_dict(),
+                'generator': rng.get_state()}, checkpoint)
+    expected_mean = small(LabelForbidden(cached_batch))['mean']
+    expected_loss = update(small, optimizer, rng)
+    expected_samples = small.sample(LabelForbidden(cached_batch), generator=rng)
+
+    restored = model(algorithm, horizon=48)
+    resumed_optimizer = make_optimizer(restored)
+    payload = torch.load(checkpoint, map_location='cpu', weights_only=True)
+    restored.load_state_dict(payload['model'])
+    resumed_optimizer.load_state_dict(payload['optimizer'])
+    resumed_rng = generator(0).set_state(payload['generator'])
+    torch.testing.assert_close(restored(LabelForbidden(cached_batch))['mean'],
+                               expected_mean, rtol=0, atol=0)
+    resumed_loss = update(restored, resumed_optimizer, resumed_rng)
+    torch.testing.assert_close(resumed_loss, expected_loss, rtol=0, atol=0)
+    for actual, expected in zip(restored.parameters(), small.parameters(), strict=True):
+        torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+    torch.testing.assert_close(restored.sample(LabelForbidden(cached_batch), generator=resumed_rng),
+                               expected_samples, rtol=0, atol=0)
+    assert torch.equal(resumed_rng.get_state(), rng.get_state())
+    print('GENERATIVE_CACHE_CHECK ' + json.dumps({
+        'algorithm': algorithm, 'optimizer': optimizer_name, 'augmented': augmented,
+        'dataset_seed': 101, 'dataset_epoch': 3, 'initialization_seed': 57,
+        'training_rng_seed': 101, 'cache_sha256': cache_hash,
+        'play_ids': frame.game_play_id.tolist(), 'batch': 2, 'players': 22, 'horizon': 48,
+        'forecast_horizon': cached_batch['forecast_horizon'].tolist(),
+        'observed_history_frames': cached_batch['history_mask'].sum(1).tolist(),
+        'requested_players': cached_batch['requested_player_mask'].sum(1).tolist(),
+        'valid_player_frames': int(valid.sum()), 'hidden_dim': 16, 'transport_depth': 1,
+        'sample_count': 2, 'sampling_steps': 2, 'diffusion_steps': 16,
+        'beta_start': 0.01, 'beta_end': 0.08, 'learning_rate': 0.001,
+        'weight_decay': 0.0001, 'loss_first_step': float(loss),
+        'loss_continuation': float(expected_loss), 'main_steps': 2, 'replayed_steps': 1,
+        'exact_parameter_rng_sampler_continuation': True,
+        'scope': 'finite CPU integration only; no forecasting-score evidence',
+    }, sort_keys=True))
