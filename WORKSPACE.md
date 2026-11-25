@@ -6,12 +6,14 @@ remain unused. Remote storage is `/AIRvePFS/dair/zcy-data/nfl-trajectory`, with
 the replicated Git checkout under `releases/research-9ac4b83`. Sources contain
 CUDA-capable flow/diffusion and per-job precision/Muon/VRAM admission. The plan
 is `research/remote_a800/training_plan.json`: six restarted interrupted runs,
-six deferred selective runs and24 current controls,120passes/batch64. Completed
+six deferred selective runs and 24 current controls, 120 passes / batch 64. Completed
 old results remain intact; best-only interruptions cannot exactly resume.
 `research/remote_a800/preflight_plan.json` covers bounded remote GPU execution
 before full launch. Deployment/authorization/transfer checksums live in the same
-directory. New local CUDA-related regression:1571passed/45opt-in-skipped,
-30.50seconds, CPU-only. Actual remote preflight/launch receipts remain required.
+directory. New local CUDA-related regression: 1,571 passed / 45 opt-in skipped,
+30.50 seconds, CPU-only. Remote 22 preflights and 6 generative CUDA tests passed.
+The full 36-job queue is launched (pid 115252), initially 8 jobs on cards 0–7.
+Remote gate/admission/launch receipts are copied under `research/remote_a800`.
 
 Latest execution state: all six requested visible Codex independent tasks were
 created successfully after the thread-tool retry. Task IDs and bounded write

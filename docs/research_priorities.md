@@ -29,7 +29,9 @@ effective engineering combination merely because it is not a new base algorithm.
 Likewise, do not adopt a new model class solely for novelty. Clear technical
 explanation, integration quality and reproducibility are part of the outcome.
 
-Current execution constraint: CPU work only; old GPU jobs remain terminated.
-If GPU work becomes authorized again, assignments remain limited to cards0/1.
+Current execution authorization: use SSH host `t_a800` GPUs with enough
+remaining memory, including busy-compute sharing. The newer user authorization
+supersedes the CPU-only pause and cards0/1 restriction for this remote host.
+Local GPUs remain unused; old interrupted processes remain terminated.
 Future independent threads must receive this priority ledger alongside their
 bounded tasks so that new modeling proposals do not displace the original ones.

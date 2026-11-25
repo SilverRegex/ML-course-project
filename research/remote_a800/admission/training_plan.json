@@ -1,0 +1,502 @@
+{
+  "purpose": "Remote t_a800 recovery of deferred experiments and matched exploration controls",
+  "cache": "data/cache/leading_reference",
+  "training_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "validation_weeks": [
+    17,
+    18
+  ],
+  "metric": "Pooled original-coordinate RMSE, selected temporal validation already inspected",
+  "restarts": "Previous six best-only interrupted runs restarted from seed0 in new directories",
+  "fixed_budget": "120 full passes, batch64, full 62758-row validation; complete optimizer/EMA/RNG recovery enabled",
+  "resource_policy": "All remote cards, including busy compute, require job-specific VRAM threshold based on short-run peak plus headroom; one owned task per card; refresh immediately before launch. Initial thresholds are provisional until measured.",
+  "jobs": [
+    {
+      "name": "champion_huber_remote_control",
+      "model": "champion",
+      "loss": "temporal_huber",
+      "controls": {},
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float16",
+      "min_free_mib": 2560
+    },
+    {
+      "name": "restart_third_dual_auxiliary_seed0",
+      "model": "dual_auxiliary",
+      "seed": 0,
+      "epochs": 120,
+      "hidden_dim": 384,
+      "loss": "dual_auxiliary",
+      "optimizer": "adamw",
+      "learning_rate": 0.0003,
+      "transformer_learning_rate": 5e-05,
+      "clip_norm": 1.0,
+      "scheduler": "cosine",
+      "minimum_learning_rate": 1e-05,
+      "ema_decay": 0.999,
+      "precision": "float16",
+      "min_free_mib": 5888
+    },
+    {
+      "name": "dynamic_relations_gaussian",
+      "model": "dynamic_relations",
+      "loss": "gaussian",
+      "controls": {},
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 5888
+    },
+    {
+      "name": "restart_fifth_rope_huber_seed0",
+      "model": "rope_recurrent",
+      "seed": 0,
+      "epochs": 120,
+      "hidden_dim": 128,
+      "loss": "temporal_huber",
+      "ema_decay": 0.995,
+      "precision": "float16",
+      "min_free_mib": 6912
+    },
+    {
+      "name": "dynamic_relations_physical_mse",
+      "model": "dynamic_relations",
+      "loss": "physical_mse",
+      "controls": {},
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 5888
+    },
+    {
+      "name": "restart_third_primary_only_seed0",
+      "model": "dual_auxiliary",
+      "seed": 0,
+      "epochs": 120,
+      "hidden_dim": 384,
+      "loss": "temporal_huber",
+      "optimizer": "adamw",
+      "learning_rate": 0.0003,
+      "transformer_learning_rate": 5e-05,
+      "clip_norm": 1.0,
+      "scheduler": "cosine",
+      "minimum_learning_rate": 1e-05,
+      "ema_decay": 0.999,
+      "precision": "float16",
+      "min_free_mib": 5888
+    },
+    {
+      "name": "dynamic_relations_frozen",
+      "model": "dynamic_relations",
+      "loss": "physical_mse",
+      "controls": {
+        "relation_mode": "frozen"
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 5888
+    },
+    {
+      "name": "restart_fourth_horizon34_huber_seed0",
+      "model": "target_interaction",
+      "seed": 0,
+      "epochs": 120,
+      "hidden_dim": 128,
+      "loss": "temporal_huber",
+      "controls": {
+        "prediction_horizon": 34
+      },
+      "precision": "float16",
+      "min_free_mib": 3328
+    },
+    {
+      "name": "dynamic_relations_no_player",
+      "model": "dynamic_relations",
+      "loss": "physical_mse",
+      "controls": {
+        "relation_mode": "none"
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 5888
+    },
+    {
+      "name": "restart_second_recurrent_gaussian_seed0",
+      "model": "recurrent_delta",
+      "seed": 0,
+      "epochs": 120,
+      "hidden_dim": 128,
+      "loss": "gaussian",
+      "precision": "float16",
+      "min_free_mib": 3072
+    },
+    {
+      "name": "geometric_interaction",
+      "model": "geometric",
+      "loss": "physical_mse",
+      "controls": {},
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 6400
+    },
+    {
+      "name": "restart_fifth_no_rope_huber_seed0",
+      "model": "rope_recurrent",
+      "seed": 0,
+      "epochs": 120,
+      "hidden_dim": 128,
+      "loss": "temporal_huber",
+      "ema_decay": 0.995,
+      "controls": {
+        "rotary": false
+      },
+      "precision": "float16",
+      "min_free_mib": 6912
+    },
+    {
+      "name": "geometric_no_interaction",
+      "model": "geometric",
+      "loss": "physical_mse",
+      "controls": {
+        "interaction": false
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 6400
+    },
+    {
+      "name": "selective_seed0",
+      "model": "selective",
+      "seed": 0,
+      "epochs": 120,
+      "hidden_dim": 256,
+      "precision": "float16",
+      "min_free_mib": 2304
+    },
+    {
+      "name": "geometric_direct",
+      "model": "geometric",
+      "loss": "physical_mse",
+      "controls": {
+        "decoder": "direct"
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 6400
+    },
+    {
+      "name": "selective_seed1",
+      "model": "selective",
+      "seed": 1,
+      "epochs": 120,
+      "hidden_dim": 256,
+      "precision": "float16",
+      "min_free_mib": 2304
+    },
+    {
+      "name": "probability_diagonal_gaussian",
+      "model": "probabilistic",
+      "loss": "probabilistic",
+      "controls": {
+        "distribution": "diagonal_gaussian"
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "mean_mse_weight": 0.1,
+      "min_free_mib": 2304
+    },
+    {
+      "name": "selective_seed2",
+      "model": "selective",
+      "seed": 2,
+      "epochs": 120,
+      "hidden_dim": 256,
+      "precision": "float16",
+      "min_free_mib": 2304
+    },
+    {
+      "name": "probability_low_rank_gaussian",
+      "model": "probabilistic",
+      "loss": "probabilistic",
+      "controls": {
+        "distribution": "low_rank_gaussian"
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "mean_mse_weight": 0.1,
+      "min_free_mib": 2304
+    },
+    {
+      "name": "selective_softmax_seed0",
+      "model": "selective",
+      "seed": 0,
+      "epochs": 120,
+      "hidden_dim": 256,
+      "controls": {
+        "pool": "softmax"
+      },
+      "precision": "float16",
+      "min_free_mib": 2304
+    },
+    {
+      "name": "probability_student_t",
+      "model": "probabilistic",
+      "loss": "probabilistic",
+      "controls": {
+        "distribution": "student_t"
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "mean_mse_weight": 0.1,
+      "min_free_mib": 2304
+    },
+    {
+      "name": "selective_no_gate_seed0",
+      "model": "selective",
+      "seed": 0,
+      "epochs": 120,
+      "hidden_dim": 256,
+      "controls": {
+        "gate": false
+      },
+      "precision": "float16",
+      "min_free_mib": 2304
+    },
+    {
+      "name": "probability_mixture",
+      "model": "probabilistic",
+      "loss": "probabilistic",
+      "controls": {
+        "distribution": "mixture"
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "mean_mse_weight": 0.1,
+      "min_free_mib": 2304
+    },
+    {
+      "name": "selective_ball_features_seed0",
+      "model": "selective",
+      "seed": 0,
+      "epochs": 120,
+      "hidden_dim": 256,
+      "controls": {
+        "ball_node": false
+      },
+      "precision": "float16",
+      "min_free_mib": 2304
+    },
+    {
+      "name": "probability_diagonal_likelihood_only",
+      "model": "probabilistic",
+      "loss": "probabilistic",
+      "controls": {
+        "distribution": "diagonal_gaussian"
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "mean_mse_weight": 0.0,
+      "min_free_mib": 2304
+    },
+    {
+      "name": "conditional_flow_matching",
+      "model": "generative",
+      "loss": "generative",
+      "controls": {
+        "algorithm": "flow_matching",
+        "sample_count": 8,
+        "sampling_steps": 8
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 18176
+    },
+    {
+      "name": "conditional_diffusion",
+      "model": "generative",
+      "loss": "generative",
+      "controls": {
+        "algorithm": "diffusion",
+        "sample_count": 8,
+        "sampling_steps": 8
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 18176
+    },
+    {
+      "name": "path_direct",
+      "model": "path",
+      "loss": "physical_mse",
+      "controls": {},
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 2304
+    },
+    {
+      "name": "path_spline10",
+      "model": "path",
+      "loss": "physical_mse",
+      "controls": {
+        "representation": "bspline",
+        "num_controls": 10
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 2304
+    },
+    {
+      "name": "path_spline10_arrival",
+      "model": "path",
+      "loss": "physical_mse",
+      "controls": {
+        "representation": "bspline",
+        "num_controls": 10,
+        "phase": "arrival_progress",
+        "known_forecast_horizon": true
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 2304
+    },
+    {
+      "name": "path_switching",
+      "model": "path",
+      "loss": "physical_mse",
+      "controls": {
+        "representation": "switching"
+      },
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float32",
+      "min_free_mib": 2304
+    },
+    {
+      "name": "engineered_entmax",
+      "model": "engineered",
+      "loss": "gaussian",
+      "controls": {},
+      "hidden_dim": 256,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float16",
+      "min_free_mib": 2560
+    },
+    {
+      "name": "engineered_softmax",
+      "model": "engineered",
+      "loss": "gaussian",
+      "controls": {
+        "context": "softmax"
+      },
+      "hidden_dim": 256,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float16",
+      "min_free_mib": 2560
+    },
+    {
+      "name": "engineered_no_gate",
+      "model": "engineered",
+      "loss": "gaussian",
+      "controls": {
+        "gate": false
+      },
+      "hidden_dim": 256,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float16",
+      "min_free_mib": 2560
+    },
+    {
+      "name": "engineered_champion_parity",
+      "model": "engineered",
+      "loss": "gaussian",
+      "controls": {
+        "context": "none"
+      },
+      "hidden_dim": 256,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float16",
+      "min_free_mib": 2560
+    },
+    {
+      "name": "fifth_muon_huber",
+      "model": "rope_recurrent",
+      "loss": "temporal_huber",
+      "controls": {},
+      "hidden_dim": 128,
+      "epochs": 120,
+      "seed": 0,
+      "precision": "float16",
+      "optimizer": "muon_adamw",
+      "muon_learning_rate": 0.02,
+      "learning_rate": 0.0005,
+      "adamw_module_names": [
+        "increment_head",
+        "raw_variance_head",
+        "auxiliary_mean_head",
+        "auxiliary_raw_variance_head"
+      ],
+      "ns_dtype": "bfloat16",
+      "ema_decay": 0.995,
+      "min_free_mib": 6912
+    }
+  ],
+  "precision_policy": "Legacy jobs retain FP16; geometry/path/distribution/generative/dynamic controls use explicit FP32 to protect geometric dtype boundaries and recursive/likelihood arithmetic. This is declared, not source-author numerics.",
+  "interruption_policy": "Best-only legacy runs restart; new jobs save full states. New root/immutable sources. No silent optimizer retry.",
+  "profile_policy": "Max measured model-family peak from batch64 preflight *1.30 +1536MiB, rounded up to256MiB; one job per card"
+}

@@ -2,12 +2,36 @@
   "ssh_alias": "t_a800",
   "remote_base": "/AIRvePFS/dair/zcy-data/nfl-trajectory",
   "remote_repository": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83",
-  "source_commit": "ee53473",
+  "source_commit": "bc92b32430d2bf1dfc19893ad2d81e4ee1028449",
   "environment": "/AIRvePFS/dair/zcy-data/nfl-trajectory/envs/neural",
   "base_python": "/AIRvePFS/dair/zcy-data/zcy-home/miniconda3/bin/python",
   "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
   "environment_prepare_pid": 98127,
   "logs": "/AIRvePFS/dair/zcy-data/nfl-trajectory/logs",
-  "phase": "Environment archive transferred; checksum verification/unpack then CUDA preflight",
-  "all_local_files_preserved": true
+  "phase": "Full36-job remote training queue active",
+  "all_local_files_preserved": true,
+  "environment_ready": true,
+  "preflight_launcher_pid": 105326,
+  "generative_cuda_tests_pid": 105325,
+  "cuda_runtime_verified": true,
+  "generative_cuda_tests": {
+    "passed": 6,
+    "deselected": 94,
+    "seconds": 24.44,
+    "gpu": 4,
+    "log": "logs/reproduction/remote_a800_generative_cuda_tests.log"
+  },
+  "full_launcher_pid": 115252,
+  "full_root": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round",
+  "preflight_complete": 22,
+  "preflight_failed": 0,
+  "full_jobs": 36,
+  "initial_active_jobs": 8,
+  "latest_snapshot_counts": {
+    "running": 8,
+    "pending": 28,
+    "complete": 0,
+    "failed": 0
+  },
+  "initial_progress": "Eight active full-data jobs, first committed passes, no failed jobs or skipped optimizer steps in observed logs"
 }

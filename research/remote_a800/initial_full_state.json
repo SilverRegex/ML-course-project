@@ -1,0 +1,314 @@
+{
+  "gpu_error": null,
+  "gpus": [
+    {
+      "free_mib": 1956,
+      "index": 0,
+      "memory_mib": 79272,
+      "total_mib": 81920,
+      "utilization": 100,
+      "uuid": "GPU-b97eed80-bc2d-6f28-ff74-a7d83ccd2cd1"
+    },
+    {
+      "free_mib": 36420,
+      "index": 1,
+      "memory_mib": 44808,
+      "total_mib": 81920,
+      "utilization": 83,
+      "uuid": "GPU-66a270d6-41b0-1c26-de27-5284a5375f22"
+    },
+    {
+      "free_mib": 19762,
+      "index": 2,
+      "memory_mib": 61466,
+      "total_mib": 81920,
+      "utilization": 100,
+      "uuid": "GPU-b89423ca-8e22-3c47-18bc-6a42b19afb1b"
+    },
+    {
+      "free_mib": 890,
+      "index": 3,
+      "memory_mib": 80338,
+      "total_mib": 81920,
+      "utilization": 100,
+      "uuid": "GPU-84446106-909d-5648-1845-b928d77e0588"
+    },
+    {
+      "free_mib": 31918,
+      "index": 4,
+      "memory_mib": 49310,
+      "total_mib": 81920,
+      "utilization": 99,
+      "uuid": "GPU-9047ee6d-59a7-c6fe-af05-6ec70027fc7f"
+    },
+    {
+      "free_mib": 2720,
+      "index": 5,
+      "memory_mib": 78508,
+      "total_mib": 81920,
+      "utilization": 100,
+      "uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07"
+    },
+    {
+      "free_mib": 11961,
+      "index": 6,
+      "memory_mib": 69267,
+      "total_mib": 81920,
+      "utilization": 100,
+      "uuid": "GPU-8ccebcb7-201e-758b-7a8d-4294fd314aac"
+    },
+    {
+      "free_mib": 27826,
+      "index": 7,
+      "memory_mib": 53402,
+      "total_mib": 81920,
+      "utilization": 65,
+      "uuid": "GPU-87b548e0-a738-a2d8-6e96-6d770b0dfb32"
+    }
+  ],
+  "jobs": {
+    "champion_huber_remote_control": {
+      "gpu": 2,
+      "pid": 115448,
+      "progress": {
+        "alerts": [],
+        "batch": 76,
+        "epoch": 4,
+        "errors": [],
+        "eta_seconds": 5590.829573079944,
+        "stage": "training",
+        "status_age_seconds": 21.01044201850891,
+        "total_batches": 196
+      },
+      "state": "running"
+    },
+    "conditional_diffusion": {
+      "state": "pending"
+    },
+    "conditional_flow_matching": {
+      "state": "pending"
+    },
+    "dynamic_relations_frozen": {
+      "state": "pending"
+    },
+    "dynamic_relations_gaussian": {
+      "gpu": 4,
+      "pid": 115633,
+      "progress": {
+        "alerts": [],
+        "epoch": 1,
+        "errors": [],
+        "eta_seconds": 18196.76924246177,
+        "stage": "running",
+        "status_age_seconds": 10.013017654418945
+      },
+      "state": "running"
+    },
+    "dynamic_relations_no_player": {
+      "state": "pending"
+    },
+    "dynamic_relations_physical_mse": {
+      "gpu": 6,
+      "pid": 115749,
+      "progress": {
+        "alerts": [],
+        "batch": 190,
+        "epoch": 1,
+        "errors": [],
+        "eta_seconds": null,
+        "stage": "training",
+        "status_age_seconds": 176.6958475112915,
+        "total_batches": 196
+      },
+      "state": "running"
+    },
+    "engineered_champion_parity": {
+      "state": "pending"
+    },
+    "engineered_entmax": {
+      "state": "pending"
+    },
+    "engineered_no_gate": {
+      "state": "pending"
+    },
+    "engineered_softmax": {
+      "state": "pending"
+    },
+    "fifth_muon_huber": {
+      "state": "pending"
+    },
+    "geometric_direct": {
+      "state": "pending"
+    },
+    "geometric_interaction": {
+      "state": "pending"
+    },
+    "geometric_no_interaction": {
+      "state": "pending"
+    },
+    "path_direct": {
+      "state": "pending"
+    },
+    "path_spline10": {
+      "state": "pending"
+    },
+    "path_spline10_arrival": {
+      "state": "pending"
+    },
+    "path_switching": {
+      "state": "pending"
+    },
+    "probability_diagonal_gaussian": {
+      "state": "pending"
+    },
+    "probability_diagonal_likelihood_only": {
+      "state": "pending"
+    },
+    "probability_low_rank_gaussian": {
+      "state": "pending"
+    },
+    "probability_mixture": {
+      "state": "pending"
+    },
+    "probability_student_t": {
+      "state": "pending"
+    },
+    "restart_fifth_no_rope_huber_seed0": {
+      "state": "pending"
+    },
+    "restart_fifth_rope_huber_seed0": {
+      "gpu": 1,
+      "pid": 115685,
+      "progress": {
+        "alerts": [],
+        "batch": 52,
+        "epoch": 3,
+        "errors": [],
+        "eta_seconds": 8661.985538866371,
+        "stage": "training",
+        "status_age_seconds": 16.01414465904236,
+        "total_batches": 196
+      },
+      "state": "running"
+    },
+    "restart_fourth_horizon34_huber_seed0": {
+      "gpu": 5,
+      "pid": 115973,
+      "progress": {
+        "alerts": [],
+        "batch": 111,
+        "epoch": 3,
+        "errors": [],
+        "eta_seconds": 7628.778254393488,
+        "stage": "training",
+        "status_age_seconds": 31.01630926132202,
+        "total_batches": 196
+      },
+      "state": "running"
+    },
+    "restart_second_recurrent_gaussian_seed0": {
+      "gpu": 3,
+      "pid": 116084,
+      "progress": {
+        "alerts": [],
+        "epoch": 3,
+        "errors": [],
+        "eta_seconds": 6063.052571799606,
+        "stage": "running",
+        "status_age_seconds": 5.0174829959869385
+      },
+      "state": "running"
+    },
+    "restart_third_dual_auxiliary_seed0": {
+      "gpu": 7,
+      "pid": 115509,
+      "progress": {
+        "alerts": [],
+        "epoch": 2,
+        "errors": [],
+        "eta_seconds": 8941.66613548994,
+        "stage": "running",
+        "status_age_seconds": 12.011818647384644
+      },
+      "state": "running"
+    },
+    "restart_third_primary_only_seed0": {
+      "state": "pending"
+    },
+    "selective_ball_features_seed0": {
+      "state": "pending"
+    },
+    "selective_no_gate_seed0": {
+      "state": "pending"
+    },
+    "selective_seed0": {
+      "gpu": 0,
+      "pid": 116407,
+      "progress": {
+        "alerts": [],
+        "epoch": 3,
+        "errors": [],
+        "eta_seconds": 5811.128382693976,
+        "stage": "running",
+        "status_age_seconds": 9.019426584243774
+      },
+      "state": "running"
+    },
+    "selective_seed1": {
+      "state": "pending"
+    },
+    "selective_seed2": {
+      "state": "pending"
+    },
+    "selective_softmax_seed0": {
+      "state": "pending"
+    }
+  },
+  "launcher_pid": 115252,
+  "plan_id": "209d8993c09f46d9be66123e87a5eaed",
+  "resource_policy": {
+    "idle_seconds": 0.0,
+    "job_min_free_mib": {
+      "champion_huber_remote_control": 2560,
+      "conditional_diffusion": 18176,
+      "conditional_flow_matching": 18176,
+      "dynamic_relations_frozen": 5888,
+      "dynamic_relations_gaussian": 5888,
+      "dynamic_relations_no_player": 5888,
+      "dynamic_relations_physical_mse": 5888,
+      "engineered_champion_parity": 2560,
+      "engineered_entmax": 2560,
+      "engineered_no_gate": 2560,
+      "engineered_softmax": 2560,
+      "fifth_muon_huber": 6912,
+      "geometric_direct": 6400,
+      "geometric_interaction": 6400,
+      "geometric_no_interaction": 6400,
+      "path_direct": 2304,
+      "path_spline10": 2304,
+      "path_spline10_arrival": 2304,
+      "path_switching": 2304,
+      "probability_diagonal_gaussian": 2304,
+      "probability_diagonal_likelihood_only": 2304,
+      "probability_low_rank_gaussian": 2304,
+      "probability_mixture": 2304,
+      "probability_student_t": 2304,
+      "restart_fifth_no_rope_huber_seed0": 6912,
+      "restart_fifth_rope_huber_seed0": 6912,
+      "restart_fourth_horizon34_huber_seed0": 3328,
+      "restart_second_recurrent_gaussian_seed0": 3072,
+      "restart_third_dual_auxiliary_seed0": 5888,
+      "restart_third_primary_only_seed0": 5888,
+      "selective_ball_features_seed0": 2304,
+      "selective_no_gate_seed0": 2304,
+      "selective_seed0": 2304,
+      "selective_seed1": 2304,
+      "selective_seed2": 2304,
+      "selective_softmax_seed0": 2304
+    },
+    "max_memory_mib": null,
+    "max_utilization": 100,
+    "min_free_mib": 2048
+  },
+  "time_utc": "2026-11-25T12:04:49.020491+00:00"
+}

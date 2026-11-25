@@ -1,0 +1,2 @@
+{"event": "preflight_gate", "counts": {"complete": 22, "running": 0, "failed": 0, "pending": 0}}
+{"event": "full_training_launched", "pid": 115252, "jobs": 36, "log": "/AIRvePFS/dair/zcy-data/nfl-trajectory/logs/full_training_launcher.log"}

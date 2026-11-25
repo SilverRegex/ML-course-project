@@ -1,0 +1,349 @@
+{
+  "status": "all_preflight_passed",
+  "profiles": [
+    {
+      "name": "preflight_champion_huber_remote_control",
+      "model": "champion",
+      "precision": "float16",
+      "controls": {},
+      "peak_gpu_memory_bytes": 758628352,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "fa43fd9cc3ab4a08c9202ddc743d57a4e170a8e1e747688e269d8afae0ba7739",
+      "prediction_sha256": "ada9b9fedc547e3c5c0451d27e9f4aaf439c882725671d5216e7bb224bcd7f50"
+    },
+    {
+      "name": "preflight_conditional_diffusion",
+      "model": "generative",
+      "precision": "float32",
+      "controls": {
+        "algorithm": "diffusion",
+        "sample_count": 8,
+        "sampling_steps": 8
+      },
+      "peak_gpu_memory_bytes": 13246327296,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "a95a54e05314b24d72208575d0b1549c2e6ec378f8ac9cb08d6d03179fc6ca54",
+      "prediction_sha256": "e318b6d725c79a8b9de9c5f56842ac45f813244418059a966b9f51d8c1e171ab"
+    },
+    {
+      "name": "preflight_conditional_flow_matching",
+      "model": "generative",
+      "precision": "float32",
+      "controls": {
+        "algorithm": "flow_matching",
+        "sample_count": 8,
+        "sampling_steps": 8
+      },
+      "peak_gpu_memory_bytes": 13246327296,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "37791f94d7407b78124dec1e6cdaa8fabb5bd854e662c3d4a66c886c34c5c010",
+      "prediction_sha256": "75e051b78364d2d9c3fdb547bd135bbe74dfcfdcb3b1276a7371c00a2f83a317"
+    },
+    {
+      "name": "preflight_dynamic_relations_gaussian",
+      "model": "dynamic_relations",
+      "precision": "float32",
+      "controls": {},
+      "peak_gpu_memory_bytes": 3322897920,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "5341b974966029a07c522aeda1a50f8166baeee66cc1268e86b62f414a31fb33",
+      "prediction_sha256": "79dc110aabc3e7822837b92f200e71946ba4e6c7cdcdfc7fa936b47b8d711a8a"
+    },
+    {
+      "name": "preflight_dynamic_relations_physical_mse",
+      "model": "dynamic_relations",
+      "precision": "float32",
+      "controls": {},
+      "peak_gpu_memory_bytes": 3322897920,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "17ff120882c4473b2a11a6cc14019ffe1f376f609bba98bbe53b8f1d2af7ee52",
+      "prediction_sha256": "20c31d343acc950098d04ff1cb09eadcb6f03591d12cf5b3827baa1b2e927596"
+    },
+    {
+      "name": "preflight_engineered_entmax",
+      "model": "engineered",
+      "precision": "float16",
+      "controls": {},
+      "peak_gpu_memory_bytes": 773867520,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "f05dd55657cd6d268f3fc0ab2d6ca3cf3bccec3b0a83ac110a14a512dd7289c4",
+      "prediction_sha256": "28dab63f8214ea9cc1780f96a20b219adec7538ea5a5d111c9039893c4fc1e37"
+    },
+    {
+      "name": "preflight_fifth_muon_huber",
+      "model": "rope_recurrent",
+      "precision": "float16",
+      "controls": {},
+      "peak_gpu_memory_bytes": 4249933824,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "c35859d724e37b2a654b53774f82ddb0ba817b8ed1ca90ad978fc2adacff6e93",
+      "prediction_sha256": "e7cac5dc26d0bbec3723370350632c6ec29a9936941bf0203d4d39f200ddbb3e"
+    },
+    {
+      "name": "preflight_geometric_interaction",
+      "model": "geometric",
+      "precision": "float32",
+      "controls": {},
+      "peak_gpu_memory_bytes": 3792181248,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "6c1d38160ede0fa73ce73df6aa92aa20a5135e41cc0e863ed4932e9924b07f8a",
+      "prediction_sha256": "702948920e54528564dbb88e5f3ae0a1902e06d267b35129a4848d3e5d0d5544"
+    },
+    {
+      "name": "preflight_path_direct",
+      "model": "path",
+      "precision": "float32",
+      "controls": {},
+      "peak_gpu_memory_bytes": 567843328,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "d01efa6bca3250f5a1c1caed0e856b23126288b034c56509e6a172222e330150",
+      "prediction_sha256": "2684371131d9e3ddb8b93cebab94a6f1dbb25b6a7c2bb0c659b0996c34af9273"
+    },
+    {
+      "name": "preflight_path_spline10",
+      "model": "path",
+      "precision": "float32",
+      "controls": {
+        "num_controls": 10,
+        "representation": "bspline"
+      },
+      "peak_gpu_memory_bytes": 567643648,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "2320108e21b834b80345e46d31736b16d896435410cc1f0fcdf6870c2fe40910",
+      "prediction_sha256": "262ad0176cd2229fa9894bf03938413c3d1d44de13057ad9d558f3616f4d0d82"
+    },
+    {
+      "name": "preflight_path_spline10_arrival",
+      "model": "path",
+      "precision": "float32",
+      "controls": {
+        "known_forecast_horizon": true,
+        "num_controls": 10,
+        "phase": "arrival_progress",
+        "representation": "bspline"
+      },
+      "peak_gpu_memory_bytes": 567976448,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "a5c17182b6162726ef31145ec2de6245de5e655cfc116aff231107f1dbd8d008",
+      "prediction_sha256": "95cdc3f6a5abfc1f74f7fd583327b8e96130de3bd085646801324b3cd9471f32"
+    },
+    {
+      "name": "preflight_path_switching",
+      "model": "path",
+      "precision": "float32",
+      "controls": {
+        "representation": "switching"
+      },
+      "peak_gpu_memory_bytes": 566567424,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "3880eb103c823527a1546bed23e490c265f043b77aa024fc8eb77dbfc275d81e",
+      "prediction_sha256": "3dcc40398d5208f351fae0b16df02b3cc8609f96595caddd69b17a071e25f8db"
+    },
+    {
+      "name": "preflight_probability_diagonal_gaussian",
+      "model": "probabilistic",
+      "precision": "float32",
+      "controls": {
+        "distribution": "diagonal_gaussian"
+      },
+      "peak_gpu_memory_bytes": 566179840,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "0ec191d041fd72bc00b76c2a7d321c5c704e3125ba84a6c82c0157e38ae01270",
+      "prediction_sha256": "2d316256edb82d1a19792557e9c0a4f4d2bde4ee6403bd5487986070159cc756"
+    },
+    {
+      "name": "preflight_probability_low_rank_gaussian",
+      "model": "probabilistic",
+      "precision": "float32",
+      "controls": {
+        "distribution": "low_rank_gaussian"
+      },
+      "peak_gpu_memory_bytes": 566202880,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "a879232dea27289f0b515ae8267021734613c365790e51ad1b1db27e50be3434",
+      "prediction_sha256": "4c4e9a8b386cf91437500c7513fab44de9a9aef0d29e022c736e4a4be9c8c865"
+    },
+    {
+      "name": "preflight_probability_mixture",
+      "model": "probabilistic",
+      "precision": "float32",
+      "controls": {
+        "distribution": "mixture"
+      },
+      "peak_gpu_memory_bytes": 566218240,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "b5237ac7e562c992c92aa96bad04cae8adb639b0832872e26eed961aa800c38d",
+      "prediction_sha256": "66c501d520ca6ad5512e913869d6229dc613ed5de7da00b1ed1064818f841a5c"
+    },
+    {
+      "name": "preflight_probability_student_t",
+      "model": "probabilistic",
+      "precision": "float32",
+      "controls": {
+        "distribution": "student_t"
+      },
+      "peak_gpu_memory_bytes": 566187520,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "d45ffc35e10eec1a61d99daefcf49bbdcbed50b447eb6645280e4960dd91546b",
+      "prediction_sha256": "8ccb84165da75ebec3c4883db85c17dc46cdce189b52914d65905ad12ed9c751"
+    },
+    {
+      "name": "preflight_restart_fifth_rope_huber_seed0",
+      "model": "rope_recurrent",
+      "precision": "float16",
+      "controls": {},
+      "peak_gpu_memory_bytes": 4258989056,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "28bcc9e81bbc7f9572e275ec97b3f0699e27e469e7a2b975b02c4aeaaaf87db4",
+      "prediction_sha256": "a7fd64af72273b0b50535c5c9535e8e45e950e9df7a269660d1f86bed50ec444"
+    },
+    {
+      "name": "preflight_restart_fourth_horizon34_huber_seed0",
+      "model": "target_interaction",
+      "precision": "float16",
+      "controls": {
+        "prediction_horizon": 34
+      },
+      "peak_gpu_memory_bytes": 1430437376,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "f7957793b05dc5a1e47dc9ae250bac1aecf77ced0d72c55b73fc8d177ee675c4",
+      "prediction_sha256": "aa83c41ece55ab3a8915d8d57c65cce77335b5401dc08bd98862c6cb3e49e2dd"
+    },
+    {
+      "name": "preflight_restart_second_recurrent_gaussian_seed0",
+      "model": "recurrent_delta",
+      "precision": "float16",
+      "controls": {},
+      "peak_gpu_memory_bytes": 1072166912,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "dfd1e9d632e1b16dca2d65f620d502fd225f1771dec1bd3e1f3b239e5921878b",
+      "prediction_sha256": "9e44be84aa6ac79a3afed08799e8799d8845800b878ea70f3dda6051be31588f"
+    },
+    {
+      "name": "preflight_restart_third_dual_auxiliary_seed0",
+      "model": "dual_auxiliary",
+      "precision": "float16",
+      "controls": {},
+      "peak_gpu_memory_bytes": 3373889536,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "c9fc9a0972f748bc92e8351305e3f69270c0ab7de09a7b84f31f77c53701fb3f",
+      "prediction_sha256": "928f0a671bdf9bc6e63675da4a914815d196554fb21ad11e83c7c8178f1b7159"
+    },
+    {
+      "name": "preflight_restart_third_primary_only_seed0",
+      "model": "dual_auxiliary",
+      "precision": "float16",
+      "controls": {},
+      "peak_gpu_memory_bytes": 3346783232,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "f111fbde7a4beff3869fe542e5599b98c59e2a5e453c0aa91896461b8d21fdd1",
+      "prediction_sha256": "4e9e0d0ee12e88cd9484a4885013a7abf0f1281ef72c9f1e5718023606066ae1"
+    },
+    {
+      "name": "preflight_selective_seed0",
+      "model": "selective",
+      "precision": "float16",
+      "controls": {},
+      "peak_gpu_memory_bytes": 459437056,
+      "optimizer_steps": 4,
+      "ema_updates_expected": 4,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "checkpoint_sha256": "3a39db0eccc338607fc9d54c813a323780cb50a6b44b7df65d3d2749f504e4f0",
+      "prediction_sha256": "965b370e314db65ec35f04b84b9ba0f17042edbd69aee37d66b667305cc8431b"
+    }
+  ],
+  "gpu_scope": "All authorized remote cards with sufficient free memory, including busy compute",
+  "plan_path": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_admission/training_plan.json",
+  "job_count": 36,
+  "source_commit": "bc92b32430d2bf1dfc19893ad2d81e4ee1028449",
+  "launcher_pid": 115252,
+  "command": [
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/.venv-neural/bin/python",
+    "scripts/run_leading_experiments.py",
+    "--plan",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_admission/training_plan.json",
+    "--root",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round",
+    "--parallel",
+    "8",
+    "--batch-size",
+    "64",
+    "--workers",
+    "0",
+    "--threads",
+    "2",
+    "--max-utilization",
+    "100",
+    "--idle-seconds",
+    "0",
+    "--min-free-mib",
+    "2048",
+    "--poll-interval",
+    "15"
+  ],
+  "log": "/AIRvePFS/dair/zcy-data/nfl-trajectory/logs/full_training_launcher.log"
+}

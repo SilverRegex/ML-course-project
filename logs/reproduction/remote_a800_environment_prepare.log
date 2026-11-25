@@ -1,0 +1,6 @@
+{"event": "waiting_for_archive_manifest"}
+{"event": "waiting_for_archive_manifest"}
+3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]
+2.6.0+cu124 12.4
+Copied environment imports passed
+{"status": "verified_ready", "archive_sha256": "1eb131d742d2699ae61c1b74c9a3955ee4232e6017e22a5e970c0d4fb2532b53", "python": "/AIRvePFS/dair/zcy-data/nfl-trajectory/envs/neural/bin/python", "base_python": "/AIRvePFS/dair/zcy-data/zcy-home/miniconda3/bin/python", "global_configuration_changed": false}

@@ -1,0 +1,29 @@
+{
+  "pid": 105326,
+  "command": [
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/.venv-neural/bin/python",
+    "scripts/run_leading_experiments.py",
+    "--plan",
+    "research/remote_a800/preflight_plan.json",
+    "--root",
+    "out/neural/remote_a800_preflight",
+    "--parallel",
+    "5",
+    "--batch-size",
+    "64",
+    "--workers",
+    "0",
+    "--threads",
+    "2",
+    "--max-utilization",
+    "100",
+    "--idle-seconds",
+    "0",
+    "--min-free-mib",
+    "2048",
+    "--poll-interval",
+    "10"
+  ],
+  "log": "/AIRvePFS/dair/zcy-data/nfl-trajectory/logs/preflight_launcher.log",
+  "phase": "CUDA preflight only"
+}

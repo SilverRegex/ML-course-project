@@ -1,5 +1,14 @@
 # Independent implementation phase
 
+Latest execution state: the user authorized GPU work on SSH host `t_a800`, on
+all cards with sufficient remaining VRAM. This supersedes the CPU-only phase
+and earlier cards0/1 limit for remote execution. CPU implementation acceptance
+below remains historical evidence. CUDA support was subsequently added;
+22 remote preflights completed, plus six generative CUDA checks. The 36-job
+full queue is active, with up to eight simultaneous jobs and per-family measured
+VRAM admission. See `research/remote_a800/deployment.json`, `admission/` and
+`launch_protocol.md`. Local GPUs remain unused.
+
 The user requested NEW independent threads to implement the primary exploration
 directions, with no GPU work until explicit approval. Six `codex exec` threads
 were launched without a model override, each with empty CUDA_VISIBLE_DEVICES.
@@ -126,7 +135,8 @@ the coordinator owns common contracts, EMA/checkpoint integration and uniform
 cached-data acceptance. No global daemon/configuration restart was performed.
 Do not relaunch invisible CLI workers as a substitute for visible Codex tasks.
 
-**GPU state:** no GPU model job is running. GPU use is forbidden until the user
-explicitly approves it; future assignments remain limited to cards0/1. The old
-multi-GPU launcher and best-only interrupted runs must not be resumed. Prepared
-plans and CPU-verified implementations do not constitute approval to launch.
+**GPU state:** the new remote queue is active on `t_a800` under explicit user
+authorization. Best-only interrupted runs restart from their declared seeds in
+new directories; they are never represented as exact continuation. Completed
+old results stay intact. New runs save complete states. Local GPUs remain idle
+with respect to this project, and no Kaggle submission is part of this launch.
