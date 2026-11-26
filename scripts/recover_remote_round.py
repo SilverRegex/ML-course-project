@@ -36,8 +36,16 @@ def write(path, value, immutable=False):
     path = Path(path)
     data = json.dumps(value, indent=2, allow_nan=False) + '\n'
     if immutable:
-        with path.open('x') as stream:
-            stream.write(data)
+        # A failed write must never expose a truncated immutable JSON record.
+        temporary = path.with_name(path.name + '.prepare-' + uuid.uuid4().hex)
+        try:
+            with temporary.open('x') as stream:
+                stream.write(data)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.link(temporary, path)  # atomic publish, refuses existing target
+        finally:
+            temporary.unlink(missing_ok=True)
     else:
         temporary = path.with_suffix(path.suffix + '.partial')
         temporary.write_text(data)
@@ -143,6 +151,30 @@ def adoption_record(record, recovery):
     return dict(record, command=expected)
 
 
+def reconcile_launch_intent(record, intent, processes, launcher, environment_reader):
+    """Find an exact child after spawn-before-receipt; never spawn from intent.
+
+    An absent child leaves an ambiguous/failed attempt, not permission to retry.
+    Creation time and explicit environment bind a newly discovered process to
+    the recorded attempt. Multiple unrelated masters remain an error.
+    """
+    expected = adoption_record(record, intent)
+    if (intent.get('output') != record['output'] or
+            intent.get('environment') != record['environment'] or
+            not isinstance(intent.get('prepared_at'), (int, float))):
+        raise ValueError('Launch intent disagrees with original output/environment/time')
+    process = launcher.matching_process(expected, processes)
+    if process is None:
+        return None
+    if process.created < intent['prepared_at'] - .01:
+        raise ValueError('Discovered process predates launch intent')
+    environment = environment_reader(process.pid)
+    if any(environment.get(key) != value for key, value in intent['environment'].items()):
+        raise ValueError('Discovered process environment differs from launch intent')
+    return dict(pid=process.pid, created=process.created, command=expected['command'],
+                gpu=record['gpu'], resumed=intent['resumed'], log=intent['log'])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
@@ -203,6 +235,14 @@ def main():
             records[name] = record
             recovery_path = ledger / (name + '.process.json')
             recovery = read(recovery_path) if recovery_path.exists() else None
+            intent_path = ledger / (name + '.intent.json')
+            intent = read(intent_path) if intent_path.exists() else None
+            if recovery is None and intent is not None:
+                recovery = reconcile_launch_intent(record, intent, launcher.process_inventory(), launcher,
+                                                    lambda pid: psutil.Process(pid).environ())
+                if recovery is not None:
+                    write(recovery_path, recovery, immutable=True)
+                    event('reconciled_spawn_without_receipt', name=name, **recovery)
             identity_path = root / 'jobs' / (name + '.process.json')
             identity = recovery or (read(identity_path) if identity_path.exists() else None)
             inventory = launcher.process_inventory()
@@ -228,8 +268,16 @@ def main():
             if name in args.abort_job:
                 states[name] = dict(state='failed', error='Explicitly stopped for documented optimizer instability; no automatic retry')
                 continue
-            if recovery is not None:
+            if recovery is not None and recovery.get('resumed'):
                 states[name] = dict(state='failed', error='Prior explicit recovery exited; retained without retry')
+                continue
+            if intent is not None:
+                states[name] = dict(state='failed', error='Recorded launch intent has no live child or complete result; no duplicate attempt')
+                event('unresolved_launch_intent', name=name)
+                continue
+            if not (run / 'training_state/latest.json').is_file():
+                states[name] = dict(state='failed', error='Launch record without live child or complete state; inspect before explicit retry')
+                event('unresolved_original_launch', name=name)
                 continue
             command, pointer = resume_command(record, run)
             # A failed next save may have created a selected dir but never committed
@@ -332,9 +380,25 @@ def main():
                 write(root / 'jobs' / (name + '.json'), record, immutable=True)
                 records[name] = record
                 log = root / 'logs' / (name + '.log')
-            with log.open('xb') as stream:
-                child = subprocess.Popen(command, cwd=frozen, env=environment, stdout=stream,
-                                         stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+            intent = dict(prepared_at=time.time(), command=command, gpu=gpu.index,
+                          resumed=name in retries, output=str(run),
+                          environment=records[name]['environment'], log=str(log))
+            try:
+                # Commit intent before touching the log or creating any child.
+                receipt = ledger / (name + '.process.json')
+                if name in retries and receipt.exists():
+                    prior = read(receipt)
+                    if prior.get('resumed'):
+                        raise ValueError('A continuation was already recorded; no duplicate launch')
+                    receipt.rename(ledger / (name + '.original_process.json'))
+                write(ledger / (name + '.intent.json'), intent, immutable=True)
+                with log.open('xb') as stream:
+                    child = subprocess.Popen(command, cwd=frozen, env=environment, stdout=stream,
+                                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+            except OSError as error:
+                states[name] = dict(state='failed', error='Launch preparation/spawn failed: ' + str(error))
+                event('launch_attempt_failed', name=name, error=str(error))
+                continue
             info = dict(pid=child.pid, created=psutil.Process(child.pid).create_time(), command=command,
                         gpu=gpu.index, resumed=name in retries, log=str(log))
             active[name] = info

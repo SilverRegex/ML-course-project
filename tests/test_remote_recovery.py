@@ -133,3 +133,57 @@ def test_adoption_uses_exact_logged_resume_command():
 def test_adoption_rejects_command_or_gpu_mutation(changed):
     with pytest.raises(ValueError, match='command or GPU'):
         recovery.adoption_record({'command': ['python', 'train.py'], 'gpu': 2}, changed)
+
+
+def test_spawn_before_receipt_is_adopted_from_durable_intent():
+    import run_leading_experiments as launcher
+    record = {'command': ['python', 'train.py', '--output', '/fixed/run'],
+              'gpu': 2, 'output': '/fixed/run', 'environment': {'CUDA_VISIBLE_DEVICES': '2'}}
+    intent = dict(record, command=record['command'] + ['--resume'], resumed=True,
+                  prepared_at=100., log='/fixed/resume.log')
+    process = launcher.Process(123, 101., tuple(intent['command']))
+    result = recovery.reconcile_launch_intent(record, intent, [process], launcher,
+                                              lambda pid: {'CUDA_VISIBLE_DEVICES': '2'})
+    assert result == dict(pid=123, created=101., command=intent['command'], gpu=2,
+                          resumed=True, log='/fixed/resume.log')
+    assert recovery.reconcile_launch_intent(record, intent, [], launcher, lambda pid: {}) is None
+
+
+@pytest.mark.parametrize('bad_time,bad_environment', [(True, False), (False, True)])
+def test_launch_intent_does_not_adopt_unbound_process(bad_time, bad_environment):
+    import run_leading_experiments as launcher
+    record = {'command': ['python', 'train.py', '--output', '/fixed/run'],
+              'gpu': 2, 'output': '/fixed/run', 'environment': {'CUDA_VISIBLE_DEVICES': '2'}}
+    intent = dict(record, resumed=False, prepared_at=100., log='/fixed/train.log')
+    process = launcher.Process(123, 99. if bad_time else 101., tuple(record['command']))
+    with pytest.raises(ValueError, match='predates|environment'):
+        recovery.reconcile_launch_intent(record, intent, [process], launcher,
+                                         lambda pid: {'CUDA_VISIBLE_DEVICES': '3' if bad_environment else '2'})
+
+
+def test_launch_intent_rejects_changed_output_before_process_adoption():
+    import run_leading_experiments as launcher
+    record = {'command': ['python', 'train.py'], 'gpu': 2, 'output': '/fixed/run', 'environment': {}}
+    intent = dict(record, output='/different/run', resumed=False, prepared_at=100., log='/log')
+    with pytest.raises(ValueError, match='output/environment'):
+        recovery.reconcile_launch_intent(record, intent, [], launcher, lambda pid: {})
+
+
+def test_failed_immutable_publication_never_leaves_partial_record(tmp_path, monkeypatch):
+    target = tmp_path / 'intent.json'
+    def full(fd):
+        raise OSError('disk full during flush')
+    monkeypatch.setattr(recovery.os, 'fsync', full)
+    with pytest.raises(OSError, match='disk full'):
+        recovery.write(target, {'intent': 'complete'}, immutable=True)
+    assert not target.exists()
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_immutable_publication_refuses_overwrite(tmp_path):
+    target = tmp_path / 'intent.json'
+    recovery.write(target, {'original': True}, immutable=True)
+    with pytest.raises(FileExistsError):
+        recovery.write(target, {'replacement': True}, immutable=True)
+    assert json.loads(target.read_text()) == {'original': True}
+    assert [p.name for p in tmp_path.iterdir()] == ['intent.json']
