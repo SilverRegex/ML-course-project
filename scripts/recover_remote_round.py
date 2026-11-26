@@ -151,6 +151,13 @@ def adoption_record(record, recovery):
     return dict(record, command=expected)
 
 
+def recorded_gpu(devices, record):
+    matches = [gpu for gpu in devices if gpu.index == record['gpu']]
+    if len(matches) != 1 or matches[0].uuid != record.get('gpu_uuid'):
+        raise ValueError('Recorded physical GPU index/UUID changed; explicit reassignment required')
+    return matches
+
+
 def reconcile_launch_intent(record, intent, processes, launcher, environment_reader):
     """Find an exact child after spawn-before-receipt; never spawn from intent.
 
@@ -352,7 +359,12 @@ def main():
             threshold = job.min_free_mib if job.min_free_mib is not None else 2048
             if name in retries:
                 # Preserve original physical GPU selection in the recovery record.
-                devices = [d for d in devices if d.index == records[name]['gpu']]
+                try:
+                    devices = recorded_gpu(devices, records[name])
+                except ValueError as error:
+                    states[name] = dict(state='failed', error=str(error))
+                    event('gpu_identity_changed', name=name, error=str(error))
+                    continue
             gpu = launcher.available_gpu(devices, {d.index for d in devices}, reserved,
                                          utilization_limit=100, min_free_mib=threshold)
             if gpu is None:

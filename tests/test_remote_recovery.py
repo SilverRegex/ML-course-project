@@ -187,3 +187,12 @@ def test_immutable_publication_refuses_overwrite(tmp_path):
         recovery.write(target, {'replacement': True}, immutable=True)
     assert json.loads(target.read_text()) == {'original': True}
     assert [p.name for p in tmp_path.iterdir()] == ['intent.json']
+
+
+def test_resume_requires_original_physical_gpu_uuid():
+    import run_leading_experiments as launcher
+    gpu = launcher.GPU(2, 'original-device', 1000, 100, 70000, 80000)
+    assert recovery.recorded_gpu([gpu], {'gpu': 2, 'gpu_uuid': 'original-device'}) == [gpu]
+    for record in [{'gpu': 2, 'gpu_uuid': 'replacement-device'}, {'gpu': 3, 'gpu_uuid': 'original-device'}]:
+        with pytest.raises(ValueError, match='index/UUID'):
+            recovery.recorded_gpu([gpu], record)
