@@ -1,0 +1,306 @@
+{
+  "gpu_error": null,
+  "gpus": [
+    {
+      "free_mib": 11624,
+      "index": 0,
+      "memory_mib": 69604,
+      "total_mib": 81920,
+      "utilization": 100,
+      "uuid": "GPU-b97eed80-bc2d-6f28-ff74-a7d83ccd2cd1"
+    },
+    {
+      "free_mib": 39196,
+      "index": 1,
+      "memory_mib": 42032,
+      "total_mib": 81920,
+      "utilization": 65,
+      "uuid": "GPU-66a270d6-41b0-1c26-de27-5284a5375f22"
+    },
+    {
+      "free_mib": 17222,
+      "index": 2,
+      "memory_mib": 64006,
+      "total_mib": 81920,
+      "utilization": 68,
+      "uuid": "GPU-b89423ca-8e22-3c47-18bc-6a42b19afb1b"
+    },
+    {
+      "free_mib": 9056,
+      "index": 3,
+      "memory_mib": 72172,
+      "total_mib": 81920,
+      "utilization": 100,
+      "uuid": "GPU-84446106-909d-5648-1845-b928d77e0588"
+    },
+    {
+      "free_mib": 25758,
+      "index": 4,
+      "memory_mib": 55470,
+      "total_mib": 81920,
+      "utilization": 100,
+      "uuid": "GPU-9047ee6d-59a7-c6fe-af05-6ec70027fc7f"
+    },
+    {
+      "free_mib": 9265,
+      "index": 5,
+      "memory_mib": 71963,
+      "total_mib": 81920,
+      "utilization": 100,
+      "uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07"
+    },
+    {
+      "free_mib": 13360,
+      "index": 6,
+      "memory_mib": 67868,
+      "total_mib": 81920,
+      "utilization": 100,
+      "uuid": "GPU-8ccebcb7-201e-758b-7a8d-4294fd314aac"
+    },
+    {
+      "free_mib": 31322,
+      "index": 7,
+      "memory_mib": 49906,
+      "total_mib": 81920,
+      "utilization": 100,
+      "uuid": "GPU-87b548e0-a738-a2d8-6e96-6d770b0dfb32"
+    }
+  ],
+  "jobs": {
+    "champion_huber_remote_control": {
+      "state": "complete"
+    },
+    "conditional_diffusion": {
+      "gpu": 4,
+      "pid": 103592,
+      "progress": {
+        "alerts": [],
+        "epoch": null,
+        "errors": [],
+        "eta_seconds": null,
+        "stage": "starting",
+        "status_age_seconds": 26.385982990264893
+      },
+      "state": "running"
+    },
+    "conditional_flow_matching": {
+      "gpu": 0,
+      "pid": 103560,
+      "progress": {
+        "alerts": [],
+        "epoch": null,
+        "errors": [],
+        "eta_seconds": null,
+        "stage": "starting",
+        "status_age_seconds": 26.86178231239319
+      },
+      "state": "running"
+    },
+    "dynamic_relations_frozen": {
+      "error": "Existing incomplete job has no matching live child; not restarted",
+      "state": "failed"
+    },
+    "dynamic_relations_gaussian": {
+      "error": "Existing incomplete job has no matching live child; not restarted",
+      "state": "failed"
+    },
+    "dynamic_relations_no_player": {
+      "error": "Existing incomplete job has no matching live child; not restarted",
+      "state": "failed"
+    },
+    "dynamic_relations_physical_mse": {
+      "error": "Existing incomplete job has no matching live child; not restarted",
+      "state": "failed"
+    },
+    "engineered_champion_parity": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/engineered_champion_parity.source'",
+      "state": "failed"
+    },
+    "engineered_entmax": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/engineered_entmax.source'",
+      "state": "failed"
+    },
+    "engineered_no_gate": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/engineered_no_gate.source'",
+      "state": "failed"
+    },
+    "engineered_softmax": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/engineered_softmax.source'",
+      "state": "failed"
+    },
+    "fifth_muon_huber": {
+      "gpu": 7,
+      "pid": 104174,
+      "progress": {
+        "alerts": [],
+        "epoch": null,
+        "errors": [],
+        "eta_seconds": null,
+        "stage": "starting",
+        "status_age_seconds": 22.162182331085205
+      },
+      "state": "running"
+    },
+    "geometric_direct": {
+      "gpu": 3,
+      "pid": 103413,
+      "progress": {
+        "alerts": [],
+        "epoch": null,
+        "errors": [],
+        "eta_seconds": null,
+        "stage": "starting",
+        "status_age_seconds": 28.608310222625732
+      },
+      "state": "running"
+    },
+    "geometric_interaction": {
+      "error": "Existing incomplete job has no matching live child; not restarted",
+      "state": "failed"
+    },
+    "geometric_no_interaction": {
+      "gpu": 2,
+      "pid": 103251,
+      "progress": {
+        "alerts": [],
+        "epoch": null,
+        "errors": [],
+        "eta_seconds": null,
+        "stage": "starting",
+        "status_age_seconds": 29.061365604400635
+      },
+      "state": "running"
+    },
+    "path_direct": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/path_direct.source'",
+      "state": "failed"
+    },
+    "path_spline10": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/path_spline10.source'",
+      "state": "failed"
+    },
+    "path_spline10_arrival": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/path_spline10_arrival.source'",
+      "state": "failed"
+    },
+    "path_switching": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/path_switching.source'",
+      "state": "failed"
+    },
+    "probability_diagonal_gaussian": {
+      "state": "complete"
+    },
+    "probability_diagonal_likelihood_only": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/probability_diagonal_likelihood_only.source'",
+      "state": "failed"
+    },
+    "probability_low_rank_gaussian": {
+      "error": "Existing incomplete job has no matching live child; not restarted",
+      "state": "failed"
+    },
+    "probability_mixture": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/probability_mixture.source'",
+      "state": "failed"
+    },
+    "probability_student_t": {
+      "error": "Existing incomplete job has no matching live child; not restarted",
+      "state": "failed"
+    },
+    "restart_fifth_no_rope_huber_seed0": {
+      "gpu": 1,
+      "pid": 103221,
+      "progress": {
+        "alerts": [],
+        "epoch": null,
+        "errors": [],
+        "eta_seconds": null,
+        "stage": "starting",
+        "status_age_seconds": 29.543515920639038
+      },
+      "state": "running"
+    },
+    "restart_fifth_rope_huber_seed0": {
+      "state": "complete"
+    },
+    "restart_fourth_horizon34_huber_seed0": {
+      "state": "complete"
+    },
+    "restart_second_recurrent_gaussian_seed0": {
+      "state": "complete"
+    },
+    "restart_third_dual_auxiliary_seed0": {
+      "state": "complete"
+    },
+    "restart_third_primary_only_seed0": {
+      "state": "complete"
+    },
+    "selective_ball_features_seed0": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/selective_ball_features_seed0.source'",
+      "state": "failed"
+    },
+    "selective_no_gate_seed0": {
+      "error": "[Errno 17] File exists: '/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round/jobs/selective_no_gate_seed0.source'",
+      "state": "failed"
+    },
+    "selective_seed0": {
+      "state": "complete"
+    },
+    "selective_seed1": {
+      "state": "complete"
+    },
+    "selective_seed2": {
+      "state": "complete"
+    },
+    "selective_softmax_seed0": {
+      "error": "Existing incomplete job has no matching live child; not restarted",
+      "state": "failed"
+    }
+  },
+  "launcher_pid": 103174,
+  "plan_id": "209d8993c09f46d9be66123e87a5eaed",
+  "resource_policy": {
+    "idle_seconds": 0.0,
+    "job_min_free_mib": {
+      "champion_huber_remote_control": 2560,
+      "conditional_diffusion": 18176,
+      "conditional_flow_matching": 18176,
+      "dynamic_relations_frozen": 5888,
+      "dynamic_relations_gaussian": 5888,
+      "dynamic_relations_no_player": 5888,
+      "dynamic_relations_physical_mse": 5888,
+      "engineered_champion_parity": 2560,
+      "engineered_entmax": 2560,
+      "engineered_no_gate": 2560,
+      "engineered_softmax": 2560,
+      "fifth_muon_huber": 6912,
+      "geometric_direct": 6400,
+      "geometric_interaction": 6400,
+      "geometric_no_interaction": 6400,
+      "path_direct": 2304,
+      "path_spline10": 2304,
+      "path_spline10_arrival": 2304,
+      "path_switching": 2304,
+      "probability_diagonal_gaussian": 2304,
+      "probability_diagonal_likelihood_only": 2304,
+      "probability_low_rank_gaussian": 2304,
+      "probability_mixture": 2304,
+      "probability_student_t": 2304,
+      "restart_fifth_no_rope_huber_seed0": 6912,
+      "restart_fifth_rope_huber_seed0": 6912,
+      "restart_fourth_horizon34_huber_seed0": 3328,
+      "restart_second_recurrent_gaussian_seed0": 3072,
+      "restart_third_dual_auxiliary_seed0": 5888,
+      "restart_third_primary_only_seed0": 5888,
+      "selective_ball_features_seed0": 2304,
+      "selective_no_gate_seed0": 2304,
+      "selective_seed0": 2304,
+      "selective_seed1": 2304,
+      "selective_seed2": 2304,
+      "selective_softmax_seed0": 2304
+    },
+    "max_memory_mib": null,
+    "max_utilization": 100,
+    "min_free_mib": 2048
+  },
+  "time_utc": "2026-11-26T02:23:00.495287+00:00"
+}
