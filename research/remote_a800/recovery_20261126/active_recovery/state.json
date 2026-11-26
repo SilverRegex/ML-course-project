@@ -1,6 +1,6 @@
 {
-  "time_utc": "2026-11-26T03:27:50.296507+00:00",
-  "launcher_pid": 25864,
+  "time_utc": "2026-11-26T03:31:43.807038+00:00",
+  "launcher_pid": 40868,
   "plan_id": "209d8993c09f46d9be66123e87a5eaed",
   "jobs": {
     "champion_huber_remote_control": {
@@ -23,12 +23,12 @@
       "gpu": 6,
       "progress": {
         "stage": "training",
-        "epoch": 90,
-        "eta_seconds": 5307.722242643492,
+        "epoch": 91,
+        "eta_seconds": 5136.56374399364,
         "errors": [],
-        "status_age_seconds": 45.98611807823181,
+        "status_age_seconds": 108.78569865226746,
         "alerts": [],
-        "batch": 38,
+        "batch": 115,
         "total_batches": 196
       }
     },
@@ -49,12 +49,12 @@
       "gpu": 7,
       "progress": {
         "stage": "training",
-        "epoch": 56,
-        "eta_seconds": 6344.453904653138,
+        "epoch": 59,
+        "eta_seconds": 6036.82756553192,
         "errors": [],
-        "status_age_seconds": 75.98984479904175,
+        "status_age_seconds": 30.78936529159546,
         "alerts": [],
-        "batch": 136,
+        "batch": 34,
         "total_batches": 196
       }
     },
@@ -71,12 +71,14 @@
       "pid": 103221,
       "gpu": 1,
       "progress": {
-        "stage": "running",
-        "epoch": 57,
-        "eta_seconds": 4306.123067978966,
+        "stage": "training",
+        "epoch": 61,
+        "eta_seconds": 4093.9313930794597,
         "errors": [],
-        "status_age_seconds": 2.2103676795959473,
-        "alerts": []
+        "status_age_seconds": 37.792383670806885,
+        "alerts": [],
+        "batch": 97,
+        "total_batches": 196
       }
     },
     "geometric_no_interaction": {
@@ -85,12 +87,12 @@
       "gpu": 2,
       "progress": {
         "stage": "training",
-        "epoch": 30,
-        "eta_seconds": 11899.265763740086,
+        "epoch": 32,
+        "eta_seconds": 11640.036435453521,
         "errors": [],
-        "status_age_seconds": 106.21337127685547,
+        "status_age_seconds": 77.79428935050964,
         "alerts": [],
-        "batch": 150,
+        "batch": 89,
         "total_batches": 196
       }
     },
@@ -103,12 +105,12 @@
       "gpu": 3,
       "progress": {
         "stage": "training",
-        "epoch": 18,
-        "eta_seconds": 23176.416799807594,
+        "epoch": 19,
+        "eta_seconds": 22846.385294968884,
         "errors": [],
-        "status_age_seconds": 73.21599173545837,
+        "status_age_seconds": 99.79671859741211,
         "alerts": [],
-        "batch": 65,
+        "batch": 93,
         "total_batches": 196
       }
     },
@@ -137,12 +139,12 @@
       "gpu": 5,
       "progress": {
         "stage": "training",
-        "epoch": 18,
-        "eta_seconds": 6765.349482889999,
+        "epoch": 22,
+        "eta_seconds": 6448.533123438911,
         "errors": [],
-        "status_age_seconds": 51.220601081848145,
+        "status_age_seconds": 33.801316022872925,
         "alerts": [],
-        "batch": 156,
+        "batch": 104,
         "total_batches": 196
       }
     },
@@ -168,12 +170,12 @@
       "gpu": 0,
       "progress": {
         "stage": "training",
-        "epoch": 29,
-        "eta_seconds": 12389.25938094354,
+        "epoch": 31,
+        "eta_seconds": 12084.061915364116,
         "errors": [],
-        "status_age_seconds": 128.222576379776,
+        "status_age_seconds": 103.80322551727295,
         "alerts": [],
-        "batch": 191,
+        "batch": 182,
         "total_batches": 196
       }
     },
@@ -182,12 +184,14 @@
       "pid": 103592,
       "gpu": 4,
       "progress": {
-        "stage": "running",
-        "epoch": 38,
-        "eta_seconds": 8388.753737293577,
+        "stage": "training",
+        "epoch": 41,
+        "eta_seconds": 8160.014593392611,
         "errors": [],
-        "status_age_seconds": 11.293215990066528,
-        "alerts": []
+        "status_age_seconds": 51.80506777763367,
+        "alerts": [],
+        "batch": 125,
+        "total_batches": 196
       }
     },
     "path_direct": {

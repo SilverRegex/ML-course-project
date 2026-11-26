@@ -48,3 +48,14 @@ still requires inspecting the ledger and live process inventory; this is not
 an automatic retry service. The next research controller is deliberately still
 blocked on the explicitly failed original Muon configuration, pending recorded
 experiment disposition rather than pretending all36 jobs succeeded.
+
+Crash-window hardening (`6829e69`) additionally publishes a durable launch intent
+before log creation or `Popen`. Restart can reconcile a spawn without a process
+receipt using the exact command, GPU environment, creation time, and output;
+missing/ambiguous attempts fail per job without duplicate launch. Immutable
+JSON publication now uses a synced temporary file and atomic no-overwrite hard
+link, so a partial write cannot leave a visible truncated intent/receipt.
+Original-process adoption does not consume its one explicit continuation.
+The v3 monitor (PID40868) successfully adopted the same eight live trainers at
+11:31 Beijing. Seventeen targeted recovery tests passed; the earlier 1887-test
+full regression predates these last crash-window changes.
