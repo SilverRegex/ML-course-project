@@ -7,6 +7,7 @@ import random
 import numpy as np
 import pytest
 import torch
+from pathlib import Path
 
 from nfl_training_state import capture_rng, restore_rng, save_training_state, load_training_state, restore_training_state
 import train_champion_reference as reference_runner
@@ -55,12 +56,117 @@ def update(objects):
     return order, sample
 
 
-def save(directory, objects, completed_pass=2):
+def save(directory, objects, completed_pass=2, selection=None):
     model, optimizer, scheduler, scaler, ema, generator = objects
     return save_training_state(directory, identity={'cache': 'verified', 'recipe': 'same'}, model=model,
                                optimizer=optimizer, scheduler=scheduler, scaler=scaler, ema=ema,
                                generator=generator, completed_pass=completed_pass, best_pass=1,
-                               best_score=.7, elapsed_seconds=12.)
+                               best_score=.7, elapsed_seconds=12., selection=selection)
+
+
+def selected_artifacts(directory, pass_index):
+    selected = directory / 'selected' / f'pass_{pass_index:06d}'
+    selected.mkdir(parents=True)
+    result = {}
+    for name in ('best.pt', 'validation_predictions.parquet'):
+        path = selected / name
+        path.write_bytes(f'{pass_index}:{name}'.encode())
+        from nfl_training_state import file_hash
+        result[name] = {'file': str(path.relative_to(directory)), 'sha256': file_hash(path)}
+    return result
+
+
+def test_selection_retention_prunes_only_older_complete_unreferenced(tmp_path):
+    objects = setup()
+    selected_artifacts(tmp_path, 1)
+    referenced = selected_artifacts(tmp_path, 2)
+    selected_artifacts(tmp_path, 3)
+    selected_artifacts(tmp_path, 5)  # Current pass is retained even if unreferenced.
+    selected_artifacts(tmp_path, 6)  # Future/in-flight pass.
+    partial = tmp_path / 'selected/pass_000004'
+    partial.mkdir()
+    (partial / 'best.pt.partial').write_bytes(b'not committed')
+    unknown = tmp_path / 'selected/staging'
+    unknown.mkdir()
+    (unknown / 'work').write_bytes(b'in-flight')
+    save(tmp_path, objects, completed_pass=5, selection=referenced)
+    assert not (tmp_path / 'selected/pass_000001').exists()
+    assert not (tmp_path / 'selected/pass_000003').exists()
+    for name in ('pass_000002', 'pass_000004', 'pass_000005', 'pass_000006', 'staging'):
+        assert (tmp_path / 'selected' / name).exists(), name
+    payload = load_training_state(tmp_path / 'latest.json', {'cache': 'verified', 'recipe': 'same'})
+    assert payload['selection'] == referenced
+    for record in referenced.values():
+        assert (tmp_path / record['file']).is_file()
+
+
+def test_selection_retention_remains_bounded_across_new_best_commits(tmp_path):
+    objects = setup()
+    for pass_index in range(1, 5):
+        selection = selected_artifacts(tmp_path, pass_index)
+        save(tmp_path, objects, completed_pass=pass_index, selection=selection)
+        assert [path.name for path in (tmp_path / 'selected').iterdir()] == [f'pass_{pass_index:06d}']
+    assert [path.name for path in tmp_path.glob('pass_*.pt')] == ['pass_000004.pt']
+
+
+def test_selection_pointer_failure_preserves_old_state_and_all_artifacts(tmp_path, monkeypatch):
+    objects = setup()
+    first_selection = selected_artifacts(tmp_path, 1)
+    first = save(tmp_path, objects, completed_pass=1, selection=first_selection)
+    second_selection = selected_artifacts(tmp_path, 2)
+    pointer = tmp_path / 'latest.json'
+    old_pointer = pointer.read_bytes()
+    old_artifacts = {path: path.read_bytes() for path in (tmp_path / 'selected').rglob('*') if path.is_file()}
+    replace = Path.replace
+    def fail_pointer(path, target):
+        if path.name == 'latest.json.partial':
+            raise OSError('Simulated pointer publication failure')
+        return replace(path, target)
+    monkeypatch.setattr(Path, 'replace', fail_pointer)
+    with pytest.raises(OSError, match='pointer publication'):
+        save(tmp_path, objects, completed_pass=2, selection=second_selection)
+    assert pointer.read_bytes() == old_pointer
+    assert (tmp_path / first['file']).is_file()
+    assert all(path.read_bytes() == data for path, data in old_artifacts.items())
+    payload = load_training_state(pointer, {'cache': 'verified', 'recipe': 'same'})
+    assert payload['completed_pass'] == 1 and payload['selection'] == first_selection
+    # A later commit can prune the now-abandoned completed selection only after
+    # publishing its own pointer; no failed save silently destroys recovery data.
+    monkeypatch.setattr(Path, 'replace', replace)
+    third_selection = selected_artifacts(tmp_path, 3)
+    save(tmp_path, objects, completed_pass=3, selection=third_selection)
+    assert not (tmp_path / 'selected/pass_000001').exists()
+    assert not (tmp_path / 'selected/pass_000002').exists()
+    assert (tmp_path / 'selected/pass_000003').is_dir()
+
+
+@pytest.mark.parametrize('file', ['../outside/best.pt', '/outside/best.pt',
+                                'selected/../outside/best.pt', 'best.pt', 'selected/pass_000001'])
+def test_invalid_selection_reference_fails_before_pointer_change(tmp_path, file):
+    objects = setup()
+    first = save(tmp_path, objects, completed_pass=1)
+    before = (tmp_path / 'latest.json').read_bytes()
+    with pytest.raises(ValueError, match='Selected artifact'):
+        save(tmp_path, objects, completed_pass=2, selection={'best.pt': {'file': file}})
+    assert (tmp_path / 'latest.json').read_bytes() == before
+    assert (tmp_path / first['file']).is_file()
+    assert not (tmp_path / 'pass_000002.pt').exists()
+
+
+def test_selection_symlinks_and_unknown_old_layouts_never_pruned(tmp_path):
+    objects = setup()
+    outside = tmp_path / 'preserved'
+    outside.mkdir()
+    (outside / 'best.pt').write_bytes(b'outside')
+    selected = tmp_path / 'selected'
+    selected.mkdir()
+    (selected / 'pass_000001').symlink_to(outside, target_is_directory=True)
+    selected_artifacts(tmp_path, 2)
+    (selected / 'pass_000002/work.partial').write_bytes(b'in-flight')
+    save(tmp_path, objects, completed_pass=3)
+    assert (outside / 'best.pt').read_bytes() == b'outside'
+    assert (selected / 'pass_000001').is_symlink()
+    assert (selected / 'pass_000002/work.partial').read_bytes() == b'in-flight'
 
 
 def test_exact_pass_boundary_continuation(tmp_path):

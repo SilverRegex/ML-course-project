@@ -9,6 +9,8 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import re
+import shutil
 
 import numpy as np
 import torch
@@ -47,19 +49,65 @@ def restore_rng(state, generator, *, include_cuda=False):
         torch.cuda.set_rng_state_all([value.cpu() for value in state['torch_cuda']])
 
 
+def _selected_directories(directory, selection):
+    """Validate reference paths before committing or considering any deletion."""
+    retained = set()
+    if selection is None:
+        return retained
+    if not isinstance(selection, dict):
+        raise ValueError('Selected artifacts must be a mapping or None')
+    selected_root = (directory / 'selected').resolve()
+    for record in selection.values():
+        if not isinstance(record, dict) or not isinstance(record.get('file'), str):
+            raise ValueError('Selected artifact requires a relative file path')
+        relative = Path(record['file'])
+        if (relative.is_absolute() or '..' in relative.parts or len(relative.parts) < 3
+                or relative.parts[0] != 'selected'):
+            raise ValueError('Selected artifact path must remain inside a selected directory')
+        resolved = (directory / relative).resolve()
+        if not resolved.is_relative_to(selected_root):
+            raise ValueError('Selected artifact path escapes selected directory')
+        retained.add(relative.parts[1])
+    return retained
+
+
+def _prune_selected(directory, retained, completed_pass):
+    """After latest commits, remove only older complete unreferenced selections.
+
+    Current/future pass directories, partial files, unknown layouts and symlinks
+    are left alone. They may belong to an interrupted or in-flight save.
+    """
+    selected = directory / 'selected'
+    if selected.is_symlink() or not selected.is_dir():
+        return
+    for path in selected.iterdir():
+        match = re.fullmatch(r'pass_([0-9]{6,})', path.name)
+        if (match is None or path.name in retained or int(match[1]) >= completed_pass
+                or path.is_symlink() or not path.is_dir()):
+            continue
+        files = list(path.iterdir())
+        if ({item.name for item in files} != {'best.pt', 'validation_predictions.parquet'}
+                or any(item.is_symlink() or not item.is_file() for item in files)):
+            continue
+        shutil.rmtree(path)
+
+
 def save_training_state(directory, *, identity, model, optimizer, scheduler, scaler,
                         ema, generator, completed_pass, best_pass, best_score,
                         elapsed_seconds, include_cuda=False, selection=None):
     """Commit immutable numbered state, then atomically publish its hash pointer.
 
     A crash during the next save leaves the preceding pointer/state intact.
-    Keep only the latest committed state plus an in-flight temporary file.
+    Keep the latest state, its referenced selected artifacts, and in-flight or
+    future selections. Prune older complete unreferenced selected directories
+    only after the atomic latest pointer is published.
     Persist after validation/selection/scheduler step, before the next loader.
     """
     if type(completed_pass) is not int or completed_pass < 1:
         raise ValueError('completed_pass must be a positive integer')
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
+    retained_selections = _selected_directories(directory, selection)
     pointer = directory / 'latest.json'
     previous = json.loads(pointer.read_text()) if pointer.is_file() else None
     target = directory / f'pass_{completed_pass:06d}.pt'
@@ -84,6 +132,7 @@ def save_training_state(directory, *, identity, model, optimizer, scheduler, sca
     temporary_pointer = pointer.with_suffix('.json.partial')
     temporary_pointer.write_text(json.dumps(manifest, indent=2, allow_nan=False) + '\n')
     temporary_pointer.replace(pointer)
+    _prune_selected(directory, retained_selections, completed_pass)
     if previous is not None:
         old = directory / previous['file']
         if old != target and old.parent.resolve() == directory.resolve() and old.is_file():

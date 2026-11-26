@@ -1,0 +1,321 @@
+"""Explicit incident recovery without modifying frozen training code or records.
+
+Use only after stopping the verified predecessor launcher. A separate immutable
+recovery ledger records adoption, one permitted continuation, and quarantine of
+uncommitted source directories. Existing trainers are never killed or retuned.
+"""
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import fcntl
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import time
+import uuid
+
+import psutil
+import torch
+
+
+def digest(path):
+    with Path(path).open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def write(path, value, immutable=False):
+    path = Path(path)
+    data = json.dumps(value, indent=2, allow_nan=False) + '\n'
+    if immutable:
+        with path.open('x') as stream:
+            stream.write(data)
+    else:
+        temporary = path.with_suffix(path.suffix + '.partial')
+        temporary.write_text(data)
+        temporary.replace(path)
+
+
+def utc():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def verified_selection(run):
+    """Read and verify one complete pass-boundary state, including its selection."""
+    directory = Path(run) / 'training_state'
+    pointer = read(directory / 'latest.json')
+    state = (directory / pointer['file']).resolve()
+    if state.parent != directory.resolve() or digest(state) != pointer['sha256']:
+        raise ValueError('Invalid committed state pointer/checksum')
+    payload = torch.load(state, map_location='cpu', weights_only=True)
+    if payload['completed_pass'] != pointer['completed_pass']:
+        raise ValueError('Committed state pass differs from pointer')
+    selected = payload.get('selection')
+    if not isinstance(selected, dict) or set(selected) != {'best.pt', 'validation_predictions.parquet'}:
+        raise ValueError('Missing exact committed selection')
+    keep = set()
+    for record in selected.values():
+        path = (directory / record['file']).resolve()
+        if not path.is_relative_to((directory / 'selected').resolve()) or digest(path) != record['sha256']:
+            raise ValueError('Committed selected artifact checksum/path mismatch')
+        keep.add(path.parent)
+    return pointer, payload, keep
+
+
+def prune_selected(run):
+    """Remove only older, unreferenced selections; never current/future writes.
+
+    latest.json advances monotonically. A concurrent trainer can only reference
+    its previous selection or a newer one; directories at/after the observed
+    committed pass are retained. No top-level artifact or partial file is pruned.
+    """
+    directory = Path(run) / 'training_state'
+    pointer, _, keep = verified_selection(run)
+    removed = []
+    for path in sorted((directory / 'selected').glob('pass_*')):
+        if not path.is_dir() or path.is_symlink():
+            continue
+        suffix = path.name.removeprefix('pass_')
+        if not suffix.isdigit() or int(suffix) >= pointer['completed_pass'] or path.resolve() in keep:
+            continue
+        size = sum(item.stat().st_size for item in path.rglob('*') if item.is_file())
+        shutil.rmtree(path)
+        removed.append({'path': str(path), 'bytes': size})
+    return removed
+
+
+def quarantine_uncommitted(root, name, destination):
+    """Explicitly preserve an orphan snapshot before a first launch, never reuse it."""
+    root, destination = Path(root), Path(destination)
+    if (root / 'jobs' / (name + '.json')).exists() or (root / 'runs' / name).exists():
+        raise ValueError('Only never-launched snapshots can be quarantined')
+    source = root / 'jobs' / (name + '.source')
+    if not source.exists():
+        return None
+    if source.is_symlink() or not source.is_dir():
+        raise ValueError('Unexpected orphan snapshot type')
+    files = {str(p.relative_to(source)): {'sha256': digest(p), 'bytes': p.stat().st_size}
+             for p in source.rglob('*') if p.is_file()}
+    destination.mkdir(parents=True, exist_ok=True)
+    target = destination / source.name
+    if target.exists():
+        raise FileExistsError(target)
+    source.rename(target)
+    return {'source': str(source), 'quarantine': str(target), 'files': files}
+
+
+def resume_command(record, run):
+    pointer, payload, _ = verified_selection(run)
+    conditions = read(Path(run) / 'conditions.json')
+    if payload['identity'] != conditions.get('training_identity'):
+        raise ValueError('Training state identity differs from original conditions')
+    command = list(record['command'])
+    if '--resume' in command:
+        raise ValueError('Original command unexpectedly contains resume')
+    # The trainer strictly checks every original source/data/config binding.
+    return command + ['--resume'], pointer
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--ledger', type=Path, required=True)
+    parser.add_argument('--expected-plan-sha256', required=True)
+    parser.add_argument('--abort-job', action='append', default=[])
+    parser.add_argument('--poll-seconds', type=float, default=15.)
+    args = parser.parse_args()
+    root, ledger = args.root.resolve(), args.ledger.resolve()
+    if not root.is_relative_to(Path('/AIRvePFS/dair/zcy-data/nfl-trajectory/releases')):
+        raise ValueError('Recovery root must be an authorized remote release')
+    if digest(root / 'plan.json') != args.expected_plan_sha256:
+        raise ValueError('Incident plan identity changed')
+    ledger.mkdir(parents=True, exist_ok=False)
+    lock = (root / '.launcher.lock').open('a+')
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    plan = read(root / 'plan.json')
+    settings = plan['settings']
+    frozen = Path(settings['trainer']).parents[1]
+    spec = importlib.util.spec_from_file_location('frozen_launcher', frozen / 'scripts/run_leading_experiments.py')
+    import sys
+    launcher = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = launcher
+    spec.loader.exec_module(launcher)
+    jobs = launcher.validate_jobs(plan)
+    if not set(args.abort_job) <= {job.name for job in jobs}:
+        raise ValueError('Unknown explicitly aborted job')
+    if digest(Path(settings['cache']) / 'data.pkl') != plan['cache_sha256']:
+        raise ValueError('Incident cache identity changed')
+    records, states, active, retries = {}, {}, {}, {}
+    original_state = read(root / 'state.json')
+    write(ledger / 'pre_recovery_state.json', original_state, immutable=True)
+    write(ledger / 'recovery_policy.json', dict(at_utc=utc(), plan_sha256=args.expected_plan_sha256,
+          aborted=args.abort_job, script_sha256=digest(__file__), frozen_source=str(frozen),
+          policy='Adopt live jobs; one explicit original-config continuation; quarantine never-launched source; no automatic retries'), immutable=True)
+
+    def event(kind, **values):
+        with (ledger / 'events.jsonl').open('a') as stream:
+            stream.write(json.dumps(dict(at_utc=utc(), event=kind, **values), allow_nan=False) + '\n')
+
+    for job in jobs:
+        name, run = job.name, root / 'runs' / job.name
+        path = root / 'jobs' / (name + '.json')
+        record = read(path) if path.exists() else None
+        if record:
+            launcher.validate_record(record, plan, job, run)
+            records[name] = record
+            identity_path = root / 'jobs' / (name + '.process.json')
+            identity = read(identity_path) if identity_path.exists() else None
+            inventory = launcher.process_inventory()
+            # A dead predecessor PID may have been reused hours later. Never
+            # adopt it; only use the saved identity if creation time still agrees.
+            if identity is not None and not any(p.pid == identity['pid'] and
+                    abs(p.created - identity['created']) < .01 for p in inventory):
+                identity = None
+            process = launcher.matching_process(record, inventory, identity)
+            if process:
+                if name in args.abort_job:
+                    raise ValueError('Explicitly aborted job is unexpectedly still live')
+                active[name] = {'pid': process.pid, 'created': process.created, 'command': record['command'],
+                                'gpu': record['gpu'], 'resumed': False}
+                states[name] = dict(state='running', pid=process.pid, gpu=record['gpu'])
+                event('adopted_live', name=name, **active[name])
+                continue
+            if launcher.completion(run, job, record):
+                states[name] = dict(state='complete')
+                continue
+            if name in args.abort_job:
+                states[name] = dict(state='failed', error='Explicitly stopped for documented optimizer instability; no automatic retry')
+                continue
+            command, pointer = resume_command(record, run)
+            # A failed next save may have created a selected dir but never committed
+            # the state. Preserve it out of the trainer's next numbered path.
+            selected = run / 'training_state/selected'
+            for orphan in selected.glob('pass_*'):
+                if orphan.name.removeprefix('pass_').isdigit() and int(orphan.name[5:]) > pointer['completed_pass']:
+                    target = ledger / 'uncommitted' / name / orphan.name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    orphan.rename(target)
+                    event('quarantined_uncommitted_selection', name=name, source=str(orphan), target=str(target))
+            for orphan in (run / 'training_state').glob('pass_*.pt'):
+                suffix = orphan.stem.removeprefix('pass_')
+                if suffix.isdigit() and int(suffix) > pointer['completed_pass']:
+                    target = ledger / 'uncommitted' / name / 'training_state' / orphan.name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    orphan.rename(target)
+                    event('quarantined_uncommitted_state', name=name, source=str(orphan), target=str(target))
+            # Never remove in-flight files of live trainers; this job is proven dead.
+            for partial in run.rglob('*.partial'):
+                target = ledger / 'uncommitted' / name / partial.relative_to(run)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                partial.rename(target)
+            retries[name] = (command, pointer)
+            states[name] = dict(state='pending', recovery='original-configuration pass-boundary continuation', from_pass=pointer['completed_pass'])
+        else:
+            if run.exists() or any(launcher.process_targets_output(p, run) for p in launcher.process_inventory()):
+                raise ValueError('Unrecorded output/process cannot be recovered automatically')
+            quarantined = quarantine_uncommitted(root, name, ledger / 'orphan_sources')
+            if quarantined:
+                event('quarantined_orphan_source', name=name, **quarantined)
+            states[name] = dict(state='pending', recovery='first launch after explicit orphan quarantine')
+    if len({value['gpu'] for value in active.values()}) != len(active):
+        raise ValueError('Live jobs occupy duplicate owned GPU slots')
+    last_pruned = {}
+    while True:
+        for name, value in list(active.items()):
+            alive = False
+            try:
+                p = psutil.Process(value['pid'])
+                alive = p.status() != psutil.STATUS_ZOMBIE and abs(p.create_time() - value['created']) < .01
+                if alive and p.cmdline() != value['command']:
+                    raise ValueError('Recovered process command changed')
+            except psutil.NoSuchProcess:
+                pass
+            if not alive:
+                job = next(j for j in jobs if j.name == name)
+                ok = launcher.completion(root / 'runs' / name, job, records[name])
+                states[name] = dict(state='complete' if ok else 'failed', error=None if ok else 'Recovered process exited without complete artifacts; no retry')
+                event('exited', name=name, **states[name])
+                del active[name]
+        for job in jobs:
+            name = job.name
+            if states[name]['state'] != 'pending':
+                continue
+            devices = launcher.query_gpus()
+            reserved = {value['gpu'] for value in active.values()}
+            threshold = job.min_free_mib if job.min_free_mib is not None else 2048
+            if name in retries:
+                # Preserve original physical GPU selection in the recovery record.
+                devices = [d for d in devices if d.index == records[name]['gpu']]
+            gpu = launcher.available_gpu(devices, {d.index for d in devices}, reserved,
+                                         utilization_limit=100, min_free_mib=threshold)
+            if gpu is None:
+                continue
+            run = root / 'runs' / name
+            if name in retries:
+                command, pointer = retries[name]
+                environment = dict(os.environ, **records[name]['environment'])
+                log = ledger / (name + '.resume.log')
+                resume_command(records[name], run)  # reverify before launch
+            else:
+                hashes = plan.get('job_source_sha256', {}).get(name, plan['training_source_sha256'])
+                if any(digest(frozen / p) != h for p, h in hashes.items()):
+                    raise ValueError('Frozen source differs before first launch')
+                snapshot = root / 'jobs' / (name + '.source')
+                launcher.create_source_snapshot(snapshot, hashes)
+                environment, recorded_environment = launcher.training_environment(job, gpu.index, settings['threads'])
+                command = launcher.build_command(job, settings, gpu.index)
+                record = dict(plan_id=plan['plan_id'], run_id=uuid.uuid4().hex, job=launcher.job_spec(job),
+                              output=str(run), command=command, environment=recorded_environment,
+                              device='cuda:0', model_source_sha256=plan['model_source_sha256'],
+                              gpu=gpu.index, gpu_uuid=gpu.uuid, script_sha256=plan['script_sha256'],
+                              created=time.time(), created_at=utc(), cwd=str(frozen),
+                              training_source_sha256=hashes, source_snapshot=str(snapshot))
+                write(root / 'jobs' / (name + '.json'), record, immutable=True)
+                records[name] = record
+                log = root / 'logs' / (name + '.log')
+            with log.open('xb') as stream:
+                child = subprocess.Popen(command, cwd=frozen, env=environment, stdout=stream,
+                                         stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+            info = dict(pid=child.pid, created=psutil.Process(child.pid).create_time(), command=command,
+                        gpu=gpu.index, resumed=name in retries, log=str(log))
+            write(ledger / (name + '.process.json'), info, immutable=True)
+            if name not in retries:
+                write(root / 'jobs' / (name + '.process.json'), dict(pid=info['pid'], created=info['created']), immutable=True)
+            active[name] = info
+            states[name] = dict(state='running', pid=child.pid, gpu=gpu.index, recovery=name in retries)
+            event('launched_recovery' if name in retries else 'first_launch', name=name, **info)
+        for job in jobs:
+            run = root / 'runs' / job.name
+            pointer = run / 'training_state/latest.json'
+            if pointer.is_file():
+                # Avoid reloading all optimizer tensors on every polling tick.
+                checksum = digest(pointer)
+                if last_pruned.get(job.name) != checksum:
+                    removed = prune_selected(run)
+                    last_pruned[job.name] = checksum
+                    if removed:
+                        event('pruned_old_selection', name=job.name, removed=removed)
+            if job.name in active:
+                value = active[job.name]
+                log = Path(value.get('log', str(root / 'logs' / (job.name + '.log'))))
+                states[job.name]['progress'] = launcher.progress_snapshot(run, log, value['created'], 900.)
+        snapshot = dict(time_utc=utc(), launcher_pid=os.getpid(), plan_id=plan['plan_id'], jobs=states,
+                        recovery_ledger=str(ledger), resource_policy={'one_owned_job_per_gpu': True, 'max_utilization': 100})
+        write(root / 'state.json', snapshot)
+        write(ledger / 'state.json', snapshot)
+        print(json.dumps(dict(at_utc=utc(), counts=dict(Counter(v['state'] for v in states.values())),
+                              active={n: v['gpu'] for n, v in active.items()})), flush=True)
+        if not active and not any(v['state'] == 'pending' for v in states.values()):
+            break
+        time.sleep(args.poll_seconds)
+
+
+if __name__ == '__main__':
+    main()

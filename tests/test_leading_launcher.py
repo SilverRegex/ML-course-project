@@ -537,13 +537,61 @@ def test_source_snapshots_preserve_exact_bytes_and_detect_tampering(tmp_path):
     helper.write_text('value = 2\n')
     assert launcher.training_source_hashes(trainer, tmp_path) != hashes
     launcher.verify_source_snapshot(record)  # Original live/completed job is still valid.
-    with pytest.raises(FileExistsError):
-        launcher.create_source_snapshot(snapshot, hashes, tmp_path)
+    before = {path.relative_to(snapshot): (path.read_bytes(), path.stat().st_mtime_ns)
+              for path in snapshot.rglob('*') if path.is_file()}
+    launcher.create_source_snapshot(snapshot, hashes, tmp_path)
+    after = {path.relative_to(snapshot): (path.read_bytes(), path.stat().st_mtime_ns)
+             for path in snapshot.rglob('*') if path.is_file()}
+    assert after == before  # Complete orphan reuse never rewrites frozen bytes.
     copied = snapshot / 'scripts/helper.py'
     copied.chmod(0o644)
     copied.write_text('value = 99\n')
     with pytest.raises(ValueError, match='snapshot changed'):
         launcher.verify_source_snapshot(record)
+
+
+@pytest.mark.parametrize('damage', ['missing_manifest', 'missing_file', 'changed_manifest',
+                                  'changed_file', 'extra_file', 'partial_file', 'extra_directory',
+                                  'file_symlink', 'directory_symlink'])
+def test_orphan_snapshot_reuse_rejects_partial_or_mismatched_without_overwrite(tmp_path, damage):
+    workspace = tmp_path / 'workspace'
+    source = workspace / 'src/model.py'
+    source.parent.mkdir(parents=True)
+    source.write_text('class Model:\n    pass\n')
+    hashes = {'src/model.py': launcher.digest(source)}
+    snapshot = tmp_path / 'job.source'
+    launcher.create_source_snapshot(snapshot, hashes, workspace)
+    manifest, copied = snapshot / 'manifest.json', snapshot / 'src/model.py'
+    if damage == 'missing_manifest':
+        manifest.unlink()
+    elif damage == 'missing_file':
+        copied.unlink()
+    elif damage == 'changed_manifest':
+        manifest.chmod(0o644)
+        manifest.write_text(json.dumps({'src/model.py': 'wrong'}))
+    elif damage == 'changed_file':
+        copied.chmod(0o644)
+        copied.write_text('changed\n')
+    elif damage in ('extra_file', 'partial_file'):
+        (snapshot / ('extra.py' if damage == 'extra_file' else 'manifest.json.partial')).write_text('partial')
+    elif damage == 'extra_directory':
+        (snapshot / 'unexpected').mkdir()
+    elif damage == 'file_symlink':
+        copied.unlink()
+        copied.symlink_to(source)
+    else:
+        moved = tmp_path / 'original.source'
+        snapshot.rename(moved)
+        snapshot.symlink_to(moved, target_is_directory=True)
+    def inventory():
+        return {str(path.relative_to(snapshot)): ('symlink', str(path.readlink())) if path.is_symlink()
+                else ('file', path.read_bytes()) if path.is_file() else ('dir', None)
+                for path in snapshot.rglob('*')}
+    before = inventory()
+    with pytest.raises((ValueError, OSError)):
+        launcher.create_source_snapshot(snapshot, hashes, workspace)
+    assert inventory() == before
+    assert source.read_text() == 'class Model:\n    pass\n'
 
 
 def test_completed_job_optional_loss_and_source_provenance_are_checked(job, launch_record):

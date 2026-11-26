@@ -1,0 +1,88 @@
+"""Incident continuation selection and quarantine safety on synthetic files."""
+import json
+from pathlib import Path
+
+import pytest
+import torch
+
+import recover_remote_round as recovery
+
+
+def committed(tmp_path, completed=7, best=5):
+    run = tmp_path / 'run'
+    state = run / 'training_state'
+    selected = state / 'selected' / f'pass_{best:06d}'
+    selected.mkdir(parents=True)
+    selection = {}
+    for name in ('best.pt', 'validation_predictions.parquet'):
+        path = selected / name
+        path.write_bytes(name.encode())
+        selection[name] = dict(file=str(path.relative_to(state)), sha256=recovery.digest(path))
+    payload = dict(completed_pass=completed, selection=selection, identity={'same': 'config'})
+    path = state / f'pass_{completed:06d}.pt'
+    torch.save(payload, path)
+    recovery.write(state / 'latest.json', dict(file=path.name, sha256=recovery.digest(path), completed_pass=completed))
+    recovery.write(run / 'conditions.json', {'training_identity': payload['identity']})
+    return run, payload
+
+
+def test_prune_only_old_unreferenced_selections(tmp_path):
+    run, payload = committed(tmp_path)
+    base = run / 'training_state/selected'
+    for number in (1, 4, 7, 8):
+        p = base / f'pass_{number:06d}'
+        p.mkdir(); (p / 'best.pt').write_bytes(b'older or in flight')
+    (run / 'best.pt').write_bytes(b'top best')
+    (run / 'unrelated.partial').write_bytes(b'in flight')
+    removed = recovery.prune_selected(run)
+    assert len(removed) == 2
+    assert {p.name for p in base.iterdir()} == {'pass_000005', 'pass_000007', 'pass_000008'}
+    assert (run / 'best.pt').read_bytes() == b'top best'
+    assert (run / 'unrelated.partial').exists()
+    recovery.verified_selection(run)
+
+
+def test_corrupt_committed_selection_does_not_prune(tmp_path):
+    run, _ = committed(tmp_path)
+    old = run / 'training_state/selected/pass_000001'
+    old.mkdir()
+    (run / 'training_state/selected/pass_000005/best.pt').write_bytes(b'bad')
+    with pytest.raises(ValueError, match='checksum'):
+        recovery.prune_selected(run)
+    assert old.exists()
+
+
+def test_state_checksum_is_required(tmp_path):
+    run, _ = committed(tmp_path)
+    (run / 'training_state/pass_000007.pt').write_bytes(b'bad')
+    with pytest.raises(ValueError, match='checksum'):
+        recovery.verified_selection(run)
+
+
+def test_resume_changes_only_resume_flag_and_requires_identity(tmp_path):
+    run, _ = committed(tmp_path)
+    original = ['python', 'train.py', '--output', str(run), '--epochs', '120']
+    command, pointer = recovery.resume_command({'command': original}, run)
+    assert command == original + ['--resume']
+    assert pointer['completed_pass'] == 7
+    recovery.write(run / 'conditions.json', {'training_identity': {'different': True}})
+    with pytest.raises(ValueError, match='identity'):
+        recovery.resume_command({'command': original}, run)
+
+
+def test_orphan_snapshot_quarantined_with_hashes(tmp_path):
+    root = tmp_path / 'root'; snapshot = root / 'jobs/never.source'
+    snapshot.mkdir(parents=True); (snapshot / 'incomplete.py').write_text('preserve this')
+    result = recovery.quarantine_uncommitted(root, 'never', tmp_path / 'archive')
+    assert not snapshot.exists()
+    kept = Path(result['quarantine']) / 'incomplete.py'
+    assert kept.read_text() == 'preserve this'
+    assert recovery.digest(kept) == result['files']['incomplete.py']['sha256']
+
+
+def test_recorded_job_cannot_be_quarantined(tmp_path):
+    root = tmp_path / 'root'; snapshot = root / 'jobs/started.source'
+    snapshot.mkdir(parents=True); (root / 'jobs/started.json').write_text('{}')
+    with pytest.raises(ValueError, match='never-launched'):
+        recovery.quarantine_uncommitted(root, 'started', tmp_path / 'archive')
+    assert snapshot.exists()

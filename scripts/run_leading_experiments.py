@@ -405,7 +405,11 @@ def training_source_hashes(trainer, workspace=WORKSPACE, jobs=()):
 
 
 def create_source_snapshot(directory, hashes, workspace=WORKSPACE):
-    """Write once, then verify every byte; partial snapshots are never reused."""
+    """Write once, or reuse a complete orphan only after exact verification."""
+    directory = Path(directory)
+    if directory.exists() or directory.is_symlink():
+        verify_source_snapshot(dict(source_snapshot=str(directory), training_source_sha256=hashes))
+        return
     directory.mkdir(parents=True, exist_ok=False)
     for name, checksum in hashes.items():
         source = workspace_path(name, workspace)
@@ -419,6 +423,7 @@ def create_source_snapshot(directory, hashes, workspace=WORKSPACE):
         target.chmod(0o444)
     write_json(directory / 'manifest.json', hashes, immutable=True)
     (directory / 'manifest.json').chmod(0o444)
+    verify_source_snapshot(dict(source_snapshot=str(directory), training_source_sha256=hashes))
 
 
 def verify_source_snapshot(record):
@@ -426,6 +431,33 @@ def verify_source_snapshot(record):
     if hashes is None:
         return  # Legacy records retain their original trainer-owned snapshots.
     directory = Path(record['source_snapshot'])
+    if directory.is_symlink() or not directory.is_dir():
+        raise ValueError('Immutable source snapshot is not a regular directory')
+    if not isinstance(hashes, dict) or not hashes:
+        raise ValueError('Immutable source snapshot requires a nonempty hash manifest')
+    expected_files = {'manifest.json'}
+    expected_directories = set()
+    for name in hashes:
+        if (not isinstance(name, str) or Path(name).is_absolute()
+                or name != Path(name).as_posix() or '..' in Path(name).parts
+                or name == 'manifest.json'):
+            raise ValueError('Invalid immutable source snapshot path')
+        expected_files.add(name)
+        expected_directories.update(parent.as_posix() for parent in Path(name).parents
+                                    if parent != Path('.'))
+    actual_files, actual_directories = set(), set()
+    for path in directory.rglob('*'):
+        name = path.relative_to(directory).as_posix()
+        if path.is_symlink():
+            raise ValueError('Immutable source snapshot contains a symlink: ' + name)
+        if path.is_file():
+            actual_files.add(name)
+        elif path.is_dir():
+            actual_directories.add(name)
+        else:
+            raise ValueError('Immutable source snapshot contains a special entry: ' + name)
+    if actual_files != expected_files or actual_directories != expected_directories:
+        raise ValueError('Immutable source snapshot file layout is partial or changed')
     if read_json(directory / 'manifest.json') != hashes:
         raise ValueError('Immutable source snapshot manifest changed')
     for name, checksum in hashes.items():
