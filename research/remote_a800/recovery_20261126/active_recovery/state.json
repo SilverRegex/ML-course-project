@@ -1,0 +1,242 @@
+{
+  "time_utc": "2026-11-26T03:20:47.084694+00:00",
+  "launcher_pid": 125747,
+  "plan_id": "209d8993c09f46d9be66123e87a5eaed",
+  "jobs": {
+    "champion_huber_remote_control": {
+      "state": "complete"
+    },
+    "restart_third_dual_auxiliary_seed0": {
+      "state": "complete"
+    },
+    "dynamic_relations_gaussian": {
+      "state": "pending",
+      "recovery": "original-configuration pass-boundary continuation",
+      "from_pass": 96
+    },
+    "restart_fifth_rope_huber_seed0": {
+      "state": "complete"
+    },
+    "dynamic_relations_physical_mse": {
+      "state": "running",
+      "pid": 125900,
+      "gpu": 6,
+      "recovery": true,
+      "progress": {
+        "stage": "training",
+        "epoch": 87,
+        "eta_seconds": 5818.0402960292995,
+        "errors": [],
+        "status_age_seconds": 145.06413078308105,
+        "alerts": [],
+        "batch": 169,
+        "total_batches": 196
+      }
+    },
+    "restart_third_primary_only_seed0": {
+      "state": "complete"
+    },
+    "dynamic_relations_frozen": {
+      "state": "pending",
+      "recovery": "original-configuration pass-boundary continuation",
+      "from_pass": 56
+    },
+    "restart_fourth_horizon34_huber_seed0": {
+      "state": "complete"
+    },
+    "dynamic_relations_no_player": {
+      "state": "running",
+      "pid": 125959,
+      "gpu": 7,
+      "recovery": true,
+      "progress": {
+        "stage": "training",
+        "epoch": 52,
+        "eta_seconds": 6749.010401276543,
+        "errors": [],
+        "status_age_seconds": 33.0678026676178,
+        "alerts": [],
+        "batch": 69,
+        "total_batches": 196
+      }
+    },
+    "restart_second_recurrent_gaussian_seed0": {
+      "state": "complete"
+    },
+    "geometric_interaction": {
+      "state": "pending",
+      "recovery": "original-configuration pass-boundary continuation",
+      "from_pass": 13
+    },
+    "restart_fifth_no_rope_huber_seed0": {
+      "state": "running",
+      "pid": 103221,
+      "gpu": 1,
+      "progress": {
+        "stage": "training",
+        "epoch": 51,
+        "eta_seconds": 4808.731768357009,
+        "errors": [],
+        "status_age_seconds": 40.07056522369385,
+        "alerts": [],
+        "batch": 111,
+        "total_batches": 196
+      }
+    },
+    "geometric_no_interaction": {
+      "state": "running",
+      "pid": 103251,
+      "gpu": 2,
+      "progress": {
+        "stage": "training",
+        "epoch": 27,
+        "eta_seconds": 12322.27402744127,
+        "errors": [],
+        "status_age_seconds": 67.07242202758789,
+        "alerts": [],
+        "batch": 102,
+        "total_batches": 196
+      }
+    },
+    "selective_seed0": {
+      "state": "complete"
+    },
+    "geometric_direct": {
+      "state": "running",
+      "pid": 103413,
+      "gpu": 3,
+      "progress": {
+        "stage": "training",
+        "epoch": 16,
+        "eta_seconds": 23719.79751924798,
+        "errors": [],
+        "status_age_seconds": 87.07484579086304,
+        "alerts": [],
+        "batch": 75,
+        "total_batches": 196
+      }
+    },
+    "selective_seed1": {
+      "state": "complete"
+    },
+    "probability_diagonal_gaussian": {
+      "state": "complete"
+    },
+    "selective_seed2": {
+      "state": "complete"
+    },
+    "probability_low_rank_gaussian": {
+      "state": "pending",
+      "recovery": "original-configuration pass-boundary continuation",
+      "from_pass": 3
+    },
+    "selective_softmax_seed0": {
+      "state": "pending",
+      "recovery": "original-configuration pass-boundary continuation",
+      "from_pass": 19
+    },
+    "probability_student_t": {
+      "state": "running",
+      "pid": 126077,
+      "gpu": 5,
+      "recovery": true,
+      "progress": {
+        "stage": "training",
+        "epoch": 12,
+        "eta_seconds": 7119.885309038515,
+        "errors": [],
+        "status_age_seconds": 27.079151153564453,
+        "alerts": [],
+        "batch": 47,
+        "total_batches": 196
+      }
+    },
+    "selective_no_gate_seed0": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "probability_mixture": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "selective_ball_features_seed0": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "probability_diagonal_likelihood_only": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "conditional_flow_matching": {
+      "state": "running",
+      "pid": 103560,
+      "gpu": 0,
+      "progress": {
+        "stage": "training",
+        "epoch": 26,
+        "eta_seconds": 12822.413147956879,
+        "errors": [],
+        "status_age_seconds": 101.08101320266724,
+        "alerts": [],
+        "batch": 189,
+        "total_batches": 196
+      }
+    },
+    "conditional_diffusion": {
+      "state": "running",
+      "pid": 103592,
+      "gpu": 4,
+      "progress": {
+        "stage": "training",
+        "epoch": 35,
+        "eta_seconds": 8506.605200740345,
+        "errors": [],
+        "status_age_seconds": 112.08280181884766,
+        "alerts": [],
+        "batch": 182,
+        "total_batches": 196
+      }
+    },
+    "path_direct": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "path_spline10": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "path_spline10_arrival": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "path_switching": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "engineered_entmax": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "engineered_softmax": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "engineered_no_gate": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "engineered_champion_parity": {
+      "state": "pending",
+      "recovery": "first launch after explicit orphan quarantine"
+    },
+    "fifth_muon_huber": {
+      "state": "failed",
+      "error": "Explicitly stopped for documented optimizer instability; no automatic retry"
+    }
+  },
+  "recovery_ledger": "/AIRvePFS/dair/zcy-data/nfl-trajectory/recovery/20261126/ledger",
+  "resource_policy": {
+    "one_owned_job_per_gpu": true,
+    "max_utilization": 100
+  }
+}

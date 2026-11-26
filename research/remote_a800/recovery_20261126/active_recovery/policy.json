@@ -1,0 +1,10 @@
+{
+  "at_utc": "2026-11-26T03:12:23.000701+00:00",
+  "plan_sha256": "a287bf3044a7d92c833ea44a2755aca1553566dce78a504d54a5cf79e03666e4",
+  "aborted": [
+    "fifth_muon_huber"
+  ],
+  "script_sha256": "3707b9e2defe8ee693b18ac326d2d6261617ce76a70fae1087a3d892372b0d2a",
+  "frozen_source": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83",
+  "policy": "Adopt live jobs; one explicit original-config continuation; quarantine never-launched source; no automatic retries"
+}

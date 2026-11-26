@@ -1,0 +1,6 @@
+{
+  "at": "2026-11-26T03:07:20.468989+00:00",
+  "action": "SIGTERM owned Muon trainer only",
+  "pid": 104174,
+  "reason": "RMSE89.4554 at pass14 and 24 skipped updates; preserve unstable run and investigate before new config"
+}

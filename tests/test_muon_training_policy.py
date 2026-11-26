@@ -1,6 +1,9 @@
 """CPU policy checks using active CPU GradScaler; no CUDA runtime operations."""
 
 import copy
+import ast
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -8,6 +11,7 @@ import torch
 from nfl_muon import MuonAdamW
 from nfl_training_state import save_training_state, load_training_state, restore_training_state
 from train_leading import ReferenceEma, apply_optimizer_update, pass_grad_scaler
+from run_leading_experiments import Job, training_source_hashes
 
 
 @pytest.fixture(autouse=True)
@@ -230,3 +234,33 @@ def test_legacy_unscaled_cpu_modes_preserve_original_finite_step(kind, precision
         assert skipped == 0
         tree_equal(model.state_dict(), original.state_dict())
         tree_equal(optimizer.state_dict(), original_optimizer.state_dict())
+
+
+@pytest.mark.parametrize('model,optimizer,loss,controls,required', [
+    ('rope_recurrent', 'muon_adamw', 'temporal_huber', {}, 'src/nfl_muon.py'),
+    ('champion', 'radam', 'beta_nll', {}, 'src/nfl_mean_risk.py'),
+    ('path', 'radam', 'physical_mse', {'encoder_kind': 'champion'}, 'src/nfl_champion_context.py'),
+    ('probabilistic', 'radam', 'probabilistic', {'encoder_kind': 'champion'}, 'src/nfl_champion_context.py'),
+])
+def test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder(model, optimizer, loss, controls, required):
+    workspace = Path(__file__).resolve().parents[1]
+    trainer = workspace / 'scripts/train_leading.py'
+    main = next(node for node in ast.parse(trainer.read_text()).body
+                if isinstance(node, ast.FunctionDef) and node.name == 'main')
+    identity = next(node.value for node in ast.walk(main) if isinstance(node, ast.Assign)
+                    and any(isinstance(target, ast.Name) and target.id == 'training_identity'
+                            for target in node.targets))
+    call = next(value for key, value in zip(identity.keys, identity.values)
+                if isinstance(key, ast.Constant) and key.value == 'source_sha256')
+    # Evaluate only the actual Job constructor, not main or any allocation.
+    jobs = next(keyword.value for keyword in call.keywords if keyword.arg == 'jobs')
+    args = SimpleNamespace(model=model, optimizer=optimizer, loss=loss, controls=controls)
+    selected = eval(compile(ast.Expression(jobs), str(trainer), 'eval'), {'Job': Job, 'args': args})
+    assert len(selected) == 1
+    job = selected[0]
+    assert (job.optimizer, job.loss, job.controls) == (optimizer, loss, controls)
+    hashes = training_source_hashes(trainer, workspace, jobs=selected)
+    from nfl_sequence import sha256
+    assert hashes[required] == sha256(workspace / required)
+    if controls.get('encoder_kind') == 'champion':
+        assert hashes['src/nfl_champion.py'] == sha256(workspace / 'src/nfl_champion.py')

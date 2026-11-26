@@ -1,0 +1,31 @@
+{
+  "stopped_launcher_pid": 103174,
+  "command": [
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/.venv-neural/bin/python",
+    "scripts/run_leading_experiments.py",
+    "--plan",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_admission/training_plan.json",
+    "--root",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/research-9ac4b83/out/neural/remote_a800_full_round",
+    "--parallel",
+    "8",
+    "--batch-size",
+    "64",
+    "--workers",
+    "0",
+    "--threads",
+    "2",
+    "--max-utilization",
+    "100",
+    "--idle-seconds",
+    "0",
+    "--min-free-mib",
+    "2048",
+    "--poll-interval",
+    "15",
+    "--resume"
+  ],
+  "create_time": 1795659747.81,
+  "script_sha256": "3707b9e2defe8ee693b18ac326d2d6261617ce76a70fae1087a3d892372b0d2a",
+  "action": "SIGTERM monitor only; detached trainer sessions preserved"
+}
