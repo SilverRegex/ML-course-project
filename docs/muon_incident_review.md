@@ -221,3 +221,24 @@ the trainer identity using the actual optimizer, loss and controls. Earlier
 identity construction omitted these conditional roots, although immutable
 launch snapshots already recorded them. The updated identity applies only to
 new releases; old resumed jobs retain original source bytes.
+
+## CUDA integration evidence and remaining backend issue
+
+On the immutable `fa85ffb` release, three sequential GPU1 diagnostics used
+16 training / 4 validation plays, batch4, seed0, four passes, FP32 forward,
+EMA0.9 from pass1. Muon0.002/0.02 (FP32 Newton–Schulz) and RAdam0.0005 all
+completed with no skipped steps. This is execution evidence, not full-data
+stability or accuracy evidence.
+
+A CUDA stop2/resume4 comparison against uninterrupted4 **failed exact replay**.
+At the endpoint, the maximum parameter difference was 0.0107666, CUDA RNG
+state differed, and maximum saved coordinate difference was 5.62578 yards on
+this tiny validation subset. Identity matched and scaler states agreed. Do
+not certify this configuration as exactly resumable. cuDNN recurrent dropout
+has backend-specific opaque random state not represented by the saved global
+Torch CUDA RNG; this is the leading backend explanation, pending isolation.
+
+A new explicit `cudnn_recurrent=False` model control disables cuDNN only around
+the LSTM/GRU branches. This is a declared backend change in new runs, never an
+in-place patch to the active source. CPU parity of outputs and consumed RNG
+is tested. CUDA stop/resume must pass before claiming exact replay.

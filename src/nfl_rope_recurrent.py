@@ -186,7 +186,7 @@ class RoPERecurrentModel(nn.Module):
 
     def __init__(self, hidden_dim=128, decoder_dim=64, layers=4, heads=4, horizon=48,
                  dropout=0.05, final_spatial_layers=2, recurrent_layers=2, future_layers=2,
-                 recurrent_decoder='parallel', rotary=True):
+                 recurrent_decoder='parallel', rotary=True, cudnn_recurrent=True):
         super().__init__()
         for name, value in dict(hidden_dim=hidden_dim, decoder_dim=decoder_dim, layers=layers,
                                 heads=heads, horizon=horizon, final_spatial_layers=final_spatial_layers,
@@ -201,6 +201,9 @@ class RoPERecurrentModel(nn.Module):
             raise ValueError('recurrent_decoder must be parallel, bilstm, bigru or none')
         if not isinstance(rotary, bool):
             raise ValueError('rotary must be boolean')
+        if not isinstance(cudnn_recurrent, bool):
+            raise ValueError('cudnn_recurrent must be boolean')
+        self.cudnn_recurrent = cudnn_recurrent
         self.horizon, self.hidden_dim, self.decoder_dim = horizon, hidden_dim, decoder_dim
         self.recurrent_decoder, self.rotary = recurrent_decoder, rotary
         self.temporal_projection = nn.Sequential(nn.Linear(20, hidden_dim), nn.LayerNorm(hidden_dim))
@@ -312,10 +315,14 @@ class RoPERecurrentModel(nn.Module):
         recurrent_input = self.phase_projection(torch.cat((future, output_phase), dim=-1))
         recurrent_input = recurrent_input.reshape(b * p, self.horizon, self.decoder_dim)
         branches = []
-        if self.bilstm is not None:
-            branches.append(self.bilstm(recurrent_input)[0])
-        if self.bigru is not None:
-            branches.append(self.bigru(recurrent_input)[0])
+        # cuDNN RNN dropout keeps a backend-specific opaque RNG state that is
+        # not captured by torch.cuda.get_rng_state_all(). Explicit opt-out uses
+        # ordinary Torch RNG for pass-boundary replay in separately named runs.
+        with torch.backends.cudnn.flags(enabled=self.cudnn_recurrent):
+            if self.bilstm is not None:
+                branches.append(self.bilstm(recurrent_input)[0])
+            if self.bigru is not None:
+                branches.append(self.bigru(recurrent_input)[0])
         recurrent = torch.cat(branches, dim=-1) if branches else recurrent_input
         future = self.future_norm(self.recurrent_projection(recurrent)
                                   + self.skip_projection(recurrent_input))

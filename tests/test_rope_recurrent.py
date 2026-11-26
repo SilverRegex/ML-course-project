@@ -348,3 +348,23 @@ def test_invalid_contract_fails_early(batch, name, value):
 def test_invalid_configuration_fails_early(configuration):
     with pytest.raises(ValueError):
         small_model(**configuration)
+
+
+def test_explicit_native_recurrent_backend_preserves_cpu_rng_and_outputs(batch):
+    torch.manual_seed(223)
+    first = RoPERecurrentModel(hidden_dim=16, decoder_dim=8, layers=1,
+                              final_spatial_layers=1, recurrent_layers=2, future_layers=1)
+    torch.manual_seed(223)
+    second = RoPERecurrentModel(hidden_dim=16, decoder_dim=8, layers=1,
+                               final_spatial_layers=1, recurrent_layers=2, future_layers=1,
+                               cudnn_recurrent=False)
+    rng = torch.get_rng_state()
+    a = first(batch)
+    after = torch.get_rng_state()
+    torch.set_rng_state(rng)
+    b = second(batch)
+    for key in OUTPUTS:
+        torch.testing.assert_close(a[key], b[key], atol=0, rtol=0)
+    assert torch.equal(after, torch.get_rng_state())
+    with pytest.raises(ValueError, match='cudnn_recurrent'):
+        RoPERecurrentModel(cudnn_recurrent=0)
