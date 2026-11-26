@@ -5,6 +5,52 @@ The objective is a valuable, stronger single forecasting architecture. All
 controls and pending geometry, generation, path and engineering families.
 See `research_iteration_protocol.md` for the research and confirmation protocol.
 
+## Update: 2026-11-26 07:21 UTC
+
+The recovered original round has 21 complete, eight running, six pending and
+one explicitly stopped unstable Muon run. The v4 recovery controller is live;
+the earlier next-round controller described below died in the storage incident
+and remains blocked pending explicit predecessor disposition. No next-round
+training has started. See `remote_recovery_protocol.md`.
+
+All 21 completed prediction tables were independently rescored on CPU. Each
+contains exactly the champion artifact's 62,758 unique request keys and identical
+embedded labels; checkpoint and prediction hashes agree with result manifests.
+This refresh compares labels against that previously audited artifact, not a
+new independent raw-data read. Conditions remain weeks 1–16 training, weeks
+17–18 validation, batch64, 120 passes, seed0 except explicitly named seeds.
+Scores are local development coordinate RMSE in yards, not Kaggle scores.
+
+| Completed comparison | Best RMSE | Selected pass |
+|---|---:|---:|
+| Champion Huber reference | 0.477875124 | 113 |
+| Selective interaction with ball as features, not a separate node | 0.495689072 | 120 |
+| Dynamic relations, Gaussian objective | 0.502164012 | 114 |
+| Dynamic relations, physical MSE | 0.533520793 | 120 |
+| Frozen relations, physical MSE | 0.533256010 | 120 |
+| No player relations, physical MSE | 0.560762774 | 120 |
+| Conditional flow matching, eight samples/eight Euler steps | 0.540119996 | 120 |
+| Conditional diffusion, eight samples/eight DDIM steps | 0.698786302 | 50 |
+| Geometry without player interaction | 0.640103662 | 120 |
+| Diagonal Gaussian plus physical mean MSE | 0.510188941 | 120 |
+| Student-t plus physical mean MSE | 0.515052583 | 120 |
+
+No completed candidate beats champion. In the matched physical-MSE relation
+controls, frozen relations slightly outperform changing relations (0.000264783
+yards); both outperform removing player relations. This seed supports retaining
+player context, not a benefit from time-varying correspondence. Multi-seed and
+paired game-level confirmation remain necessary.
+
+Flow matching improved through its final pass, leaving convergence and sampler
+questions open. Diffusion's final-pass error is 0.918949636 versus its selected
+0.698786302: more training alone did not improve this configuration. No skipped
+optimizer steps were recorded in either run. This is validation deterioration,
+not proof of nonfinite numerical divergence or a failure of diffusion generally.
+The complete geometric-interaction and geometric-direct runs remain unfinished.
+Sampling-budget audits and matched-encoder controls have not run; do not claim
+their proposed explanations are established. Compact evidence is
+`research/remote_a800/progress/20261126T0721Z.json`.
+
 ## Completed evidence available for design
 
 Six completed remote runs were copied without changing their conditions or
