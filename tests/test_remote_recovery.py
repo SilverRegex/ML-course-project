@@ -116,3 +116,20 @@ def test_prune_does_not_mask_unchanged_corruption(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match='real checksum'):
         recovery.prune_selected(run)
     assert len(calls) == 1
+
+
+def test_adoption_uses_exact_logged_resume_command():
+    original = {'command': ['python', 'train.py', '--output', '/fixed/run'], 'gpu': 2}
+    recovered = {'command': original['command'] + ['--resume'], 'gpu': 2, 'resumed': True}
+    assert recovery.adoption_record(original, recovered)['command'] == recovered['command']
+    assert recovery.adoption_record(original, None) is original
+    assert original['command'][-1] == '/fixed/run'
+
+
+@pytest.mark.parametrize('changed', [
+    {'command': ['other'], 'gpu': 2, 'resumed': True},
+    {'command': ['python', 'train.py', '--resume'], 'gpu': 3, 'resumed': True},
+])
+def test_adoption_rejects_command_or_gpu_mutation(changed):
+    with pytest.raises(ValueError, match='command or GPU'):
+        recovery.adoption_record({'command': ['python', 'train.py'], 'gpu': 2}, changed)

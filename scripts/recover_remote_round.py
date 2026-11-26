@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import time
 import uuid
+import sys
 
 import psutil
 import torch
@@ -132,6 +133,16 @@ def resume_command(record, run):
     return command + ['--resume'], pointer
 
 
+def adoption_record(record, recovery):
+    """Accept only the exact original command or its logged --resume extension."""
+    if recovery is None:
+        return record
+    expected = record['command'] + (['--resume'] if recovery.get('resumed') else [])
+    if recovery.get('command') != expected or recovery.get('gpu') != record['gpu']:
+        raise ValueError('Recovery identity changes the original command or GPU')
+    return dict(record, command=expected)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
@@ -139,13 +150,14 @@ def main():
     parser.add_argument('--expected-plan-sha256', required=True)
     parser.add_argument('--abort-job', action='append', default=[])
     parser.add_argument('--poll-seconds', type=float, default=15.)
+    parser.add_argument('--resume-ledger', action='store_true')
     args = parser.parse_args()
     root, ledger = args.root.resolve(), args.ledger.resolve()
     if not root.is_relative_to(Path('/AIRvePFS/dair/zcy-data/nfl-trajectory/releases')):
         raise ValueError('Recovery root must be an authorized remote release')
     if digest(root / 'plan.json') != args.expected_plan_sha256:
         raise ValueError('Incident plan identity changed')
-    ledger.mkdir(parents=True, exist_ok=False)
+    ledger.mkdir(parents=True, exist_ok=args.resume_ledger)
     lock = (root / '.launcher.lock').open('a+')
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     plan = read(root / 'plan.json')
@@ -163,14 +175,24 @@ def main():
         raise ValueError('Incident cache identity changed')
     records, states, active, retries = {}, {}, {}, {}
     original_state = read(root / 'state.json')
-    write(ledger / 'pre_recovery_state.json', original_state, immutable=True)
-    write(ledger / 'recovery_policy.json', dict(at_utc=utc(), plan_sha256=args.expected_plan_sha256,
+    if args.resume_ledger:
+        policy = read(ledger / 'recovery_policy.json')
+        if policy['plan_sha256'] != args.expected_plan_sha256 or policy['aborted'] != args.abort_job:
+            raise ValueError('Recovery policy changed on resume')
+    else:
+        write(ledger / 'pre_recovery_state.json', original_state, immutable=True)
+        write(ledger / 'recovery_policy.json', dict(at_utc=utc(), plan_sha256=args.expected_plan_sha256,
           aborted=args.abort_job, script_sha256=digest(__file__), frozen_source=str(frozen),
           policy='Adopt live jobs; one explicit original-config continuation; quarantine never-launched source; no automatic retries'), immutable=True)
 
     def event(kind, **values):
-        with (ledger / 'events.jsonl').open('a') as stream:
-            stream.write(json.dumps(dict(at_utc=utc(), event=kind, **values), allow_nan=False) + '\n')
+        line = json.dumps(dict(at_utc=utc(), event=kind, **values), allow_nan=False)
+        try:
+            with (ledger / 'events.jsonl').open('a') as stream:
+                stream.write(line + '\n')
+        except OSError as error:
+            print('Event publication failed: ' + str(error), file=sys.stderr, flush=True)
+            print(line, flush=True)
 
     for job in jobs:
         name, run = job.name, root / 'runs' / job.name
@@ -179,20 +201,24 @@ def main():
         if record:
             launcher.validate_record(record, plan, job, run)
             records[name] = record
+            recovery_path = ledger / (name + '.process.json')
+            recovery = read(recovery_path) if recovery_path.exists() else None
             identity_path = root / 'jobs' / (name + '.process.json')
-            identity = read(identity_path) if identity_path.exists() else None
+            identity = recovery or (read(identity_path) if identity_path.exists() else None)
             inventory = launcher.process_inventory()
             # A dead predecessor PID may have been reused hours later. Never
             # adopt it; only use the saved identity if creation time still agrees.
             if identity is not None and not any(p.pid == identity['pid'] and
                     abs(p.created - identity['created']) < .01 for p in inventory):
                 identity = None
-            process = launcher.matching_process(record, inventory, identity)
+            adopted_record = adoption_record(record, recovery)
+            process = launcher.matching_process(adopted_record, inventory, identity)
             if process:
                 if name in args.abort_job:
                     raise ValueError('Explicitly aborted job is unexpectedly still live')
-                active[name] = {'pid': process.pid, 'created': process.created, 'command': record['command'],
-                                'gpu': record['gpu'], 'resumed': False}
+                active[name] = {'pid': process.pid, 'created': process.created, 'command': adopted_record['command'],
+                                'gpu': record['gpu'], 'resumed': bool(recovery and recovery.get('resumed')),
+                                'log': recovery.get('log') if recovery else str(root / 'logs' / (name + '.log'))}
                 states[name] = dict(state='running', pid=process.pid, gpu=record['gpu'])
                 event('adopted_live', name=name, **active[name])
                 continue
@@ -201,6 +227,9 @@ def main():
                 continue
             if name in args.abort_job:
                 states[name] = dict(state='failed', error='Explicitly stopped for documented optimizer instability; no automatic retry')
+                continue
+            if recovery is not None:
+                states[name] = dict(state='failed', error='Prior explicit recovery exited; retained without retry')
                 continue
             command, pointer = resume_command(record, run)
             # A failed next save may have created a selected dir but never committed
@@ -238,6 +267,12 @@ def main():
     last_pruned = {}
     while True:
         for name, value in list(active.items()):
+            recovery_record = ledger / (name + '.process.json')
+            if not recovery_record.exists():
+                try:
+                    write(recovery_record, value, immutable=True)
+                except OSError as error:
+                    states[name]['publication_error'] = str(error)
             alive = False
             try:
                 p = psutil.Process(value['pid'])
@@ -248,7 +283,11 @@ def main():
                 pass
             if not alive:
                 job = next(j for j in jobs if j.name == name)
-                ok = launcher.completion(root / 'runs' / name, job, records[name])
+                try:
+                    ok = launcher.completion(root / 'runs' / name, job, records[name])
+                except (ValueError, OSError) as error:
+                    ok = False
+                    event('completion_error', name=name, error=str(error))
                 states[name] = dict(state='complete' if ok else 'failed', error=None if ok else 'Recovered process exited without complete artifacts; no retry')
                 event('exited', name=name, **states[name])
                 del active[name]
@@ -256,7 +295,11 @@ def main():
             name = job.name
             if states[name]['state'] != 'pending':
                 continue
-            devices = launcher.query_gpus()
+            try:
+                devices = launcher.query_gpus()
+            except (ValueError, OSError, subprocess.SubprocessError) as error:
+                event('gpu_query_error', error=str(error))
+                break  # Keep monitoring current owned jobs; retry inventory next tick.
             reserved = {value['gpu'] for value in active.values()}
             threshold = job.min_free_mib if job.min_free_mib is not None else 2048
             if name in retries:
@@ -294,11 +337,19 @@ def main():
                                          stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
             info = dict(pid=child.pid, created=psutil.Process(child.pid).create_time(), command=command,
                         gpu=gpu.index, resumed=name in retries, log=str(log))
-            write(ledger / (name + '.process.json'), info, immutable=True)
-            if name not in retries:
-                write(root / 'jobs' / (name + '.process.json'), dict(pid=info['pid'], created=info['created']), immutable=True)
             active[name] = info
             states[name] = dict(state='running', pid=child.pid, gpu=gpu.index, recovery=name in retries)
+            # Once a child exists, never lose its in-memory reservation because
+            # publication failed. A later tick can republish the process identity.
+            try:
+                write(ledger / (name + '.process.json'), info, immutable=True)
+            except OSError as error:
+                states[name]['publication_error'] = str(error)
+            if name not in retries:
+                try:
+                    write(root / 'jobs' / (name + '.process.json'), dict(pid=info['pid'], created=info['created']), immutable=True)
+                except OSError as error:
+                    states[name]['publication_error'] = str(error)
             event('launched_recovery' if name in retries else 'first_launch', name=name, **info)
         for job in jobs:
             run = root / 'runs' / job.name
@@ -307,21 +358,30 @@ def main():
                 # Avoid reloading all optimizer tensors on every polling tick.
                 checksum = digest(pointer)
                 if last_pruned.get(job.name) != checksum:
-                    removed = prune_selected(run)
-                    last_pruned[job.name] = checksum
-                    if removed:
-                        event('pruned_old_selection', name=job.name, removed=removed)
+                    try:
+                        removed = prune_selected(run)
+                        last_pruned[job.name] = checksum
+                        if removed:
+                            event('pruned_old_selection', name=job.name, removed=removed)
+                    except (ValueError, OSError) as error:
+                        states[job.name]['retention_error'] = str(error)
+                        event('retention_error', name=job.name, error=str(error))
             if job.name in active:
                 value = active[job.name]
                 log = Path(value.get('log', str(root / 'logs' / (job.name + '.log'))))
                 states[job.name]['progress'] = launcher.progress_snapshot(run, log, value['created'], 900.)
         snapshot = dict(time_utc=utc(), launcher_pid=os.getpid(), plan_id=plan['plan_id'], jobs=states,
                         recovery_ledger=str(ledger), resource_policy={'one_owned_job_per_gpu': True, 'max_utilization': 100})
-        write(root / 'state.json', snapshot)
-        write(ledger / 'state.json', snapshot)
+        try:
+            write(root / 'state.json', snapshot)
+            write(ledger / 'state.json', snapshot)
+        except OSError as error:
+            event('state_publication_error', error=str(error))
         print(json.dumps(dict(at_utc=utc(), counts=dict(Counter(v['state'] for v in states.values())),
                               active={n: v['gpu'] for n, v in active.items()})), flush=True)
         if not active and not any(v['state'] == 'pending' for v in states.values()):
+            if any(v['state'] == 'failed' for v in states.values()):
+                raise SystemExit(1)
             break
         time.sleep(args.poll_seconds)
 
