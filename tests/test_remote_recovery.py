@@ -86,3 +86,33 @@ def test_recorded_job_cannot_be_quarantined(tmp_path):
     with pytest.raises(ValueError, match='never-launched'):
         recovery.quarantine_uncommitted(root, 'started', tmp_path / 'archive')
     assert snapshot.exists()
+
+
+def test_prune_retries_only_proven_pointer_advancement(tmp_path, monkeypatch):
+    run, _ = committed(tmp_path)
+    original = recovery.verified_selection
+    calls = []
+    def moved(path):
+        calls.append(1)
+        if len(calls) == 1:
+            pointer = run / 'training_state/latest.json'
+            value = json.loads(pointer.read_text())
+            value['publication_note'] = 'newer pointer publication'
+            recovery.write(pointer, value)
+            raise FileNotFoundError('old state unlinked after pointer advancement')
+        return original(path)
+    monkeypatch.setattr(recovery, 'verified_selection', moved)
+    recovery.prune_selected(run)
+    assert len(calls) == 2
+
+
+def test_prune_does_not_mask_unchanged_corruption(tmp_path, monkeypatch):
+    run, _ = committed(tmp_path)
+    calls = []
+    def broken(path):
+        calls.append(1)
+        raise ValueError('real checksum failure')
+    monkeypatch.setattr(recovery, 'verified_selection', broken)
+    with pytest.raises(ValueError, match='real checksum'):
+        recovery.prune_selected(run)
+    assert len(calls) == 1

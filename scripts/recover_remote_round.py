@@ -77,7 +77,16 @@ def prune_selected(run):
     committed pass are retained. No top-level artifact or partial file is pruned.
     """
     directory = Path(run) / 'training_state'
-    pointer, _, keep = verified_selection(run)
+    for attempt in range(3):
+        before = (directory / 'latest.json').read_bytes()
+        try:
+            pointer, _, keep = verified_selection(run)
+            break
+        except (OSError, ValueError):
+            # A live trainer may publish a newer pointer then unlink the old
+            # state between our reads. Retry only on proven pointer advancement.
+            if before == (directory / 'latest.json').read_bytes() or attempt == 2:
+                raise
     removed = []
     for path in sorted((directory / 'selected').glob('pass_*')):
         if not path.is_dir() or path.is_symlink():

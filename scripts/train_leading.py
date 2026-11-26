@@ -33,6 +33,42 @@ reference_runner.torch = torch
 ReferenceEma = reference_runner.ReferenceEma
 
 
+def pass_grad_scaler(optimizer_kind, device, precision, previous=None, *, scaler_factory=None):
+    """Muon retains one scaler across passes/resume; legacy recreates each pass."""
+    if optimizer_kind == 'muon_adamw' and previous is not None:
+        return previous
+    factory = torch.amp.GradScaler if scaler_factory is None else scaler_factory
+    return factory('cuda', init_scale=1024.,
+                   enabled=torch.device(device).type == 'cuda' and precision == 'float16')
+
+
+def apply_optimizer_update(model, optimizer, scaler, *, optimizer_kind, device,
+                           precision, clip_norm, ema=None):
+    """Unscale/clip/update; Muon fails before clipping on any nonfinite gradient.
+
+    Legacy operation order and skipped-step EMA behavior remain unchanged.
+    Return the original preclip norm and whether GradScaler lowered its scale.
+    """
+    scaler.unscale_(optimizer)
+    muon = optimizer_kind == 'muon_adamw'
+    if muon:
+        for name, parameter in model.named_parameters():
+            if parameter.grad is not None and not torch.isfinite(parameter.grad).all():
+                raise FloatingPointError(f'Nonfinite Muon unscaled gradient: {name}')
+    norm = torch.nn.utils.clip_grad_norm_(model.parameters(), clip_norm)
+    if (muon or torch.device(device).type == 'cpu' or precision != 'float16') and not torch.isfinite(norm):
+        raise FloatingPointError('Nonfinite unscaled gradients')
+    previous_scale = scaler.get_scale()
+    scaler.step(optimizer)
+    scaler.update()
+    skipped = int(scaler.get_scale() < previous_scale)
+    if muon and skipped:
+        raise FloatingPointError('Muon optimizer step was skipped; refusing EMA/update continuation')
+    if ema is not None:
+        ema.update(model)
+    return norm, skipped
+
+
 def make_model(name, hidden_dim=128, **controls):
     if name == 'champion':
         from nfl_champion import ChampionModel
@@ -338,7 +374,9 @@ def main():
         'arguments': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()
                       if key not in ('output', 'resume', 'stop_after_pass', 'progress_seconds')},
         'cache_sha256': manifest['cache_sha256'],
-        'source_sha256': training_source_hashes(Path(__file__).resolve(), jobs=[Job(name='identity', model=args.model)]),
+        'source_sha256': training_source_hashes(Path(__file__).resolve(), jobs=[
+            Job(name='identity', model=args.model, optimizer=args.optimizer,
+                loss=args.loss, controls=args.controls)]),
         'dependencies': {name: importlib.metadata.version(name) for name in ['torch', 'numpy', 'pandas']},
         'backend': device.type,
     }
@@ -383,10 +421,16 @@ def main():
                                                       'parameter_count': sum(item.numel() for item in group['params'])}
                                                      for group in optimizer.param_groups]},
                   'selection': f'Best pooled raw-coordinate temporal validation RMSE; EMA decay {args.ema_decay} after {args.ema_start} passes',
-                  'optimizer_skip_policy': ('Reference-compatible FP16 GradScaler: skipped steps counted; EMA still updates each batch'
+                  'optimizer_skip_policy': ('Muon: persistent scaler across passes/resume; nonfinite unscaled gradients fail before clipping/update; no skipped-step EMA'
+                                            if args.optimizer == 'muon_adamw' else
+                                            'Reference-compatible FP16 GradScaler: skipped steps counted; EMA still updates each batch'
                                             if args.precision == 'float16' else
                                             'No scaling; nonfinite gradients fail before optimizer update'),
                   'smoke_only': bool(args.limit_train_plays or args.limit_val_plays)}
+    # Instantiate persistent state only for Muon; legacy construction timing
+    # and per-pass reset remain exactly as before.
+    muon_scaler = (pass_grad_scaler(args.optimizer, device, args.precision)
+                   if args.optimizer == 'muon_adamw' else None)
     payload = None
     if args.resume:
         payload = load_training_state(output / 'training_state/latest.json', training_identity)
@@ -415,7 +459,7 @@ def main():
             if not path.is_relative_to((output / 'training_state').resolve()) or sha256(path) != record['sha256']:
                 raise ValueError('Selected training-state artifact checksum/path mismatch')
         best, best_pass, prior_elapsed = payload['best_score'], payload['best_pass'], payload['elapsed_seconds']
-        scaler_for_restore = torch.amp.GradScaler('cuda', init_scale=1024., enabled=device.type == 'cuda' and args.precision == 'float16')
+        scaler_for_restore = pass_grad_scaler(args.optimizer, device, args.precision, muon_scaler)
         ema = restore_training_state(payload, model=model, optimizer=optimizer, scheduler=scheduler,
                                      scaler=scaler_for_restore, ema_factory=ReferenceEma,
                                      generator=generator, include_cuda=device.type == 'cuda')
@@ -443,7 +487,7 @@ def main():
         loss_sum, batches, skipped = 0., 0, 0
         component_sums = {}
         pass_started = last_report = time.monotonic()
-        scaler = torch.amp.GradScaler('cuda', init_scale=1024., enabled=device.type == 'cuda' and args.precision == 'float16')
+        scaler = pass_grad_scaler(args.optimizer, device, args.precision, muon_scaler)
         for batch in train_loader:
             data = {key: value.to(device, non_blocking=True) for key, value in batch.items()}
             optimizer.zero_grad(set_to_none=True)
@@ -460,16 +504,10 @@ def main():
             if not torch.isfinite(loss):
                 raise FloatingPointError(f'Nonfinite loss pass={epoch} batch={batches}')
             scaler.scale(loss).backward()
-            scaler.unscale_(optimizer)
-            norm = torch.nn.utils.clip_grad_norm_(model.parameters(), args.clip_norm)
-            if (device.type == 'cpu' or args.precision != 'float16') and not torch.isfinite(norm):
-                raise FloatingPointError('Nonfinite unscaled gradients')
-            previous_scale = scaler.get_scale()
-            scaler.step(optimizer)
-            scaler.update()
-            skipped += int(scaler.get_scale() < previous_scale)
-            if ema is not None:
-                ema.update(model)
+            norm, step_skipped = apply_optimizer_update(
+                model, optimizer, scaler, optimizer_kind=args.optimizer,
+                device=device, precision=args.precision, clip_norm=args.clip_norm, ema=ema)
+            skipped += step_skipped
             batches += 1
             loss_sum += float(loss.detach())
             for name, value in components.items():
