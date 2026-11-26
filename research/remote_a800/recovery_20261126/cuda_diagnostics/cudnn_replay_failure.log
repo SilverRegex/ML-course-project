@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/recovery-fa85ffb/out/neural/muon_repair_cuda/replay.py", line 53, in <module>
+    exact(a[key], b[key], key)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/recovery-fa85ffb/out/neural/muon_repair_cuda/replay.py", line 42, in exact
+    exact(a[key], b[key], prefix + '/' + str(key))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/recovery-fa85ffb/out/neural/muon_repair_cuda/replay.py", line 38, in exact
+    torch.testing.assert_close(a, b, rtol=0, atol=0, msg=prefix)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/AIRvePFS/dair/zcy-data/nfl-trajectory/envs/neural/lib/python3.13/site-packages/torch/testing/_comparison.py", line 1530, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: model_state/temporal_projection.0.weight

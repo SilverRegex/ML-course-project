@@ -242,3 +242,15 @@ A new explicit `cudnn_recurrent=False` model control disables cuDNN only around
 the LSTM/GRU branches. This is a declared backend change in new runs, never an
 in-place patch to the active source. CPU parity of outputs and consumed RNG
 is tested. CUDA stop/resume must pass before claiming exact replay.
+
+The explicit native-recurrent CUDA replay **passed** on release `3243ec9`:
+16 training /4 validation plays, batch4, seed0, FP32 forward and orthogonalization,
+Muon0.002/AdamW0.0005, EMA0.9 from pass1, four uninterrupted passes versus
+stop2/resume4. Model/optimizer/scheduler/scaler/EMA states, all saved RNGs,
+selection score/pass, training identity, and saved prediction table agreed
+exactly. The acceptance and exact commands are retained under
+`research/remote_a800/recovery_20261126/cuda_diagnostics/`. This certifies this
+small configuration/device experiment only, not full-data convergence,
+FP16 continuation, general CUDA equality, or an improvement over the champion.
+The backend comparison isolates a reproducibility problem; it does not prove
+the original large learning rate caused its full-data training instability.

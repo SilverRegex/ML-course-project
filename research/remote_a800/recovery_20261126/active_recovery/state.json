@@ -1,6 +1,6 @@
 {
-  "time_utc": "2026-11-26T03:20:47.084694+00:00",
-  "launcher_pid": 125747,
+  "time_utc": "2026-11-26T03:27:50.296507+00:00",
+  "launcher_pid": 25864,
   "plan_id": "209d8993c09f46d9be66123e87a5eaed",
   "jobs": {
     "champion_huber_remote_control": {
@@ -21,15 +21,14 @@
       "state": "running",
       "pid": 125900,
       "gpu": 6,
-      "recovery": true,
       "progress": {
         "stage": "training",
-        "epoch": 87,
-        "eta_seconds": 5818.0402960292995,
+        "epoch": 90,
+        "eta_seconds": 5307.722242643492,
         "errors": [],
-        "status_age_seconds": 145.06413078308105,
+        "status_age_seconds": 45.98611807823181,
         "alerts": [],
-        "batch": 169,
+        "batch": 38,
         "total_batches": 196
       }
     },
@@ -48,15 +47,14 @@
       "state": "running",
       "pid": 125959,
       "gpu": 7,
-      "recovery": true,
       "progress": {
         "stage": "training",
-        "epoch": 52,
-        "eta_seconds": 6749.010401276543,
+        "epoch": 56,
+        "eta_seconds": 6344.453904653138,
         "errors": [],
-        "status_age_seconds": 33.0678026676178,
+        "status_age_seconds": 75.98984479904175,
         "alerts": [],
-        "batch": 69,
+        "batch": 136,
         "total_batches": 196
       }
     },
@@ -73,14 +71,12 @@
       "pid": 103221,
       "gpu": 1,
       "progress": {
-        "stage": "training",
-        "epoch": 51,
-        "eta_seconds": 4808.731768357009,
+        "stage": "running",
+        "epoch": 57,
+        "eta_seconds": 4306.123067978966,
         "errors": [],
-        "status_age_seconds": 40.07056522369385,
-        "alerts": [],
-        "batch": 111,
-        "total_batches": 196
+        "status_age_seconds": 2.2103676795959473,
+        "alerts": []
       }
     },
     "geometric_no_interaction": {
@@ -89,12 +85,12 @@
       "gpu": 2,
       "progress": {
         "stage": "training",
-        "epoch": 27,
-        "eta_seconds": 12322.27402744127,
+        "epoch": 30,
+        "eta_seconds": 11899.265763740086,
         "errors": [],
-        "status_age_seconds": 67.07242202758789,
+        "status_age_seconds": 106.21337127685547,
         "alerts": [],
-        "batch": 102,
+        "batch": 150,
         "total_batches": 196
       }
     },
@@ -107,12 +103,12 @@
       "gpu": 3,
       "progress": {
         "stage": "training",
-        "epoch": 16,
-        "eta_seconds": 23719.79751924798,
+        "epoch": 18,
+        "eta_seconds": 23176.416799807594,
         "errors": [],
-        "status_age_seconds": 87.07484579086304,
+        "status_age_seconds": 73.21599173545837,
         "alerts": [],
-        "batch": 75,
+        "batch": 65,
         "total_batches": 196
       }
     },
@@ -139,15 +135,14 @@
       "state": "running",
       "pid": 126077,
       "gpu": 5,
-      "recovery": true,
       "progress": {
         "stage": "training",
-        "epoch": 12,
-        "eta_seconds": 7119.885309038515,
+        "epoch": 18,
+        "eta_seconds": 6765.349482889999,
         "errors": [],
-        "status_age_seconds": 27.079151153564453,
+        "status_age_seconds": 51.220601081848145,
         "alerts": [],
-        "batch": 47,
+        "batch": 156,
         "total_batches": 196
       }
     },
@@ -173,12 +168,12 @@
       "gpu": 0,
       "progress": {
         "stage": "training",
-        "epoch": 26,
-        "eta_seconds": 12822.413147956879,
+        "epoch": 29,
+        "eta_seconds": 12389.25938094354,
         "errors": [],
-        "status_age_seconds": 101.08101320266724,
+        "status_age_seconds": 128.222576379776,
         "alerts": [],
-        "batch": 189,
+        "batch": 191,
         "total_batches": 196
       }
     },
@@ -187,14 +182,12 @@
       "pid": 103592,
       "gpu": 4,
       "progress": {
-        "stage": "training",
-        "epoch": 35,
-        "eta_seconds": 8506.605200740345,
+        "stage": "running",
+        "epoch": 38,
+        "eta_seconds": 8388.753737293577,
         "errors": [],
-        "status_age_seconds": 112.08280181884766,
-        "alerts": [],
-        "batch": 182,
-        "total_batches": 196
+        "status_age_seconds": 11.293215990066528,
+        "alerts": []
       }
     },
     "path_direct": {

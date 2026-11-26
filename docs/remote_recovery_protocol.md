@@ -37,3 +37,14 @@ replacement scheduling. The next-iteration controller stays blocked by failed
 predecessor jobs. Its old owner record must remain until explicitly reconciled.
 The original filesystem ENOSPC cause is not established: global free-space
 figures are not sufficient evidence of a user quota or a full storage target.
+
+The second controller revision supports `--resume-ledger`, adopting original
+and exact logged `--resume` processes by PID creation time and command. A live
+handoff from PID125747 to PID25864 successfully retained all eight trainer
+processes. Individual inventory, completion, retention and state-publication
+errors are recorded without silently treating them as completion. Final failed
+jobs produce a nonzero exit. Launch setup failure before/around process creation
+still requires inspecting the ledger and live process inventory; this is not
+an automatic retry service. The next research controller is deliberately still
+blocked on the explicitly failed original Muon configuration, pending recorded
+experiment disposition rather than pretending all36 jobs succeeded.

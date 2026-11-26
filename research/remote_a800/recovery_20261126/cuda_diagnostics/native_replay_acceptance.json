@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "device": "CUDA GPU1",
+  "source_release": "3243ec9",
+  "checked_exact": [
+    "model_state",
+    "optimizer_state",
+    "scheduler_state",
+    "scaler_state",
+    "ema",
+    "rng",
+    "best_score",
+    "best_pass",
+    "completed_pass",
+    "identity"
+  ],
+  "saved_predictions_exact": true,
+  "conditions": "16 train/4 validation plays; batch4; seed0; FP32 forward/Newton-Schulz; 4passes vs stop2/resume4; Muon.002/AdamW.0005; EMA.9 from first pass",
+  "limits": "Small fixed data/config/device only; not a general CUDA bitwise guarantee or full-data accuracy result"
+}
