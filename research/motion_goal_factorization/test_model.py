@@ -31,3 +31,11 @@ def test_permutation_nan_padding_and_bad_mask():
     a=model('direct',True);x=example();y=a(x)['mean'];ix=torch.tensor([3,1,2,4,0]);active=x['player_mask'];other={**x,'dynamic':x['dynamic'].masked_fill(~(active[:,:,None]&x['history_mask'][:,None,:])[...,None],torch.inf),'static':x['static'].masked_fill(~active[...,None],torch.nan)};assert torch.equal(a(other)['mean'],y);other={k:(v[:,ix] if k in ('dynamic','static','player_mask','requested_player_mask') else v) for k,v in other.items()};torch.testing.assert_close(a(other)['mean'],y[:,ix],atol=2e-6,rtol=2e-5)
     x['target_mask'][0,3,0]=True
     with pytest.raises(ValueError,match='requested'):a.training_objective(x)
+
+
+def test_fixed_allocation_cannot_reuse_active_or_completed_peer_cards():
+    from campaign import remaining_devices
+    ids={i:f'physical_{i}' for i in range(8)}; rows=[(i,ids[i],'running' if i%2 else 'complete') for i in (0,1,2,7)]
+    assert remaining_devices(ids,rows)==[3,4,5,6]
+    for invalid in (rows[:-1], rows[:-1]+[(7,ids[7],'pending')],rows[:-1]+[(7,ids[3],'running')],rows[:-1]+[rows[0]]):
+        with pytest.raises(ValueError):remaining_devices(ids,invalid)
