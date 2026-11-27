@@ -1,0 +1,38 @@
+{
+  "receipt": {
+    "host": "nb-1501429561391958784-bwprxfytpdz4",
+    "release": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-priority-02fc567",
+    "commit": "02fc567318d972e1f6fc80f32b46b12039db5e4f",
+    "plan_sha256": "54ccab4b499337eaf01808516c51bf748072c3aef47a4030cf95f60d1ddfb538",
+    "controller_sha256": "dcda296e807453c4074c3482c0eac646d5873cdb377578d3dc99971f94ee1d60",
+    "deploy_sha256": "aeced968308c07eb2f57abf624cbbd08725efda0ce584e676e1d479947b8b98b",
+    "bundle_sha256": "00d33c3dd104fe43677385e9cadb7123b2db9563b62a7514d8f83b37424f37d0",
+    "command": [
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-priority-02fc567/.venv-neural/bin/python",
+      "-u",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-priority-02fc567/out/neural/discovery_role_priority/ops_controller.py",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-priority-02fc567/scripts/run_leading_experiments.py",
+      "--root",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-priority-02fc567/out/neural/discovery_role_priority"
+    ],
+    "pid": 23870,
+    "created": 1795791639.57
+  },
+  "status": {
+    "eligible_uuids": [
+      "GPU-b97eed80-bc2d-6f28-ff74-a7d83ccd2cd1",
+      "GPU-b89423ca-8e22-3c47-18bc-6a42b19afb1b",
+      "GPU-9047ee6d-59a7-c6fe-af05-6ec70027fc7f",
+      "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07",
+      "GPU-8ccebcb7-201e-758b-7a8d-4294fd314aac",
+      "GPU-87b548e0-a738-a2d8-6e96-6d770b0dfb32"
+    ],
+    "launcher_state": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-priority-02fc567/out/neural/discovery_role_priority/preflight/state.json",
+    "receiver_pins": {
+      "1": "GPU-66a270d6-41b0-1c26-de27-5284a5375f22",
+      "3": "GPU-84446106-909d-5648-1845-b928d77e0588"
+    },
+    "stage": "preflight_running",
+    "utc": "2026-11-27T15:00:43.484155+00:00"
+  }
+}
