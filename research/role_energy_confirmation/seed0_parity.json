@@ -1,0 +1,89 @@
+{
+  "result_sha256": "10087c22abd1c0965774ab5bf79c59ce8ac4e8c217063c54e7d175708be8761d",
+  "protocol_sha256": "d11db72ac90d236533f9fea7399bbf01d51150198dafd86d57405355c724262c",
+  "source_sha256": {
+    "protocol.md": "d11db72ac90d236533f9fea7399bbf01d51150198dafd86d57405355c724262c",
+    "stage.py": "cd330d0d5384e1995bffe88beec9e89b6675b7bca2ae176d0e446afc78aea88f",
+    "common.py": "3e83749da5e2239a46f80b8eeee9b895075951a718b299c1160a7f954ec27df6",
+    "score.py": "fb1f6a2c18bcdfb560caf0c746742782e0e86bdc77f3e6de50860f6340c4bf51",
+    "watch.py": "3b9849fbc30d3207c19f3d3f6eed41fd6e05a1f6f133ed2a051112616afd4faf",
+    "start.py": "2c0f9f4164daaeaf3886b2723c7c29adc1a704e19fb56facff5349f8a67ec764"
+  },
+  "inputs": {
+    "seed": 0,
+    "role": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/role_corridor/role_final.pt",
+    "role_sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+    "moving": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/role_corridor_confirmation/seed_0/role_specialized/moving.pt",
+    "moving_sha256": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+    "archive": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/role_corridor_confirmation/seed_0/forecasts.parquet",
+    "archive_sha256": "612d56968b3150c3ab3dd392a318d7f363e3f768602fa184d6f81d1a4745d7bb",
+    "native_rmse": 0.47462162481402564,
+    "corridor_result_sha256": "91f8ea0dc5ae1ecf20ea584f08f0240ee3a804fc98fdb57287d6edafc56fa8da",
+    "producer_ready_sha256": null,
+    "protocol_sha256": "d11db72ac90d236533f9fea7399bbf01d51150198dafd86d57405355c724262c",
+    "pilot_sha256": "2a4b35ff038abde23633c7f9c8201d28b6bd7e1d831e1547b29d60d24d922d48"
+  },
+  "rows": 62758,
+  "rmse_yards": {
+    "native": 0.4746216247939523,
+    "mean_mse": 0.4753717854326219,
+    "player_energy": 0.4729602025336786
+  },
+  "paired_gains": {
+    "player_energy_vs_native": {
+      "improvement_yards": 0.001661422260273715,
+      "ci95_low_yards": -0.0014077079902521355,
+      "ci95_high_yards": 0.0048061419146650875,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 20,
+      "ties": 0,
+      "losses": 12
+    },
+    "player_energy_vs_mean_mse": {
+      "improvement_yards": 0.0024115828989432764,
+      "ci95_low_yards": -0.0004528939865498251,
+      "ci95_high_yards": 0.0051508208888411235,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 26,
+      "ties": 0,
+      "losses": 6
+    },
+    "mean_mse_vs_native": {
+      "improvement_yards": -0.0007501606386695614,
+      "ci95_low_yards": -0.004851226619444761,
+      "ci95_high_yards": 0.00300597863188493,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 13,
+      "ties": 0,
+      "losses": 19
+    }
+  },
+  "positive_against_both": true,
+  "meets_absolute_goal": false,
+  "artifacts_sha256": {
+    "fit/fit.json": "82abfbebe54c73f7c25108cdfb1b13010b434fc75451a2023e0009f92ac8de20",
+    "fit/mean_mse.pt": "0d894044739d5063535fc1e9c3b88e045e5136eb8c646d0b6fdaea037dba1225",
+    "fit/player_energy.pt": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d",
+    "release/means.parquet": "30f8507cfcdc3ac2294c6a6881787efab5704d298e99d43146237f9f7adfe41b",
+    "release/offsets.npz": "01b52bbf0bc7d91a3afa1e7aa12c7aed4194de736935649b8cd779f696419922",
+    "release/probabilities.parquet": "44998f7b7598c27d9ea8cd9378ad67b8729e6270469e0b0a3e1fe0a5a0523a42",
+    "release/sealed.json": "5e135214a582b50ed2b5cbd776303efed2c97323966915b45fc37610ef770a8b",
+    "evaluation/energy_games.csv": "9dbfcb6360545a5090f021734077c4019dc35605811277fd7d34264941482a41",
+    "evaluation/point_games.csv": "d1f6216944ff60aa6b2b853864fbf36423c3596da04fd814415fc74b361c6d3d",
+    "evaluation/result.json": "10087c22abd1c0965774ab5bf79c59ce8ac4e8c217063c54e7d175708be8761d"
+  },
+  "fixture_parity": {
+    "both_state_dicts_exact": true,
+    "all_sealed_prediction_files_exact": true,
+    "metric_absolute_tolerance_yards": 1e-12,
+    "paired_point_intervals": 24,
+    "paired_marginal_energy_intervals": 3
+  },
+  "pilot_sha256": "2a4b35ff038abde23633c7f9c8201d28b6bd7e1d831e1547b29d60d24d922d48"
+}

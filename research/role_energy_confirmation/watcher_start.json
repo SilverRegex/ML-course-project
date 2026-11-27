@@ -1,0 +1,52 @@
+{
+  "pid": 3977918,
+  "proc_start_ticks": "2310107435",
+  "boot_id": "4e61dfb2-3d3a-4883-845e-1e7fa2a501d2",
+  "cmd": [
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "-u",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/role_energy_confirmation/watch.py",
+    "watch",
+    "--interval",
+    "60"
+  ],
+  "detached_session": 3977918,
+  "cwd": "/DATA/disk0/zuocy/workspace/ml/ML-course-project",
+  "status": {
+    "pid": 3977918,
+    "process_group": 3977918,
+    "started_utc": "2026-11-27T18:43:34.940163+00:00",
+    "host": "10-0-2-233",
+    "local_upstream": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/role_corridor_confirmation",
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cuda_visible_devices": "",
+    "poll_seconds": 60,
+    "source_sha256": {
+      "protocol.md": "d11db72ac90d236533f9fea7399bbf01d51150198dafd86d57405355c724262c",
+      "stage.py": "cd330d0d5384e1995bffe88beec9e89b6675b7bca2ae176d0e446afc78aea88f",
+      "common.py": "3e83749da5e2239a46f80b8eeee9b895075951a718b299c1160a7f954ec27df6",
+      "score.py": "fb1f6a2c18bcdfb560caf0c746742782e0e86bdc77f3e6de50860f6340c4bf51",
+      "watch.py": "3b9849fbc30d3207c19f3d3f6eed41fd6e05a1f6f133ed2a051112616afd4faf",
+      "start.py": "2c0f9f4164daaeaf3886b2723c7c29adc1a704e19fb56facff5349f8a67ec764"
+    },
+    "fixture_sha256": "2a4bec5524182abdce5df4daab34dceba180d7ab060a134f1e77825932784198",
+    "seeds": {
+      "1": {
+        "state": "waiting_for_corridor",
+        "upstream_state": "waiting_for_ready"
+      },
+      "2": {
+        "state": "waiting_for_corridor",
+        "upstream_state": "waiting_for_ready"
+      }
+    },
+    "updated_utc": "2026-11-27T18:43:34.941360+00:00"
+  },
+  "receipt_sha256": "2a4bec5524182abdce5df4daab34dceba180d7ab060a134f1e77825932784198",
+  "owned_bytes": 8238327
+}
