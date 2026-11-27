@@ -1,0 +1,97 @@
+{
+  "verified_tracks": 83937,
+  "verified_classifier_fold_confusion_matrices": 10,
+  "verified_region_folds": 25,
+  "raw_observed_selected_terminals": 28458,
+  "unselected_with_any_future": 0,
+  "common_horizon_on_all_release_players": true,
+  "secondary_release_only_rectangles": {
+    "release_to_landing_box": {
+      "train_fold_yard_margins": [
+        [
+          9.5,
+          9.5
+        ],
+        [
+          9.5,
+          9.5
+        ],
+        [
+          9.5,
+          9.5
+        ],
+        [
+          9.5,
+          9.5
+        ],
+        [
+          9.5,
+          10.0
+        ]
+      ],
+      "recall": 0.8771171551057699,
+      "specificity": 0.8814506389805151,
+      "false_positives": 6577,
+      "false_negatives": 3497
+    },
+    "landing_centered_box": {
+      "train_fold_yard_margins": [
+        [
+          11.5,
+          12.5
+        ],
+        [
+          11.5,
+          12.5
+        ],
+        [
+          11.0,
+          12.5
+        ],
+        [
+          11.5,
+          12.5
+        ],
+        [
+          11.5,
+          12.5
+        ]
+      ],
+      "recall": 0.7695551338815096,
+      "specificity": 0.8601633050343374,
+      "false_positives": 7758,
+      "false_negatives": 6558
+    },
+    "receiver_centered_box": {
+      "train_fold_yard_margins": [
+        [
+          10.5,
+          12.0
+        ],
+        [
+          10.5,
+          11.5
+        ],
+        [
+          11.0,
+          11.5
+        ],
+        [
+          10.5,
+          12.0
+        ],
+        [
+          10.5,
+          11.5
+        ]
+      ],
+      "recall": 0.8374095157776372,
+      "specificity": 0.8400656104111466,
+      "false_positives": 8873,
+      "false_negatives": 4627
+    }
+  },
+  "conditional_support_sha256": "6fabb74b294d95721af0719363cab34c919ed70bafe724d1b91490a805dab053",
+  "verified_result_sha256": "909648e4293a02bcdfc4c09daf17b17617284c07d42b176eb176ce7c6e0237f4",
+  "verification_source_sha256": "c88425f45b16b9fe797ce87ea401dfb34b9dd64565985db1a17426bc63eb6389"
+}
