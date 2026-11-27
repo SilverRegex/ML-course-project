@@ -59,6 +59,7 @@ MODELS = {
     'discovery_history': None,
     'discovery_receiver_response': None,
     'discovery_champion_proxy': None,
+    'discovery_role_decomposition': None,
 }
 OPTIONAL_TRAINING_FIELDS = (
     'loss', 'ema_decay', 'optimizer', 'learning_rate', 'transformer_learning_rate',
@@ -67,7 +68,7 @@ OPTIONAL_TRAINING_FIELDS = (
     'mean_mse_weight',
     'beta_nll_beta', 'auxiliary_nll_weight',
     'precision', 'muon_learning_rate', 'adamw_module_names', 'ns_dtype',
-    'normalization',
+    'normalization', 'true_release_after_pass',
 )
 OPTIONAL_SCHEDULING_FIELDS = ('min_free_mib',)
 OPTIONAL_JOB_FIELDS = OPTIONAL_TRAINING_FIELDS + OPTIONAL_SCHEDULING_FIELDS
@@ -109,6 +110,7 @@ class Job:
     ns_dtype: str = None
     min_free_mib: int = None
     normalization: str = None
+    true_release_after_pass: int = None
 
 
 @dataclass(frozen=True)
@@ -205,6 +207,9 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
                 raise ValueError(f'{name}: {field} must be an integer >= {minimum}')
         if values['seed'] >= 2**32:
             raise ValueError(f'{name}: seed must be below 2**32')
+        boundary = values.get('true_release_after_pass')
+        if boundary is not None and (type(boundary) is not int or boundary < 0):
+            raise ValueError(f'{name}: true_release_after_pass must be a nonnegative integer')
         if not isinstance(values['controls'], dict):
             raise ValueError(f'{name}: controls must be a JSON object')
         try:
@@ -257,8 +262,8 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
                 raise ValueError(f'{name}: mean_mse_weight must be finite and nonnegative')
         if values.get('loss') in ('probabilistic', 'generative') and model != values['loss']:
             raise ValueError(f'{name}: distribution objective requires its matching model')
-        if model == 'discovery_champion_proxy' and values.get('loss') != 'discovery':
-            raise ValueError(f'{name}: discovery_champion_proxy requires loss=discovery')
+        if model in ('discovery_champion_proxy', 'discovery_role_decomposition') and values.get('loss') != 'discovery':
+            raise ValueError(f'{name}: {model} requires loss=discovery')
         if model == 'generative' and values.get('loss') != 'generative':
             raise ValueError(f'{name}: generative model requires its declared objective')
         if model == 'probabilistic' and values.get('loss') not in ('probabilistic', 'physical_mse'):

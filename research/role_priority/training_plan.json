@@ -1,0 +1,60 @@
+{
+  "purpose": "Compare role adapters and a true-release final training phase, each against a matched shared control.",
+  "jobs": [
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "role_shared",
+      "model": "discovery_role_decomposition",
+      "loss": "discovery",
+      "controls": {
+        "mode": "shared"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "role_specialized",
+      "model": "discovery_role_decomposition",
+      "loss": "discovery",
+      "controls": {
+        "mode": "role"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "role_shared_true_release",
+      "model": "discovery_role_decomposition",
+      "loss": "discovery",
+      "controls": {
+        "mode": "shared"
+      },
+      "true_release_after_pass": 90
+    }
+  ]
+}

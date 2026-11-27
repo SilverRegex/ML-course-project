@@ -194,6 +194,9 @@ def make_model(name, hidden_dim=128, **controls):
     if name == 'discovery_champion_proxy':
         from nfl_proxy_champion import ChampionProxyModel
         return ChampionProxyModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_role_decomposition':
+        from nfl_role_decomposition import RoleDecompositionModel
+        return RoleDecompositionModel(hidden_dim=hidden_dim, **controls)
     raise ValueError(f'Unknown model: {name}')
 
 
@@ -310,6 +313,14 @@ def evaluate(model, loader, dataset, device):
     return score, frame
 
 
+def set_training_pass(dataset, epoch, true_release_after_pass=None):
+    """Set augmentation before each fresh loader iterator, including the first resumed pass."""
+    dataset.epoch = epoch
+    if true_release_after_pass is not None:
+        dataset.source.frame_shift_rate = (
+            dataset.configuration.frame_shift_rate if epoch <= true_release_after_pass else 0.0)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
@@ -320,7 +331,8 @@ def main():
                                           'engineered', 'parallel_relations', 'discovery_encoder',
                                           'discovery_relations', 'discovery_geometry', 'discovery_generative',
                                           'discovery_path', 'discovery_intent', 'discovery_history',
-                                          'discovery_receiver_response', 'discovery_champion_proxy'], required=True)
+                                          'discovery_receiver_response', 'discovery_champion_proxy',
+                                          'discovery_role_decomposition'], required=True)
     parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
     parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
     parser.add_argument('--epochs', type=int, default=120)
@@ -353,10 +365,15 @@ def main():
     parser.add_argument('--controls', type=json.loads, default={})
     parser.add_argument('--limit-train-plays', type=int)
     parser.add_argument('--limit-val-plays', type=int)
+    parser.add_argument('--true-release-after-pass', type=int, default=argparse.SUPPRESS,
+                        help='Disable training frame shifts after this many passes (0 starts at true release)')
     parser.add_argument('--progress-seconds', type=float, default=30)
     parser.add_argument('--resume', action='store_true', help='Restore the complete committed end-of-pass state in --output')
     parser.add_argument('--stop-after-pass', type=int, help='Save complete state and stop at this pass; intended for controlled interruptions')
     args = parser.parse_args()
+    true_release_after_pass = getattr(args, 'true_release_after_pass', None)
+    if true_release_after_pass is not None and true_release_after_pass < 0:
+        raise ValueError('true_release_after_pass must be a nonnegative integer')
     if min(args.epochs, args.batch_size, args.threads) <= 0 or args.workers < 0:
         raise ValueError('Invalid training dimensions')
     positive = (args.learning_rate, args.clip_norm, args.huber_delta_yards,
@@ -572,7 +589,7 @@ def main():
                                      'at_utc': datetime.now(timezone.utc).isoformat()}) + '\n')
     started = time.monotonic()
     for epoch in range(completed_pass + 1, args.epochs + 1):
-        train_data.epoch = epoch
+        set_training_pass(train_data, epoch, true_release_after_pass)
         if epoch == args.ema_start + 1:
             ema = ReferenceEma(model, args.ema_decay)
         model.train()
@@ -638,6 +655,8 @@ def main():
                   'train_components': {name: value / batches for name, value in component_sums.items()},
                   'peak_gpu_memory_bytes': torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else None,
                   'evaluated_model': 'live' if ema is None else 'ema'}
+        if true_release_after_pass is not None:
+            record['training_frame_shift_rate'] = train_data.source.frame_shift_rate
         with (output / 'epochs.jsonl').open('a') as stream:
             stream.write(json.dumps(record) + '\n')
         atomic_json(output / 'status.json', {'state': 'running', **record})
