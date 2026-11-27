@@ -1,0 +1,12 @@
+{
+  "rows": 498849,
+  "training_games": 240,
+  "eligible_tracks": 15229,
+  "unchanged_rows": 405286,
+  "scores_verified": 24,
+  "intervals_verified": 20,
+  "maximum_abs_metric_error_yards": 2.220446049250313e-16,
+  "result_sha256": "2b2c8886ad834df327fa2e6d2c79c6fd184ab67c86a12aa7f8a1e8a8a1a79941",
+  "verifier_sha256": "2c5bacc86991bbe6ea030ca5600e73b589b598d764b88a8a353f273221e34043",
+  "development_evaluated": false
+}

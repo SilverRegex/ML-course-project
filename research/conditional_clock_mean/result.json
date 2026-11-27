@@ -1,0 +1,301 @@
+{
+  "training_scores": {
+    "all": {
+      "rows": 498849,
+      "games": 240,
+      "rmse": {
+        "identity": 0.42448936144030297,
+        "conditional": 0.42494921560894394,
+        "shuffled": 0.42698170835424315,
+        "hard": 0.4249269700656553,
+        "unconditional": 0.42451452018963987,
+        "oracle": 0.36585292447435663
+      },
+      "conditional_vs": {
+        "identity": {
+          "gain": -0.00045985416864097184,
+          "ci": [
+            -0.000765167128787178,
+            -0.00016748101174234872
+          ],
+          "wins": 101
+        },
+        "shuffled": {
+          "gain": 0.002032492745299208,
+          "ci": [
+            0.0015052059134373769,
+            0.0025710116140044577
+          ],
+          "wins": 165
+        },
+        "hard": {
+          "gain": -2.2245543288668124e-05,
+          "ci": [
+            -0.0002447159611762964,
+            0.0002023611143406336
+          ],
+          "wins": 121
+        },
+        "unconditional": {
+          "gain": -0.0004346954193040764,
+          "ci": [
+            -0.0006999665155334692,
+            -0.00017955250401927592
+          ],
+          "wins": 98
+        },
+        "oracle": {
+          "gain": -0.05909629113458731,
+          "ci": [
+            -0.06242587493497849,
+            -0.05593048845626385
+          ],
+          "wins": 0
+        }
+      }
+    },
+    "late_defenders": {
+      "rows": 93563,
+      "games": 240,
+      "rmse": {
+        "identity": 0.8521647433895525,
+        "conditional": 0.8533858468715131,
+        "shuffled": 0.8587778863181432,
+        "hard": 0.8533267855389824,
+        "unconditional": 0.8522315613334392,
+        "oracle": 0.6921697523690835
+      },
+      "conditional_vs": {
+        "identity": {
+          "gain": -0.0012211034819605837,
+          "ci": [
+            -0.0020184680429405576,
+            -0.00044445940457028604
+          ],
+          "wins": 101
+        },
+        "shuffled": {
+          "gain": 0.005392039446630137,
+          "ci": [
+            0.004001768487575214,
+            0.006841042121264931
+          ],
+          "wins": 165
+        },
+        "hard": {
+          "gain": -5.906133253064105e-05,
+          "ci": [
+            -0.0006452432332909458,
+            0.0005370562433574695
+          ],
+          "wins": 121
+        },
+        "unconditional": {
+          "gain": -0.0011542855380738404,
+          "ci": [
+            -0.0018639608899459815,
+            -0.0004758136970406863
+          ],
+          "wins": 98
+        },
+        "oracle": {
+          "gain": -0.16121609450242957,
+          "ci": [
+            -0.16854662116086655,
+            -0.15429928116581598
+          ],
+          "wins": 0
+        }
+      }
+    },
+    "endpoints": {
+      "rows": 40981,
+      "games": 240,
+      "rmse": {
+        "identity": 0.6561019587072535,
+        "conditional": 0.6571466530824703,
+        "shuffled": 0.662907260978943,
+        "hard": 0.6576051626900873,
+        "unconditional": 0.6560949436285094,
+        "oracle": 0.5636236060619195
+      },
+      "conditional_vs": {
+        "identity": {
+          "gain": -0.0010446943752168147,
+          "ci": [
+            -0.0015565141881387883,
+            -0.0005235471872265308
+          ],
+          "wins": 90
+        },
+        "shuffled": {
+          "gain": 0.0057606078964727025,
+          "ci": [
+            0.004775414641231254,
+            0.006744304277349749
+          ],
+          "wins": 185
+        },
+        "hard": {
+          "gain": 0.0004585096076169526,
+          "ci": [
+            8.526455898283658e-05,
+            0.0008400389612250536
+          ],
+          "wins": 138
+        },
+        "unconditional": {
+          "gain": -0.0010517094539609362,
+          "ci": [
+            -0.0015261045436199938,
+            -0.0005750469651570472
+          ],
+          "wins": 86
+        },
+        "oracle": {
+          "gain": -0.09352304702055081,
+          "ci": [
+            -0.09773363167909813,
+            -0.08959063410258504
+          ],
+          "wins": 0
+        }
+      }
+    },
+    "late_defender_endpoints": {
+      "rows": 15229,
+      "games": 240,
+      "rmse": {
+        "identity": 0.9449055208507942,
+        "conditional": 0.9468570755901001,
+        "shuffled": 0.9576019050424349,
+        "hard": 0.9477133099271764,
+        "unconditional": 0.944892413124818,
+        "oracle": 0.7676641374999578
+      },
+      "conditional_vs": {
+        "identity": {
+          "gain": -0.0019515547393059718,
+          "ci": [
+            -0.0029173165296897396,
+            -0.000978155261979702
+          ],
+          "wins": 90
+        },
+        "shuffled": {
+          "gain": 0.010744829452334792,
+          "ci": [
+            0.008898481276644096,
+            0.012592576586816088
+          ],
+          "wins": 185
+        },
+        "hard": {
+          "gain": 0.0008562343370762671,
+          "ci": [
+            0.0001591006131818673,
+            0.0015663540439258099
+          ],
+          "wins": 138
+        },
+        "unconditional": {
+          "gain": -0.001964662465282152,
+          "ci": [
+            -0.0028590014174307427,
+            -0.0010817422822586
+          ],
+          "wins": 86
+        },
+        "oracle": {
+          "gain": -0.17919293809014236,
+          "ci": [
+            -0.18551951783097972,
+            -0.17289929322446607
+          ],
+          "wins": 0
+        }
+      }
+    }
+  },
+  "fold_gains": [
+    -9.589225259920564e-05,
+    -0.0009368630113079646,
+    -0.0008866745422821953,
+    -0.00020001970683036774,
+    -0.0001268555111166303
+  ],
+  "training_gate": false,
+  "training_fallback_rows": 405286,
+  "tracks": 15229,
+  "solver": {
+    "0": {
+      "conditional": {
+        "max_normalized_gap": 9.965438624304213e-08,
+        "max_iterations": 320
+      },
+      "unconditional": {
+        "max_normalized_gap": 5.09316669661513e-08,
+        "max_iterations": 120
+      }
+    },
+    "1": {
+      "conditional": {
+        "max_normalized_gap": 8.596351157572608e-08,
+        "max_iterations": 320
+      },
+      "unconditional": {
+        "max_normalized_gap": 8.11814275356211e-08,
+        "max_iterations": 180
+      }
+    },
+    "2": {
+      "conditional": {
+        "max_normalized_gap": 9.425273822527558e-08,
+        "max_iterations": 320
+      },
+      "unconditional": {
+        "max_normalized_gap": 7.803728323263481e-09,
+        "max_iterations": 140
+      }
+    },
+    "3": {
+      "conditional": {
+        "max_normalized_gap": 9.112342828705346e-08,
+        "max_iterations": 320
+      },
+      "unconditional": {
+        "max_normalized_gap": 2.973354401450759e-09,
+        "max_iterations": 160
+      }
+    },
+    "4": {
+      "conditional": {
+        "max_normalized_gap": 8.870893879316863e-08,
+        "max_iterations": 320
+      },
+      "unconditional": {
+        "max_normalized_gap": 4.581409197195255e-08,
+        "max_iterations": 140
+      }
+    },
+    "oracle": {
+      "max_normalized_gap": 6.985790517722032e-08,
+      "max_iterations": 300
+    }
+  },
+  "protocol_sha256": "2b648146a14a1088d4167b8c5944b0663010a3dd21d40ecf38599177ada0442a",
+  "upstream_sha256": {
+    "research/conditional_clock_mean/protocol.md": "2b648146a14a1088d4167b8c5944b0663010a3dd21d40ecf38599177ada0442a",
+    "research/route_timing/screen.py": "cf60d69a2ff0027f0e3c33d19640a6bfabd25e3afe53c2e795fa2c0fcbd86e59",
+    "research/route_timing/warp.py": "81d784860f85b2df39735e763e6f0f307165b4276f4ff1e0bb3707db4007c530",
+    "research/route_timing/training_result.json": "501bff77c448e4740c6332a4d088da81ae6029d49d217041387f5ad8c97165ae"
+  },
+  "code_sha256": {
+    "run.py": "eec84889f4c2a16ca03b17047266852d99b665931cad4cf8671a0a422188d436",
+    "solve.py": "d3a465f5fd5155f7d1721f11ea5d4eb289fcb44d0f6377efe0a5db84ed9127d7"
+  },
+  "training_games_sha256": "1017fdeab5de275e785a60a746e020b990626d1994072193a8b790b9262fd91f",
+  "training_weights_sha256": "5d7a44e9b13d4bf9d3e6d947a84f6904e3f33c72feb15962e09180244a79bbb0",
+  "development_scored": false,
+  "wall_seconds": 11.193659201264381
+}
