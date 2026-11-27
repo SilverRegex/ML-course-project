@@ -1,5 +1,12 @@
 # Integrated research priorities
 
+Current decision, 2026-11-27: follow
+`innovation_plan_20261127.md` for the evidence-based next experiment order,
+controls, conditional budgets and confirmation rules. Thirty-three original
+runs completed; the recovery controller is dead, one control is interrupted,
+one is unstarted and the original Muon run remains stopped. Historical
+descriptions below retain the reasoning history and are not live queue status.
+
 User clarification, 2026-11-25: original architecture proposals, core modeling
 alternatives and engineering integration have equal standing. Questions about
 basic assumptions broaden the exploration; they do not replace the original
