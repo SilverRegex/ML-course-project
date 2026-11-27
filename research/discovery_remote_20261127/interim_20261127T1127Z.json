@@ -1,0 +1,215 @@
+{
+  "captured_utc": "2026-11-27T11:27:01.442884+00:00",
+  "plan_id": "6d6964b2a5804a3baca00424fd2717a3",
+  "validation": "Development: weeks 17-18, 62,758 rows; trainer-reported intermediate scores in yards. No full final replay yet.",
+  "queue_counts": {
+    "pending": 11,
+    "running": 7
+  },
+  "jobs": {
+    "adaptive_segments": {
+      "scheduler_state": "pending"
+    },
+    "champion_gaussian": {
+      "scheduler_state": "running",
+      "gpu": 2,
+      "committed_pass": 57,
+      "skipped_steps": 0,
+      "pass_seconds": 35.26388483121991,
+      "estimated_remaining_seconds": 1991.1431001273818,
+      "best_rmse_yards": 0.49686798965384166,
+      "best_pass": 57,
+      "milestones": {
+        "20": {
+          "evaluated_model": "live",
+          "validation_rmse_yards": 0.6395452009545728
+        },
+        "40": {
+          "evaluated_model": "ema",
+          "validation_rmse_yards": 0.5120767188153705
+        },
+        "50": {
+          "evaluated_model": "ema",
+          "validation_rmse_yards": 0.5050850298991966
+        }
+      }
+    },
+    "champion_temporal_huber": {
+      "scheduler_state": "running",
+      "gpu": 4,
+      "committed_pass": 58,
+      "skipped_steps": 0,
+      "pass_seconds": 27.88827756792307,
+      "estimated_remaining_seconds": 1904.2260859949065,
+      "best_rmse_yards": 0.5029127149564315,
+      "best_pass": 58,
+      "milestones": {
+        "20": {
+          "evaluated_model": "live",
+          "validation_rmse_yards": 0.6689406961421706
+        },
+        "40": {
+          "evaluated_model": "ema",
+          "validation_rmse_yards": 0.5157681212998676
+        },
+        "50": {
+          "evaluated_model": "ema",
+          "validation_rmse_yards": 0.5056069910712137
+        }
+      }
+    },
+    "dual_timescale": {
+      "scheduler_state": "running",
+      "gpu": 5,
+      "committed_pass": 35,
+      "skipped_steps": 0,
+      "pass_seconds": 50.43502748757601,
+      "estimated_remaining_seconds": 4389.743508078158,
+      "best_rmse_yards": 0.5339714618544026,
+      "best_pass": 35,
+      "milestones": {
+        "20": {
+          "evaluated_model": "live",
+          "validation_rmse_yards": 0.6297036071157606
+        }
+      }
+    },
+    "early_interaction": {
+      "scheduler_state": "running",
+      "gpu": 1,
+      "committed_pass": 53,
+      "skipped_steps": 0,
+      "pass_seconds": 36.62019254639745,
+      "estimated_remaining_seconds": 2261.4429534163396,
+      "best_rmse_yards": 0.5073656141143611,
+      "best_pass": 53,
+      "milestones": {
+        "20": {
+          "evaluated_model": "live",
+          "validation_rmse_yards": 0.6795538094702798
+        },
+        "40": {
+          "evaluated_model": "ema",
+          "validation_rmse_yards": 0.5215816122830412
+        },
+        "50": {
+          "evaluated_model": "ema",
+          "validation_rmse_yards": 0.5081938387635355
+        }
+      }
+    },
+    "endpoint_shape": {
+      "scheduler_state": "pending"
+    },
+    "field_residual": {
+      "scheduler_state": "pending"
+    },
+    "inertial_control": {
+      "scheduler_state": "pending"
+    },
+    "latent_geometry": {
+      "scheduler_state": "pending"
+    },
+    "latent_path_flow": {
+      "scheduler_state": "pending"
+    },
+    "masked_history": {
+      "scheduler_state": "pending"
+    },
+    "mean_residual_flow": {
+      "scheduler_state": "pending"
+    },
+    "multi_token": {
+      "scheduler_state": "running",
+      "gpu": 3,
+      "committed_pass": 38,
+      "skipped_steps": 0,
+      "pass_seconds": 47.75339666754007,
+      "estimated_remaining_seconds": 3817.0386775373236,
+      "best_rmse_yards": 0.5315344941090167,
+      "best_pass": 38,
+      "milestones": {
+        "20": {
+          "evaluated_model": "live",
+          "validation_rmse_yards": 0.6591247460818654
+        }
+      }
+    },
+    "multiorigin_history": {
+      "scheduler_state": "pending"
+    },
+    "multiscale_path": {
+      "scheduler_state": "pending"
+    },
+    "reliable_future": {
+      "scheduler_state": "running",
+      "gpu": 0,
+      "committed_pass": 19,
+      "skipped_steps": 0,
+      "pass_seconds": 86.96233392879367,
+      "estimated_remaining_seconds": 9158.085778888315,
+      "best_rmse_yards": 0.6400018590915888,
+      "best_pass": 18,
+      "milestones": {}
+    },
+    "scene_intents": {
+      "scheduler_state": "pending"
+    },
+    "temporal_assignment": {
+      "scheduler_state": "running",
+      "gpu": 7,
+      "committed_pass": 31,
+      "skipped_steps": 0,
+      "pass_seconds": 53.56585167348385,
+      "estimated_remaining_seconds": 5148.8616930743865,
+      "best_rmse_yards": 0.621206348266115,
+      "best_pass": 27,
+      "milestones": {
+        "20": {
+          "evaluated_model": "live",
+          "validation_rmse_yards": 0.7092540439246174
+        }
+      }
+    }
+  },
+  "watchdog": {
+    "time_utc": "2026-11-27T11:26:57.764210+00:00",
+    "watchdog_pid": 126217,
+    "entries": [
+      {
+        "pid": 125295,
+        "process_state": "running",
+        "heartbeat_age_seconds": 7.762565851211548,
+        "heartbeat_error": null,
+        "alert": false
+      }
+    ],
+    "alert": false
+  },
+  "final_scoring": {
+    "time_utc": "2026-11-27T11:26:33.656087+00:00",
+    "plan_id": "6d6964b2a5804a3baca00424fd2717a3",
+    "verified": [],
+    "failed": {},
+    "unresolved": [
+      "adaptive_segments",
+      "champion_gaussian",
+      "champion_temporal_huber",
+      "dual_timescale",
+      "early_interaction",
+      "endpoint_shape",
+      "field_residual",
+      "inertial_control",
+      "latent_geometry",
+      "latent_path_flow",
+      "masked_history",
+      "mean_residual_flow",
+      "multi_token",
+      "multiorigin_history",
+      "multiscale_path",
+      "reliable_future",
+      "scene_intents",
+      "temporal_assignment"
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-"""Replay an exported final-pass model on CPU and verify the raw weekly labels.
+r"""Replay an exported final-pass model on CPU and verify the raw weekly labels.
 
     python evaluate_discovery_final.py --checkpoint FINAL.pt --run RUN \
       --release CHECKOUT --raw-dir WEEKLY_CSV_DIR --output-dir NEW_DIR
@@ -15,7 +15,6 @@ import math
 import os
 from pathlib import Path
 import pickle
-import re
 import sys
 from tempfile import TemporaryDirectory
 
@@ -101,7 +100,7 @@ def release_modules(release, conditions):
     return trainer, normalization, load_training_state
 
 
-def validate_exported_weights(checkpoint, run, load_training_state):
+def validate_exported_weights(checkpoint, run, load_training_state, equal):
     path = run / 'training_state/latest.json'
     pointer = json.loads(path.read_bytes())
     budget = checkpoint['epoch']
@@ -110,19 +109,13 @@ def validate_exported_weights(checkpoint, run, load_training_state):
         raise ValueError('Export and final committed training-state pointer disagree')
     state = load_training_state(path, checkpoint['conditions']['training_identity'])
     expected = state['ema']['state'] if checkpoint['model_kind'] == 'ema' else state['model_state']
-    # Module extra state can contain nested tensors and primitive sampler configuration.
-    def equal(left, right):
-        if isinstance(left, dict) and isinstance(right, dict):
-            return left.keys() == right.keys() and all(equal(left[k], right[k]) for k in left)
-        if type(left) is not type(right):
-            return False
-        if isinstance(left, torch.Tensor):
-            return left.dtype == right.dtype and torch.equal(left, right)
-        if isinstance(left, (list, tuple)):
-            return len(left) == len(right) and all(equal(a, b) for a, b in zip(left, right))
-        return left == right
-    if not equal(checkpoint['state_dict'], expected) or json.loads(path.read_bytes()) != pointer:
+    actual = checkpoint['state_dict']
+    if actual.keys() != expected.keys() or json.loads(path.read_bytes()) != pointer:
         raise ValueError('Exported weights differ from the committed final model')
+    for key, value in expected.items():
+        other = actual[key]
+        if not equal(other, value) or isinstance(value, torch.Tensor) and other.dtype != value.dtype:
+            raise ValueError(f'Exported weights differ from the committed final model: {key}')
 
 
 def load_inputs(cache_dir, conditions, normalization):
@@ -145,7 +138,9 @@ def load_inputs(cache_dir, conditions, normalization):
 
 
 def validation_split(run, cache, conditions, preflight):
-    recorded = json.loads((run / 'split.json').read_bytes())
+    split_bytes = (run / 'split.json').read_bytes()
+    recorded = json.loads(split_bytes)
+    verified = {}
     for label, limit_name in [('training', 'limit_train_plays'), ('validation', 'limit_val_plays')]:
         frame = cache[label]
         if len(frame) != conditions['cache_manifest'][f'{label}_plays']:
@@ -157,7 +152,8 @@ def validation_split(run, cache, conditions, preflight):
             frame = frame.head(limit)
         if len(frame) != conditions[f'{label}_plays'] or frame.to_dict('records') != recorded[label]:
             raise ValueError(f'Designated {label} split differs from the recorded run')
-    return frame  # The final iteration selects validation in its original loader order.
+        verified[label] = frame
+    return verified['validation'], hashlib.sha256(split_bytes).hexdigest()
 
 
 def read_raw(raw_dir, validation, files, preflight):
@@ -189,7 +185,7 @@ def read_raw(raw_dir, validation, files, preflight):
 def score_raw(frame, raw, trainer_score, recorded_score):
     aligned = frame.copy()
     for key in KEYS:
-        if not aligned[key].astype(str).str.fullmatch(r'[1-9][0-9]*').all():
+        if not aligned[key].astype(str).str.fullmatch(r'[1-9][0-9]*', na=False).all():
             raise ValueError(f'Invalid prediction key: {key}')
         aligned[key] = aligned[key].astype('int64')
     aligned = aligned.sort_values(KEYS).reset_index(drop=True)
@@ -237,11 +233,11 @@ def replay(args):
     arguments, identity = check_run(checkpoint, args.run, args.preflight)
     conditions = checkpoint['conditions']
     trainer, normalization, load_training_state = release_modules(release, conditions)
-    validate_exported_weights(checkpoint, args.run, load_training_state)
+    validate_exported_weights(checkpoint, args.run, load_training_state, trainer.reference_runner._extra_state_equal)
     # Resolve the normalized workspace-relative source key even if the original run used an absolute CLI path.
     normalized = Path(arguments['normalization'])
     matches = [name for name in identity['source_sha256'] if Path(name).suffix == '.json'
-               and (Path(name) == normalized or normalized.is_absolute() and normalized.parts[-len(Path(name).parts):] == Path(name).parts)]
+               and (Path(name) == normalized or normalized.is_absolute() and str(normalized).endswith('/' + name))]
     if len(matches) != 1 or json.loads((release / matches[0]).read_bytes()) != conditions['normalization']:
         raise ValueError('Embedded normalization disagrees with the frozen training sidecar')
     job = trainer.Job(name='identity', model=arguments['model'], optimizer=arguments['optimizer'],
@@ -250,7 +246,7 @@ def replay(args):
         raise ValueError('Frozen trainer dependency closure differs from training identity')
     cache_dir = args.cache or release / 'data/cache/leading_reference'
     cache, contract = load_inputs(cache_dir, conditions, normalization)
-    validation = validation_split(args.run, cache, conditions, args.preflight)
+    validation, split_hash = validation_split(args.run, cache, conditions, args.preflight)
     raw, raw_hashes = read_raw(args.raw_dir, validation, cache['dataset_files'], args.preflight)
     if len(raw) != conditions['validation_target_rows']:
         raise ValueError('Raw target row count differs from the recorded validation count')
@@ -277,9 +273,9 @@ def replay(args):
                   checkpoint_sha256=checksum, source_training_state_sha256=checkpoint['source_training_state_sha256'],
                   cache_sha256=identity['cache_sha256'], normalization_contract_sha256=contract['contract_sha256'],
                   training_source_sha256=identity['source_sha256'], raw_target_sha256=raw_hashes,
-                  run_split_sha256=file_hash(args.run / 'split.json'), training_commit=conditions['git_commit'],
-                  scorer_sha256=file_hash(Path(__file__)), evaluation_dependencies={name: importlib.metadata.version(name)
-                                                                                 for name in ('torch', 'numpy', 'pandas', 'pyarrow')})
+                  run_split_sha256=split_hash, training_commit=conditions['git_commit'],
+                  scorer_sha256=file_hash(Path(__file__)), evaluation_dependencies={
+                      name: importlib.metadata.version(name) for name in ('torch', 'numpy', 'pandas', 'pyarrow')})
     publish(args.output_dir, frame, report)
     return report
 
@@ -290,7 +286,7 @@ def main():
         parser.add_argument('--' + name, required=True, type=Path)
     parser.add_argument('--cache', type=Path, help='Override RELEASE/data/cache/leading_reference')
     parser.add_argument('--threads', type=int, default=2)
-    parser.add_argument('--preflight', action='store_true')
+    parser.add_argument('--preflight', action='store_true', help='Require a two-pass run with recorded play limits')
     args = parser.parse_args()
     if args.threads < 1:
         parser.error('--threads must be positive')
