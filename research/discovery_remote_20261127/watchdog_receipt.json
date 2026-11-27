@@ -1,0 +1,15 @@
+{
+  "pid": 126217,
+  "created": 1795777000.03,
+  "command": [
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/.venv-neural/bin/python",
+    "-u",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/scripts/discovery_runtime.py",
+    "--manifest",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/out/neural/discovery_ops/watchdog_manifest.json",
+    "--output",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/out/neural/discovery_ops/watchdog",
+    "--interval",
+    "15"
+  ]
+}

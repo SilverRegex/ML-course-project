@@ -1,0 +1,47 @@
+{
+  "processes": [
+    {
+      "pid": 125295,
+      "created": 1795776991.94,
+      "command": [
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/.venv-neural/bin/python",
+        "-u",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/scripts/run_leading_experiments.py",
+        "--plan",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/out/neural/discovery_ops/full_plan.json",
+        "--root",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/out/neural/discovery_full",
+        "--gpus",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "--parallel",
+        "8",
+        "--workers",
+        "2",
+        "--threads",
+        "2",
+        "--batch-size",
+        "64",
+        "--max-utilization",
+        "100",
+        "--idle-seconds",
+        "0",
+        "--min-free-mib",
+        "8192",
+        "--poll-interval",
+        "5",
+        "--expected-cache-sha256",
+        "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd"
+      ],
+      "plan_id": "6d6964b2a5804a3baca00424fd2717a3",
+      "heartbeat": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/out/neural/discovery_full/state.json"
+    }
+  ],
+  "stale_seconds": 120
+}

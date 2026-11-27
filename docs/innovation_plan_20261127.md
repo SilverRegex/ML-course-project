@@ -164,6 +164,8 @@ controls; never call a plausible sample a better RMSE prediction.
 
 ## Eight device discovery allocation
 
+**Deployment update:** The original local allocation below was superseded by the remote-only `t_a800` instruction. The [remote discovery record](../research/discovery_remote_20261127/README.md) records the actual 18-job queue.
+
 The user reports all eight GPUs on the current machine available. Read-only
 inventory confirms eight idle A80080GB devices on host10-0-2-233. This updates
 the previous local-GPU restriction for this planning allocation; `t_a800` is a

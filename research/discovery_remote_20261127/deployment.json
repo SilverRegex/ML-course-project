@@ -1,0 +1,39 @@
+{
+  "captured_utc": "2026-11-27T10:58:44.594641+00:00",
+  "ssh_alias": "t_a800",
+  "hostname": "nb-1501429561391958784-bwprxfytpdz4",
+  "release": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f",
+  "training_commit": "56f234fe00c0549821d668b38084716544ee59b0",
+  "tracked_status": "",
+  "git_bundle_sha256": "39cc564b9a5c5f19190026f78e749df3e4d27332d4f0cef21744d841fb4e1eb5",
+  "shared_environment": "/AIRvePFS/dair/zcy-data/nfl-trajectory/envs/neural",
+  "python": "3.13.11",
+  "package_versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0",
+    "psutil": "7.1.3"
+  },
+  "nvidia_driver_versions": [
+    "535.129.03"
+  ],
+  "cache_same_inode_as_verified_predecessor": {
+    "data.pkl": true,
+    "manifest.json": true,
+    "split.json": true
+  },
+  "preflight_full_plan_id": {
+    "preflight": "eb330aa17d6a4f5a9fb199b8419b10b2",
+    "full": "6d6964b2a5804a3baca00424fd2717a3"
+  },
+  "source_sha256": {
+    "admit_full.py": "f344d098b77fa7f33c8c6a86a3e754d5d2a2ae822b9b23f36bc474395ef943e2",
+    "launch_full.py": "fdc4b470733257da58baaf32c23a8235050d9313655351e5d9a0edf14c5c80d4",
+    "preflight_plan.json": "26a726fe61566ac4abbc4000a251b495d534092bb2702d95077d5f6c84528f90",
+    "full_plan.json": "7b8d6662bdb37c681611d39b899a6886adf656e8d451fbb8ff1f4ac277db10e2",
+    "remote_acceptance.json": "2edb8a84de523e5ede6e14605cf27b652109ee4ee7edfc6e6828b9d231fd449b"
+  },
+  "storage_available_shared_fs_bytes": 2989566156800,
+  "storage_probe_bytes_written_and_fsynced": 67108864
+}

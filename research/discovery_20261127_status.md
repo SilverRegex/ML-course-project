@@ -1,5 +1,7 @@
 # Sixteen direction implementation status
 
+**Deployment update (2026-11-27, 18:56 Beijing):** Full training started on `t_a800` after all 18 remote CLI preflights passed artifact verification. See the [remote run record](discovery_remote_20261127/README.md) for the live inspection command and receipts. Local GPUs are unavailable for this round. The remainder of this file records the earlier implementation and local admission stage.
+
 Sixteen candidate configurations and two champion references are implemented
 in `discovery_20261127_plan.json`. Current local host10-0-2-233 has eight A80080GB
 devices. No full experiment from this plan has launched. Persistent working disk
