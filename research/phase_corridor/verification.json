@@ -1,0 +1,11 @@
+{
+  "raw_rows": 62758,
+  "whole_games": 32,
+  "verified_scores": 15,
+  "verified_paired_intervals": 18,
+  "verified_per_game_sse": 160,
+  "retained_bytes_excluding_this_receipt": 3878543,
+  "limit_bytes": 120000000,
+  "run_result_sha256": "9d8f9f1a9145799e9f4b5e45335e4845a772dbd75e65b832f66bd8fc0c9f9954",
+  "verify_sha256": "611684c9a032039f7511028b0f90232e7583706c13952fb5ee1fb9cca3bda0d6"
+}

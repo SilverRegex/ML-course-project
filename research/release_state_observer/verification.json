@@ -1,0 +1,13 @@
+{
+  "perturbation_checks": [
+    "provider fields leave position covariates unchanged",
+    "scalar acceleration leaves motion-control covariates unchanged"
+  ],
+  "smooth_origin_zero": true,
+  "quadratic_and_direct_physical_loss_match": true,
+  "constant_velocity_states_checked": true,
+  "reload_max_yards": 0.0,
+  "game_scores_and_intervals_max_difference_yards": 3.2612801348363973e-16,
+  "result_sha256": "7cbc6b258561b01b5fb4631d879591a8fde9e3667880c2fc0837fa3a000f366e",
+  "verification_source_sha256": "cd80c32a3f9fdd5c23f989dee8f3ad7897018eb334eff73abe0432fedbdeba8c"
+}
