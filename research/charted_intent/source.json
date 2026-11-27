@@ -1,0 +1,23 @@
+{
+  "attribution": "FTN Data via nflverse",
+  "dataset": "2023 play-by-play participation",
+  "asset": "pbp_participation_2023.parquet",
+  "asset_url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2023.parquet",
+  "release_page": "https://github.com/nflverse/nflverse-data/releases/tag/pbp_participation",
+  "release_api": "https://api.github.com/repos/nflverse/nflverse-data/releases/tags/pbp_participation",
+  "github_release_id": 71636554,
+  "github_asset_id": 289571109,
+  "asset_updated_utc": "2025-09-04T10:25:29Z",
+  "asset_bytes": 4700238,
+  "asset_sha256": "b157736972248e6f71e0c5ad6c1010b71375a500a63944dc4956c65de263e5a6",
+  "documentation": "https://nflreadr.nflverse.com/reference/load_participation.html",
+  "documentation_snapshot_sha256": "8417a5840a9f279ecf0f91f358e8c26c767f936d9eec071158886ed27220f1be",
+  "dictionary": "https://nflreadr.nflverse.com/articles/dictionary_participation.html",
+  "dictionary_snapshot_sha256": "c9ca4df7e837534633c62c079f88e9463bb8051fb78efe48cc3313f4b24668db",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "availability": "Participation data from 2023 onwards is courtesy of FTN and is provided after all post-season games are completed.",
+  "raw_asset_status": "Unmodified, downloaded to ignored runtime/charted_intent",
+  "changes": "Selected retained 2023 weeks 1–16 training-game/play keys, normalized absent categories, one-hot encoded three play-level fields for an offline comparison, and computed coverage counts and aggregate statistics.",
+  "derived_charting_data_license": "CC BY-SA 4.0"
+}

@@ -1,0 +1,1284 @@
+{
+  "passed": false,
+  "outcomes": {
+    "all": {
+      "rows": 10947,
+      "games": 240,
+      "plays": 2398,
+      "tracks": 7485,
+      "rmse_yards": {
+        "geometry": 1.6924718590708903,
+        "route": 1.6944297976890206,
+        "coverage": 1.6913347747351726,
+        "joint": 1.690481470497129,
+        "shuffled": 1.6936206681259434
+      },
+      "comparisons": {
+        "route_vs_geometry": {
+          "gain_yards": -0.001957938618130317,
+          "ci95_yards": [
+            -0.007050684766443255,
+            0.0029977562494884107
+          ],
+          "fold_gains_yards": [
+            0.0006137678685405046,
+            -0.0009522669643398096,
+            0.009348605595875581,
+            -0.010455362747908259,
+            -0.009468427141109181
+          ],
+          "game_wins": 114,
+          "game_ties": 0,
+          "game_losses": 126
+        },
+        "coverage_vs_geometry": {
+          "gain_yards": 0.0011370843357176863,
+          "ci95_yards": [
+            -0.003635533436889909,
+            0.006092624015100607
+          ],
+          "fold_gains_yards": [
+            0.006751616126048576,
+            0.006649486423421225,
+            0.006596768085626703,
+            -0.005587378093132367,
+            -0.009588562963369185
+          ],
+          "game_wins": 117,
+          "game_ties": 0,
+          "game_losses": 123
+        },
+        "joint_vs_geometry": {
+          "gain_yards": 0.001990388573761326,
+          "ci95_yards": [
+            -0.0030032223628897567,
+            0.006991372645923361
+          ],
+          "fold_gains_yards": [
+            0.0028620644920924754,
+            0.010059796197039672,
+            0.008788044980461152,
+            -0.008870500850074903,
+            -0.0044191516671425735
+          ],
+          "game_wins": 123,
+          "game_ties": 0,
+          "game_losses": 117
+        },
+        "shuffled_vs_geometry": {
+          "gain_yards": -0.0011488090550531016,
+          "ci95_yards": [
+            -0.004940982761473245,
+            0.002816841165566288
+          ],
+          "fold_gains_yards": [
+            -0.0007934003865328609,
+            -0.00023836683881506282,
+            0.0028133108417338626,
+            -0.0026449829974439787,
+            -0.005315432290703859
+          ],
+          "game_wins": 127,
+          "game_ties": 0,
+          "game_losses": 113
+        },
+        "joint_vs_shuffled": {
+          "gain_yards": 0.0031391976288144274,
+          "ci95_yards": [
+            -0.00206572928137872,
+            0.008312735054272753
+          ],
+          "fold_gains_yards": [
+            0.0036554648786253363,
+            0.010298163035854735,
+            0.005974734138727289,
+            -0.006225517852630924,
+            0.0008962806235612852
+          ],
+          "game_wins": 118,
+          "game_ties": 0,
+          "game_losses": 122
+        }
+      }
+    },
+    "complete_charts": {
+      "rows": 10812,
+      "games": 240,
+      "plays": 2365,
+      "tracks": 7384,
+      "rmse_yards": {
+        "geometry": 1.6881320462042237,
+        "route": 1.6903999396485068,
+        "coverage": 1.6874960598705033,
+        "joint": 1.6868290558182588,
+        "shuffled": 1.6894041486087252
+      },
+      "comparisons": {
+        "route_vs_geometry": {
+          "gain_yards": -0.00226789344428302,
+          "ci95_yards": [
+            -0.007327522493644123,
+            0.002631442428212096
+          ],
+          "fold_gains_yards": [
+            0.0003932700865301175,
+            -0.0027361803429690745,
+            0.009214570968651747,
+            -0.010092264632305392,
+            -0.009354364896171141
+          ],
+          "game_wins": 114,
+          "game_ties": 0,
+          "game_losses": 126
+        },
+        "coverage_vs_geometry": {
+          "gain_yards": 0.0006359863337204175,
+          "ci95_yards": [
+            -0.0042233571909551125,
+            0.005663503562476155
+          ],
+          "fold_gains_yards": [
+            0.00618135050567914,
+            0.005531929893616061,
+            0.006454310039714528,
+            -0.006374752666047145,
+            -0.009696643688270612
+          ],
+          "game_wins": 117,
+          "game_ties": 0,
+          "game_losses": 123
+        },
+        "joint_vs_geometry": {
+          "gain_yards": 0.0013029903859649306,
+          "ci95_yards": [
+            -0.0036713634867971134,
+            0.006254049100562764
+          ],
+          "fold_gains_yards": [
+            0.0006242260527915544,
+            0.00891913887560758,
+            0.008656425072214091,
+            -0.00905714546244818,
+            -0.0044064646672483665
+          ],
+          "game_wins": 121,
+          "game_ties": 0,
+          "game_losses": 119
+        },
+        "shuffled_vs_geometry": {
+          "gain_yards": -0.001272102404501485,
+          "ci95_yards": [
+            -0.005146481697607175,
+            0.002685768731212013
+          ],
+          "fold_gains_yards": [
+            -0.0017805865319453495,
+            -0.00044537956711221405,
+            0.002724449984490507,
+            -0.0022789130622531406,
+            -0.005152640636221006
+          ],
+          "game_wins": 125,
+          "game_ties": 0,
+          "game_losses": 115
+        },
+        "joint_vs_shuffled": {
+          "gain_yards": 0.0025750927904664156,
+          "ci95_yards": [
+            -0.0026429851245785563,
+            0.007821963258034715
+          ],
+          "fold_gains_yards": [
+            0.002404812584736904,
+            0.009364518442719794,
+            0.005931975087723584,
+            -0.006778232400195039,
+            0.0007461759689726399
+          ],
+          "game_wins": 118,
+          "game_ties": 0,
+          "game_losses": 122
+        }
+      }
+    },
+    "1.5s": {
+      "rows": 7485,
+      "games": 240,
+      "plays": 2398,
+      "tracks": 7485,
+      "rmse_yards": {
+        "geometry": 1.417003250752485,
+        "route": 1.4170303306327106,
+        "coverage": 1.4133051182535776,
+        "joint": 1.4140986934342725,
+        "shuffled": 1.4170070476135304
+      },
+      "comparisons": {
+        "route_vs_geometry": {
+          "gain_yards": -2.7079880225544528e-05,
+          "ci95_yards": [
+            -0.0042962647051466955,
+            0.004240392116519831
+          ],
+          "fold_gains_yards": [
+            0.0031604738562280854,
+            0.005164234220820241,
+            0.0011227254249355223,
+            -0.010552159067477307,
+            0.00013895474298641908
+          ],
+          "game_wins": 119,
+          "game_ties": 0,
+          "game_losses": 121
+        },
+        "coverage_vs_geometry": {
+          "gain_yards": 0.0036981324989073805,
+          "ci95_yards": [
+            -0.001040879520556437,
+            0.008424417971140142
+          ],
+          "fold_gains_yards": [
+            0.003916558572383266,
+            0.007134484059746038,
+            0.010489586360489467,
+            -0.006145843477415758,
+            0.0021044288913545373
+          ],
+          "game_wins": 123,
+          "game_ties": 0,
+          "game_losses": 117
+        },
+        "joint_vs_geometry": {
+          "gain_yards": 0.002904557318212486,
+          "ci95_yards": [
+            -0.0016928792181528315,
+            0.007657579502794262
+          ],
+          "fold_gains_yards": [
+            0.0026380038953639495,
+            0.010378609537185612,
+            0.0035882448110065024,
+            -0.007547117824345806,
+            0.004291925105454286
+          ],
+          "game_wins": 120,
+          "game_ties": 0,
+          "game_losses": 120
+        },
+        "shuffled_vs_geometry": {
+          "gain_yards": -3.796861045346489e-06,
+          "ci95_yards": [
+            -0.00291642641031028,
+            0.002979264931626603
+          ],
+          "fold_gains_yards": [
+            -0.003332900347067458,
+            0.0025688136053014787,
+            -0.0012412778115904466,
+            0.004010093178538954,
+            -0.002161316758116927
+          ],
+          "game_wins": 124,
+          "game_ties": 0,
+          "game_losses": 116
+        },
+        "joint_vs_shuffled": {
+          "gain_yards": 0.0029083541792578327,
+          "ci95_yards": [
+            -0.0017776141054004712,
+            0.007710413801516963
+          ],
+          "fold_gains_yards": [
+            0.005970904242431407,
+            0.007809795931884134,
+            0.004829522622596949,
+            -0.01155721100288476,
+            0.006453241863571213
+          ],
+          "game_wins": 122,
+          "game_ties": 0,
+          "game_losses": 118
+        }
+      }
+    },
+    "2.0s": {
+      "rows": 3462,
+      "games": 237,
+      "plays": 1078,
+      "tracks": 3462,
+      "rmse_yards": {
+        "geometry": 2.1717247348078543,
+        "route": 2.1765089042872705,
+        "coverage": 2.174132383197262,
+        "joint": 2.170915876788792,
+        "shuffled": 2.1745494548830018
+      },
+      "comparisons": {
+        "route_vs_geometry": {
+          "gain_yards": -0.004784169479416178,
+          "ci95_yards": [
+            -0.016164551595799735,
+            0.005787112902379426
+          ],
+          "fold_gains_yards": [
+            -0.0029961728009619826,
+            -0.009878636487092418,
+            0.020912827443838378,
+            -0.010849990400513043,
+            -0.02374193400379232
+          ],
+          "game_wins": 119,
+          "game_ties": 0,
+          "game_losses": 118
+        },
+        "coverage_vs_geometry": {
+          "gain_yards": -0.0024076483894077683,
+          "ci95_yards": [
+            -0.012361349039705516,
+            0.006962743411915329
+          ],
+          "fold_gains_yards": [
+            0.01118183991881816,
+            0.0062904321363532745,
+            0.001847164128394141,
+            -0.005090194645907431,
+            -0.026843857763128476
+          ],
+          "game_wins": 116,
+          "game_ties": 0,
+          "game_losses": 121
+        },
+        "joint_vs_geometry": {
+          "gain_yards": 0.0008088580190621641,
+          "ci95_yards": [
+            -0.009220063406037805,
+            0.010541564005054127
+          ],
+          "fold_gains_yards": [
+            0.003337572488606444,
+            0.01012124152023297,
+            0.016264482418248072,
+            -0.01117063326452472,
+            -0.017154942601181222
+          ],
+          "game_wins": 124,
+          "game_ties": 0,
+          "game_losses": 113
+        },
+        "shuffled_vs_geometry": {
+          "gain_yards": -0.0028247200751474466,
+          "ci95_yards": [
+            -0.011458524647018752,
+            0.005659463306470969
+          ],
+          "fold_gains_yards": [
+            0.002810364653981434,
+            -0.0043333982778843705,
+            0.008394726509957984,
+            -0.012036015347819173,
+            -0.010124415378825358
+          ],
+          "game_wins": 119,
+          "game_ties": 0,
+          "game_losses": 118
+        },
+        "joint_vs_shuffled": {
+          "gain_yards": 0.0036335780942096108,
+          "ci95_yards": [
+            -0.006963166166063739,
+            0.013858835910198378
+          ],
+          "fold_gains_yards": [
+            0.0005272078346250098,
+            0.014454639798117341,
+            0.007869755908290088,
+            0.0008653820832944525,
+            -0.007030527222355865
+          ],
+          "game_wins": 123,
+          "game_ties": 0,
+          "game_losses": 114
+        }
+      }
+    }
+  },
+  "retained_roster": {
+    "plays": 12544,
+    "games": 240,
+    "matched": 12544,
+    "all_fields": 12465,
+    "missing": {
+      "route": 59,
+      "defense_coverage_type": 28,
+      "defense_man_zone_type": 28
+    },
+    "categories": {
+      "route": {
+        "QUICK OUT": 2707,
+        "HITCH/CURL": 2415,
+        "IN/DIG": 1344,
+        "GO": 1033,
+        "SLANT": 1015,
+        "SHALLOW CROSS/DRAG": 901,
+        "DEEP OUT": 894,
+        "POST": 638,
+        "CORNER": 496,
+        "SWING": 468,
+        "SCREEN": 206,
+        "WHEEL": 199,
+        "TEXAS/ANGLE": 169,
+        "": 59
+      },
+      "defense_coverage_type": {
+        "COVER_1": 3935,
+        "COVER_3": 2413,
+        "COVER_2": 1992,
+        "COVER_4": 1492,
+        "2_MAN": 749,
+        "COVER_6": 662,
+        "COMBO": 659,
+        "COVER_0": 353,
+        "COVER_9": 260,
+        "": 28,
+        "BLOWN": 1
+      },
+      "defense_man_zone_type": {
+        "ZONE_COVERAGE": 7479,
+        "MAN_COVERAGE": 5037,
+        "": 28
+      }
+    }
+  },
+  "endpoint_cohort": {
+    "plays": 2398,
+    "games": 240,
+    "matched": 2398,
+    "all_fields": 2365,
+    "missing": {
+      "route": 23,
+      "defense_coverage_type": 11,
+      "defense_man_zone_type": 11
+    },
+    "categories": {
+      "route": {
+        "GO": 851,
+        "DEEP OUT": 399,
+        "CORNER": 392,
+        "POST": 248,
+        "IN/DIG": 136,
+        "WHEEL": 131,
+        "HITCH/CURL": 84,
+        "SHALLOW CROSS/DRAG": 62,
+        "QUICK OUT": 57,
+        "": 23,
+        "SWING": 7,
+        "SLANT": 5,
+        "SCREEN": 2,
+        "TEXAS/ANGLE": 1
+      },
+      "defense_coverage_type": {
+        "COVER_1": 1000,
+        "COVER_3": 395,
+        "COVER_2": 254,
+        "COVER_4": 203,
+        "2_MAN": 159,
+        "COMBO": 121,
+        "COVER_6": 112,
+        "COVER_0": 100,
+        "COVER_9": 42,
+        "": 11,
+        "BLOWN": 1
+      },
+      "defense_man_zone_type": {
+        "MAN_COVERAGE": 1259,
+        "ZONE_COVERAGE": 1128,
+        "": 11
+      }
+    }
+  },
+  "per_week": {
+    "1": {
+      "plays": 817,
+      "games": 16,
+      "matched": 817,
+      "all_fields": 814,
+      "missing": {
+        "route": 3,
+        "defense_coverage_type": 0,
+        "defense_man_zone_type": 0
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 177,
+          "HITCH/CURL": 128,
+          "SLANT": 84,
+          "IN/DIG": 82,
+          "DEEP OUT": 67,
+          "GO": 58,
+          "POST": 53,
+          "SHALLOW CROSS/DRAG": 51,
+          "SWING": 39,
+          "CORNER": 36,
+          "WHEEL": 17,
+          "SCREEN": 12,
+          "TEXAS/ANGLE": 10,
+          "": 3
+        },
+        "defense_coverage_type": {
+          "COVER_3": 228,
+          "COVER_1": 228,
+          "COVER_2": 111,
+          "COVER_4": 93,
+          "2_MAN": 61,
+          "COVER_6": 32,
+          "COMBO": 29,
+          "COVER_0": 20,
+          "COVER_9": 15
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 508,
+          "MAN_COVERAGE": 309
+        }
+      }
+    },
+    "2": {
+      "plays": 850,
+      "games": 16,
+      "matched": 850,
+      "all_fields": 844,
+      "missing": {
+        "route": 6,
+        "defense_coverage_type": 0,
+        "defense_man_zone_type": 0
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 193,
+          "HITCH/CURL": 181,
+          "IN/DIG": 89,
+          "GO": 72,
+          "SLANT": 71,
+          "SHALLOW CROSS/DRAG": 61,
+          "DEEP OUT": 55,
+          "POST": 46,
+          "SWING": 25,
+          "CORNER": 22,
+          "WHEEL": 10,
+          "TEXAS/ANGLE": 10,
+          "SCREEN": 9,
+          "": 6
+        },
+        "defense_coverage_type": {
+          "COVER_1": 252,
+          "COVER_3": 212,
+          "COVER_2": 133,
+          "COVER_4": 89,
+          "2_MAN": 51,
+          "COVER_6": 43,
+          "COMBO": 35,
+          "COVER_9": 18,
+          "COVER_0": 17
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 530,
+          "MAN_COVERAGE": 320
+        }
+      }
+    },
+    "3": {
+      "plays": 904,
+      "games": 16,
+      "matched": 904,
+      "all_fields": 900,
+      "missing": {
+        "route": 4,
+        "defense_coverage_type": 1,
+        "defense_man_zone_type": 1
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 201,
+          "HITCH/CURL": 156,
+          "IN/DIG": 97,
+          "SLANT": 82,
+          "GO": 79,
+          "SHALLOW CROSS/DRAG": 73,
+          "DEEP OUT": 72,
+          "POST": 42,
+          "CORNER": 37,
+          "SWING": 24,
+          "WHEEL": 17,
+          "TEXAS/ANGLE": 14,
+          "SCREEN": 6,
+          "": 4
+        },
+        "defense_coverage_type": {
+          "COVER_1": 322,
+          "COVER_3": 146,
+          "COVER_2": 127,
+          "COVER_4": 107,
+          "2_MAN": 69,
+          "COVER_6": 49,
+          "COMBO": 35,
+          "COVER_0": 34,
+          "COVER_9": 14,
+          "": 1
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 478,
+          "MAN_COVERAGE": 425,
+          "": 1
+        }
+      }
+    },
+    "4": {
+      "plays": 779,
+      "games": 16,
+      "matched": 779,
+      "all_fields": 774,
+      "missing": {
+        "route": 3,
+        "defense_coverage_type": 3,
+        "defense_man_zone_type": 3
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 187,
+          "HITCH/CURL": 152,
+          "IN/DIG": 87,
+          "GO": 70,
+          "DEEP OUT": 55,
+          "SLANT": 53,
+          "POST": 42,
+          "SHALLOW CROSS/DRAG": 40,
+          "SWING": 29,
+          "CORNER": 23,
+          "WHEEL": 17,
+          "TEXAS/ANGLE": 11,
+          "SCREEN": 10,
+          "": 3
+        },
+        "defense_coverage_type": {
+          "COVER_1": 236,
+          "COVER_3": 130,
+          "COVER_2": 122,
+          "COVER_4": 101,
+          "2_MAN": 60,
+          "COMBO": 57,
+          "COVER_6": 39,
+          "COVER_0": 23,
+          "COVER_9": 8,
+          "": 3
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 457,
+          "MAN_COVERAGE": 319,
+          "": 3
+        }
+      }
+    },
+    "5": {
+      "plays": 742,
+      "games": 14,
+      "matched": 742,
+      "all_fields": 739,
+      "missing": {
+        "route": 2,
+        "defense_coverage_type": 1,
+        "defense_man_zone_type": 1
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 169,
+          "HITCH/CURL": 135,
+          "IN/DIG": 77,
+          "SLANT": 70,
+          "GO": 60,
+          "POST": 49,
+          "SHALLOW CROSS/DRAG": 49,
+          "DEEP OUT": 44,
+          "CORNER": 32,
+          "SWING": 23,
+          "WHEEL": 13,
+          "TEXAS/ANGLE": 11,
+          "SCREEN": 8,
+          "": 2
+        },
+        "defense_coverage_type": {
+          "COVER_1": 229,
+          "COVER_2": 128,
+          "COVER_3": 125,
+          "COVER_4": 93,
+          "2_MAN": 56,
+          "COMBO": 49,
+          "COVER_6": 30,
+          "COVER_0": 18,
+          "COVER_9": 13,
+          "": 1
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 438,
+          "MAN_COVERAGE": 303,
+          "": 1
+        }
+      }
+    },
+    "6": {
+      "plays": 793,
+      "games": 15,
+      "matched": 793,
+      "all_fields": 783,
+      "missing": {
+        "route": 7,
+        "defense_coverage_type": 3,
+        "defense_man_zone_type": 3
+      },
+      "categories": {
+        "route": {
+          "HITCH/CURL": 165,
+          "QUICK OUT": 159,
+          "IN/DIG": 81,
+          "SLANT": 71,
+          "GO": 68,
+          "SHALLOW CROSS/DRAG": 64,
+          "POST": 43,
+          "DEEP OUT": 38,
+          "CORNER": 34,
+          "SWING": 23,
+          "TEXAS/ANGLE": 19,
+          "SCREEN": 13,
+          "WHEEL": 8,
+          "": 7
+        },
+        "defense_coverage_type": {
+          "COVER_1": 221,
+          "COVER_3": 137,
+          "COVER_2": 126,
+          "COVER_4": 118,
+          "2_MAN": 63,
+          "COVER_6": 51,
+          "COMBO": 42,
+          "COVER_0": 17,
+          "COVER_9": 15,
+          "": 3
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 489,
+          "MAN_COVERAGE": 301,
+          "": 3
+        }
+      }
+    },
+    "7": {
+      "plays": 693,
+      "games": 13,
+      "matched": 693,
+      "all_fields": 692,
+      "missing": {
+        "route": 1,
+        "defense_coverage_type": 0,
+        "defense_man_zone_type": 0
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 145,
+          "HITCH/CURL": 137,
+          "IN/DIG": 76,
+          "SHALLOW CROSS/DRAG": 59,
+          "GO": 58,
+          "SLANT": 55,
+          "DEEP OUT": 45,
+          "POST": 33,
+          "SWING": 25,
+          "CORNER": 24,
+          "SCREEN": 17,
+          "WHEEL": 12,
+          "TEXAS/ANGLE": 6,
+          "": 1
+        },
+        "defense_coverage_type": {
+          "COVER_1": 196,
+          "COVER_2": 113,
+          "COVER_3": 113,
+          "COVER_4": 91,
+          "COVER_6": 56,
+          "COMBO": 45,
+          "2_MAN": 44,
+          "COVER_0": 19,
+          "COVER_9": 16
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 434,
+          "MAN_COVERAGE": 259
+        }
+      }
+    },
+    "8": {
+      "plays": 827,
+      "games": 16,
+      "matched": 827,
+      "all_fields": 823,
+      "missing": {
+        "route": 3,
+        "defense_coverage_type": 1,
+        "defense_man_zone_type": 1
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 171,
+          "HITCH/CURL": 168,
+          "IN/DIG": 85,
+          "SLANT": 73,
+          "GO": 70,
+          "SHALLOW CROSS/DRAG": 63,
+          "DEEP OUT": 48,
+          "POST": 45,
+          "SWING": 34,
+          "CORNER": 34,
+          "WHEEL": 14,
+          "SCREEN": 10,
+          "TEXAS/ANGLE": 9,
+          "": 3
+        },
+        "defense_coverage_type": {
+          "COVER_1": 256,
+          "COVER_3": 154,
+          "COVER_2": 143,
+          "COVER_4": 114,
+          "COMBO": 50,
+          "COVER_6": 39,
+          "2_MAN": 33,
+          "COVER_0": 20,
+          "COVER_9": 17,
+          "": 1
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 517,
+          "MAN_COVERAGE": 309,
+          "": 1
+        }
+      }
+    },
+    "9": {
+      "plays": 711,
+      "games": 14,
+      "matched": 711,
+      "all_fields": 706,
+      "missing": {
+        "route": 1,
+        "defense_coverage_type": 4,
+        "defense_man_zone_type": 4
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 162,
+          "HITCH/CURL": 145,
+          "IN/DIG": 81,
+          "GO": 66,
+          "SLANT": 50,
+          "DEEP OUT": 46,
+          "SHALLOW CROSS/DRAG": 37,
+          "POST": 33,
+          "CORNER": 31,
+          "SCREEN": 21,
+          "SWING": 20,
+          "TEXAS/ANGLE": 11,
+          "WHEEL": 7,
+          "": 1
+        },
+        "defense_coverage_type": {
+          "COVER_1": 231,
+          "COVER_2": 120,
+          "COVER_3": 120,
+          "COVER_4": 110,
+          "COMBO": 37,
+          "COVER_6": 27,
+          "2_MAN": 26,
+          "COVER_9": 25,
+          "COVER_0": 11,
+          "": 4
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 439,
+          "MAN_COVERAGE": 268,
+          "": 4
+        }
+      }
+    },
+    "10": {
+      "plays": 721,
+      "games": 14,
+      "matched": 721,
+      "all_fields": 719,
+      "missing": {
+        "route": 1,
+        "defense_coverage_type": 1,
+        "defense_man_zone_type": 1
+      },
+      "categories": {
+        "route": {
+          "HITCH/CURL": 147,
+          "QUICK OUT": 146,
+          "IN/DIG": 81,
+          "GO": 69,
+          "SHALLOW CROSS/DRAG": 60,
+          "SLANT": 59,
+          "DEEP OUT": 46,
+          "SWING": 28,
+          "POST": 28,
+          "CORNER": 23,
+          "WHEEL": 14,
+          "TEXAS/ANGLE": 10,
+          "SCREEN": 9,
+          "": 1
+        },
+        "defense_coverage_type": {
+          "COVER_1": 229,
+          "COVER_3": 135,
+          "COVER_2": 114,
+          "COVER_4": 87,
+          "COVER_6": 41,
+          "2_MAN": 39,
+          "COMBO": 34,
+          "COVER_0": 21,
+          "COVER_9": 20,
+          "": 1
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 431,
+          "MAN_COVERAGE": 289,
+          "": 1
+        }
+      }
+    },
+    "11": {
+      "plays": 707,
+      "games": 14,
+      "matched": 707,
+      "all_fields": 704,
+      "missing": {
+        "route": 3,
+        "defense_coverage_type": 2,
+        "defense_man_zone_type": 2
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 157,
+          "HITCH/CURL": 153,
+          "IN/DIG": 92,
+          "SLANT": 53,
+          "GO": 50,
+          "DEEP OUT": 50,
+          "SHALLOW CROSS/DRAG": 39,
+          "POST": 30,
+          "CORNER": 24,
+          "SCREEN": 20,
+          "SWING": 20,
+          "WHEEL": 8,
+          "TEXAS/ANGLE": 8,
+          "": 3
+        },
+        "defense_coverage_type": {
+          "COVER_1": 220,
+          "COVER_3": 149,
+          "COVER_2": 108,
+          "COVER_4": 92,
+          "COVER_6": 43,
+          "COMBO": 28,
+          "2_MAN": 26,
+          "COVER_9": 20,
+          "COVER_0": 19,
+          "": 2
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 440,
+          "MAN_COVERAGE": 265,
+          "": 2
+        }
+      }
+    },
+    "12": {
+      "plays": 853,
+      "games": 16,
+      "matched": 853,
+      "all_fields": 846,
+      "missing": {
+        "route": 6,
+        "defense_coverage_type": 3,
+        "defense_man_zone_type": 3
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 184,
+          "HITCH/CURL": 153,
+          "IN/DIG": 94,
+          "SHALLOW CROSS/DRAG": 85,
+          "SLANT": 70,
+          "DEEP OUT": 66,
+          "GO": 56,
+          "POST": 36,
+          "SWING": 31,
+          "CORNER": 29,
+          "TEXAS/ANGLE": 18,
+          "WHEEL": 15,
+          "SCREEN": 10,
+          "": 6
+        },
+        "defense_coverage_type": {
+          "COVER_1": 284,
+          "COVER_3": 176,
+          "COVER_2": 135,
+          "COVER_4": 89,
+          "COVER_6": 44,
+          "2_MAN": 37,
+          "COMBO": 37,
+          "COVER_0": 32,
+          "COVER_9": 15,
+          "": 3,
+          "BLOWN": 1
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 497,
+          "MAN_COVERAGE": 353,
+          "": 3
+        }
+      }
+    },
+    "13": {
+      "plays": 666,
+      "games": 13,
+      "matched": 666,
+      "all_fields": 659,
+      "missing": {
+        "route": 6,
+        "defense_coverage_type": 1,
+        "defense_man_zone_type": 1
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 125,
+          "HITCH/CURL": 118,
+          "GO": 64,
+          "IN/DIG": 63,
+          "DEEP OUT": 54,
+          "SLANT": 46,
+          "SHALLOW CROSS/DRAG": 45,
+          "POST": 40,
+          "CORNER": 37,
+          "SWING": 32,
+          "WHEEL": 13,
+          "SCREEN": 13,
+          "TEXAS/ANGLE": 10,
+          "": 6
+        },
+        "defense_coverage_type": {
+          "COVER_1": 219,
+          "COVER_3": 125,
+          "COVER_2": 112,
+          "COVER_4": 83,
+          "COVER_6": 32,
+          "COMBO": 30,
+          "2_MAN": 28,
+          "COVER_0": 23,
+          "COVER_9": 13,
+          "": 1
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 395,
+          "MAN_COVERAGE": 270,
+          "": 1
+        }
+      }
+    },
+    "14": {
+      "plays": 795,
+      "games": 15,
+      "matched": 795,
+      "all_fields": 786,
+      "missing": {
+        "route": 7,
+        "defense_coverage_type": 3,
+        "defense_man_zone_type": 3
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 172,
+          "HITCH/CURL": 155,
+          "IN/DIG": 90,
+          "GO": 67,
+          "SLANT": 65,
+          "DEEP OUT": 59,
+          "SHALLOW CROSS/DRAG": 49,
+          "POST": 44,
+          "CORNER": 30,
+          "SWING": 27,
+          "SCREEN": 13,
+          "WHEEL": 10,
+          "TEXAS/ANGLE": 7,
+          "": 7
+        },
+        "defense_coverage_type": {
+          "COVER_1": 265,
+          "COVER_3": 149,
+          "COVER_2": 123,
+          "COVER_4": 73,
+          "COVER_6": 50,
+          "2_MAN": 46,
+          "COMBO": 44,
+          "COVER_9": 21,
+          "COVER_0": 21,
+          "": 3
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 460,
+          "MAN_COVERAGE": 332,
+          "": 3
+        }
+      }
+    },
+    "15": {
+      "plays": 791,
+      "games": 16,
+      "matched": 791,
+      "all_fields": 789,
+      "missing": {
+        "route": 2,
+        "defense_coverage_type": 0,
+        "defense_man_zone_type": 0
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 172,
+          "HITCH/CURL": 148,
+          "IN/DIG": 74,
+          "DEEP OUT": 73,
+          "SHALLOW CROSS/DRAG": 65,
+          "GO": 61,
+          "SLANT": 55,
+          "CORNER": 41,
+          "SWING": 37,
+          "POST": 36,
+          "WHEEL": 12,
+          "SCREEN": 10,
+          "TEXAS/ANGLE": 5,
+          "": 2
+        },
+        "defense_coverage_type": {
+          "COVER_1": 259,
+          "COVER_3": 143,
+          "COVER_2": 141,
+          "COVER_4": 80,
+          "COMBO": 53,
+          "2_MAN": 49,
+          "COVER_6": 34,
+          "COVER_0": 17,
+          "COVER_9": 15
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 466,
+          "MAN_COVERAGE": 325
+        }
+      }
+    },
+    "16": {
+      "plays": 895,
+      "games": 16,
+      "matched": 895,
+      "all_fields": 887,
+      "missing": {
+        "route": 4,
+        "defense_coverage_type": 5,
+        "defense_man_zone_type": 5
+      },
+      "categories": {
+        "route": {
+          "QUICK OUT": 187,
+          "HITCH/CURL": 174,
+          "IN/DIG": 95,
+          "DEEP OUT": 76,
+          "GO": 65,
+          "SHALLOW CROSS/DRAG": 61,
+          "SLANT": 58,
+          "SWING": 51,
+          "CORNER": 39,
+          "POST": 38,
+          "SCREEN": 25,
+          "WHEEL": 12,
+          "TEXAS/ANGLE": 10,
+          "": 4
+        },
+        "defense_coverage_type": {
+          "COVER_1": 288,
+          "COVER_3": 171,
+          "COVER_2": 136,
+          "COVER_4": 72,
+          "2_MAN": 61,
+          "COMBO": 54,
+          "COVER_6": 52,
+          "COVER_0": 41,
+          "COVER_9": 15,
+          "": 5
+        },
+        "defense_man_zone_type": {
+          "ZONE_COVERAGE": 500,
+          "MAN_COVERAGE": 390,
+          "": 5
+        }
+      }
+    }
+  },
+  "estimator": {
+    "loss": "squared_error",
+    "max_iter": 180,
+    "learning_rate": 0.065,
+    "max_leaf_nodes": 23,
+    "min_samples_leaf": 30,
+    "l2_regularization": 3.0,
+    "max_bins": 127,
+    "random_state": 31,
+    "early_stopping": false
+  },
+  "model_input_dimensions": {
+    "geometry": 195,
+    "route": 208,
+    "coverage": 207,
+    "joint": 220,
+    "shuffled": 220
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1"
+  },
+  "cost": {
+    "wall_seconds": 15.100047290325165,
+    "fits": 100,
+    "workers": 16,
+    "threads_per_worker": 1,
+    "fit_cpu_seconds": 200.25982660100001,
+    "peak_worker_mib": 248.9375
+  },
+  "baseline_max_absolute_coordinate_diff_yards": 0.0,
+  "predictions_sha256": "281be0ea3f7ac828be81871c1358d4265a08ecd90dbdbcda143f46e6cd5d795c",
+  "attribution": "FTN Data via nflverse",
+  "source_url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2023.parquet",
+  "source_sha256": "b157736972248e6f71e0c5ad6c1010b71375a500a63944dc4956c65de263e5a6",
+  "source_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "older_input_sha256": {
+    "build_table.py": "0fee69adfdc7cc919e7b6e785e612c6eb31bfa17590d43e2a8175cf13259135a",
+    "screen.py": "68f2f2c7887d1e0609c8cb316ffe308a892f959fcf0c6a83ffc9058baf48ab60",
+    "protocol.md": "076fcc653967c64596d032a49dc72344d2e7d7d3bd16f1ba0ad6e2e89d3190ef",
+    "endpoints.parquet": "b7faa0397fffa966590d2dc8fe76dccbfaaf11fc3b9d7a838be4906dc079f445",
+    "recent_features.parquet": "71ad84bc0db74d8825a4a6cbc74e027ac4a012e40215b344dd39af219799742b",
+    "older_features.parquet": "b441cfd86e37c1542bb772472f967848471a9b66616fa0f435a080f19bfdbdea",
+    "table_receipt.json": "47449ff15568b46b4c313e4ac37b36017423a1bd955c463685cf6e54389a49f1",
+    "oof_predictions.parquet": "f500876fb0f525bf81becf8956c1831a588afbb144e0d489b791e538a7b1bbbc",
+    "data/cache/leading_reference/split.json": "c0c979e0572556c80ade0f72bff93551b122d3b1900e326a132ab0989d6ea48a",
+    "research/proxy_targets/training_game_screen.json": "98241cec96b2682331b1e08642dd6774e43dc30ef57987145dd2dc1afa6d4eb0"
+  },
+  "older_result_sha256": "153525b73d8f4dd739294b6d761ed00685fbac666289cfe3808884c2a026b9ca",
+  "script_sha256": "3e71d9657ab708fea8e0a60e4df9902fd0241635df701db6a96b74b5f05e7db2",
+  "protocol_sha256": "74357046a04851cd7d2739c196cc6abee53a3013c8af0a69c6979bdc92c812d1"
+}

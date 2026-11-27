@@ -1,0 +1,30 @@
+{
+  "raw_endpoint_rows": 10947,
+  "raw_labels_exact": true,
+  "folds_checked": 5,
+  "games": 240,
+  "checked_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "retained_chart_keys": 12544,
+  "row_completeness_exact": true,
+  "max_rmse_or_gain_difference_yards": 4.440892098500626e-16,
+  "game_wins_exact": true,
+  "predictions_sha256": "281be0ea3f7ac828be81871c1358d4265a08ecd90dbdbcda143f46e6cd5d795c",
+  "result_sha256": "b978fcbe1e5f8ceaf931b6a139ba1cf11dd131181bd29e934bcd4611c3823a95"
+}

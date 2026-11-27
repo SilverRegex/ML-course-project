@@ -1,0 +1,11 @@
+10/100 CPU regressions finished
+20/100 CPU regressions finished
+30/100 CPU regressions finished
+40/100 CPU regressions finished
+50/100 CPU regressions finished
+60/100 CPU regressions finished
+70/100 CPU regressions finished
+80/100 CPU regressions finished
+90/100 CPU regressions finished
+100/100 CPU regressions finished
+{"primary": {"gain_yards": 0.001990388573761326, "ci95_yards": [-0.0030032223628897567, 0.006991372645923361], "fold_gains_yards": [0.0028620644920924754, 0.010059796197039672, 0.008788044980461152, -0.008870500850074903, -0.0044191516671425735], "game_wins": 123, "game_ties": 0, "game_losses": 117}, "gate_passed": false, "cost": {"wall_seconds": 15.100047290325165, "fits": 100, "workers": 16, "threads_per_worker": 1, "fit_cpu_seconds": 200.25982660100001, "peak_worker_mib": 248.9375}}
