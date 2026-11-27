@@ -1,6 +1,14 @@
 # Four-path energy forecasts on held NFL games
 
-The detached CPU consumer is attached to the existing three-teacher producer. It checks the independently published merge, fits both heads for each fold, seals every held forecast, then scores and independently verifies the pooled results. The heartbeat records the producer's committed passes while waiting and the current subprocess and log during computation. The worker owns its output under `runtime/held_game_energy`. [Live status](../../runtime/held_game_energy/status.json) · [Launch receipt and source digests](../../runtime/held_game_energy/launch.json)
+**The distributional improvement held across all 240 unseen games. The coordinate RMSE improvement was inconclusive.** Each game was scored once by a plain Huber teacher and two matched four-path heads fitted only on the other 160 games. Compared with training the same head on the mean's squared error, per-player energy training reduced the whole-trajectory marginal energy score by **0.015254 yards**, paired 95% interval **[0.014604, 0.015925]** (240/240 games improved). Its expected trajectory improved coordinate RMSE by **0.000663 yards**, interval **[−0.000941, +0.002319]** (146/240 games improved). This supports the four-path distributional forecast under its own proper score. It does not establish a lower competition RMSE. [Full results](result.json) · [Independent raw replay](verification.json)
+
+| Fixed forecast | Marginal trajectory energy, yards (lower is better) | RMSE, all coordinates | RMSE, defenders after 1 s |
+|---|---:|---:|---:|
+| Unmodified Huber teacher | 0.326296 | 0.499173 | 1.015465 |
+| Four paths trained on squared error of their mean | 0.262420 | 0.498271 | 1.014138 |
+| Four paths trained on marginal energy | **0.247166** | **0.497608** | **1.013377** |
+
+The held predictions cover 498,849 player-frames, 40,981 tracks and 12,544 plays across training weeks 1–16. Each fold used a frozen seed-0 pass-120 teacher, training-only scales, and two identical seed-37 heads trained for eight passes. All 240 games enter the overall comparison without duplicating a game across folds. These results concern the plain Huber teachers; the full role/corridor model on weeks 17–18 is a different experiment. Per-game totals are available for [coordinates](point_games.csv) and [marginal energy](energy_games.csv).
 
 ## What this measures
 
@@ -22,4 +30,4 @@ Using the existing two-pass fold-1 smoke teacher and its own normalization, the 
 
 The consumer uses four CPU cores (60–63) and processes the folds sequentially. Head-fitting arrays stay in memory. Each fold under `runtime/held_game_energy/production/` receives its two small fitted heads, keyed point forecasts, scene probabilities, four path offsets and seal. The consumer verifies each full pass-120 state and EMA update count against the producer's original receipt and reconciles the merged Parquet with the three fold tables. Within each fold the weekly reader filters raw CSV bytes by eligible game/play key before parsing coordinate fields. Head fitting receives only the fitting roster; held inference receives the held release inputs and sealed heads.
 
-Upon completion, `research/held_game_energy/result.json` will contain pooled and per-fold RMSE, marginal energy, game wins, and paired 95% intervals from 2,000 whole-game bootstrap draws (seed 0). `verification.json` will contain an independent score replay; the live status marks completion only after this check. Per-game sufficient statistics stay beside the sealed production outputs. [Training and sealing](pilot.py) · [Scoring](score.py) · [Independent verification](verify.py) · [Detached consumer](watch.py)
+The [independent verifier](verify.py) reproduced the point and marginal scores and the paired intervals from the raw labels and sealed paths to within 2.17e−16 yards. Intervals use 2,000 paired whole-game draws, seed 0. [Training and sealing](pilot.py) · [Scoring](score.py) · [Final heartbeat](../../runtime/held_game_energy/status.json)

@@ -1,0 +1,10 @@
+{
+  "smoke": false,
+  "protocol": "29d5c9e9dad1a0f1379353f1573f0dd7374d49c90bea428f39c9438a0a19fa12",
+  "rows": 498849,
+  "games": 240,
+  "tracks": 40981,
+  "max_score_or_interval_difference_yards": 2.1662359406260379e-16,
+  "result_sha256": "bc9f7463f5423883bf7a628a5838464e9314f22ff7160a090f71cc77ae6f62a4",
+  "all_point_and_player_energy_intervals_verified": true
+}
