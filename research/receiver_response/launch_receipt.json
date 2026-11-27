@@ -1,0 +1,21 @@
+{
+  "time_utc": "2026-11-27T11:38:11.791215+00:00",
+  "host": "nb-1501429561391958784-bwprxfytpdz4",
+  "command": [
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/receiver-response-4e87786/.venv-neural/bin/python",
+    "-u",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/receiver-response-4e87786/out/neural/receiver_response_ops/run_after_discovery.py"
+  ],
+  "cwd": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/receiver-response-4e87786",
+  "script_sha256": "42a1862605b2edc4ac1892895da81c29f52842522e781fee2b7eaa93122669ad",
+  "training_commit": "4e87786e0a015edd08a43a61495c58769069e559",
+  "env_changes": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "pid": 15500,
+  "process_created": 1795779491.46
+}

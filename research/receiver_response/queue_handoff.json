@@ -1,0 +1,144 @@
+{
+  "captured_utc": "2026-11-27T11:38:32.517287+00:00",
+  "follow_up": {
+    "stage": "waiting_for_two_released_slots",
+    "pid": 15500,
+    "time_utc": "2026-11-27T11:38:14.323396+00:00",
+    "predecessor": {
+      "complete": 0,
+      "running": 7,
+      "pending": 11,
+      "failed": 0
+    },
+    "eligible": []
+  },
+  "controller_identity_verified": true,
+  "portfolio_counts": {
+    "pending": 11,
+    "running": 7
+  },
+  "portfolio_jobs": {
+    "adaptive_segments": {
+      "state": "pending"
+    },
+    "champion_gaussian": {
+      "state": "running",
+      "committed_pass": 78,
+      "skips": 0,
+      "milestones": {
+        "40": 0.5120767188153705,
+        "50": 0.5050850298991966,
+        "60": 0.49604205282867003
+      }
+    },
+    "champion_temporal_huber": {
+      "state": "running",
+      "committed_pass": 79,
+      "skips": 0,
+      "milestones": {
+        "40": 0.5157681212998676,
+        "50": 0.5056069910712137,
+        "60": 0.5010814529369242
+      }
+    },
+    "dual_timescale": {
+      "state": "running",
+      "committed_pass": 47,
+      "skips": 0,
+      "milestones": {
+        "40": 0.5168180293216968
+      }
+    },
+    "early_interaction": {
+      "state": "running",
+      "committed_pass": 73,
+      "skips": 0,
+      "milestones": {
+        "40": 0.5215816122830412,
+        "50": 0.5081938387635355,
+        "60": 0.5044554916082662
+      }
+    },
+    "endpoint_shape": {
+      "state": "pending"
+    },
+    "field_residual": {
+      "state": "pending"
+    },
+    "inertial_control": {
+      "state": "pending"
+    },
+    "latent_geometry": {
+      "state": "pending"
+    },
+    "latent_path_flow": {
+      "state": "pending"
+    },
+    "masked_history": {
+      "state": "pending"
+    },
+    "mean_residual_flow": {
+      "state": "pending"
+    },
+    "multi_token": {
+      "state": "running",
+      "committed_pass": 52,
+      "skips": 0,
+      "milestones": {
+        "40": 0.5255916934905289,
+        "50": 0.5163621274097284
+      }
+    },
+    "multiorigin_history": {
+      "state": "pending"
+    },
+    "multiscale_path": {
+      "state": "pending"
+    },
+    "reliable_future": {
+      "state": "running",
+      "committed_pass": 27,
+      "skips": 0,
+      "milestones": {}
+    },
+    "scene_intents": {
+      "state": "pending"
+    },
+    "temporal_assignment": {
+      "state": "running",
+      "committed_pass": 44,
+      "skips": 0,
+      "milestones": {
+        "40": 0.5601037011211598
+      }
+    }
+  },
+  "portfolio_plan_id": "6d6964b2a5804a3baca00424fd2717a3",
+  "watchdog_alert": false,
+  "fixed_pass_replay_status": {
+    "time_utc": "2026-11-27T11:38:04.162307+00:00",
+    "plan_id": "6d6964b2a5804a3baca00424fd2717a3",
+    "verified": [],
+    "failed": {},
+    "unresolved": [
+      "adaptive_segments",
+      "champion_gaussian",
+      "champion_temporal_huber",
+      "dual_timescale",
+      "early_interaction",
+      "endpoint_shape",
+      "field_residual",
+      "inertial_control",
+      "latent_geometry",
+      "latent_path_flow",
+      "masked_history",
+      "mean_residual_flow",
+      "multi_token",
+      "multiorigin_history",
+      "multiscale_path",
+      "reliable_future",
+      "scene_intents",
+      "temporal_assignment"
+    ]
+  }
+}
