@@ -1,0 +1,36 @@
+{
+  "raw_label_sha256": {
+    "data/raw/train/output_2023_w01.csv": "b900eaf750f3189ea78b7785f317529fdb8e020ded614b8fc35d3b1d85de2136",
+    "data/raw/train/output_2023_w02.csv": "2e8700a0f301cc640882a2df46e814575bb2cdc7df8972a91e4205e4b6e5dbf9",
+    "data/raw/train/output_2023_w03.csv": "28f059362c11ff7ea91de7dd9961e7d2e1b573a0ab8f50609c08e2083daa17d3",
+    "data/raw/train/output_2023_w04.csv": "0c2936db9933c99268b0b68a1aaec07b848652c831436b4f39e278eb1852b6b9",
+    "data/raw/train/output_2023_w05.csv": "0db0024b360b1d104a95cef5ab18f4f9d10b8f7a9a1db11617a64751428bcdca",
+    "data/raw/train/output_2023_w06.csv": "4d3cf3f8be1585dd7a45d4c4e746ae65da7eaf826c408ee746bc61548402fd9f",
+    "data/raw/train/output_2023_w07.csv": "16cd64258b6c31066ce98fa306232352e17cfd9cc523fc2ba0201f56a6c8c9ff",
+    "data/raw/train/output_2023_w08.csv": "81c67b0313a96e15a5e23d56e220c1fc2024c4f1d1188ef7eb4c3d06fe1ed73b",
+    "data/raw/train/output_2023_w09.csv": "a68b926f052251c66375f30bdc9893f8ed06664bea5197dc5d355d58793c10e7",
+    "data/raw/train/output_2023_w10.csv": "f682dac38f090e68c2b0a42f00e7f9235d54ce7743f4c1f6e8b3e4156055f7fc",
+    "data/raw/train/output_2023_w11.csv": "4191bc1b041500bce6b49ff142f36592df157275990e216d305cf601fb6121a8",
+    "data/raw/train/output_2023_w12.csv": "cf1a84fe1dc273fd694c37dc2bbfaa1e466736a2ab9fa3c75eeb64ccfabeddc7",
+    "data/raw/train/output_2023_w13.csv": "df96f6c895a685c667a8ace0009d8a415b95b312b2534219e8c7eba93c0b69a7",
+    "data/raw/train/output_2023_w14.csv": "460942e93c90ece6e91f2d1ee65e5ae05c6a127df8fcf43be0e3027b1b8dc2e3",
+    "data/raw/train/output_2023_w15.csv": "69fa778947a9502d595dc67b5570c514a28ddeee9bd2d4572c4918a762ca72e1",
+    "data/raw/train/output_2023_w16.csv": "f121c33addf6b45a5bd39e7c95968200eddebf05a0a818caa3724cff4a149c64"
+  },
+  "rows": 10947,
+  "folds": 5,
+  "games": 240,
+  "raw_labels_equal": true,
+  "all_three_comparisons_replayed": true,
+  "maximum_score_or_interval_difference_yards": 6.661338147750939e-16,
+  "scene_checks": [
+    "perfect co-motion",
+    "exclusive runner capacity",
+    "player permutation",
+    "field reflection and translation",
+    "early non-target runner perturbation with unchanged late history and release formation",
+    "stationary defenders and area assignment"
+  ],
+  "verify_sha256": "add7212774db11ea01fb10a4950559bda23c60bd25f60917671f50583def18fc",
+  "result_sha256": "f941a906e3c53e42515da17cf88d929ccb88aa238df2d3737d13321d6a576309"
+}

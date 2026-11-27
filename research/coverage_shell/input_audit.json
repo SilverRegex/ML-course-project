@@ -1,0 +1,128 @@
+{
+  "rows": 49753,
+  "unique_games": 3,
+  "plays": 143,
+  "requested_rows": 5837,
+  "positive_nonmissing_nfl_id_rows": 49753,
+  "entity_marker_rows": {
+    "player_name": 0,
+    "player_position": 0,
+    "player_side": 0,
+    "player_role": 0
+  },
+  "roles": {
+    "Defensive Coverage": {
+      "rows": 27240,
+      "player_play_tracks": 959,
+      "all_six_motion_fields_finite_rows": 27240,
+      "plays_present": 143
+    },
+    "Other Route Runner": {
+      "rows": 14443,
+      "player_play_tracks": 513,
+      "all_six_motion_fields_finite_rows": 14443,
+      "plays_present": 143
+    },
+    "Passer": {
+      "rows": 4035,
+      "player_play_tracks": 143,
+      "all_six_motion_fields_finite_rows": 4035,
+      "plays_present": 143
+    },
+    "Targeted Receiver": {
+      "rows": 4035,
+      "player_play_tracks": 143,
+      "all_six_motion_fields_finite_rows": 4035,
+      "plays_present": 143
+    }
+  },
+  "player_sides": {
+    "Defense": 27240,
+    "Offense": 22513
+  },
+  "motion_fields": [
+    "x",
+    "y",
+    "s",
+    "a",
+    "dir",
+    "o"
+  ],
+  "test_input_columns": [
+    "game_id",
+    "play_id",
+    "player_to_predict",
+    "nfl_id",
+    "frame_id",
+    "play_direction",
+    "absolute_yardline_number",
+    "player_name",
+    "player_height",
+    "player_weight",
+    "player_birth_date",
+    "player_position",
+    "player_side",
+    "player_role",
+    "x",
+    "y",
+    "s",
+    "a",
+    "dir",
+    "o",
+    "num_frames_output",
+    "ball_land_x",
+    "ball_land_y"
+  ],
+  "request_columns": [
+    "id",
+    "game_id",
+    "play_id",
+    "nfl_id",
+    "frame_id"
+  ],
+  "clock_frames_per_play_range": [
+    15,
+    60
+  ],
+  "request_horizon_frames_range": [
+    5,
+    30
+  ],
+  "shared_release_frame_on_each_play": true,
+  "plays_with_constant_ball_land_xy": 143,
+  "observed_players_per_play_range": [
+    7,
+    14
+  ],
+  "complete_requested_horizons": true,
+  "champion_ten_dynamic": [
+    "x",
+    "y",
+    "ori_sin",
+    "ori_cos",
+    "ball_land_x_dx",
+    "ball_land_y_dy",
+    "receiver_dx",
+    "receiver_dy",
+    "dir_sin_s",
+    "dir_cos_s"
+  ],
+  "champion_retained_frames": 20,
+  "champion_static": [
+    "four role indicators",
+    "requested horizon",
+    "frame-shift feature (fixed at inference)",
+    "passer final xy",
+    "ball landing xy",
+    "each player final xy"
+  ],
+  "source_sha256": {
+    "data/raw/kaggle_evaluation/nfl_gateway.py": "29335f26a9f4e8486c99c60072d824f11e4cf581591f588e6ecaf8cd15aa91bb",
+    "data/raw/test.csv": "6f45e50eb79442561cdb2cc6ba2d05b05f7967fad3964a98916c9a8ffecd44b2",
+    "data/raw/test_input.csv": "f894c3380da3caba2f0dbc0618ccf8e2a256e4e0fec56760fab050b03d964fd7",
+    "research/public_solutions/code/nfl2026-1st-place-inference/source.py": "5774f61d2d553a382abefdb71579e031c78c40c74f135d88aa6b6c155095147a"
+  },
+  "mirror_commit": "9d28641d6abcafb803687cf43223ebe51b4ccae8",
+  "all_gateway_and_sample_git_blob_hashes_verified": true,
+  "script_sha256": "8cb9c04e6ccf87cb0ba4792e6747cca597fea3f6e40e228856767da89e56836f"
+}

@@ -1,0 +1,511 @@
+{
+  "protocol_sha256": "f261e42f49dffb963f15ea67cb8743034ff945f4fd7e4fecaea83ee2a43777f4",
+  "control_coordinates_exact": true,
+  "comparisons": {
+    "formation_vs_recent": {
+      "pooled": {
+        "rows": 10947,
+        "games": 240,
+        "plays": 2398,
+        "tracks": 7485,
+        "rmse_yards": {
+          "inertia": 3.5642492228602207,
+          "recent": 1.6924718590708903,
+          "formation": 1.6590817729184486
+        },
+        "gain_yards": 0.033390086152441656,
+        "gain_ci95": [
+          0.02083031427716165,
+          0.0460168049396287
+        ],
+        "games_won": 152,
+        "games_tied": 0,
+        "games_lost": 88,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 2065,
+            "games": 48,
+            "gain_yards": 0.03679500300511762
+          },
+          {
+            "fold": 1,
+            "rows": 2329,
+            "games": 48,
+            "gain_yards": 0.023346664353296687
+          },
+          {
+            "fold": 2,
+            "rows": 2261,
+            "games": 48,
+            "gain_yards": 0.06278948082899971
+          },
+          {
+            "fold": 3,
+            "rows": 2134,
+            "games": 48,
+            "gain_yards": 0.02548383245131247
+          },
+          {
+            "fold": 4,
+            "rows": 2158,
+            "games": 48,
+            "gain_yards": 0.017298009235853673
+          }
+        ]
+      },
+      "15": {
+        "rows": 7485,
+        "games": 240,
+        "plays": 2398,
+        "tracks": 7485,
+        "rmse_yards": {
+          "inertia": 3.1095396873923753,
+          "recent": 1.417003250752485,
+          "formation": 1.3924109702096457
+        },
+        "gain_yards": 0.02459228054283913,
+        "gain_ci95": [
+          0.015531152244061286,
+          0.03403159130276799
+        ],
+        "games_won": 158,
+        "games_tied": 0,
+        "games_lost": 82,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 1419,
+            "games": 48,
+            "gain_yards": 0.028479369572362412
+          },
+          {
+            "fold": 1,
+            "rows": 1604,
+            "games": 48,
+            "gain_yards": 0.016170257346830752
+          },
+          {
+            "fold": 2,
+            "rows": 1536,
+            "games": 48,
+            "gain_yards": 0.03020108998762261
+          },
+          {
+            "fold": 3,
+            "rows": 1450,
+            "games": 48,
+            "gain_yards": 0.02433637714633874
+          },
+          {
+            "fold": 4,
+            "rows": 1476,
+            "games": 48,
+            "gain_yards": 0.024558215805883465
+          }
+        ]
+      },
+      "20": {
+        "rows": 3462,
+        "games": 237,
+        "plays": 1078,
+        "tracks": 3462,
+        "rmse_yards": {
+          "inertia": 4.3891788661953255,
+          "recent": 2.1717247348078543,
+          "formation": 2.1241241881616775
+        },
+        "gain_yards": 0.047600546646176856,
+        "gain_ci95": [
+          0.02475445974353774,
+          0.07143896520160377
+        ],
+        "games_won": 139,
+        "games_tied": 0,
+        "games_lost": 98,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 646,
+            "games": 47,
+            "gain_yards": 0.05070259998448634
+          },
+          {
+            "fold": 1,
+            "rows": 725,
+            "games": 47,
+            "gain_yards": 0.0350280941919312
+          },
+          {
+            "fold": 2,
+            "rows": 725,
+            "games": 48,
+            "gain_yards": 0.11045923576876548
+          },
+          {
+            "fold": 3,
+            "rows": 684,
+            "games": 47,
+            "gain_yards": 0.02839343071105649
+          },
+          {
+            "fold": 4,
+            "rows": 682,
+            "games": 48,
+            "gain_yards": 0.007744430511660738
+          }
+        ]
+      }
+    },
+    "assignment_vs_recent": {
+      "pooled": {
+        "rows": 10947,
+        "games": 240,
+        "plays": 2398,
+        "tracks": 7485,
+        "rmse_yards": {
+          "inertia": 3.5642492228602207,
+          "recent": 1.6924718590708903,
+          "assignment": 1.6706666610867142
+        },
+        "gain_yards": 0.021805197984176017,
+        "gain_ci95": [
+          0.006612741365568037,
+          0.03756027020390027
+        ],
+        "games_won": 123,
+        "games_tied": 0,
+        "games_lost": 117,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 2065,
+            "games": 48,
+            "gain_yards": 0.016028635207241404
+          },
+          {
+            "fold": 1,
+            "rows": 2329,
+            "games": 48,
+            "gain_yards": 0.007765136782774684
+          },
+          {
+            "fold": 2,
+            "rows": 2261,
+            "games": 48,
+            "gain_yards": 0.05306250455733896
+          },
+          {
+            "fold": 3,
+            "rows": 2134,
+            "games": 48,
+            "gain_yards": 0.01277526928058026
+          },
+          {
+            "fold": 4,
+            "rows": 2158,
+            "games": 48,
+            "gain_yards": 0.01794508193642308
+          }
+        ]
+      },
+      "15": {
+        "rows": 7485,
+        "games": 240,
+        "plays": 2398,
+        "tracks": 7485,
+        "rmse_yards": {
+          "inertia": 3.1095396873923753,
+          "recent": 1.417003250752485,
+          "assignment": 1.4090006340018106
+        },
+        "gain_yards": 0.008002616750674152,
+        "gain_ci95": [
+          -0.0038818904989127265,
+          0.02017880423321126
+        ],
+        "games_won": 125,
+        "games_tied": 0,
+        "games_lost": 115,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 1419,
+            "games": 48,
+            "gain_yards": 0.014539653002337838
+          },
+          {
+            "fold": 1,
+            "rows": 1604,
+            "games": 48,
+            "gain_yards": -0.011294225858967222
+          },
+          {
+            "fold": 2,
+            "rows": 1536,
+            "games": 48,
+            "gain_yards": 0.01231541499177502
+          },
+          {
+            "fold": 3,
+            "rows": 1450,
+            "games": 48,
+            "gain_yards": 0.01958306694643963
+          },
+          {
+            "fold": 4,
+            "rows": 1476,
+            "games": 48,
+            "gain_yards": 0.00756367002899494
+          }
+        ]
+      },
+      "20": {
+        "rows": 3462,
+        "games": 237,
+        "plays": 1078,
+        "tracks": 3462,
+        "rmse_yards": {
+          "inertia": 4.3891788661953255,
+          "recent": 2.1717247348078543,
+          "assignment": 2.1291779619345053
+        },
+        "gain_yards": 0.04254677287334907,
+        "gain_ci95": [
+          0.01674152617086179,
+          0.07001672256303863
+        ],
+        "games_won": 133,
+        "games_tied": 0,
+        "games_lost": 104,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 646,
+            "games": 47,
+            "gain_yards": 0.019028132189651714
+          },
+          {
+            "fold": 1,
+            "rows": 725,
+            "games": 47,
+            "gain_yards": 0.03626157145848019
+          },
+          {
+            "fold": 2,
+            "rows": 725,
+            "games": 48,
+            "gain_yards": 0.111455737100016
+          },
+          {
+            "fold": 3,
+            "rows": 684,
+            "games": 47,
+            "gain_yards": 0.0039955714878190385
+          },
+          {
+            "fold": 4,
+            "rows": 682,
+            "games": 48,
+            "gain_yards": 0.03387196911136581
+          }
+        ]
+      }
+    },
+    "assignment_vs_formation": {
+      "pooled": {
+        "rows": 10947,
+        "games": 240,
+        "plays": 2398,
+        "tracks": 7485,
+        "rmse_yards": {
+          "inertia": 3.5642492228602207,
+          "formation": 1.6590817729184486,
+          "assignment": 1.6706666610867142
+        },
+        "gain_yards": -0.011584888168265639,
+        "gain_ci95": [
+          -0.02365058665284802,
+          0.00024011969850828088
+        ],
+        "games_won": 104,
+        "games_tied": 0,
+        "games_lost": 136,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 2065,
+            "games": 48,
+            "gain_yards": -0.020766367797876217
+          },
+          {
+            "fold": 1,
+            "rows": 2329,
+            "games": 48,
+            "gain_yards": -0.015581527570522002
+          },
+          {
+            "fold": 2,
+            "rows": 2261,
+            "games": 48,
+            "gain_yards": -0.009726976271660748
+          },
+          {
+            "fold": 3,
+            "rows": 2134,
+            "games": 48,
+            "gain_yards": -0.012708563170732212
+          },
+          {
+            "fold": 4,
+            "rows": 2158,
+            "games": 48,
+            "gain_yards": 0.0006470727005694066
+          }
+        ]
+      },
+      "15": {
+        "rows": 7485,
+        "games": 240,
+        "plays": 2398,
+        "tracks": 7485,
+        "rmse_yards": {
+          "inertia": 3.1095396873923753,
+          "formation": 1.3924109702096457,
+          "assignment": 1.4090006340018106
+        },
+        "gain_yards": -0.016589663792164977,
+        "gain_ci95": [
+          -0.026158961871510084,
+          -0.007373408369213601
+        ],
+        "games_won": 104,
+        "games_tied": 0,
+        "games_lost": 136,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 1419,
+            "games": 48,
+            "gain_yards": -0.013939716570024574
+          },
+          {
+            "fold": 1,
+            "rows": 1604,
+            "games": 48,
+            "gain_yards": -0.027464483205797974
+          },
+          {
+            "fold": 2,
+            "rows": 1536,
+            "games": 48,
+            "gain_yards": -0.01788567499584759
+          },
+          {
+            "fold": 3,
+            "rows": 1450,
+            "games": 48,
+            "gain_yards": -0.004753310199899108
+          },
+          {
+            "fold": 4,
+            "rows": 1476,
+            "games": 48,
+            "gain_yards": -0.016994545776888526
+          }
+        ]
+      },
+      "20": {
+        "rows": 3462,
+        "games": 237,
+        "plays": 1078,
+        "tracks": 3462,
+        "rmse_yards": {
+          "inertia": 4.3891788661953255,
+          "formation": 2.1241241881616775,
+          "assignment": 2.1291779619345053
+        },
+        "gain_yards": -0.005053773772827785,
+        "gain_ci95": [
+          -0.02789937730663151,
+          0.018309275494986534
+        ],
+        "games_won": 111,
+        "games_tied": 0,
+        "games_lost": 126,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 646,
+            "games": 47,
+            "gain_yards": -0.031674467794834626
+          },
+          {
+            "fold": 1,
+            "rows": 725,
+            "games": 47,
+            "gain_yards": 0.001233477266548988
+          },
+          {
+            "fold": 2,
+            "rows": 725,
+            "games": 48,
+            "gain_yards": 0.00099650133125051
+          },
+          {
+            "fold": 3,
+            "rows": 684,
+            "games": 47,
+            "gain_yards": -0.02439785922323745
+          },
+          {
+            "fold": 4,
+            "rows": 682,
+            "games": 48,
+            "gain_yards": 0.02612753859970507
+          }
+        ]
+      }
+    }
+  },
+  "motivates_new_model": false,
+  "estimator": {
+    "loss": "squared_error",
+    "max_iter": 180,
+    "learning_rate": 0.065,
+    "max_leaf_nodes": 23,
+    "min_samples_leaf": 30,
+    "l2_regularization": 3.0,
+    "max_bins": 127,
+    "random_state": 31,
+    "early_stopping": false
+  },
+  "feature_counts": {
+    "recent": 195,
+    "formation": 217,
+    "assignment": 269
+  },
+  "fits": 60,
+  "workers": 12,
+  "math_threads_per_worker": 1,
+  "fit_and_score_seconds": 12.369820408523083,
+  "total_fit_cpu_seconds": 131.437093431,
+  "dependencies": {
+    "scikit-learn": "1.7.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pyarrow": "22.0.0",
+    "pandas": "2.3.3"
+  },
+  "parent_sha256": {
+    "endpoints.parquet": "b7faa0397fffa966590d2dc8fe76dccbfaaf11fc3b9d7a838be4906dc079f445",
+    "recent_features.parquet": "71ad84bc0db74d8825a4a6cbc74e027ac4a012e40215b344dd39af219799742b",
+    "oof_predictions.parquet": "f500876fb0f525bf81becf8956c1831a588afbb144e0d489b791e538a7b1bbbc",
+    "screen.py": "68f2f2c7887d1e0609c8cb316ffe308a892f959fcf0c6a83ffc9058baf48ab60",
+    "build_table.py": "0fee69adfdc7cc919e7b6e785e612c6eb31bfa17590d43e2a8175cf13259135a"
+  },
+  "fold_manifest_sha256": "98241cec96b2682331b1e08642dd6774e43dc30ef57987145dd2dc1afa6d4eb0",
+  "forecast_sha256": "1d359ca2fbe8d7937ccd9712711892daf2a5daa5eb99566562786eaae3c159de",
+  "fit_source_sha256": "14d374d2c781d2b6a7b7aea1dbfa64c1990588f45ccabca0d4af017215f7b679",
+  "features_receipt_sha256": "ff2734104c2d4b03f79e7d83cc32bdfb0e87e803647d391abd3a5e680ee2ae4d"
+}

@@ -1,0 +1,466 @@
+{
+  "protocol_sha256": "f261e42f49dffb963f15ea67cb8743034ff945f4fd7e4fecaea83ee2a43777f4",
+  "raw_input_sha256": {
+    "data/raw/train/input_2023_w01.csv": "68a13183084adf52eb8bba7980a4b57d4131b4178016fb0eb32d307cbd044dc5",
+    "data/raw/train/input_2023_w02.csv": "140eedd3bedc846918c92c934d47a02a49c5c3984bf325ddb9a607b7b4410d4e",
+    "data/raw/train/input_2023_w03.csv": "57c58758286b82f9a41d240d9bd09bce47417e9bc1a6f467b14d9c2c1ef04dc6",
+    "data/raw/train/input_2023_w04.csv": "915ca6f1524316d8cac84a4a8914b14c1221badb81e0dd1731b4d27106d3cdb5",
+    "data/raw/train/input_2023_w05.csv": "9c4c55b22caaa39657116c8029eba55096fe97b96263829d9e2caec6e9ee29a9",
+    "data/raw/train/input_2023_w06.csv": "87dd1ec5c2def42a1994ba51ffd9292b8b342784d2e2323278d5fe6a0d904f84",
+    "data/raw/train/input_2023_w07.csv": "e4e3f50735501114451c306744f7e0257f17b5b4ebe15b8405573084359ef38b",
+    "data/raw/train/input_2023_w08.csv": "b672e029414ad956cbdf937c58f7d9a3780e451815fd0e34162fd6605118b685",
+    "data/raw/train/input_2023_w09.csv": "bdf9d37757c0dd916abf18c4846c5c8f0642dad6f878ef202efacd96b9ae0044",
+    "data/raw/train/input_2023_w10.csv": "f06e97b348815c7712d49d9a25d3b529096698a4127f0fa6797ef4f257b9f7d6",
+    "data/raw/train/input_2023_w11.csv": "461f0f2cfb57eb58110f522a819c210db6441668a41476c430348d3fdfed8165",
+    "data/raw/train/input_2023_w12.csv": "cc2a6bfc4874b257117cbb54b30fcefca230e74301010d09f639ed40df1f3774",
+    "data/raw/train/input_2023_w13.csv": "494424cbb67da50cc126418fd8a76fc2db9c715f6ea1cd7f216eac02cc742b6a",
+    "data/raw/train/input_2023_w14.csv": "00f0284711f8f3b8a83309ba36622af4b8fa52486f989c615098bd618820a744",
+    "data/raw/train/input_2023_w15.csv": "28b50a8b52341296b58203767e392da33b6f3954c208e6194202f46443477f0e",
+    "data/raw/train/input_2023_w16.csv": "474ded452014b53cf0076c63787977ef1c08e62f065f2b9653e5cb37e3fee1ba"
+  },
+  "metadata_source_sha256": "b7faa0397fffa966590d2dc8fe76dccbfaaf11fc3b9d7a838be4906dc079f445",
+  "metadata_columns_read": [
+    "game_id",
+    "play_id",
+    "nfl_id",
+    "week",
+    "observations"
+  ],
+  "scene_sha256": "428b8ff12ad0ae838af987e093fed2102dd32045623110bc09bcc172b0e70a1f",
+  "source_sha256": "0f33cf7fa0872a7fe4a885cc3ac124f1bf81f10b9c120433e544e5f380cdc649",
+  "rows": 7485,
+  "seconds": 3.2270102687180042,
+  "workers": 8,
+  "formation_features": [
+    "formation_defenders",
+    "formation_runners",
+    "formation_closest_is_target",
+    "formation_closer_defenders",
+    "formation_defenders_within_five",
+    "formation_defenders_within_ten",
+    "formation_defenders_deeper_than_target",
+    "formation_separation_target",
+    "formation_closest_runner_distance",
+    "formation_second_runner_distance",
+    "formation_nearest_runner_x",
+    "formation_nearest_runner_y",
+    "formation_nearest_teammate_x",
+    "formation_nearest_teammate_y",
+    "formation_defense_centroid_x",
+    "formation_defense_centroid_y",
+    "formation_defense_depth_spread",
+    "formation_defense_width_spread",
+    "formation_routes_centroid_x",
+    "formation_routes_centroid_y",
+    "formation_routes_depth_spread",
+    "formation_routes_width_spread"
+  ],
+  "assignment_features": [
+    "assignment_early_follows_target",
+    "assignment_early_follows_other",
+    "assignment_early_stays_in_area",
+    "assignment_early_soft_target",
+    "assignment_early_soft_area",
+    "assignment_early_highest_probability",
+    "assignment_early_target_velocity_correlation",
+    "assignment_early_target_cost_advantage",
+    "assignment_early_fraction_following",
+    "assignment_early_target_support",
+    "assignment_early_mean_cost",
+    "assignment_early_mean_best_correlation",
+    "assignment_early_assigned_runner_minus_defender_velocity_x",
+    "assignment_early_assigned_runner_minus_defender_velocity_y",
+    "assignment_middle_follows_target",
+    "assignment_middle_follows_other",
+    "assignment_middle_stays_in_area",
+    "assignment_middle_soft_target",
+    "assignment_middle_soft_area",
+    "assignment_middle_highest_probability",
+    "assignment_middle_target_velocity_correlation",
+    "assignment_middle_target_cost_advantage",
+    "assignment_middle_fraction_following",
+    "assignment_middle_target_support",
+    "assignment_middle_mean_cost",
+    "assignment_middle_mean_best_correlation",
+    "assignment_middle_assigned_runner_minus_defender_velocity_x",
+    "assignment_middle_assigned_runner_minus_defender_velocity_y",
+    "assignment_late_follows_target",
+    "assignment_late_follows_other",
+    "assignment_late_stays_in_area",
+    "assignment_late_soft_target",
+    "assignment_late_soft_area",
+    "assignment_late_highest_probability",
+    "assignment_late_target_velocity_correlation",
+    "assignment_late_target_cost_advantage",
+    "assignment_late_fraction_following",
+    "assignment_late_target_support",
+    "assignment_late_mean_cost",
+    "assignment_late_mean_best_correlation",
+    "assignment_late_assigned_runner_minus_defender_velocity_x",
+    "assignment_late_assigned_runner_minus_defender_velocity_y",
+    "assignment_early_to_middle_changed_assignment",
+    "assignment_early_to_middle_fraction_changed",
+    "assignment_early_to_middle_changed_target_carrier",
+    "assignment_early_to_middle_target_support_change",
+    "assignment_early_to_middle_tracking_fraction_change",
+    "assignment_middle_to_late_changed_assignment",
+    "assignment_middle_to_late_fraction_changed",
+    "assignment_middle_to_late_changed_target_carrier",
+    "assignment_middle_to_late_target_support_change",
+    "assignment_middle_to_late_tracking_fraction_change"
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "raw_input_rows": 285714,
+      "raw_roles": {
+        "Defensive Coverage": 155397,
+        "Other Route Runner": 84063,
+        "Targeted Receiver": 23151,
+        "Passer": 23103
+      },
+      "cohort_plays": 128,
+      "cohort_defender_tracks": 842,
+      "cohort_route_runner_tracks": 573,
+      "cohort_requested_focal_tracks": 398,
+      "observed_defenders_range": [
+        4,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 2,
+      "raw_input_rows": 288586,
+      "raw_roles": {
+        "Defensive Coverage": 157105,
+        "Other Route Runner": 84875,
+        "Passer": 23303,
+        "Targeted Receiver": 23303
+      },
+      "cohort_plays": 123,
+      "cohort_defender_tracks": 823,
+      "cohort_route_runner_tracks": 543,
+      "cohort_requested_focal_tracks": 382,
+      "observed_defenders_range": [
+        5,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 3,
+      "raw_input_rows": 297757,
+      "raw_roles": {
+        "Defensive Coverage": 161792,
+        "Other Route Runner": 87179,
+        "Passer": 24393,
+        "Targeted Receiver": 24393
+      },
+      "cohort_plays": 191,
+      "cohort_defender_tracks": 1226,
+      "cohort_route_runner_tracks": 836,
+      "cohort_requested_focal_tracks": 556,
+      "observed_defenders_range": [
+        4,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 4,
+      "raw_input_rows": 272475,
+      "raw_roles": {
+        "Defensive Coverage": 148922,
+        "Other Route Runner": 79437,
+        "Passer": 22058,
+        "Targeted Receiver": 22058
+      },
+      "cohort_plays": 146,
+      "cohort_defender_tracks": 964,
+      "cohort_route_runner_tracks": 643,
+      "cohort_requested_focal_tracks": 448,
+      "observed_defenders_range": [
+        4,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 5,
+      "raw_input_rows": 254779,
+      "raw_roles": {
+        "Defensive Coverage": 139612,
+        "Other Route Runner": 73491,
+        "Passer": 20838,
+        "Targeted Receiver": 20838
+      },
+      "cohort_plays": 137,
+      "cohort_defender_tracks": 909,
+      "cohort_route_runner_tracks": 598,
+      "cohort_requested_focal_tracks": 426,
+      "observed_defenders_range": [
+        4,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 6,
+      "raw_input_rows": 270676,
+      "raw_roles": {
+        "Defensive Coverage": 147130,
+        "Other Route Runner": 79432,
+        "Passer": 22057,
+        "Targeted Receiver": 22057
+      },
+      "cohort_plays": 142,
+      "cohort_defender_tracks": 926,
+      "cohort_route_runner_tracks": 626,
+      "cohort_requested_focal_tracks": 447,
+      "observed_defenders_range": [
+        4,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 7,
+      "raw_input_rows": 233597,
+      "raw_roles": {
+        "Defensive Coverage": 127039,
+        "Other Route Runner": 68372,
+        "Passer": 19093,
+        "Targeted Receiver": 19093
+      },
+      "cohort_plays": 132,
+      "cohort_defender_tracks": 866,
+      "cohort_route_runner_tracks": 588,
+      "cohort_requested_focal_tracks": 411,
+      "observed_defenders_range": [
+        4,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 8,
+      "raw_input_rows": 281011,
+      "raw_roles": {
+        "Defensive Coverage": 153550,
+        "Other Route Runner": 81799,
+        "Passer": 22831,
+        "Targeted Receiver": 22831
+      },
+      "cohort_plays": 157,
+      "cohort_defender_tracks": 1061,
+      "cohort_route_runner_tracks": 690,
+      "cohort_requested_focal_tracks": 498,
+      "observed_defenders_range": [
+        4,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 9,
+      "raw_input_rows": 252796,
+      "raw_roles": {
+        "Defensive Coverage": 138232,
+        "Other Route Runner": 73848,
+        "Passer": 20358,
+        "Targeted Receiver": 20358
+      },
+      "cohort_plays": 149,
+      "cohort_defender_tracks": 999,
+      "cohort_route_runner_tracks": 659,
+      "cohort_requested_focal_tracks": 458,
+      "observed_defenders_range": [
+        4,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 10,
+      "raw_input_rows": 260372,
+      "raw_roles": {
+        "Defensive Coverage": 142033,
+        "Other Route Runner": 76383,
+        "Passer": 20978,
+        "Targeted Receiver": 20978
+      },
+      "cohort_plays": 148,
+      "cohort_defender_tracks": 990,
+      "cohort_route_runner_tracks": 667,
+      "cohort_requested_focal_tracks": 464,
+      "observed_defenders_range": [
+        4,
+        9
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 11,
+      "raw_input_rows": 243413,
+      "raw_roles": {
+        "Defensive Coverage": 133097,
+        "Other Route Runner": 70828,
+        "Passer": 19744,
+        "Targeted Receiver": 19744
+      },
+      "cohort_plays": 119,
+      "cohort_defender_tracks": 784,
+      "cohort_route_runner_tracks": 515,
+      "cohort_requested_focal_tracks": 370,
+      "observed_defenders_range": [
+        4,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 12,
+      "raw_input_rows": 294940,
+      "raw_roles": {
+        "Defensive Coverage": 160958,
+        "Other Route Runner": 85981,
+        "Targeted Receiver": 24018,
+        "Passer": 23983
+      },
+      "cohort_plays": 149,
+      "cohort_defender_tracks": 977,
+      "cohort_route_runner_tracks": 668,
+      "cohort_requested_focal_tracks": 455,
+      "observed_defenders_range": [
+        4,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 13,
+      "raw_input_rows": 233755,
+      "raw_roles": {
+        "Defensive Coverage": 127613,
+        "Other Route Runner": 67988,
+        "Passer": 19077,
+        "Targeted Receiver": 19077
+      },
+      "cohort_plays": 162,
+      "cohort_defender_tracks": 1060,
+      "cohort_route_runner_tracks": 709,
+      "cohort_requested_focal_tracks": 518,
+      "observed_defenders_range": [
+        5,
+        9
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 14,
+      "raw_input_rows": 279972,
+      "raw_roles": {
+        "Defensive Coverage": 152889,
+        "Other Route Runner": 81681,
+        "Targeted Receiver": 22734,
+        "Passer": 22668
+      },
+      "cohort_plays": 175,
+      "cohort_defender_tracks": 1150,
+      "cohort_route_runner_tracks": 771,
+      "cohort_requested_focal_tracks": 571,
+      "observed_defenders_range": [
+        3,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 15,
+      "raw_input_rows": 281820,
+      "raw_roles": {
+        "Defensive Coverage": 154582,
+        "Other Route Runner": 81386,
+        "Passer": 22926,
+        "Targeted Receiver": 22926
+      },
+      "cohort_plays": 164,
+      "cohort_defender_tracks": 1101,
+      "cohort_route_runner_tracks": 728,
+      "cohort_requested_focal_tracks": 529,
+      "observed_defenders_range": [
+        4,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "week": 16,
+      "raw_input_rows": 316417,
+      "raw_roles": {
+        "Defensive Coverage": 172501,
+        "Other Route Runner": 92254,
+        "Passer": 25831,
+        "Targeted Receiver": 25831
+      },
+      "cohort_plays": 176,
+      "cohort_defender_tracks": 1160,
+      "cohort_route_runner_tracks": 772,
+      "cohort_requested_focal_tracks": 554,
+      "observed_defenders_range": [
+        3,
+        8
+      ],
+      "observed_routes_range": [
+        2,
+        5
+      ]
+    }
+  ]
+}
