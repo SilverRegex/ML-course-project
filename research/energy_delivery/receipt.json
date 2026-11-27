@@ -1,0 +1,16 @@
+{
+  "package_sha256": "f98d63b5f2f419eef08f2de3ba08c6afed8bafd463e0358e3e96c38b4dfcb5e7",
+  "package_bytes": 18793326,
+  "members": 19,
+  "two_builds_byte_equal": true,
+  "mock_ids_order_and_coordinates_bitwise_equal": true,
+  "rows": 5837,
+  "plays": 143,
+  "mock_sha256": "81c1bb9429de12306923614290fedadf74224a943c2649c5f73332cbf55a1076",
+  "serving_receipt_sha256": "1c96dbf18974bc47718591190770c39149494c5ac8c8a475858e5002d753a64c",
+  "python_isolated_mode": true,
+  "use_training_data": false,
+  "interpreter": "3.13.11",
+  "torch_threads": 1,
+  "wall_seconds": 9.05170825496316
+}
