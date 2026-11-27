@@ -1,0 +1,65 @@
+{
+  "protocol_sha256": "29d5c9e9dad1a0f1379353f1573f0dd7374d49c90bea428f39c9438a0a19fa12",
+  "fit_and_held_raw_keys_verified": true,
+  "folds": [
+    {
+      "fold": 1,
+      "fit_games": 160,
+      "held_games": 80,
+      "fit_plays": 8373,
+      "held_plays": 4171,
+      "fit_rows": 333207,
+      "held_rows": 165642,
+      "fit_key_hash": "5298c6c61981c1e08dac0aac72df66fd6bfe96f8cea82e22628e3b954e745a43",
+      "held_key_hash": "907a573d75840826765ab90fa2bb061d06cdde0e59e78a2534cdea52e27ae34a",
+      "normalization_sha256": "2675eaed90fe254adab2af84ab5a2a7493a4fdcb556b69223d318860f25c713d",
+      "identity_sha256": "521842eeef938415b76984e66865b49e50f4be6cb16a0f2267931050a2a648ce"
+    },
+    {
+      "fold": 2,
+      "fit_games": 160,
+      "held_games": 80,
+      "fit_plays": 8403,
+      "held_plays": 4141,
+      "fit_rows": 332623,
+      "held_rows": 166226,
+      "fit_key_hash": "55d94f1f546dc9d0ef0b10539188461cbac3bf6e1e997f4dfcabebfc4a564be0",
+      "held_key_hash": "62d29e594b8a68c7187426268218f92d414e0b8a3c49f1e4ebe63163275d5d4e",
+      "normalization_sha256": "c1504c2d0880f95aadf3c9137f406f3f5e816fac1a6693efeb2259cdedcc1fb1",
+      "identity_sha256": "ff0f4aded973d780d57c4fdb8dd248cece1111de2824a588b7068d2c9e125a59"
+    },
+    {
+      "fold": 3,
+      "fit_games": 160,
+      "held_games": 80,
+      "fit_plays": 8312,
+      "held_plays": 4232,
+      "fit_rows": 331868,
+      "held_rows": 166981,
+      "fit_key_hash": "c48f9a9ed888739667c87d857f90597e33e293cf579ab577beafa5cce7241513",
+      "held_key_hash": "d7d5762d55abe95c98413e3fc85ff49c6dc5e9f3da98e67fb15ed13a1e38d839",
+      "normalization_sha256": "e46efe7fa8acdc34c92e05d8b9e8027cfe085c9df3830586bd44ddc791368afe",
+      "identity_sha256": "a753f5281246f033d8420c6dd05df795a7bb9feec85bcd6f1006821a8ff35e66"
+    }
+  ],
+  "raw_rows": 498849,
+  "weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "cohort_sha256": "c29648982510895d9b5e88508fe14cbb2cdd0dbf1872a420b5515a0a1d90872d"
+}

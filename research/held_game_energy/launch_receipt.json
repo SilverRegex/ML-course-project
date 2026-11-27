@@ -1,0 +1,29 @@
+{
+  "utc": "2026-11-27T19:00:58.544497+00:00",
+  "pid": 4009282,
+  "process_created": 1795806057.96,
+  "session_id": 4009282,
+  "affinity": [
+    60,
+    61,
+    62,
+    63
+  ],
+  "command": [
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/held_game_energy/watch.py",
+    "run"
+  ],
+  "producer": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/crossfit_full_cpu/fb16361988e0af7ea97ee9762605780b62ce3df5",
+  "producer_pid": 3797596,
+  "source_sha256": {
+    "protocol.md": "29d5c9e9dad1a0f1379353f1573f0dd7374d49c90bea428f39c9438a0a19fa12",
+    "common.py": "7e7e4c50ca148728abd6d7050dfd00f6c4867508256ab60b8872c29843337902",
+    "pilot.py": "6e94f6e298312cd2419a73b0f254e0d1d674b8a789e3cf41b27d4b8ccc17aa06",
+    "score.py": "a0a51c84a125f3f4a181add1b77a5e85fb573a28bda2a704541c23e4f5775a5d",
+    "verify.py": "456d615741af25c73263cc1f26763e723e77275943fc57cba3514dc342507251",
+    "watch.py": "d9691c0071e8fa4e797008d6fa4472c2ef0fc4d7bebda9c379559692eb0347e7",
+    "preflight.json": "1ec6719c59dfaac00477e8a0a0c4136f65125b48b174a5b686988bc29f30f241",
+    "smoke.json": "230a5d26e9c9b7814a32c1b449e5a54645be1bf03a297475d5a3d84ccede3a6a",
+    "smoke_verification.json": "f3f485b29bcbce59dd64a843e8b6a2f763f56d38eac038cda6d7ebf31658be5b"
+  }
+}
