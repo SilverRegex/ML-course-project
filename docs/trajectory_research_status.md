@@ -57,3 +57,5 @@ A [release-time reliability gate](../research/member_reliability/README.md) scor
 [Transferring both readouts to the Gaussian member](../research/gaussian_corridor_energy/README.md) raised equal-mean RMSE from 0.470690 to 0.471817 yards, with losses in both weeks. The corridor alone slightly improved standalone Gaussian RMSE but also degraded the blend. Retain the unmodified Gaussian forecast for this pair.
 
 [Fitting the error of the deployed two-model mean](../research/joint_mean_training/README.md) gave 0.478001 yards versus 0.471858 for the matched individual-member objective and 0.470690 untouched. Its loss against the original ensemble was largest for receivers. Neither correction is used.
+
+The [prespecified four-backbone comparison](../research/seed_objective_ensemble/README.md) will combine three independent role-model seeds with the untouched Gaussian and compare with three Huber seeds plus that same Gaussian. Scoring waits for all trained checkpoints and both upstream confirmations.

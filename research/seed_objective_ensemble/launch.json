@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-27T22:01:31.178199+00:00",
+  "pid": 119493,
+  "linux_start_ticks": 2311295064,
+  "command": [
+    "taskset",
+    "-c",
+    "68-69",
+    ".venv-neural/bin/python",
+    "-u",
+    "research/seed_objective_ensemble/evaluate.py",
+    "watch"
+  ],
+  "watch_sha": "fb1538caca62d0d3c53b215d2341be62b4093ffbeeaadbf7a4704f98bb6952db"
+}

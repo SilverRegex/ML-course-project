@@ -1,0 +1,7 @@
+# Combine seed diversity and objective diversity at fixed member count
+
+The [registered four-member forecast](protocol.md) gives one quarter weight to each of the three seed-specific role/corridor/energy forecasts and the untouched Gaussian reference. Its primary cost-matched control combines three plain Huber champions and the same Gaussian. The existing [three-seed study](../energy_seed_mean/README.md) does not include the Gaussian member. No extra GPU training or label-dependent weights are used here. All participating backbones trained on weeks 1–16; weeks 17–18 form the repeatedly examined development set, not an official leaderboard.
+
+The CPU watcher reads complete upstream receipts only. It independently recomputes the recorded three-seed means, rejects repeated role/Huber checkpoints, verifies the seed-zero pair and seals the new predictions before raw scoring. On success it publishes `runtime/seed_objective_ensemble/final/{points.parquet,seal.json,games.csv,result.json}`. For progress/attention read `runtime/seed_objective_ensemble/status.json` and `watch.log`. The absolute target is 0.450000 pooled coordinate RMSE on all 62,758 targets. An improved result still needs original-input replay for deployment verification.
+
+From the repository root with CPU-only environment, run `.venv-neural/bin/python research/seed_objective_ensemble/evaluate.py check` to verify all seed-zero keys. Run the same script with `watch` on two cores only if a watcher is not already running. The process holds a lock and never overwrites a published result.
