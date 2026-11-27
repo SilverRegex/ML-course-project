@@ -1,0 +1,16 @@
+{
+  "full_raw_rows": 62758,
+  "games": 32,
+  "scores": {
+    "role": 0.47701660814980124,
+    "constant": 0.47548191770320275,
+    "learned": 0.475736963096769
+  },
+  "point_and_interval_tolerance_yards": 1e-12,
+  "unchanged_unassigned_or_receiver_rows": 17966,
+  "upstream_role_sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+  "locked_forecasts_sha256": "0d37f6dd7d8cdc0a61351185932a43527a5c5b1219d47c3bee0270c83ff99eb9",
+  "test_outcome": "4 passed in 1.73s",
+  "working_bytes_at_check": 77536309,
+  "source_sha256": "92d204b51a6ab5cee77d05ec520ba2a0ad0f56ad743ae928d26a176b9b89933f"
+}
