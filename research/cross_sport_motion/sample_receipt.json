@@ -1,0 +1,180 @@
+{
+  "source": "https://ndownloader.figshare.com/files/51643520",
+  "match": "J03WOH",
+  "original_bytes": 348945715,
+  "published_file_md5": "3efff25a86a61768e7d253b4bba137a3",
+  "license": {
+    "value": 52,
+    "name": "CC BY",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "match_file_verified_in_full": false,
+  "range_protocol": "HTTP 206 with validated Content-Range, concurrent independent requests",
+  "start": 10000,
+  "frames": 3000,
+  "roster": 22,
+  "source_slices": [
+    {
+      "team": "DFL-CLU-00000P",
+      "player": "DFL-OBJ-00003X",
+      "source_byte_offset": 380,
+      "frame_count": 3000,
+      "frames_sha256": "4b8d69f3c61c1a119ed84fbe67d7c78963bd806a679ed3ec627697c1f9ac2634"
+    },
+    {
+      "team": "DFL-CLU-00000P",
+      "player": "DFL-OBJ-0000NZ",
+      "source_byte_offset": 7516963,
+      "frame_count": 3000,
+      "frames_sha256": "9e3a8d28abf00d56111f9efc5457ef8b94e87e05e699d5c0289d1aad7814a9a7"
+    },
+    {
+      "team": "DFL-CLU-00000P",
+      "player": "DFL-OBJ-00006V",
+      "source_byte_offset": 14990611,
+      "frame_count": 3000,
+      "frames_sha256": "1cccf6a1490640f616c9c42b55af71a45630352301c0098a2f2f68ac8c70795a"
+    },
+    {
+      "team": "DFL-CLU-00000P",
+      "player": "DFL-OBJ-0000F8",
+      "source_byte_offset": 22449032,
+      "frame_count": 3000,
+      "frames_sha256": "c7e4d5f05deb67c35b8e0980d75125ca508a77795affe544a089dd291cf2982f"
+    },
+    {
+      "team": "DFL-CLU-00000P",
+      "player": "DFL-OBJ-J0130T",
+      "source_byte_offset": 29948651,
+      "frame_count": 3000,
+      "frames_sha256": "04461008a6b05e89432316264efdc44189e1402b796e6dd559b85deb33303a2a"
+    },
+    {
+      "team": "DFL-CLU-00000P",
+      "player": "DFL-OBJ-00028V",
+      "source_byte_offset": 37462491,
+      "frame_count": 3000,
+      "frames_sha256": "1e5f20c030c5b3fbbc826744b3670bb516a87ea1f687099c2595840924617768"
+    },
+    {
+      "team": "DFL-CLU-00000P",
+      "player": "DFL-OBJ-J014UG",
+      "source_byte_offset": 44973803,
+      "frame_count": 3000,
+      "frames_sha256": "263f3c6cb7740aafa42417319914ed0518b8ad72ef7a96b884fedf7e92eff799"
+    },
+    {
+      "team": "DFL-CLU-00000P",
+      "player": "DFL-OBJ-002FXT",
+      "source_byte_offset": 52470631,
+      "frame_count": 3000,
+      "frames_sha256": "82b73cdc29d33c97b9d55bb0a17695cf87af7c452563596f2029f6b33682e242"
+    },
+    {
+      "team": "DFL-CLU-00000P",
+      "player": "DFL-OBJ-0028FW",
+      "source_byte_offset": 59972832,
+      "frame_count": 3000,
+      "frames_sha256": "a10a2481c2ee586df205e9e14769e55c595f2a5d8c09222e22b52a012520e338"
+    },
+    {
+      "team": "DFL-CLU-00000P",
+      "player": "DFL-OBJ-J01CP5",
+      "source_byte_offset": 67398919,
+      "frame_count": 3000,
+      "frames_sha256": "4041b2ca0ef0aab307617ad6d9951d5a862cfefb6df7989d9772f3505ce248f0"
+    },
+    {
+      "team": "DFL-CLU-00000P",
+      "player": "DFL-OBJ-002GM1",
+      "source_byte_offset": 74942291,
+      "frame_count": 3000,
+      "frames_sha256": "42d274879811ee7057a1e4b0ba6961b71d9b783990cfbe8878b1c0452647d815"
+    },
+    {
+      "team": "DFL-CLU-000011",
+      "player": "DFL-OBJ-0026UQ",
+      "source_byte_offset": 82489551,
+      "frame_count": 3000,
+      "frames_sha256": "ee76f728c3571b52bff8f50e85eaa364ef784aaa6bd354b38176e1e18f02bb41"
+    },
+    {
+      "team": "DFL-CLU-000011",
+      "player": "DFL-OBJ-002651",
+      "source_byte_offset": 89978916,
+      "frame_count": 3000,
+      "frames_sha256": "c192fb55a004e2c54579085e96bc4b7e5467557ef770060b66a759df138034fc"
+    },
+    {
+      "team": "DFL-CLU-000011",
+      "player": "DFL-OBJ-0027XP",
+      "source_byte_offset": 97497203,
+      "frame_count": 3000,
+      "frames_sha256": "14eb200140523bafe6707dd222aa0e30e5f161f700e61600f9349e25b0078ef7"
+    },
+    {
+      "team": "DFL-CLU-000011",
+      "player": "DFL-OBJ-00268T",
+      "source_byte_offset": 104982273,
+      "frame_count": 3000,
+      "frames_sha256": "b492d27654d9cb0b82336d962503f1eaf29e607b6e593d87c4ede00e0de06439"
+    },
+    {
+      "team": "DFL-CLU-000011",
+      "player": "DFL-OBJ-0027B0",
+      "source_byte_offset": 112517364,
+      "frame_count": 3000,
+      "frames_sha256": "7339ee55792900cd6c51ff2ee6a862d5beaf047e32b6235f4d83f546623dd70d"
+    },
+    {
+      "team": "DFL-CLU-000011",
+      "player": "DFL-OBJ-002GNH",
+      "source_byte_offset": 120050560,
+      "frame_count": 3000,
+      "frames_sha256": "c3d1c00485b01df7cb437b2eabd313976061feaa9047b8ff50f667f29c75e6e8"
+    },
+    {
+      "team": "DFL-CLU-000011",
+      "player": "DFL-OBJ-0027VS",
+      "source_byte_offset": 127554840,
+      "frame_count": 3000,
+      "frames_sha256": "b2556626d189daf35da0ad7c7aa2ccc72bb28eb06f1530b695a7fbe8251611a0"
+    },
+    {
+      "team": "DFL-CLU-000011",
+      "player": "DFL-OBJ-002GAB",
+      "source_byte_offset": 135069632,
+      "frame_count": 3000,
+      "frames_sha256": "c38cc825456840b9a0676824363494b94274f9dbb114001e1eb694f8c5625f52"
+    },
+    {
+      "team": "DFL-CLU-000011",
+      "player": "DFL-OBJ-0028SW",
+      "source_byte_offset": 142573704,
+      "frame_count": 3000,
+      "frames_sha256": "0df68c33a01ccbbc4b140b57f5f69d31d865b711ff5cab69f14dd3e2aaf2f46a"
+    },
+    {
+      "team": "DFL-CLU-000011",
+      "player": "DFL-OBJ-002G2Y",
+      "source_byte_offset": 150132483,
+      "frame_count": 3000,
+      "frames_sha256": "23dc305ce402afd4d2f69433e59b488daaf2a02dc491154fb65e258065dd1034"
+    },
+    {
+      "team": "DFL-CLU-000011",
+      "player": "DFL-OBJ-002GEE",
+      "source_byte_offset": 157621158,
+      "frame_count": 3000,
+      "frames_sha256": "d0a784f6e505db7bd847fd1ba13873dd91393999d2d54592bca69cbd2d62a0fc"
+    },
+    {
+      "team": "BALL",
+      "player": "DFL-OBJ-0000XT",
+      "source_byte_offset": 165134758,
+      "frame_count": 3000,
+      "frames_sha256": "780e049bda96529726fc012768e28e6859b9f48d63eb9642089be826f61cb23d"
+    }
+  ],
+  "gzip_sha256": "48932d9a332087fde607a0ae9a2fb80fab8063470cc56321a514fe36981abf0c"
+}

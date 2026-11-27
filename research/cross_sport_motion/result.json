@@ -1,0 +1,66 @@
+{
+  "attribution": "Derived from Bassek, Rein, Weber & Memmert (2025), DOI 10.6084/m9.figshare.28196177.v1. CC BY 4.0. Changes: time subset and inferred contact windows/distances.",
+  "pitch_metres": [
+    105.0,
+    68.0
+  ],
+  "source_seconds": 120,
+  "first_half": true,
+  "frames_per_entity": 3000,
+  "period_s": 0.04,
+  "players": 22,
+  "balls": 1,
+  "home_team": "DFL-CLU-00000P",
+  "away_team": "DFL-CLU-000011",
+  "full_match_event_feed_pass_elements": 733,
+  "raw_pass_events_in_clip": 3,
+  "completed_named_passes_in_clip": 3,
+  "classified_high_candidates": 2,
+  "accepted_airborne_windows": 1,
+  "selected": {
+    "event_id": "18232100000007",
+    "path": "pass_clip.csv",
+    "sha256": "737472cfb9d966c44d5e8a69aac00a6d793e335c264f7e735d8ebaf5c05d6bb7"
+  },
+  "high_candidates": [
+    {
+      "event_id": "18232100000007",
+      "event_utc": "2022-08-26T16:32:13.812000+00:00",
+      "event_seconds_from_clip_start": 4.0920000076293945,
+      "passer": "DFL-OBJ-00268T",
+      "receiver": "DFL-OBJ-002G2Y",
+      "team": "DFL-CLU-000011",
+      "open_play": "true",
+      "near_release_candidates": 4,
+      "valid_pairs": 4,
+      "release": 10060,
+      "arrival": 10140,
+      "release_offset_s": -1.692000150680542,
+      "flight_s": 3.2,
+      "frames": 81,
+      "passer_ball_at_release_m": 0.6862215385719096,
+      "recipient_ball_at_arrival_m": 0.21840329667841699,
+      "horizontal_displacement_m": 47.91838165046896,
+      "peak_ball_z_m": 9.55,
+      "ball_z_release_m": 0.17,
+      "ball_z_arrival_m": 1.81,
+      "marker_at_release": "DFL-OBJ-0000NZ",
+      "marker_receiver_release_m": 7.16247164043251,
+      "marker_receiver_arrival_m": 0.9394147114027988,
+      "chosen_marker_receiver_min_m": 0.5703507692639682
+    },
+    {
+      "event_id": "18232100000009",
+      "event_utc": "2022-08-26T16:32:17.540000+00:00",
+      "event_seconds_from_clip_start": 7.819999933242798,
+      "passer": "DFL-OBJ-002G2Y",
+      "receiver": "DFL-OBJ-0027XP",
+      "team": "DFL-CLU-000011",
+      "open_play": "true",
+      "near_release_candidates": 0,
+      "valid_pairs": 0
+    }
+  ],
+  "sample_receipt_sha256": "bcb62e6fffb54872e2e56ac1acac151e7f9e9228ffa1802e729cd43ea27f02e4",
+  "code_sha256": "32f3eaf1c253b481463f4d2bdc2c26b96aa139653ffd487ef72ba6ef5f8a6812"
+}

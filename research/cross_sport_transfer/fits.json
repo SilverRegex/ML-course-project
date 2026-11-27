@@ -1,0 +1,82 @@
+{
+  "protocol_sha256": "56966ac0e3ba96129e43feb9049d0973c6d09668e8bbdc1dfed269139946854f",
+  "source_receipt_sha256": "15f9f9c8b92e217d749cc164864a46039b0f24bd5fd562204673a59e23e64223",
+  "fit_sources_sha256": {
+    "fit.py": "f64b8c0106fa2a32e730b6b2a3653238ef5bca2ea3e9e4c3ecc62ca12c23cbaa",
+    "data.py": "a710ecfc899c748402a7b4aea15904fd4a25eb6897a69c9ac907d537a4d8a8fd",
+    "acquire.py": "d54cb06b37233d40b80d5641e70f1c1247493e296affe33b1b29ef64b0c6306b"
+  },
+  "nfl_source_windows": 262763,
+  "nfl_source_origins": 21286,
+  "soccer_source_windows": 60610,
+  "soccer_sections": [
+    {
+      "half": "firstHalf",
+      "player_tracks": 22,
+      "in_play_origins": 1447,
+      "examples": 31834,
+      "source_clock": [
+        10000,
+        79423
+      ]
+    },
+    {
+      "half": "secondHalf",
+      "player_tracks": 32,
+      "in_play_origins": 1308,
+      "examples": 28776,
+      "source_clock": [
+        100000,
+        167789
+      ]
+    }
+  ],
+  "feature_width": 100,
+  "nfl_train_tracks": 40981,
+  "nfl_train_rows": 498849,
+  "dev_tracks": 5038,
+  "dev_rows": 62758,
+  "arms": {
+    "nfl_only": {
+      "pretraining_updates": 1000,
+      "downstream_updates": 1288,
+      "downstream_passes": 8,
+      "pretraining_batch": 256,
+      "nfl_pretraining_draws": 256000,
+      "soccer_pretraining_draws": 0,
+      "pretrain_parameters": 11014,
+      "downstream_parameters": 3894,
+      "initial_encoder_and_aux_sha256": "1c2a8bdbca3ec6479c38154dd0142e8acc2d203ff27500ce36473d15fe87253d",
+      "initial_head_sha256": "9c7620aab34f9264615e092925ede0e566fed62d1972caf768d24df610bc047c",
+      "frozen_encoder_sha256": "64283cead4f7866922b968556b006672ecafed62c2c6a7a8b1f1f2cf5394d001",
+      "model_sha256": "141ff08a6513e67acc738de314f0a53f1ce3b576ff0f0f79619b528c671483be",
+      "first_half_indices_sha256": "daf6a6c675a8d68f34a79ac189a20948c813d0acc5a6a41386e1ac75e1293e70",
+      "supplement_indices_sha256": "93d1ed31b08cf8e482185c1bad87887daa5b8acef43ed29db6d21c6593f0bc3a",
+      "nfl_head_order_sha256": "82655253ae3bec0a4d867200b08b6ef7f4f2f3a91b46ebe0182737eb310bbf7d",
+      "pretrain_seconds": 2.3532144874334335,
+      "fit_and_reload_seconds": 4.165441680699587
+    },
+    "transfer": {
+      "pretraining_updates": 1000,
+      "downstream_updates": 1288,
+      "downstream_passes": 8,
+      "pretraining_batch": 256,
+      "nfl_pretraining_draws": 128000,
+      "soccer_pretraining_draws": 128000,
+      "pretrain_parameters": 11014,
+      "downstream_parameters": 3894,
+      "initial_encoder_and_aux_sha256": "1c2a8bdbca3ec6479c38154dd0142e8acc2d203ff27500ce36473d15fe87253d",
+      "initial_head_sha256": "9c7620aab34f9264615e092925ede0e566fed62d1972caf768d24df610bc047c",
+      "frozen_encoder_sha256": "a9c7c93c4e7b8136234b4ab5d633f129f2f2bd97aceb95564e0bbbc350e39334",
+      "model_sha256": "c49da019522ce1475c98ad3d5108cc51b69a659b90ef22048b6cc22d26038d3f",
+      "first_half_indices_sha256": "daf6a6c675a8d68f34a79ac189a20948c813d0acc5a6a41386e1ac75e1293e70",
+      "supplement_indices_sha256": "c046ff0f1a9c5f67befe66431d8fdd8c342e739be24eed3c9a70505aceaaa779",
+      "nfl_head_order_sha256": "82655253ae3bec0a4d867200b08b6ef7f4f2f3a91b46ebe0182737eb310bbf7d",
+      "pretrain_seconds": 2.421499252319336,
+      "fit_and_reload_seconds": 4.22267596796155
+    }
+  },
+  "forecasts_sha256": "afeaca53ca2b3eb0b9921838029933cbfc220a6c60b14228a2d1b82c8bb0ee5d",
+  "prepare_seconds": 24.91489116474986,
+  "elapsed_seconds": 29.274906914681196
+}

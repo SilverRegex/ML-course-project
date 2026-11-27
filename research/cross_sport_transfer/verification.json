@@ -1,0 +1,14 @@
+{
+  "verified_25hz_player_or_ball_frame_rows_against_independent_same_match_sample": 69000,
+  "analytic_25hz_metres_to_10hz_yards": true,
+  "future_perturbation_leaves_causal_features_identical": true,
+  "nearest_neighbor_and_gap_mask_checks": true,
+  "release_only_inference_rows": 62758,
+  "maximum_model_replay_difference_yards": {
+    "nfl_only": 0.0,
+    "transfer": 0.0
+  },
+  "pooled_score_or_game_interval_max_discrepancy_yards": 2.706168622523819e-16,
+  "result_sha256": "40a83a6ab1819f099a3d0abc4fee57d7eb211c38e40600baefc5591a3bd331f2",
+  "verification_source_sha256": "6830c0d1413afc99d7abdcee6de03928db685f3badf6deb70d084667db7a953c"
+}

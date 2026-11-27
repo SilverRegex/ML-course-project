@@ -1,0 +1,471 @@
+{
+  "doi": "10.6084/m9.figshare.28196177.v1",
+  "license": {
+    "value": 52,
+    "name": "CC BY",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "attribution": "Manuel Bassek, Robert Rein, Hendrik Weber and Daniel Memmert (2025). DFL-authorized release. Changes: selected one match, parsed XY and match status.",
+  "match": "DFL-MAT-J03WOH",
+  "url": "https://ndownloader.figshare.com/files/51643520",
+  "bytes": 348945715,
+  "md5": "3efff25a86a61768e7d253b4bba137a3",
+  "sha256": "ec4dcf30200aad694dea263d5289485fcd0ca42badddaeb7c81f5cd5a4229d4f",
+  "derived_sha256": "1cc6cd11251441ce84cef17e7a1b36cbde87ee72a40931c369865e86a574ffb9",
+  "blocks": [
+    {
+      "key": "t0",
+      "section": "firstHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-00003X",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t1",
+      "section": "firstHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-0000NZ",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t2",
+      "section": "firstHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-00006V",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t3",
+      "section": "firstHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-0000F8",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t4",
+      "section": "firstHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-J0130T",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t5",
+      "section": "firstHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-00028V",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t6",
+      "section": "firstHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-J014UG",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t7",
+      "section": "firstHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-002FXT",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t8",
+      "section": "firstHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-0028FW",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t9",
+      "section": "firstHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-J01CP5",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t10",
+      "section": "firstHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-002GM1",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t11",
+      "section": "firstHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0026UQ",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t12",
+      "section": "firstHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002651",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t13",
+      "section": "firstHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0027XP",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t14",
+      "section": "firstHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-00268T",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t15",
+      "section": "firstHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0027B0",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t16",
+      "section": "firstHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002GNH",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t17",
+      "section": "firstHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0027VS",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t18",
+      "section": "firstHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002GAB",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t19",
+      "section": "firstHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0028SW",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t20",
+      "section": "firstHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002G2Y",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t21",
+      "section": "firstHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002GEE",
+      "ball": false,
+      "rows": 69424
+    },
+    {
+      "key": "t22",
+      "section": "firstHalf",
+      "team": "BALL",
+      "person": "DFL-OBJ-0000XT",
+      "ball": true,
+      "rows": 69424
+    },
+    {
+      "key": "t23",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-00008K",
+      "ball": false,
+      "rows": 10256
+    },
+    {
+      "key": "t24",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-00003X",
+      "ball": false,
+      "rows": 57534
+    },
+    {
+      "key": "t25",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-0000NZ",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t26",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-00006V",
+      "ball": false,
+      "rows": 30813
+    },
+    {
+      "key": "t27",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-0000F8",
+      "ball": false,
+      "rows": 57489
+    },
+    {
+      "key": "t28",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-J0130T",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t29",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-00028V",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t30",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-J014UG",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t31",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-002FXT",
+      "ball": false,
+      "rows": 57515
+    },
+    {
+      "key": "t32",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-0026RH",
+      "ball": false,
+      "rows": 10275
+    },
+    {
+      "key": "t33",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-0028FW",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t34",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-J01CP5",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t35",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-002G5J",
+      "ball": false,
+      "rows": 36948
+    },
+    {
+      "key": "t36",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-002GM1",
+      "ball": false,
+      "rows": 30842
+    },
+    {
+      "key": "t37",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-002GM9",
+      "ball": false,
+      "rows": 36977
+    },
+    {
+      "key": "t38",
+      "section": "secondHalf",
+      "team": "DFL-CLU-00000P",
+      "person": "DFL-OBJ-J01L1F",
+      "ball": false,
+      "rows": 10301
+    },
+    {
+      "key": "t39",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0026UQ",
+      "ball": false,
+      "rows": 30187
+    },
+    {
+      "key": "t40",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002651",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t41",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0027XP",
+      "ball": false,
+      "rows": 60073
+    },
+    {
+      "key": "t42",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-00268T",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t43",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0028OR",
+      "ball": false,
+      "rows": 25685
+    },
+    {
+      "key": "t44",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0027B0",
+      "ball": false,
+      "rows": 42403
+    },
+    {
+      "key": "t45",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002GNH",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t46",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0027VS",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t47",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0027P7",
+      "ball": false,
+      "rows": 7717
+    },
+    {
+      "key": "t48",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0028CD",
+      "ball": false,
+      "rows": 25387
+    },
+    {
+      "key": "t49",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002GAB",
+      "ball": false,
+      "rows": 42105
+    },
+    {
+      "key": "t50",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-0028SW",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t51",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002G2Y",
+      "ball": false,
+      "rows": 59781
+    },
+    {
+      "key": "t52",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002GDZ",
+      "ball": false,
+      "rows": 8009
+    },
+    {
+      "key": "t53",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002GEE",
+      "ball": false,
+      "rows": 67790
+    },
+    {
+      "key": "t54",
+      "section": "secondHalf",
+      "team": "DFL-CLU-000011",
+      "person": "DFL-OBJ-002GFH",
+      "ball": false,
+      "rows": 37603
+    },
+    {
+      "key": "t55",
+      "section": "secondHalf",
+      "team": "BALL",
+      "person": "DFL-OBJ-0000XT",
+      "ball": true,
+      "rows": 67790
+    }
+  ],
+  "network": {
+    "reserved_bytes": 348945715,
+    "successful_payload_bytes": 348945715,
+    "attempts": 88
+  },
+  "wall_seconds": 80.95323516055942
+}

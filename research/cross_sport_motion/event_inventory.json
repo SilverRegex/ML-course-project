@@ -1,0 +1,73 @@
+{
+  "scope": "Official event XML inventories only. Trajectory and contact verification confined to the separate two-minute sample.",
+  "dataset_files": 21,
+  "dataset_bytes": 2627505889,
+  "events": [
+    {
+      "match": "J03WMX",
+      "xml_bytes": 776578,
+      "file_id": 51643493,
+      "md5": "2d88e180a1f63c7e4157feb980fc7255",
+      "pass_elements": 951,
+      "completed_high_named": 150,
+      "completed_named": 785
+    },
+    {
+      "match": "J03WN1",
+      "xml_bytes": 612114,
+      "file_id": 51643496,
+      "md5": "83e8ed7ea8e8ebbbdc61f61ac3534008",
+      "pass_elements": 696,
+      "completed_high_named": 159,
+      "completed_named": 512
+    },
+    {
+      "match": "J03WOH",
+      "xml_bytes": 635747,
+      "file_id": 51643499,
+      "md5": "ab66e51512f39d06f49f27dd3b4c2f40",
+      "pass_elements": 733,
+      "completed_high_named": 156,
+      "completed_named": 571
+    },
+    {
+      "match": "J03WOY",
+      "xml_bytes": 683018,
+      "file_id": 51643502,
+      "md5": "64b1be01d6ff6848168efebd56f344b9",
+      "pass_elements": 845,
+      "completed_high_named": 140,
+      "completed_named": 639
+    },
+    {
+      "match": "J03WPY",
+      "xml_bytes": 698898,
+      "file_id": 51643505,
+      "md5": "f68482441d38723d69f244f896482803",
+      "pass_elements": 858,
+      "completed_high_named": 133,
+      "completed_named": 714
+    },
+    {
+      "match": "J03WQQ",
+      "xml_bytes": 732186,
+      "file_id": 51643508,
+      "md5": "b7e9d82af4034539d802319be6c57776",
+      "pass_elements": 879,
+      "completed_high_named": 97,
+      "completed_named": 725
+    },
+    {
+      "match": "J03WR9",
+      "xml_bytes": 681050,
+      "file_id": 51643511,
+      "md5": "c13bc5efa5eca4a022cc678210b87d5f",
+      "pass_elements": 871,
+      "completed_high_named": 162,
+      "completed_named": 714
+    }
+  ],
+  "pass_elements": 5833,
+  "completed_high_named": 997,
+  "completed_named": 4660
+}

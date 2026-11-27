@@ -1,0 +1,256 @@
+{
+  "rows": 62758,
+  "plays": 1559,
+  "games": 32,
+  "scores": {
+    "all": {
+      "rows": 62758,
+      "rmse_yards": {
+        "champion": 0.4790333422746576,
+        "nfl_only": 0.47767019486593415,
+        "transfer": 0.47783346651120995
+      },
+      "pairs": {
+        "transfer_vs_nfl_only": {
+          "improvement_yards": -0.00016327164527579763,
+          "ci95_low_yards": -0.0008839426121815222,
+          "ci95_high_yards": 0.0005950715092079727,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 12,
+          "games_lost": 20
+        },
+        "transfer_vs_champion": {
+          "improvement_yards": 0.0011998757634476553,
+          "ci95_low_yards": -0.00029805082356197524,
+          "ci95_high_yards": 0.0028806095266369815,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 16,
+          "games_lost": 16
+        },
+        "nfl_only_vs_champion": {
+          "improvement_yards": 0.001363147408723453,
+          "ci95_low_yards": -0.00015744987680877675,
+          "ci95_high_yards": 0.0029499756496582123,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 19,
+          "games_lost": 13
+        }
+      }
+    },
+    "defenders": {
+      "rows": 44792,
+      "rmse_yards": {
+        "champion": 0.5258316890565637,
+        "nfl_only": 0.5238836065636864,
+        "transfer": 0.5243265177475676
+      },
+      "pairs": {
+        "transfer_vs_nfl_only": {
+          "improvement_yards": -0.00044291118388117834,
+          "ci95_low_yards": -0.0012950662261260876,
+          "ci95_high_yards": 0.00044908116748917844,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 8,
+          "games_lost": 24
+        },
+        "transfer_vs_champion": {
+          "improvement_yards": 0.0015051713089961893,
+          "ci95_low_yards": -0.00018799326270096118,
+          "ci95_high_yards": 0.003403490378597002,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 18,
+          "games_lost": 14
+        },
+        "nfl_only_vs_champion": {
+          "improvement_yards": 0.0019480824928773677,
+          "ci95_low_yards": 3.570800301579691e-05,
+          "ci95_high_yards": 0.0039417256848656565,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 20,
+          "games_lost": 12
+        }
+      }
+    },
+    "late_defenders": {
+      "rows": 12532,
+      "rmse_yards": {
+        "champion": 0.957042981517106,
+        "nfl_only": 0.9533370343388202,
+        "transfer": 0.9542826584658937
+      },
+      "pairs": {
+        "transfer_vs_nfl_only": {
+          "improvement_yards": -0.0009456241270734411,
+          "ci95_low_yards": -0.0026376816184517232,
+          "ci95_high_yards": 0.0007744713220918227,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 9,
+          "games_lost": 23
+        },
+        "transfer_vs_champion": {
+          "improvement_yards": 0.002760323051212321,
+          "ci95_low_yards": -0.0005503296230568333,
+          "ci95_high_yards": 0.0064769496216395776,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 18,
+          "games_lost": 14
+        },
+        "nfl_only_vs_champion": {
+          "improvement_yards": 0.0037059471782857623,
+          "ci95_low_yards": 5.625014720048173e-05,
+          "ci95_high_yards": 0.007576752190559027,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 20,
+          "games_lost": 12
+        }
+      }
+    },
+    "receivers": {
+      "rows": 17966,
+      "rmse_yards": {
+        "champion": 0.33500722397509186,
+        "nfl_only": 0.3358163940799358,
+        "transfer": 0.33490315655202485
+      },
+      "pairs": {
+        "transfer_vs_nfl_only": {
+          "improvement_yards": 0.0009132375279109484,
+          "ci95_low_yards": -1.9659406063736448e-05,
+          "ci95_high_yards": 0.0017568763496551517,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 18,
+          "games_lost": 14
+        },
+        "transfer_vs_champion": {
+          "improvement_yards": 0.00010406742306701133,
+          "ci95_low_yards": -0.0011647767348453588,
+          "ci95_high_yards": 0.001620679893563928,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 11,
+          "games_lost": 21
+        },
+        "nfl_only_vs_champion": {
+          "improvement_yards": -0.000809170104843937,
+          "ci95_low_yards": -0.001984613387673746,
+          "ci95_high_yards": 0.0003472123575396095,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 12,
+          "games_lost": 20
+        }
+      }
+    },
+    "week17": {
+      "rows": 33076,
+      "rmse_yards": {
+        "champion": 0.47709207719119345,
+        "nfl_only": 0.47416843300360373,
+        "transfer": 0.47418100223143594
+      },
+      "pairs": {
+        "transfer_vs_nfl_only": {
+          "improvement_yards": -1.2569227832215368e-05,
+          "ci95_low_yards": -0.0010407446925805738,
+          "ci95_high_yards": 0.0010846033356161882,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 8,
+          "games_lost": 8
+        },
+        "transfer_vs_champion": {
+          "improvement_yards": 0.002911074959757509,
+          "ci95_low_yards": 0.0008213974297822017,
+          "ci95_high_yards": 0.005191455106428663,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 10,
+          "games_lost": 6
+        },
+        "nfl_only_vs_champion": {
+          "improvement_yards": 0.0029236441875897246,
+          "ci95_low_yards": 0.0009773130266450506,
+          "ci95_high_yards": 0.004812902579133099,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 12,
+          "games_lost": 4
+        }
+      }
+    },
+    "week18": {
+      "rows": 29682,
+      "rmse_yards": {
+        "champion": 0.48118735600290746,
+        "nfl_only": 0.48154236916350723,
+        "transfer": 0.4818709601462842
+      },
+      "pairs": {
+        "transfer_vs_nfl_only": {
+          "improvement_yards": -0.0003285909827769884,
+          "ci95_low_yards": -0.001315787346957606,
+          "ci95_high_yards": 0.0007568051482001652,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 4,
+          "games_lost": 12
+        },
+        "transfer_vs_champion": {
+          "improvement_yards": -0.0006836041433767592,
+          "ci95_low_yards": -0.0022908152668169577,
+          "ci95_high_yards": 0.000991740257097986,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 6,
+          "games_lost": 10
+        },
+        "nfl_only_vs_champion": {
+          "improvement_yards": -0.00035501316059977084,
+          "ci95_low_yards": -0.0023371411963455197,
+          "ci95_high_yards": 0.001989697741558683,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 7,
+          "games_lost": 9
+        }
+      }
+    }
+  },
+  "confirm": false,
+  "raw_target_sha256": {
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "max_champion_replay_difference_yards": 8.827290471913329e-07,
+  "game_sums_sha256": "175eff7a6f6ed7ca15d95d48da00b18b4d54758d71b362950ad3ccfd850aaa2c",
+  "fit_receipt_sha256": "a6abb19eb4faaf922eba72e7c804fcf108165fec00f94bf76eaec77f32598a6b",
+  "scoring_script_sha256": "2e7859e9afd540919cae31e4a832bb4bc3a58eec64b2512f85543c2ca7429232"
+}
