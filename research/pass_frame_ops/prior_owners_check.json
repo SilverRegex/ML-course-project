@@ -1,0 +1,61 @@
+{
+  "utc": "2026-11-27T16:35:25.565058+00:00",
+  "controllers": {
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-priority-02fc567/out/neural/discovery_role_priority": {
+      "stage": "full_running",
+      "utc": "2026-11-27T15:13:20.422068+00:00",
+      "pid": 23870,
+      "created": 1795791639.57,
+      "command": [
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-priority-02fc567/.venv-neural/bin/python",
+        "-u",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-priority-02fc567/out/neural/discovery_role_priority/ops_controller.py",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-priority-02fc567/scripts/run_leading_experiments.py",
+        "--root",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-priority-02fc567/out/neural/discovery_role_priority"
+      ],
+      "owner_and_process_valid": true,
+      "acceptance_exists": false,
+      "spec_exists": true
+    },
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/proxy-after-receiver-4e87786/out/neural/proxy_handoff": {
+      "stage": "waiting_for_completed_queues_and_scores",
+      "utc": "2026-11-27T16:35:01.001131+00:00",
+      "pid": 8980,
+      "created": 1795790362.59,
+      "command": [
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/proxy-after-receiver-4e87786/.venv-neural/bin/python",
+        "-u",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/proxy-after-receiver-4e87786/research/proxy_targets/queue_after_receiver.py",
+        "--expected-commit",
+        "17c0eaa3db84a92bf6b9b0141403f9212e9c45fc",
+        "--gpu-uuids",
+        "GPU-b97eed80-bc2d-6f28-ff74-a7d83ccd2cd1",
+        "GPU-66a270d6-41b0-1c26-de27-5284a5375f22",
+        "GPU-b89423ca-8e22-3c47-18bc-6a42b19afb1b",
+        "GPU-84446106-909d-5648-1845-b928d77e0588",
+        "GPU-9047ee6d-59a7-c6fe-af05-6ec70027fc7f",
+        "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07",
+        "GPU-8ccebcb7-201e-758b-7a8d-4294fd314aac",
+        "GPU-87b548e0-a738-a2d8-6e96-6d770b0dfb32"
+      ],
+      "owner_and_process_valid": true,
+      "acceptance_exists": false,
+      "spec_exists": true
+    },
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/receiver-response-4e87786/out/neural/receiver_response_ops": {
+      "stage": "full_complete_verifying_fixed_pass",
+      "utc": "2026-11-27T16:34:17.838267+00:00",
+      "pid": 15500,
+      "created": 1795779491.46,
+      "command": [
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/receiver-response-4e87786/.venv-neural/bin/python",
+        "-u",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/receiver-response-4e87786/out/neural/receiver_response_ops/run_after_discovery.py"
+      ],
+      "owner_and_process_valid": true,
+      "acceptance_exists": true,
+      "spec_exists": false
+    }
+  }
+}
