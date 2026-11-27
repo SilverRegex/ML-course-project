@@ -1,0 +1,445 @@
+{
+  "protocol_sha256": "f5a15d8cefde433a3e48bf745e04496eb8c835a599f0f42d2922c0818dd8aae2",
+  "code_sha256": {
+    "protocol.md": "f5a15d8cefde433a3e48bf745e04496eb8c835a599f0f42d2922c0818dd8aae2",
+    "objective.py": "e728968db0d3258f82b6e3a7e43270bde0e824c31f1cf53c8b21fdc20084be02",
+    "run_fold.py": "f0ee51e1ce5d86a2bab0a4da783df15825f45cd6339ac3a9825570ebb05ce1c6"
+  },
+  "score_sha256": "5617197c2631969b7622c1a18cf50f42462f66898175f9d0e6aa762ef6074e8f",
+  "matched_control_result_sha256": "bc9f7463f5423883bf7a628a5838464e9314f22ff7160a090f71cc77ae6f62a4",
+  "fold_receipts": {
+    "1": {
+      "head_sha256": "f210ba7f3eeaf6d44670be1b5ec10a2328336dc25014c1f763a7c18612de7487",
+      "updates": 1048,
+      "forecast_receipt_sha256": "e97ae3a0936a39919de04e95d60f70a28fab947a76d2f5347f3910337cf42220",
+      "fit_sha256": "0eac2aa3a24ee8dff110862df1f904d0fad8cae14c781cdfbedc71fb5f3fe418"
+    },
+    "2": {
+      "head_sha256": "45d0346273305adc2ace57ca353bdc17263a60b0c372352db9373f155fe9b864",
+      "updates": 1056,
+      "forecast_receipt_sha256": "67b8a1b5f5a0f9ee5d91d9a2f292bec328fe64e56b9d31c49e7f8700dd9439b0",
+      "fit_sha256": "3811e003096e6ced810fea99d33050c73c78aa82ed7798f58076fcfec717e7d2"
+    },
+    "3": {
+      "head_sha256": "065bd200d23be501f04be23ed61a062473ac28c2d7791bb765f1f0d0914fafe9",
+      "updates": 1040,
+      "forecast_receipt_sha256": "fb70049b31f24cdd0316627dc0986a47a17ed47271b87782b8a57675fbacab06",
+      "fit_sha256": "06c1580a3f64b9160de48182d458239bbdec7d4497e18d97f7270789d96d2265"
+    }
+  },
+  "keys_sha256": "c29648982510895d9b5e88508fe14cbb2cdd0dbf1872a420b5515a0a1d90872d",
+  "rows": 498849,
+  "games": 240,
+  "point": {
+    "all": {
+      "games": 240,
+      "rows": 498849,
+      "yards": {
+        "native": 0.49917282313569256,
+        "mean_mse": 0.4982713201861655,
+        "player_energy": 0.4976082284518481,
+        "power": 0.49720294019102623
+      },
+      "pairs": {
+        "power_vs_native": {
+          "gain_yards": 0.0019698829446663235,
+          "ci95_yards": [
+            -0.0002664880685598753,
+            0.004197018512466749
+          ],
+          "games_improved": 139
+        },
+        "power_vs_mean_mse": {
+          "gain_yards": 0.001068379995139257,
+          "ci95_yards": [
+            0.00011529256736243498,
+            0.0020057937750292023
+          ],
+          "games_improved": 158
+        },
+        "power_vs_player_energy": {
+          "gain_yards": 0.00040528826082186775,
+          "ci95_yards": [
+            -0.00047889830686078657,
+            0.0012167191973821003
+          ],
+          "games_improved": 117
+        }
+      }
+    },
+    "defenders": {
+      "games": 240,
+      "rows": 356646,
+      "yards": {
+        "native": 0.5424738555255826,
+        "mean_mse": 0.5419145114123822,
+        "player_energy": 0.540894532118051,
+        "power": 0.5407439435565013
+      },
+      "pairs": {
+        "power_vs_native": {
+          "gain_yards": 0.0017299119690812326,
+          "ci95_yards": [
+            -0.0009341224432910439,
+            0.004387620577241202
+          ],
+          "games_improved": 130
+        },
+        "power_vs_mean_mse": {
+          "gain_yards": 0.0011705678558808774,
+          "ci95_yards": [
+            0.00016790867782277564,
+            0.0020901981062174738
+          ],
+          "games_improved": 154
+        },
+        "power_vs_player_energy": {
+          "gain_yards": 0.00015058856154970268,
+          "ci95_yards": [
+            -0.0008084286202795832,
+            0.0010789638430662352
+          ],
+          "games_improved": 109
+        }
+      }
+    },
+    "late_defenders": {
+      "games": 240,
+      "rows": 93563,
+      "yards": {
+        "native": 1.0154650155674056,
+        "mean_mse": 1.014138443954152,
+        "player_energy": 1.013376682965187,
+        "power": 1.0126277205199918
+      },
+      "pairs": {
+        "power_vs_native": {
+          "gain_yards": 0.0028372950474138126,
+          "ci95_yards": [
+            -0.0025896185825472567,
+            0.008181429702603915
+          ],
+          "games_improved": 126
+        },
+        "power_vs_mean_mse": {
+          "gain_yards": 0.001510723434160255,
+          "ci95_yards": [
+            -0.0005033220815028161,
+            0.00338002712810236
+          ],
+          "games_improved": 150
+        },
+        "power_vs_player_energy": {
+          "gain_yards": 0.0007489624451950672,
+          "ci95_yards": [
+            -0.0011616392599659241,
+            0.0026051370954399684
+          ],
+          "games_improved": 116
+        }
+      }
+    },
+    "receivers": {
+      "games": 240,
+      "rows": 142203,
+      "yards": {
+        "native": 0.3688515325487058,
+        "mean_mse": 0.3666309857793322,
+        "player_energy": 0.36724880381853375,
+        "power": 0.36587677905088656
+      },
+      "pairs": {
+        "power_vs_native": {
+          "gain_yards": 0.002974753497819227,
+          "ci95_yards": [
+            0.0005136289627678287,
+            0.005246585595244857
+          ],
+          "games_improved": 156
+        },
+        "power_vs_mean_mse": {
+          "gain_yards": 0.0007542067284456166,
+          "ci95_yards": [
+            -0.0008699567239804612,
+            0.0025539636807361903
+          ],
+          "games_improved": 143
+        },
+        "power_vs_player_energy": {
+          "gain_yards": 0.0013720247676471953,
+          "ci95_yards": [
+            -9.928149388337692e-05,
+            0.0027656329772243714
+          ],
+          "games_improved": 113
+        }
+      }
+    }
+  },
+  "common_marginal_energy": {
+    "games": 240,
+    "rows": 498849,
+    "yards": {
+      "native": 0.32629607310957265,
+      "mean_mse": 0.26241962318487344,
+      "player_energy": 0.24716568311379503,
+      "power": 0.24859751295878374
+    },
+    "pairs": {
+      "power_vs_native": {
+        "gain_yards": 0.07769856015078891,
+        "ci95_yards": [
+          0.07572672464930476,
+          0.07965574188646748
+        ],
+        "games_improved": 240
+      },
+      "power_vs_mean_mse": {
+        "gain_yards": 0.013822110226089701,
+        "ci95_yards": [
+          0.013340064385676321,
+          0.014334146910790047
+        ],
+        "games_improved": 240
+      },
+      "power_vs_player_energy": {
+        "gain_yards": -0.0014318298449887135,
+        "ci95_yards": [
+          -0.0017013924588797544,
+          -0.001169956068822463
+        ],
+        "games_improved": 49
+      }
+    }
+  },
+  "folds": {
+    "1": {
+      "point": {
+        "games": 80,
+        "rows": 165642,
+        "yards": {
+          "native": 0.5146526928095473,
+          "mean_mse": 0.5146807816437856,
+          "player_energy": 0.5147241373075261,
+          "power": 0.5143746579039152
+        },
+        "pairs": {
+          "power_vs_native": {
+            "gain_yards": 0.0002780349056320519,
+            "ci95_yards": [
+              -0.0026860006227551942,
+              0.0029568240244568405
+            ],
+            "games_improved": 43
+          },
+          "power_vs_mean_mse": {
+            "gain_yards": 0.00030612373987037866,
+            "ci95_yards": [
+              -0.0009576315950865888,
+              0.0015461082969543752
+            ],
+            "games_improved": 47
+          },
+          "power_vs_player_energy": {
+            "gain_yards": 0.00034947940361085283,
+            "ci95_yards": [
+              -0.0007152063189151986,
+              0.0013362161689345613
+            ],
+            "games_improved": 35
+          }
+        }
+      },
+      "energy": {
+        "games": 80,
+        "rows": 165642,
+        "yards": {
+          "native": 0.33024956079903384,
+          "mean_mse": 0.26584500945955136,
+          "player_energy": 0.25160250721772087,
+          "power": 0.2527351343120599
+        },
+        "pairs": {
+          "power_vs_native": {
+            "gain_yards": 0.07751442648697393,
+            "ci95_yards": [
+              0.07414257283206528,
+              0.08079931322561576
+            ],
+            "games_improved": 80
+          },
+          "power_vs_mean_mse": {
+            "gain_yards": 0.013109875147491457,
+            "ci95_yards": [
+              0.012350512791346824,
+              0.013851186425390967
+            ],
+            "games_improved": 80
+          },
+          "power_vs_player_energy": {
+            "gain_yards": -0.0011326270943390337,
+            "ci95_yards": [
+              -0.0015142798198180916,
+              -0.0007594963753330256
+            ],
+            "games_improved": 18
+          }
+        }
+      }
+    },
+    "2": {
+      "point": {
+        "games": 80,
+        "rows": 166226,
+        "yards": {
+          "native": 0.48548697120933776,
+          "mean_mse": 0.4852395326924231,
+          "player_energy": 0.4847082251416687,
+          "power": 0.4846149536474656
+        },
+        "pairs": {
+          "power_vs_native": {
+            "gain_yards": 0.0008720175618721626,
+            "ci95_yards": [
+              -0.0037435703750115304,
+              0.006020088485457998
+            ],
+            "games_improved": 44
+          },
+          "power_vs_mean_mse": {
+            "gain_yards": 0.0006245790449574962,
+            "ci95_yards": [
+              -0.0016844072062460204,
+              0.002476689332149576
+            ],
+            "games_improved": 54
+          },
+          "power_vs_player_energy": {
+            "gain_yards": 9.327149420312875e-05,
+            "ci95_yards": [
+              -0.0016185942061941669,
+              0.0018813587520543269
+            ],
+            "games_improved": 33
+          }
+        }
+      },
+      "energy": {
+        "games": 80,
+        "rows": 166226,
+        "yards": {
+          "native": 0.3255431544597037,
+          "mean_mse": 0.26084418017411515,
+          "player_energy": 0.24521598690740953,
+          "power": 0.24692503889773662
+        },
+        "pairs": {
+          "power_vs_native": {
+            "gain_yards": 0.0786181155619671,
+            "ci95_yards": [
+              0.07472172113519295,
+              0.08249368053515745
+            ],
+            "games_improved": 80
+          },
+          "power_vs_mean_mse": {
+            "gain_yards": 0.013919141276378527,
+            "ci95_yards": [
+              0.012936706121718313,
+              0.014858194480043252
+            ],
+            "games_improved": 80
+          },
+          "power_vs_player_energy": {
+            "gain_yards": -0.0017090519903270873,
+            "ci95_yards": [
+              -0.002219482930320901,
+              -0.001207860200364748
+            ],
+            "games_improved": 15
+          }
+        }
+      }
+    },
+    "3": {
+      "point": {
+        "games": 80,
+        "rows": 166981,
+        "yards": {
+          "native": 0.49701151398379056,
+          "mean_mse": 0.494514461820354,
+          "player_energy": 0.49299137256073505,
+          "power": 0.49222226679208486
+        },
+        "pairs": {
+          "power_vs_native": {
+            "gain_yards": 0.004789247191705703,
+            "ci95_yards": [
+              0.0008252494453736076,
+              0.008433293570198022
+            ],
+            "games_improved": 52
+          },
+          "power_vs_mean_mse": {
+            "gain_yards": 0.0022921950282691617,
+            "ci95_yards": [
+              0.0009577172887933153,
+              0.003625346307828253
+            ],
+            "games_improved": 57
+          },
+          "power_vs_player_energy": {
+            "gain_yards": 0.0007691057686501912,
+            "ci95_yards": [
+              -0.0008024975638313211,
+              0.0021976793171124215
+            ],
+            "games_improved": 49
+          }
+        }
+      },
+      "energy": {
+        "games": 80,
+        "rows": 166981,
+        "yards": {
+          "native": 0.3231238022981353,
+          "mean_mse": 0.2605900243478566,
+          "player_energy": 0.24470531806256263,
+          "power": 0.24615798269529415
+        },
+        "pairs": {
+          "power_vs_native": {
+            "gain_yards": 0.07696581960284116,
+            "ci95_yards": [
+              0.07366474415109674,
+              0.08035035827682974
+            ],
+            "games_improved": 80
+          },
+          "power_vs_mean_mse": {
+            "gain_yards": 0.014432041652562455,
+            "ci95_yards": [
+              0.013624628129818413,
+              0.015285271396718153
+            ],
+            "games_improved": 80
+          },
+          "power_vs_player_energy": {
+            "gain_yards": -0.0014526646327315262,
+            "ci95_yards": [
+              -0.0019353045181769724,
+              -0.0009968652217680427
+            ],
+            "games_improved": 16
+          }
+        }
+      }
+    }
+  },
+  "target_yards": 0.45,
+  "point_superiority_on_both": false,
+  "promote_integrated": false,
+  "target_reached": false,
+  "point_game_sha256": "5eb1ab11e23453efd6578951ec1d416e55ad41495913677bd160ee7017ddfe3a",
+  "energy_game_sha256": "81099a4c177ecde2dc0cc5213c0776240ce3f5d4c08c0394e8efdbd25513c79d"
+}
