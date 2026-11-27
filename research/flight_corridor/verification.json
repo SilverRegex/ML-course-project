@@ -1,0 +1,15 @@
+{
+  "raw_forecasts_replayed": 62758,
+  "games": 32,
+  "checks": [
+    "parabolic midpoint and endpoints",
+    "static constant location and height",
+    "survival product and expected wait at every frame",
+    "opponent selection, tie and missing opponent",
+    "saved states and source hashes",
+    "one-to-one full outer join with raw truth",
+    "pooled RMSE and all game SSE"
+  ],
+  "verification_source_sha256": "b0752746ee9ecc457522c73be2491bcf2c6373f89f6d92ebaed7b74e8067e70a",
+  "result_sha256": "8471bf252553ddf34c0276c63b3b4de90d2d517d5c922e0f1d3b7769a570d07d"
+}
