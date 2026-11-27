@@ -1,0 +1,149 @@
+{
+  "conditions": "Weeks 1-16 training; weeks 17-18 development. 12,544 training plays, 32 validation games, 1,559 validation plays, 62,758 rows. FP32, batch 64, seed 0. Confirmed comparisons use pass 120 EMA, pooled per-coordinate RMSE in yards; not official Kaggle scores.",
+  "plan_id": "6d6964b2a5804a3baca00424fd2717a3",
+  "score_snapshot_sha256": "a8d8d99337332a181937c5beef864449ad45a3eda87f05c39029266831feba09",
+  "raw_target_files": [
+    {
+      "path": "data/raw/train/output_2023_w17.csv",
+      "sha256": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "bytes": 1183218
+    },
+    {
+      "path": "data/raw/train/output_2023_w18.csv",
+      "sha256": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d",
+      "bytes": 1061178
+    }
+  ],
+  "role_cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "models": {
+    "champion_temporal_huber": {
+      "rmse_yards": 0.47903334227097266,
+      "prediction_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+      "slices": [
+        {
+          "role": "Defensive Coverage",
+          "after_one_second": false,
+          "rows": 32260,
+          "row_share": 0.5140380509257784,
+          "rmse_yards": 0.1676291585781533,
+          "squared_error_sum": 1812.981985658581,
+          "total_squared_error_share": 0.06294524275544928
+        },
+        {
+          "role": "Defensive Coverage",
+          "after_one_second": true,
+          "rows": 12532,
+          "row_share": 0.19968768921890437,
+          "rmse_yards": 0.9570429815295026,
+          "squared_error_sum": 22956.901313555667,
+          "total_squared_error_share": 0.797044723844697
+        },
+        {
+          "role": "Targeted Receiver",
+          "after_one_second": false,
+          "rows": 13900,
+          "row_share": 0.2214857070014978,
+          "rmse_yards": 0.12897242322995942,
+          "squared_error_sum": 462.42202951585614,
+          "total_squared_error_share": 0.01605491236735573
+        },
+        {
+          "role": "Targeted Receiver",
+          "after_one_second": true,
+          "rows": 4066,
+          "row_share": 0.06478855285381943,
+          "rmse_yards": 0.6625960459732996,
+          "squared_error_sum": 3570.2205857740146,
+          "total_squared_error_share": 0.12395512103249787
+        }
+      ]
+    },
+    "champion_gaussian": {
+      "rmse_yards": 0.4798731279591866,
+      "prediction_sha256": "8702a217465b87b11c6af2e21cf60dd883b328b5e1b31cb30a2a016a1b61ce61",
+      "slices": [
+        {
+          "role": "Defensive Coverage",
+          "after_one_second": false,
+          "rows": 32260,
+          "row_share": 0.5140380509257784,
+          "rmse_yards": 0.16467452237907812,
+          "squared_error_sum": 1749.6338956565644,
+          "total_squared_error_share": 0.060533422807995216
+        },
+        {
+          "role": "Defensive Coverage",
+          "after_one_second": true,
+          "rows": 12532,
+          "row_share": 0.19968768921890437,
+          "rmse_yards": 0.963944536186135,
+          "squared_error_sum": 23289.19482148353,
+          "total_squared_error_share": 0.8057540954632715
+        },
+        {
+          "role": "Targeted Receiver",
+          "after_one_second": false,
+          "rows": 13900,
+          "row_share": 0.2214857070014978,
+          "rmse_yards": 0.12353177498805766,
+          "squared_error_sum": 424.23076420126296,
+          "total_squared_error_share": 0.014677436394724902
+        },
+        {
+          "role": "Targeted Receiver",
+          "after_one_second": true,
+          "rows": 4066,
+          "row_share": 0.06478855285381943,
+          "rmse_yards": 0.6504511891626902,
+          "squared_error_sum": 3440.5414467970386,
+          "total_squared_error_share": 0.11903504533400831
+        }
+      ]
+    },
+    "early_interaction": {
+      "rmse_yards": 0.4804043677372509,
+      "prediction_sha256": "aa66252ca7680a04980067179b3d48478b3672160f82627df78b97667c158834",
+      "slices": [
+        {
+          "role": "Defensive Coverage",
+          "after_one_second": false,
+          "rows": 32260,
+          "row_share": 0.5140380509257784,
+          "rmse_yards": 0.16756016824723316,
+          "squared_error_sum": 1811.489972105811,
+          "total_squared_error_share": 0.06253497048543623
+        },
+        {
+          "role": "Defensive Coverage",
+          "after_one_second": true,
+          "rows": 12532,
+          "row_share": 0.19968768921890437,
+          "rmse_yards": 0.9622536457969171,
+          "squared_error_sum": 23207.561624282833,
+          "total_squared_error_share": 0.8011549627991528
+        },
+        {
+          "role": "Targeted Receiver",
+          "after_one_second": false,
+          "rows": 13900,
+          "row_share": 0.2214857070014978,
+          "rmse_yards": 0.1288966516748441,
+          "squared_error_sum": 461.87884140101323,
+          "total_squared_error_share": 0.015944653384574587
+        },
+        {
+          "role": "Targeted Receiver",
+          "after_one_second": true,
+          "rows": 4066,
+          "row_share": 0.06478855285381943,
+          "rmse_yards": 0.6547999887821836,
+          "squared_error_sum": 3486.700921813989,
+          "total_squared_error_share": 0.12036541333083632
+        }
+      ]
+    }
+  },
+  "gain_target_yards": 0.005,
+  "required_fractional_sse_reduction_in_late_defenders_if_all_other_errors_unchanged": 0.02605428240141682,
+  "interpretation": "Descriptive error concentration and arithmetic budget; no estimate of reducible error."
+}
