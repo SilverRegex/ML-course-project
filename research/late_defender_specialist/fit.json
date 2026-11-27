@@ -1,0 +1,272 @@
+{
+  "protocol_sha256": "fc7a4d89a612f73376346f2f292f3dab01242f9f62d0f3544eff26566fb40dc7",
+  "cache_receipt_sha256": "65a4b933a2412bc1036cc0e97e2642284c2faf9963004e0a7b49c507c37334ad",
+  "source_sha256": {
+    "fit.py": "00407e09f07f8ba19ac4df59bede29c012f63316a43f01b32b734b970b3ac852",
+    "head.py": "ef9d74df198293af0dedcb8e688349d1ab13877152460cd2764a45326a79a61a"
+  },
+  "sanity": {
+    "onset_yards": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "onset_derivative": [
+      0.0,
+      0.0
+    ],
+    "right_derivative_at_1_plus_1e_7": 3.9999988023357873e-07,
+    "exposure_fixture_rows": 15
+  },
+  "fits": {
+    "shared": {
+      "parameters": 14456,
+      "initial_sha256": "265c4136f095678ae90e08ef7601e7e1f40276408a208b6c5e9d27ef4c0795e3",
+      "order_sha256": "f45c49a6b849b009e19d3b9892d9525108572abd494021aaae9c09b6a608474b",
+      "updates": 1960,
+      "epochs": [
+        {
+          "epoch": 1,
+          "frames": 498849,
+          "selected_tracks": 40981,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.1803564442777816
+        },
+        {
+          "epoch": 2,
+          "frames": 498849,
+          "selected_tracks": 40981,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.1801613224670291
+        },
+        {
+          "epoch": 3,
+          "frames": 498849,
+          "selected_tracks": 40981,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.18006938023074548
+        },
+        {
+          "epoch": 4,
+          "frames": 498849,
+          "selected_tracks": 40981,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.17989808412230746
+        },
+        {
+          "epoch": 5,
+          "frames": 498849,
+          "selected_tracks": 40981,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.1794896412412731
+        },
+        {
+          "epoch": 6,
+          "frames": 498849,
+          "selected_tracks": 40981,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.17922222848069302
+        },
+        {
+          "epoch": 7,
+          "frames": 498849,
+          "selected_tracks": 40981,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.1786674735877587
+        },
+        {
+          "epoch": 8,
+          "frames": 498849,
+          "selected_tracks": 40981,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.17835259236091253
+        },
+        {
+          "epoch": 9,
+          "frames": 498849,
+          "selected_tracks": 40981,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.17761958610950684
+        },
+        {
+          "epoch": 10,
+          "frames": 498849,
+          "selected_tracks": 40981,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.17691243358184489
+        }
+      ],
+      "seconds": 4.787232931703329,
+      "ema_sha256": "e0dc23550f59ef03558aaecf84e29f06880a15fb566472bd576cd78f97b62c61"
+    },
+    "specialist": {
+      "parameters": 14456,
+      "initial_sha256": "265c4136f095678ae90e08ef7601e7e1f40276408a208b6c5e9d27ef4c0795e3",
+      "order_sha256": "f45c49a6b849b009e19d3b9892d9525108572abd494021aaae9c09b6a608474b",
+      "updates": 1960,
+      "epochs": [
+        {
+          "epoch": 1,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.726706728719327
+        },
+        {
+          "epoch": 2,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.7257485148705998
+        },
+        {
+          "epoch": 3,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.7246395814783719
+        },
+        {
+          "epoch": 4,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.7230501898697445
+        },
+        {
+          "epoch": 5,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.7196077031596583
+        },
+        {
+          "epoch": 6,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.717123626826369
+        },
+        {
+          "epoch": 7,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.7139882904914568
+        },
+        {
+          "epoch": 8,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.7114603081528021
+        },
+        {
+          "epoch": 9,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.7061134583639855
+        },
+        {
+          "epoch": 10,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 93563,
+          "training_mse": 0.7014751568892781
+        }
+      ],
+      "seconds": 3.536298491060734,
+      "ema_sha256": "9b13386354ff6659cd4a1868a58cddf9ceb0762b9ee479c4a147a32f0acc4c6c"
+    },
+    "matched": {
+      "parameters": 14456,
+      "initial_sha256": "265c4136f095678ae90e08ef7601e7e1f40276408a208b6c5e9d27ef4c0795e3",
+      "order_sha256": "f45c49a6b849b009e19d3b9892d9525108572abd494021aaae9c09b6a608474b",
+      "updates": 1960,
+      "epochs": [
+        {
+          "epoch": 1,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 34269,
+          "training_mse": 0.29065651911291845
+        },
+        {
+          "epoch": 2,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 34588,
+          "training_mse": 0.28364275264724786
+        },
+        {
+          "epoch": 3,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 34012,
+          "training_mse": 0.29097927015806946
+        },
+        {
+          "epoch": 4,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 34977,
+          "training_mse": 0.2905782846619888
+        },
+        {
+          "epoch": 5,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 34151,
+          "training_mse": 0.2922226705930519
+        },
+        {
+          "epoch": 6,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 34654,
+          "training_mse": 0.2807468061658497
+        },
+        {
+          "epoch": 7,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 34438,
+          "training_mse": 0.2972638680960755
+        },
+        {
+          "epoch": 8,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 34150,
+          "training_mse": 0.28547952179701963
+        },
+        {
+          "epoch": 9,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 33938,
+          "training_mse": 0.2828503652494781
+        },
+        {
+          "epoch": 10,
+          "frames": 93563,
+          "selected_tracks": 15229,
+          "overlap_late_defender_frames": 34169,
+          "training_mse": 0.2841305711249612
+        }
+      ],
+      "seconds": 4.476471055299044,
+      "ema_sha256": "eb17038d47a63d71e4c0ff0b98e15a282724fd9b93397640c6fdcbfeee249a4f"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "frames": 62758,
+  "games": 32,
+  "max_coordinate_delta_yards": 0.0,
+  "coordinate_bitwise_equal": true,
+  "rmse": 0.4729602025336786,
+  "archive_rmse": 0.4729602025336786,
+  "archive_sha256": "30f8507cfcdc3ac2294c6a6881787efab5704d298e99d43146237f9f7adfe41b"
+}

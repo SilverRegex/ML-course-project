@@ -1,0 +1,31 @@
+{
+  "protocol_sha256": "fc7a4d89a612f73376346f2f292f3dab01242f9f62d0f3544eff26566fb40dc7",
+  "source": "5a66b4625a6905b3c93a67a8a13f63424d79a1a93b1cd278e0f6330585975c75",
+  "role_sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+  "corridor_sha256": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+  "energy_sha256": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d",
+  "training": {
+    "path": "runtime/late_defender_specialist/training.npz",
+    "sha256": "8d6a79c7efdb6d46d01f19b04c458ff9eff6ef13b1cb07d36941fc70f0d56048",
+    "bytes": 46813269,
+    "rows": 498849,
+    "tracks": 40981,
+    "plays": 12544,
+    "games": 240,
+    "width": 292,
+    "seconds": 144.03901224210858,
+    "late_defender_rows": 93563
+  },
+  "validation": {
+    "path": "runtime/late_defender_specialist/validation.npz",
+    "sha256": "cbb6704128af35964e6f4f7037059bb8b5d402afeae9190d9615f85aab2cff3f",
+    "bytes": 6239528,
+    "rows": 62758,
+    "tracks": 5038,
+    "plays": 1559,
+    "games": 32,
+    "width": 292,
+    "seconds": 20.744988188147545,
+    "late_defender_rows": 12532
+  }
+}

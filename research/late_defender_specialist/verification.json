@@ -1,0 +1,12 @@
+{
+  "raw_rows": 62758,
+  "games": 32,
+  "late_rows": 12532,
+  "bitwise_fallback_rows": 50226,
+  "verified_scores": 35,
+  "verified_intervals": 49,
+  "max_abs_rmse_difference_yards": 1.1102230246251565e-16,
+  "independently_computed_budget_fraction": -0.1157109681216832,
+  "owned_bytes_excluding_verification": 59662595,
+  "result_sha256": "69f5fd3fcacbd3c9057a7451accb14f0a2b74308b63b04888efa7a498dfd2a13"
+}
