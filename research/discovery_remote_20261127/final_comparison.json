@@ -1,0 +1,398 @@
+{
+  "reference_rmse": {
+    "champion_temporal_huber": 0.47903334227097266,
+    "champion_gaussian": 0.4798731279591866
+  },
+  "stronger_reference": "champion_temporal_huber",
+  "practical_gain_yards": 0.005,
+  "criterion": "Fixed pass 120, full pooled coordinate RMSE. Positive paired difference favors candidate. Intervals condition on a single seed and are not adjusted for the 16-way search.",
+  "candidates": [
+    {
+      "candidate": "early_interaction",
+      "rmse_yards": 0.4804043677372509,
+      "after_one_second_rmse": 0.8967390573871107,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.001371025466278264,
+          "ci95_low_yards": -0.005233137993152571,
+          "ci95_high_yards": 0.002303955563708912,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.0005312397780643519,
+          "ci95_low_yards": -0.010017503255660785,
+          "ci95_high_yards": 0.009391711754130033,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "multi_token",
+      "rmse_yards": 0.48644661842680287,
+      "after_one_second_rmse": 0.9089009723698925,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.007413276155830206,
+          "ci95_low_yards": -0.013297331483389596,
+          "ci95_high_yards": -0.0021789231504854506,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.006573490467616294,
+          "ci95_low_yards": -0.015212530833943617,
+          "ci95_high_yards": 0.0015911601757868236,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "dual_timescale",
+      "rmse_yards": 0.4885524990336083,
+      "after_one_second_rmse": 0.9135814996550768,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.00951915676263565,
+          "ci95_low_yards": -0.028390355075871825,
+          "ci95_high_yards": 0.0030035181203222137,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.008679371074421738,
+          "ci95_low_yards": -0.023351887708804975,
+          "ci95_high_yards": 0.0027123301902694723,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "reliable_future",
+      "rmse_yards": 0.5021585819474819,
+      "after_one_second_rmse": 0.9331888586211389,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.0231252396765092,
+          "ci95_low_yards": -0.03212369859282411,
+          "ci95_high_yards": -0.014077970975467145,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.02228545398829529,
+          "ci95_low_yards": -0.036023091930901,
+          "ci95_high_yards": -0.007088563803821023,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "field_residual",
+      "rmse_yards": 0.5049816806341255,
+      "after_one_second_rmse": 0.9389150229045624,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.025948338363152856,
+          "ci95_low_yards": -0.03150701883137799,
+          "ci95_high_yards": -0.020619723019417724,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.025108552674938944,
+          "ci95_low_yards": -0.03282949303366806,
+          "ci95_high_yards": -0.017279458840820293,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "endpoint_shape",
+      "rmse_yards": 0.5053363051978194,
+      "after_one_second_rmse": 0.9355411075344919,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.026302962926846696,
+          "ci95_low_yards": -0.03563906586702277,
+          "ci95_high_yards": -0.017081784085414158,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.025463177238632784,
+          "ci95_low_yards": -0.03651831608747546,
+          "ci95_high_yards": -0.014650497110729388,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "temporal_assignment",
+      "rmse_yards": 0.5062066062343938,
+      "after_one_second_rmse": 0.9408946342537589,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.02717326396342118,
+          "ci95_low_yards": -0.03392049166386675,
+          "ci95_high_yards": -0.021269924453897433,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.026333478275207267,
+          "ci95_low_yards": -0.03695137093064901,
+          "ci95_high_yards": -0.01575748077984396,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "inertial_control",
+      "rmse_yards": 0.5078869217505977,
+      "after_one_second_rmse": 0.9450487165759025,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.028853579479625024,
+          "ci95_low_yards": -0.03750912681450777,
+          "ci95_high_yards": -0.020981105507718634,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.028013793791411112,
+          "ci95_low_yards": -0.03889982680293066,
+          "ci95_high_yards": -0.016329819366525257,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "scene_intents",
+      "rmse_yards": 0.5081749763213189,
+      "after_one_second_rmse": 0.9439737205609905,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.029141634050346255,
+          "ci95_low_yards": -0.03700330586412791,
+          "ci95_high_yards": -0.02165611625883483,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.028301848362132342,
+          "ci95_low_yards": -0.03470337293673755,
+          "ci95_high_yards": -0.022107896855117166,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "latent_geometry",
+      "rmse_yards": 0.5084182284643092,
+      "after_one_second_rmse": 0.9447152734646014,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.029384886193336512,
+          "ci95_low_yards": -0.03846198945481445,
+          "ci95_high_yards": -0.020679289420806598,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.0285451005051226,
+          "ci95_low_yards": -0.04070492336530167,
+          "ci95_high_yards": -0.015755063757703892,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "multiscale_path",
+      "rmse_yards": 0.5088752293912813,
+      "after_one_second_rmse": 0.9464228689904681,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.029841887120308608,
+          "ci95_low_yards": -0.03851563541804618,
+          "ci95_high_yards": -0.021464140600841394,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.029002101432094696,
+          "ci95_low_yards": -0.0392227499845204,
+          "ci95_high_yards": -0.01966101357557957,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "multiorigin_history",
+      "rmse_yards": 0.5109194299384742,
+      "after_one_second_rmse": 0.9507822217228421,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.031886087667501506,
+          "ci95_low_yards": -0.04101349496916226,
+          "ci95_high_yards": -0.02382566813402776,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.031046301979287594,
+          "ci95_low_yards": -0.041305043892321806,
+          "ci95_high_yards": -0.020670159889417918,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "latent_path_flow",
+      "rmse_yards": 0.5129029906050006,
+      "after_one_second_rmse": 0.9539986452000584,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.03386964833402789,
+          "ci95_low_yards": -0.04124538887292997,
+          "ci95_high_yards": -0.026551332058976473,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.03302986264581398,
+          "ci95_low_yards": -0.04318079861539755,
+          "ci95_high_yards": -0.023210370163304746,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "mean_residual_flow",
+      "rmse_yards": 0.5130067594049045,
+      "after_one_second_rmse": 0.9545859711530662,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.033973417133931816,
+          "ci95_low_yards": -0.04178220245557849,
+          "ci95_high_yards": -0.026646353723704382,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.033133631445717904,
+          "ci95_low_yards": -0.04416886020374467,
+          "ci95_high_yards": -0.02187781455768977,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "masked_history",
+      "rmse_yards": 0.5150056773225327,
+      "after_one_second_rmse": 0.9590507793004708,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.03597233505156,
+          "ci95_low_yards": -0.04633745117749752,
+          "ci95_high_yards": -0.02676286595938918,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.03513254936334609,
+          "ci95_low_yards": -0.04672945193428396,
+          "ci95_high_yards": -0.02426987014979371,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    },
+    {
+      "candidate": "adaptive_segments",
+      "rmse_yards": 0.6057328350810722,
+      "after_one_second_rmse": 1.0246192913236034,
+      "comparisons": {
+        "champion_temporal_huber": {
+          "improvement_yards": -0.12669949281009957,
+          "ci95_low_yards": -0.14160250942872735,
+          "ci95_high_yards": -0.11065940109465018,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "champion_gaussian": {
+          "improvement_yards": -0.12585970712188566,
+          "ci95_low_yards": -0.14223064389132548,
+          "ci95_high_yards": -0.10706243217372423,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0
+        }
+      },
+      "meets_practical_screen": false
+    }
+  ],
+  "all_replays_verified": true,
+  "shortlist": [],
+  "plan_id": "6d6964b2a5804a3baca00424fd2717a3"
+}

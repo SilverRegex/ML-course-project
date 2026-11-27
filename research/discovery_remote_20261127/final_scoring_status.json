@@ -1,0 +1,26 @@
+{
+  "time_utc": "2026-11-27T16:45:33.039695+00:00",
+  "plan_id": "6d6964b2a5804a3baca00424fd2717a3",
+  "verified": [
+    "adaptive_segments",
+    "champion_gaussian",
+    "champion_temporal_huber",
+    "dual_timescale",
+    "early_interaction",
+    "endpoint_shape",
+    "field_residual",
+    "inertial_control",
+    "latent_geometry",
+    "latent_path_flow",
+    "masked_history",
+    "mean_residual_flow",
+    "multi_token",
+    "multiorigin_history",
+    "multiscale_path",
+    "reliable_future",
+    "scene_intents",
+    "temporal_assignment"
+  ],
+  "failed": {},
+  "unresolved": []
+}
