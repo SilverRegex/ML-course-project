@@ -16,7 +16,8 @@
       ],
       "owner_and_process_valid": true,
       "acceptance_exists": false,
-      "spec_exists": true
+      "release_plan": "research/role_priority/training_plan.json",
+      "remote_plan_sha256_verified": "54ccab4b499337eaf01808516c51bf748072c3aef47a4030cf95f60d1ddfb538"
     },
     "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/proxy-after-receiver-4e87786/out/neural/proxy_handoff": {
       "stage": "waiting_for_completed_queues_and_scores",
@@ -41,7 +42,8 @@
       ],
       "owner_and_process_valid": true,
       "acceptance_exists": false,
-      "spec_exists": true
+      "release_plan": "research/proxy_targets/training_plan.json",
+      "remote_plan_sha256_verified": "87827be366033269c1cc8e5d1f0e352d878ffe6eec32e97b5d0ceee11fcebe30"
     },
     "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/receiver-response-4e87786/out/neural/receiver_response_ops": {
       "stage": "full_complete_verifying_fixed_pass",
@@ -55,7 +57,8 @@
       ],
       "owner_and_process_valid": true,
       "acceptance_exists": true,
-      "spec_exists": false
+      "release_plan": "research/receiver_response/training_plan.json",
+      "remote_plan_sha256_verified": "19acbf858bc223af8fe9463503cb6017e125ca3a7e4d5b83a90de50d3866c736"
     }
   }
 }
