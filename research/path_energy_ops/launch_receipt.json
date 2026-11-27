@@ -1,0 +1,133 @@
+{
+  "as_of": "2026-11-27T18:48:54.501001+00:00",
+  "source_commit": "6d9684edaf990455aaa5895bd5980bcea63cdc07",
+  "run_dir": "runtime/path_energy_full_cpu/6d9684edaf990455aaa5895bd5980bcea63cdc07",
+  "training": true,
+  "metrics_available_at_dispatch": false,
+  "supervisor": {
+    "commit": "6d9684edaf990455aaa5895bd5980bcea63cdc07",
+    "command": [
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "-Bu",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/path_energy_full_cpu/6d9684edaf990455aaa5895bd5980bcea63cdc07/source/research/path_energy_ops/start.py",
+      "--chain",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/path_energy_full_cpu/6d9684edaf990455aaa5895bd5980bcea63cdc07"
+    ],
+    "source_archive_sha256": "7fff7d5ada57ac16b399ea9df03d751c008505b738cedd8c60551808aa465a94",
+    "input_sha256": {
+      "data/cache/leading_reference/data.pkl": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "data/cache/leading_reference/manifest.json": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+      "data/cache/leading_reference/split.json": "c0c979e0572556c80ade0f72bff93551b122d3b1900e326a132ab0989d6ea48a",
+      "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d",
+      "runtime/role_corridor/role_final.pt": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+      "runtime/role_final_pair/role_specialized/final_predictions.parquet": "e3fe643d963f90ff79939d697a14221053c93704dc7256f9f1d7930ee870c3c2"
+    },
+    "cpu_only": true,
+    "pid": 3980482,
+    "session": 3980482,
+    "utc": "2026-11-27T18:44:58.418855+00:00"
+  },
+  "verified_trainers": {
+    "energy_frozen": {
+      "pid": 3981390,
+      "created": 1795805121.32,
+      "command": [
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+        "-Bu",
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/path_energy_full_cpu/6d9684edaf990455aaa5895bd5980bcea63cdc07/source/research/path_energy_ops/worker.py",
+        "fit",
+        "production",
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/path_energy_full_cpu/6d9684edaf990455aaa5895bd5980bcea63cdc07/production",
+        "--arm",
+        "energy_frozen"
+      ],
+      "affinity": [
+        60,
+        61,
+        62,
+        63
+      ]
+    },
+    "energy_end_to_end": {
+      "pid": 3981391,
+      "created": 1795805121.33,
+      "command": [
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+        "-Bu",
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/path_energy_full_cpu/6d9684edaf990455aaa5895bd5980bcea63cdc07/source/research/path_energy_ops/worker.py",
+        "fit",
+        "production",
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/path_energy_full_cpu/6d9684edaf990455aaa5895bd5980bcea63cdc07/production",
+        "--arm",
+        "energy_end_to_end"
+      ],
+      "affinity": [
+        64,
+        65,
+        66,
+        67
+      ]
+    },
+    "mean_mse": {
+      "pid": 3981392,
+      "created": 1795805121.33,
+      "command": [
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+        "-Bu",
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/path_energy_full_cpu/6d9684edaf990455aaa5895bd5980bcea63cdc07/source/research/path_energy_ops/worker.py",
+        "fit",
+        "production",
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/path_energy_full_cpu/6d9684edaf990455aaa5895bd5980bcea63cdc07/production",
+        "--arm",
+        "mean_mse"
+      ],
+      "affinity": [
+        68,
+        69,
+        70,
+        71
+      ]
+    }
+  },
+  "parallel_parity": {
+    "reference_sha256": "73159565a3a51bf818b4d12405261c1718c2688bf1093c7f1fc32aa11c8e78dd",
+    "receipt_sha256": "f53be595410dbd9b244311fb8f5de8efcbaee2ba4b040f6176f3a88e933d235a",
+    "all_three_final_states_exact": true,
+    "raw_metrics_within_1e_12": true,
+    "rows": 1205
+  },
+  "independent_verification": {
+    "mode": "preflight",
+    "raw_rows": 1205,
+    "games": 1,
+    "state_changes": {
+      "energy_frozen": {
+        "changed_native_tensors": 0,
+        "changed_distribution_tensors": 6
+      },
+      "energy_end_to_end": {
+        "changed_native_tensors": 105,
+        "changed_distribution_tensors": 6
+      },
+      "mean_mse": {
+        "changed_native_tensors": 105,
+        "changed_distribution_tensors": 0
+      }
+    },
+    "maximum_center_error_yards": 2.842170943040401e-14,
+    "maximum_rmse_difference_yards": 0.0,
+    "maximum_energy_difference_yards": 5.551115123125783e-17,
+    "maximum_ci_difference_yards": null,
+    "receipt_sha256": "f53be595410dbd9b244311fb8f5de8efcbaee2ba4b040f6176f3a88e933d235a",
+    "verifier_sha256": "5dba26101cd6ef4d5cb8bdce58d86593d56fec08540750f557a8618f4ce245a6",
+    "frozen_code": {
+      "experiment.py": "a7e264a5a9dd0f2ad12c6d89eaaa57ef1d90f5ed1a8e58cfd0757093e747f87c",
+      "model.py": "7c9855aa452a36e774ab1eab605c217188deceede0c5203827324414eefca1ed"
+    },
+    "plan_sha256": "4512180a93b0d038b67e531413a902192ba68a046a66f88392566811d77a7029",
+    "protocol_sha256": "9deeb2cdb30438373c985e1d7552217222c4191b5bcd781ff7d1bc36551ef005"
+  }
+}
