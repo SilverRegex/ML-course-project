@@ -1,0 +1,1084 @@
+{
+  "runs": {
+    "field": {
+      "commands": [
+        [
+          ".venv-neural/bin/python",
+          "scripts/train_leading.py",
+          "--output",
+          "<scratch>/train",
+          "--model",
+          "discovery_pass_frame",
+          "--controls",
+          "{\"frame\": \"field\"}",
+          "--loss",
+          "discovery",
+          "--device",
+          "cpu",
+          "--threads",
+          "2",
+          "--workers",
+          "0",
+          "--hidden-dim",
+          "256",
+          "--normalization",
+          "research/discovery_20261127_normalization.json",
+          "--precision",
+          "float32",
+          "--seed",
+          "0",
+          "--epochs",
+          "2",
+          "--batch-size",
+          "64",
+          "--limit-train-plays",
+          "64",
+          "--limit-val-plays",
+          "32",
+          "--ema-start",
+          "0",
+          "--ema-decay",
+          "0.9",
+          "--optimizer",
+          "radam",
+          "--learning-rate",
+          "0.0005",
+          "--weight-decay",
+          "0.0001",
+          "--clip-norm",
+          "200"
+        ],
+        [
+          ".venv-neural/bin/python",
+          "scripts/export_discovery_final.py",
+          "--run",
+          "<scratch>/train",
+          "--output",
+          "<scratch>/final.pt",
+          "--expected-passes",
+          "2"
+        ],
+        [
+          ".venv-neural/bin/python",
+          "scripts/evaluate_discovery_final.py",
+          "--run",
+          "<scratch>/train",
+          "--checkpoint",
+          "<scratch>/final.pt",
+          "--release",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project",
+          "--raw-dir",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train",
+          "--output-dir",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/pass_frame/cpu_acceptance/field/evaluation",
+          "--threads",
+          "2",
+          "--preflight"
+        ]
+      ],
+      "seed": 0,
+      "precision": "float32",
+      "batch_size": 64,
+      "cpu_threads": 2,
+      "updates": 2,
+      "parameter_count": 5006220,
+      "epochs": [
+        {
+          "pass": 1,
+          "total_passes": 2,
+          "validation_rmse_yards": 3.7646918188193847,
+          "best_rmse_yards": 3.7646918188193847,
+          "best_pass": 1,
+          "train_loss": 1.2031289339065552,
+          "pass_seconds": 3.308480054140091,
+          "elapsed_seconds": 3.3271374329924583,
+          "estimated_remaining_seconds": 3.3271374329924583,
+          "skipped_optimizer_steps": 0,
+          "learning_rates": [
+            0.0005
+          ],
+          "train_components": {
+            "position_loss": 1.2031289339065552
+          },
+          "peak_gpu_memory_bytes": null,
+          "evaluated_model": "ema"
+        },
+        {
+          "pass": 2,
+          "total_passes": 2,
+          "validation_rmse_yards": 3.763427185374931,
+          "best_rmse_yards": 3.763427185374931,
+          "best_pass": 2,
+          "train_loss": 1.2019728422164917,
+          "pass_seconds": 3.327556174248457,
+          "elapsed_seconds": 6.835139445960522,
+          "estimated_remaining_seconds": 0.0,
+          "skipped_optimizer_steps": 0,
+          "learning_rates": [
+            0.0005
+          ],
+          "train_components": {
+            "position_loss": 1.2019728422164917
+          },
+          "peak_gpu_memory_bytes": null,
+          "evaluated_model": "ema"
+        }
+      ],
+      "training_play_ids": [
+        {
+          "game_play_id": "2023090700_1001",
+          "game_id": "2023090700",
+          "play_id": "1001",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_101",
+          "game_id": "2023090700",
+          "play_id": "101",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1069",
+          "game_id": "2023090700",
+          "play_id": "1069",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1154",
+          "game_id": "2023090700",
+          "play_id": "1154",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1201",
+          "game_id": "2023090700",
+          "play_id": "1201",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1300",
+          "game_id": "2023090700",
+          "play_id": "1300",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1422",
+          "game_id": "2023090700",
+          "play_id": "1422",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1494",
+          "game_id": "2023090700",
+          "play_id": "1494",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1563",
+          "game_id": "2023090700",
+          "play_id": "1563",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1588",
+          "game_id": "2023090700",
+          "play_id": "1588",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1618",
+          "game_id": "2023090700",
+          "play_id": "1618",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1679",
+          "game_id": "2023090700",
+          "play_id": "1679",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1711",
+          "game_id": "2023090700",
+          "play_id": "1711",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1741",
+          "game_id": "2023090700",
+          "play_id": "1741",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1812",
+          "game_id": "2023090700",
+          "play_id": "1812",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1837",
+          "game_id": "2023090700",
+          "play_id": "1837",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1869",
+          "game_id": "2023090700",
+          "play_id": "1869",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_194",
+          "game_id": "2023090700",
+          "play_id": "194",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1940",
+          "game_id": "2023090700",
+          "play_id": "1940",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2118",
+          "game_id": "2023090700",
+          "play_id": "2118",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2141",
+          "game_id": "2023090700",
+          "play_id": "2141",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2186",
+          "game_id": "2023090700",
+          "play_id": "2186",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_219",
+          "game_id": "2023090700",
+          "play_id": "219",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2261",
+          "game_id": "2023090700",
+          "play_id": "2261",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2306",
+          "game_id": "2023090700",
+          "play_id": "2306",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2364",
+          "game_id": "2023090700",
+          "play_id": "2364",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2435",
+          "game_id": "2023090700",
+          "play_id": "2435",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2487",
+          "game_id": "2023090700",
+          "play_id": "2487",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2510",
+          "game_id": "2023090700",
+          "play_id": "2510",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2613",
+          "game_id": "2023090700",
+          "play_id": "2613",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2638",
+          "game_id": "2023090700",
+          "play_id": "2638",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2825",
+          "game_id": "2023090700",
+          "play_id": "2825",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2906",
+          "game_id": "2023090700",
+          "play_id": "2906",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2936",
+          "game_id": "2023090700",
+          "play_id": "2936",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2959",
+          "game_id": "2023090700",
+          "play_id": "2959",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3032",
+          "game_id": "2023090700",
+          "play_id": "3032",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3089",
+          "game_id": "2023090700",
+          "play_id": "3089",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3114",
+          "game_id": "2023090700",
+          "play_id": "3114",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3185",
+          "game_id": "2023090700",
+          "play_id": "3185",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3233",
+          "game_id": "2023090700",
+          "play_id": "3233",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3324",
+          "game_id": "2023090700",
+          "play_id": "3324",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3461",
+          "game_id": "2023090700",
+          "play_id": "3461",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3486",
+          "game_id": "2023090700",
+          "play_id": "3486",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3566",
+          "game_id": "2023090700",
+          "play_id": "3566",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_361",
+          "game_id": "2023090700",
+          "play_id": "361",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3674",
+          "game_id": "2023090700",
+          "play_id": "3674",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3912",
+          "game_id": "2023090700",
+          "play_id": "3912",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3971",
+          "game_id": "2023090700",
+          "play_id": "3971",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3994",
+          "game_id": "2023090700",
+          "play_id": "3994",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_4041",
+          "game_id": "2023090700",
+          "play_id": "4041",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_436",
+          "game_id": "2023090700",
+          "play_id": "436",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_461",
+          "game_id": "2023090700",
+          "play_id": "461",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_530",
+          "game_id": "2023090700",
+          "play_id": "530",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_621",
+          "game_id": "2023090700",
+          "play_id": "621",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_713",
+          "game_id": "2023090700",
+          "play_id": "713",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_736",
+          "game_id": "2023090700",
+          "play_id": "736",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_877",
+          "game_id": "2023090700",
+          "play_id": "877",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_902",
+          "game_id": "2023090700",
+          "play_id": "902",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1046",
+          "game_id": "2023091000",
+          "play_id": "1046",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1193",
+          "game_id": "2023091000",
+          "play_id": "1193",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1240",
+          "game_id": "2023091000",
+          "play_id": "1240",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1300",
+          "game_id": "2023091000",
+          "play_id": "1300",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1325",
+          "game_id": "2023091000",
+          "play_id": "1325",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1382",
+          "game_id": "2023091000",
+          "play_id": "1382",
+          "week": 1
+        }
+      ],
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "normalization_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+      "final_report_sha256": "a63d5e4a59896b1f1978358bc933795ac9868aa7c674e15257e78e126724f5d9",
+      "source_sha256": {
+        "research/discovery_20261127_normalization.json": "db02d829513a1fd90d4aff5f673c01bfda93b2635bfb341af96b415d811fa4e4",
+        "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+        "scripts/fit_leading_normalization.py": "228f3bb50940bb0a6f74829922a5ef7e6e8e5098451558ee0ab05b608f1f2cf9",
+        "scripts/run_leading_experiments.py": "3464a572c400c27fcf6458a23ec59712a1b1e41eac764e7cc9572626cf17607e",
+        "scripts/train_champion_reference.py": "4cf3abbf67c4d6160eb181136af6a03610ab7b2a9616c2e0289ecee083ddd642",
+        "scripts/train_leading.py": "fade161d545ef3aa80adc26f8035563c7dd5bd097145eeabb9a2b10f13798dc3",
+        "scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+        "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+        "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+        "src/nfl_exploration_common.py": "26a7758d958b520090d866d926eb7b62b1ef192f008714ea563e997f1e9af950",
+        "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+        "src/nfl_leading_dataset.py": "5974eae40626a7d770cdb0cf5127c8a6222151a64afd7087aa5a8225253b3930",
+        "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+        "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+        "src/nfl_neural_predict.py": "8bfa0c140fec8ce7e2866916b6855f606f164d5f59d2786e075170c174c92f18",
+        "src/nfl_pass_frame.py": "f1378b68105fc58c375f6c69baf0ac0b74a6d4a5bf978569a2c8a65412880720",
+        "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+        "src/nfl_robust_losses.py": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f",
+        "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+        "src/nfl_training_state.py": "1111c4a49aadde8ddb7fb8b76d783607fee4d05e5b71cc3217b202ab67522728"
+      },
+      "recorded_rmse": 3.763427185374931,
+      "replay_rmse": 3.763427185374931,
+      "replay_rows": 1205
+    },
+    "pass": {
+      "commands": [
+        [
+          ".venv-neural/bin/python",
+          "scripts/train_leading.py",
+          "--output",
+          "<scratch>/train",
+          "--model",
+          "discovery_pass_frame",
+          "--controls",
+          "{\"frame\": \"pass\"}",
+          "--loss",
+          "discovery",
+          "--device",
+          "cpu",
+          "--threads",
+          "2",
+          "--workers",
+          "0",
+          "--hidden-dim",
+          "256",
+          "--normalization",
+          "research/discovery_20261127_normalization.json",
+          "--precision",
+          "float32",
+          "--seed",
+          "0",
+          "--epochs",
+          "2",
+          "--batch-size",
+          "64",
+          "--limit-train-plays",
+          "64",
+          "--limit-val-plays",
+          "32",
+          "--ema-start",
+          "0",
+          "--ema-decay",
+          "0.9",
+          "--optimizer",
+          "radam",
+          "--learning-rate",
+          "0.0005",
+          "--weight-decay",
+          "0.0001",
+          "--clip-norm",
+          "200"
+        ],
+        [
+          ".venv-neural/bin/python",
+          "scripts/export_discovery_final.py",
+          "--run",
+          "<scratch>/train",
+          "--output",
+          "<scratch>/final.pt",
+          "--expected-passes",
+          "2"
+        ],
+        [
+          ".venv-neural/bin/python",
+          "scripts/evaluate_discovery_final.py",
+          "--run",
+          "<scratch>/train",
+          "--checkpoint",
+          "<scratch>/final.pt",
+          "--release",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project",
+          "--raw-dir",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/data/raw/train",
+          "--output-dir",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/pass_frame/cpu_acceptance/pass/evaluation",
+          "--threads",
+          "2",
+          "--preflight"
+        ]
+      ],
+      "seed": 0,
+      "precision": "float32",
+      "batch_size": 64,
+      "cpu_threads": 2,
+      "updates": 2,
+      "parameter_count": 5006220,
+      "epochs": [
+        {
+          "pass": 1,
+          "total_passes": 2,
+          "validation_rmse_yards": 3.784466844850968,
+          "best_rmse_yards": 3.784466844850968,
+          "best_pass": 1,
+          "train_loss": 1.2337311506271362,
+          "pass_seconds": 3.39414594322443,
+          "elapsed_seconds": 3.412797424942255,
+          "estimated_remaining_seconds": 3.412797424942255,
+          "skipped_optimizer_steps": 0,
+          "learning_rates": [
+            0.0005
+          ],
+          "train_components": {
+            "position_loss": 1.2337311506271362
+          },
+          "peak_gpu_memory_bytes": null,
+          "evaluated_model": "ema"
+        },
+        {
+          "pass": 2,
+          "total_passes": 2,
+          "validation_rmse_yards": 3.7830586669850645,
+          "best_rmse_yards": 3.7830586669850645,
+          "best_pass": 2,
+          "train_loss": 1.297084927558899,
+          "pass_seconds": 3.311458095908165,
+          "elapsed_seconds": 6.904152989387512,
+          "estimated_remaining_seconds": 0.0,
+          "skipped_optimizer_steps": 0,
+          "learning_rates": [
+            0.0005
+          ],
+          "train_components": {
+            "position_loss": 1.297084927558899
+          },
+          "peak_gpu_memory_bytes": null,
+          "evaluated_model": "ema"
+        }
+      ],
+      "training_play_ids": [
+        {
+          "game_play_id": "2023090700_1001",
+          "game_id": "2023090700",
+          "play_id": "1001",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_101",
+          "game_id": "2023090700",
+          "play_id": "101",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1069",
+          "game_id": "2023090700",
+          "play_id": "1069",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1154",
+          "game_id": "2023090700",
+          "play_id": "1154",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1201",
+          "game_id": "2023090700",
+          "play_id": "1201",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1300",
+          "game_id": "2023090700",
+          "play_id": "1300",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1422",
+          "game_id": "2023090700",
+          "play_id": "1422",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1494",
+          "game_id": "2023090700",
+          "play_id": "1494",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1563",
+          "game_id": "2023090700",
+          "play_id": "1563",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1588",
+          "game_id": "2023090700",
+          "play_id": "1588",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1618",
+          "game_id": "2023090700",
+          "play_id": "1618",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1679",
+          "game_id": "2023090700",
+          "play_id": "1679",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1711",
+          "game_id": "2023090700",
+          "play_id": "1711",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1741",
+          "game_id": "2023090700",
+          "play_id": "1741",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1812",
+          "game_id": "2023090700",
+          "play_id": "1812",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1837",
+          "game_id": "2023090700",
+          "play_id": "1837",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1869",
+          "game_id": "2023090700",
+          "play_id": "1869",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_194",
+          "game_id": "2023090700",
+          "play_id": "194",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_1940",
+          "game_id": "2023090700",
+          "play_id": "1940",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2118",
+          "game_id": "2023090700",
+          "play_id": "2118",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2141",
+          "game_id": "2023090700",
+          "play_id": "2141",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2186",
+          "game_id": "2023090700",
+          "play_id": "2186",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_219",
+          "game_id": "2023090700",
+          "play_id": "219",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2261",
+          "game_id": "2023090700",
+          "play_id": "2261",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2306",
+          "game_id": "2023090700",
+          "play_id": "2306",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2364",
+          "game_id": "2023090700",
+          "play_id": "2364",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2435",
+          "game_id": "2023090700",
+          "play_id": "2435",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2487",
+          "game_id": "2023090700",
+          "play_id": "2487",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2510",
+          "game_id": "2023090700",
+          "play_id": "2510",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2613",
+          "game_id": "2023090700",
+          "play_id": "2613",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2638",
+          "game_id": "2023090700",
+          "play_id": "2638",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2825",
+          "game_id": "2023090700",
+          "play_id": "2825",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2906",
+          "game_id": "2023090700",
+          "play_id": "2906",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2936",
+          "game_id": "2023090700",
+          "play_id": "2936",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_2959",
+          "game_id": "2023090700",
+          "play_id": "2959",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3032",
+          "game_id": "2023090700",
+          "play_id": "3032",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3089",
+          "game_id": "2023090700",
+          "play_id": "3089",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3114",
+          "game_id": "2023090700",
+          "play_id": "3114",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3185",
+          "game_id": "2023090700",
+          "play_id": "3185",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3233",
+          "game_id": "2023090700",
+          "play_id": "3233",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3324",
+          "game_id": "2023090700",
+          "play_id": "3324",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3461",
+          "game_id": "2023090700",
+          "play_id": "3461",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3486",
+          "game_id": "2023090700",
+          "play_id": "3486",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3566",
+          "game_id": "2023090700",
+          "play_id": "3566",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_361",
+          "game_id": "2023090700",
+          "play_id": "361",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3674",
+          "game_id": "2023090700",
+          "play_id": "3674",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3912",
+          "game_id": "2023090700",
+          "play_id": "3912",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3971",
+          "game_id": "2023090700",
+          "play_id": "3971",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_3994",
+          "game_id": "2023090700",
+          "play_id": "3994",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_4041",
+          "game_id": "2023090700",
+          "play_id": "4041",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_436",
+          "game_id": "2023090700",
+          "play_id": "436",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_461",
+          "game_id": "2023090700",
+          "play_id": "461",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_530",
+          "game_id": "2023090700",
+          "play_id": "530",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_621",
+          "game_id": "2023090700",
+          "play_id": "621",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_713",
+          "game_id": "2023090700",
+          "play_id": "713",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_736",
+          "game_id": "2023090700",
+          "play_id": "736",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_877",
+          "game_id": "2023090700",
+          "play_id": "877",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023090700_902",
+          "game_id": "2023090700",
+          "play_id": "902",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1046",
+          "game_id": "2023091000",
+          "play_id": "1046",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1193",
+          "game_id": "2023091000",
+          "play_id": "1193",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1240",
+          "game_id": "2023091000",
+          "play_id": "1240",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1300",
+          "game_id": "2023091000",
+          "play_id": "1300",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1325",
+          "game_id": "2023091000",
+          "play_id": "1325",
+          "week": 1
+        },
+        {
+          "game_play_id": "2023091000_1382",
+          "game_id": "2023091000",
+          "play_id": "1382",
+          "week": 1
+        }
+      ],
+      "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+      "normalization_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+      "final_report_sha256": "7143c02597eca9c139fcaa68350f87f6cb41968a9cfa674ff5bdffa0963b35e4",
+      "source_sha256": {
+        "research/discovery_20261127_normalization.json": "db02d829513a1fd90d4aff5f673c01bfda93b2635bfb341af96b415d811fa4e4",
+        "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+        "scripts/fit_leading_normalization.py": "228f3bb50940bb0a6f74829922a5ef7e6e8e5098451558ee0ab05b608f1f2cf9",
+        "scripts/run_leading_experiments.py": "3464a572c400c27fcf6458a23ec59712a1b1e41eac764e7cc9572626cf17607e",
+        "scripts/train_champion_reference.py": "4cf3abbf67c4d6160eb181136af6a03610ab7b2a9616c2e0289ecee083ddd642",
+        "scripts/train_leading.py": "fade161d545ef3aa80adc26f8035563c7dd5bd097145eeabb9a2b10f13798dc3",
+        "scripts/train_neural.py": "1cc3d6ebbddf9ab20c8da65f006d86dbac9d5c696d4b69d79332861fc90b3d1b",
+        "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+        "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+        "src/nfl_exploration_common.py": "26a7758d958b520090d866d926eb7b62b1ef192f008714ea563e997f1e9af950",
+        "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+        "src/nfl_leading_dataset.py": "5974eae40626a7d770cdb0cf5127c8a6222151a64afd7087aa5a8225253b3930",
+        "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+        "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+        "src/nfl_neural_predict.py": "8bfa0c140fec8ce7e2866916b6855f606f164d5f59d2786e075170c174c92f18",
+        "src/nfl_pass_frame.py": "f1378b68105fc58c375f6c69baf0ac0b74a6d4a5bf978569a2c8a65412880720",
+        "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+        "src/nfl_robust_losses.py": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f",
+        "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+        "src/nfl_training_state.py": "1111c4a49aadde8ddb7fb8b76d783607fee4d05e5b71cc3217b202ab67522728"
+      },
+      "recorded_rmse": 3.7830586669850645,
+      "replay_rmse": 3.7830586669850645,
+      "replay_rows": 1205
+    }
+  },
+  "completed_utc": "2026-11-27T16:26:40.727424+00:00",
+  "driver_sha256": "df8e32c7d082508f9518563d716f209dc2b5641cbde655a5e0b5244f3cc7b985"
+}
