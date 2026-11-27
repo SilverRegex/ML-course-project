@@ -1,0 +1,26 @@
+{
+  "host": "nb-1501429561391958784-bwprxfytpdz4",
+  "cwd": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f",
+  "command": [
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/.venv-neural/bin/python",
+    "-u",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/out/neural/discovery_ops/final_scoring/score_completed.py"
+  ],
+  "time_utc": "2026-11-27T11:19:32.582020+00:00",
+  "script_sha256": {
+    "score_completed.py": "640ecffe8f1e55fff34df831e8683538c51df466d83cf4e21413e6528db298a5",
+    "export_discovery_final.py": "f19ff6ebf0739cdc506169fbf0c43f0344a3e548e5aaecb0e7f9773de20b2c2f",
+    "evaluate_discovery_final.py": "0d1c0af2bad52215e60f96f0df920b356941b545ae8918a9087e023fb8cf4e11",
+    "compare_discovery_finals.py": "6ca7d4b885bee1e3c3a54a27db23d0e0ef5817c6294c8dbc8ea0890e7b6fdaf4"
+  },
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/scripts:/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/discovery-56f234f/src"
+  },
+  "pid": 79084,
+  "process_created": 1795778372.26
+}
