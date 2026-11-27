@@ -1,0 +1,29 @@
+{
+  "protocol_sha256": "da2a7ae35af45181227f7b2468d3ad1e607fd66308e7c0c98ee6122450a338c4",
+  "fit_source_sha256": "836fd0c529f7e6f681859299fdde98d7472934a2d86a438f3231e77dbd2e7a06",
+  "parent_source_sha256": "3c331c6edfe60929f57c8a31cd9e4bd204f94f42c2c4b5ea7c3b2fb422bb1545",
+  "feature_checksums": {
+    "extraction.json": "a1c459e1749cd9a3f67e5f3f03afc0f0da4481d2d5b514b44f23d6f41a68f5b4",
+    "formation_inputs.json": "6c8f0a151d3aef61d3c5e76321265a3965ee9ad662eb7fdbd17fbbab820e7e18"
+  },
+  "fit_rows": 356646,
+  "feature_counts": {
+    "ordinary": 31,
+    "formation": 53
+  },
+  "estimators": {
+    "loss": "squared_error",
+    "max_iter": 80,
+    "max_leaf_nodes": 15,
+    "learning_rate": 0.05,
+    "l2_regularization": 5.0,
+    "min_samples_leaf": 80,
+    "max_bins": 127,
+    "early_stopping": false,
+    "random_state": 0
+  },
+  "sklearn": "1.7.2",
+  "head_sha256": "98fca5f23397bef87f695f044746a32471f846b44e31c8534ef2bd0051f2f528",
+  "forecasts_sha256": "e6f41ada9d4754c0d559023021dcbd9e779daea2e955d5397b817f5ef65718f0",
+  "seconds": 8.240974735468626
+}

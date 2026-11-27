@@ -1,0 +1,18 @@
+{
+  "raw_rows": 62758,
+  "original_yard_rmse": {
+    "champion": 0.4790333422746576,
+    "ordinary": 0.4776287281250646,
+    "formation": 0.4809398721986424
+  },
+  "pooled_game_intervals_reproduced": true,
+  "serving_replayed_plays": 1559,
+  "maximum_standalone_vs_batched_forecast_difference_yards": 0.0,
+  "differing_serve_coordinates": 0,
+  "standalone_wall_seconds": 16.856899805366993,
+  "seconds_per_play": 0.01081263618047915,
+  "head_sha256": "98fca5f23397bef87f695f044746a32471f846b44e31c8534ef2bd0051f2f528",
+  "serving_sha256": "8985e2ec87b4dcaf8ce0a3f45fc61ae310b9d0507a3464e6a0add4c9a530d745",
+  "verification_source_sha256": "8bfc4c9e8da58edd8298d03c4fffb186efc9cedfa0c6403215b4ae63f48eb8b2",
+  "result_sha256": "33fbddcaf20442eb6262c41f7b72570f90df1b6202602be3c6b4e4661c68a6b9"
+}
