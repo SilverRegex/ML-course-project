@@ -1,0 +1,303 @@
+{
+  "source": "LeadingPlayDataset.__getitem__ with train=True, full original roster indices and pass numbers",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "source_sha256": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+  "normalization_contract": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "implementation_sha256": {
+    "research/role_priority/diagnostics_exposure.py": "95df3431de27515f3bd0a3a0b9cdba3a572107c664189d1690e0eb72cc4b1c29",
+    "src/nfl_leading_dataset.py": "5974eae40626a7d770cdb0cf5127c8a6222151a64afd7087aa5a8225253b3930",
+    "scripts/fit_leading_normalization.py": "228f3bb50940bb0a6f74829922a5ef7e6e8e5098451558ee0ab05b608f1f2cf9"
+  },
+  "passes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "seed": 0,
+  "configured_shift_rate": 0.675,
+  "sample_design": "SRS without replacement of 128 (pass, original dataset index) pairs per week x 30-pass block; weights N_stratum / 128",
+  "sample_seed": 20261127,
+  "population_play_passes": 1505280,
+  "sample_play_passes": 8192,
+  "distinct_sampled_plays": 6049,
+  "sampled_passes": 120,
+  "weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "population_plays_by_week": {
+    "1": 817,
+    "2": 850,
+    "3": 904,
+    "4": 779,
+    "5": 742,
+    "6": 793,
+    "7": 693,
+    "8": 827,
+    "9": 711,
+    "10": 721,
+    "11": 707,
+    "12": 853,
+    "13": 666,
+    "14": 795,
+    "15": 791,
+    "16": 895
+  },
+  "sample_receipt_sha256": "a8a1f9ad41bae214ce7ca7b9b493b7b66f3a909a09e20921b444d891d6935875",
+  "sample_file": "diagnostics_exposure_samples.csv",
+  "cpu_processes": 4,
+  "torch_threads_per_process": 1,
+  "measures": {
+    "zero_shift_play_exposures": {
+      "weighted_fraction": 0.3724782515545281,
+      "sample_numerator": 3048,
+      "sample_denominator": 8192,
+      "design_standard_error": 0.005350187344251526,
+      "design_approx_ci95": [
+        0.36199188435979507,
+        0.3829646187492611
+      ]
+    },
+    "positive_shift_play_exposures": {
+      "weighted_fraction": 0.6275217484454719,
+      "sample_numerator": 5144,
+      "sample_denominator": 8192,
+      "design_standard_error": 0.005350187344251526,
+      "design_approx_ci95": [
+        0.617035381250739,
+        0.6380081156402049
+      ]
+    },
+    "zero_shift_target_player_trajectories": {
+      "weighted_fraction": 0.37183222690908646,
+      "sample_numerator": 9937,
+      "sample_denominator": 26752,
+      "design_standard_error": 0.005763184953334784,
+      "design_approx_ci95": [
+        0.3605363844005503,
+        0.3831280694176226
+      ]
+    },
+    "positive_shift_target_player_trajectories": {
+      "weighted_fraction": 0.6281677730909135,
+      "sample_numerator": 16815,
+      "sample_denominator": 26752,
+      "design_standard_error": 0.005763184953334784,
+      "design_approx_ci95": [
+        0.6168719305823773,
+        0.6394636155994498
+      ]
+    },
+    "zero_shift_supervised_player_frames": {
+      "weighted_fraction": 0.2935620408636411,
+      "sample_numerator": 120495,
+      "sample_denominator": 411084,
+      "design_standard_error": 0.005855007183798099,
+      "design_approx_ci95": [
+        0.28208622678339684,
+        0.3050378549438854
+      ]
+    },
+    "positive_shift_supervised_player_frames": {
+      "weighted_fraction": 0.7064379591363589,
+      "sample_numerator": 290589,
+      "sample_denominator": 411084,
+      "design_standard_error": 0.005855007183798099,
+      "design_approx_ci95": [
+        0.6949621450561146,
+        0.7179137732166031
+      ]
+    },
+    "zero_shift_defender_player_frames": {
+      "weighted_fraction": 0.2950312047459643,
+      "sample_numerator": 86160,
+      "sample_denominator": 292540,
+      "design_standard_error": 0.0063157581083348015,
+      "design_approx_ci95": [
+        0.28265231885362807,
+        0.3074100906383005
+      ]
+    },
+    "positive_shift_defender_player_frames": {
+      "weighted_fraction": 0.7049687952540357,
+      "sample_numerator": 206380,
+      "sample_denominator": 292540,
+      "design_standard_error": 0.0063157581083348015,
+      "design_approx_ci95": [
+        0.6925899093616994,
+        0.7173476811463719
+      ]
+    },
+    "zero_shift_receiver_player_frames": {
+      "weighted_fraction": 0.2899412712017831,
+      "sample_numerator": 34335,
+      "sample_denominator": 118544,
+      "design_standard_error": 0.0051223315605685785,
+      "design_approx_ci95": [
+        0.2799015013430687,
+        0.2999810410604975
+      ]
+    },
+    "positive_shift_receiver_player_frames": {
+      "weighted_fraction": 0.7100587287982169,
+      "sample_numerator": 84209,
+      "sample_denominator": 118544,
+      "design_standard_error": 0.0051223315605685785,
+      "design_approx_ci95": [
+        0.7000189589395024,
+        0.7200984986569313
+      ]
+    },
+    "added_pre_release_or_release_endpoint_rows_over_all_rows": {
+      "weighted_fraction": 0.20232511057921151,
+      "sample_numerator": 83250,
+      "sample_denominator": 411084,
+      "design_standard_error": 0.002418356580625573,
+      "design_approx_ci95": [
+        0.19758513168118538,
+        0.20706508947723765
+      ]
+    },
+    "post_release_rows_at_shifted_origin_over_all_rows": {
+      "weighted_fraction": 0.5041128485571473,
+      "sample_numerator": 207339,
+      "sample_denominator": 411084,
+      "design_standard_error": 0.004585292410059796,
+      "design_approx_ci95": [
+        0.4951256754334301,
+        0.5131000216808645
+      ]
+    }
+  }
+}

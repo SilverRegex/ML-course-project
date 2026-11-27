@@ -1,0 +1,203 @@
+{
+  "conditions": "Weeks 1-16 training; weeks 17-18 development. 12,544 training plays, 32 validation games, 1,559 validation plays, 62,758 rows. FP32, batch 64, seed 0. Confirmed comparisons use pass 120 EMA, pooled per-coordinate RMSE in yards; not official Kaggle scores.",
+  "plan_id": "6d6964b2a5804a3baca00424fd2717a3",
+  "snapshot_sha256": "a8d8d99337332a181937c5beef864449ad45a3eda87f05c39029266831feba09",
+  "raw_input_and_label_sha256": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "prediction_sha256": {
+    "runtime/discovery_slices/champion_temporal_huber/evaluation/final_predictions.parquet": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+    "runtime/discovery_slices/champion_gaussian/evaluation/final_predictions.parquet": "8702a217465b87b11c6af2e21cf60dd883b328b5e1b31cb30a2a016a1b61ce61"
+  },
+  "keyed_rows": 62758,
+  "games": 32,
+  "plays": 1559,
+  "known_role": "raw input player_role, constant within game/play/player",
+  "pooled_coordinate_rmse_yards": {
+    "champion_temporal_huber": 0.47903334227097266,
+    "champion_gaussian": 0.4798731279591866,
+    "huber_defenders_gaussian_receivers": 0.4776353219085327,
+    "gaussian_defenders_huber_receivers": 0.48126464778743616
+  },
+  "paired_whole_game_bootstrap": {
+    "huber_defenders_gaussian_receivers_vs_champion_temporal_huber": {
+      "improvement_yards": 0.0013980203624399667,
+      "ci95_low_yards": -0.0005487475527608615,
+      "ci95_high_yards": 0.0033831410312972162,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 23,
+      "ties": 0,
+      "losses": 9
+    },
+    "huber_defenders_gaussian_receivers_vs_champion_gaussian": {
+      "improvement_yards": 0.002237806050653879,
+      "ci95_low_yards": -0.004671180791551361,
+      "ci95_high_yards": 0.00905154692493545,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 16,
+      "ties": 0,
+      "losses": 16
+    },
+    "gaussian_defenders_huber_receivers_vs_champion_temporal_huber": {
+      "improvement_yards": -0.0022313055164635,
+      "ci95_low_yards": -0.009024195866948656,
+      "ci95_high_yards": 0.004648238277393492,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 16,
+      "ties": 0,
+      "losses": 16
+    },
+    "gaussian_defenders_huber_receivers_vs_champion_gaussian": {
+      "improvement_yards": -0.0013915198282495878,
+      "ci95_low_yards": -0.003381365041585575,
+      "ci95_high_yards": 0.0005478173087183754,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 9,
+      "ties": 0,
+      "losses": 23
+    },
+    "huber_defenders_gaussian_receivers_vs_gaussian_defenders_huber_receivers": {
+      "improvement_yards": 0.0036293258789034666,
+      "ci95_low_yards": -0.0028418174997643765,
+      "ci95_high_yards": 0.010060154804388306,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 15,
+      "ties": 0,
+      "losses": 17
+    },
+    "champion_temporal_huber_vs_champion_gaussian": {
+      "improvement_yards": 0.0008397856882139121,
+      "ci95_low_yards": -0.0071081468603031205,
+      "ci95_high_yards": 0.008714862967159415,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 17,
+      "ties": 0,
+      "losses": 15
+    }
+  },
+  "slices": [
+    {
+      "role": "Defensive Coverage",
+      "future_frames": "11\u201348",
+      "rows": 12532,
+      "sse": {
+        "champion_temporal_huber": 22956.901313555667,
+        "champion_gaussian": 23289.19482148353,
+        "huber_defenders_gaussian_receivers": 22956.901313555667,
+        "gaussian_defenders_huber_receivers": 23289.19482148353
+      },
+      "within_slice_rmse": {
+        "champion_temporal_huber": 0.9570429815295026,
+        "champion_gaussian": 0.963944536186135,
+        "huber_defenders_gaussian_receivers": 0.9570429815295026,
+        "gaussian_defenders_huber_receivers": 0.963944536186135
+      },
+      "pooled_gain_contribution_yards": {
+        "huber_defenders_gaussian_receivers_vs_champion_temporal_huber": 0.0,
+        "huber_defenders_gaussian_receivers_vs_champion_gaussian": 0.002764904597999089,
+        "gaussian_defenders_huber_receivers_vs_champion_temporal_huber": -0.002756872911398275,
+        "gaussian_defenders_huber_receivers_vs_champion_gaussian": 0.0,
+        "huber_defenders_gaussian_receivers_vs_gaussian_defenders_huber_receivers": 0.0027608922716950697,
+        "champion_temporal_huber_vs_champion_gaussian": 0.002760873555297626
+      }
+    },
+    {
+      "role": "Defensive Coverage",
+      "future_frames": "1\u201310",
+      "rows": 32260,
+      "sse": {
+        "champion_temporal_huber": 1812.981985658581,
+        "champion_gaussian": 1749.6338956565644,
+        "huber_defenders_gaussian_receivers": 1812.981985658581,
+        "gaussian_defenders_huber_receivers": 1749.6338956565644
+      },
+      "within_slice_rmse": {
+        "champion_temporal_huber": 0.1676291585781533,
+        "champion_gaussian": 0.16467452237907812,
+        "huber_defenders_gaussian_receivers": 0.1676291585781533,
+        "gaussian_defenders_huber_receivers": 0.16467452237907812
+      },
+      "pooled_gain_contribution_yards": {
+        "huber_defenders_gaussian_receivers_vs_champion_temporal_huber": 0.0,
+        "huber_defenders_gaussian_receivers_vs_champion_gaussian": -0.0005270985473452578,
+        "gaussian_defenders_huber_receivers_vs_champion_temporal_huber": 0.0005255673949347605,
+        "gaussian_defenders_huber_receivers_vs_champion_gaussian": 0.0,
+        "huber_defenders_gaussian_receivers_vs_gaussian_defenders_huber_receivers": -0.0005263336416165559,
+        "champion_temporal_huber_vs_champion_gaussian": -0.0005263300735419427
+      }
+    },
+    {
+      "role": "Targeted Receiver",
+      "future_frames": "11\u201348",
+      "rows": 4066,
+      "sse": {
+        "champion_temporal_huber": 3570.2205857740146,
+        "champion_gaussian": 3440.5414467970386,
+        "huber_defenders_gaussian_receivers": 3440.5414467970386,
+        "gaussian_defenders_huber_receivers": 3570.2205857740146
+      },
+      "within_slice_rmse": {
+        "champion_temporal_huber": 0.6625960459732996,
+        "champion_gaussian": 0.6504511891626902,
+        "huber_defenders_gaussian_receivers": 0.6504511891626902,
+        "gaussian_defenders_huber_receivers": 0.6625960459732996
+      },
+      "pooled_gain_contribution_yards": {
+        "huber_defenders_gaussian_receivers_vs_champion_temporal_huber": 0.0010799644978432437,
+        "huber_defenders_gaussian_receivers_vs_champion_gaussian": 0.0,
+        "gaussian_defenders_huber_receivers_vs_champion_temporal_huber": 0.0,
+        "gaussian_defenders_huber_receivers_vs_champion_gaussian": -0.0010749428641595212,
+        "huber_defenders_gaussian_receivers_vs_gaussian_defenders_huber_receivers": 0.0010774514820774946,
+        "champion_temporal_huber_vs_champion_gaussian": -0.0010774441779134126
+      }
+    },
+    {
+      "role": "Targeted Receiver",
+      "future_frames": "1\u201310",
+      "rows": 13900,
+      "sse": {
+        "champion_temporal_huber": 462.42202951585614,
+        "champion_gaussian": 424.23076420126296,
+        "huber_defenders_gaussian_receivers": 424.23076420126296,
+        "gaussian_defenders_huber_receivers": 462.42202951585614
+      },
+      "within_slice_rmse": {
+        "champion_temporal_huber": 0.12897242322995942,
+        "champion_gaussian": 0.12353177498805766,
+        "huber_defenders_gaussian_receivers": 0.12353177498805766,
+        "gaussian_defenders_huber_receivers": 0.12897242322995942
+      },
+      "pooled_gain_contribution_yards": {
+        "huber_defenders_gaussian_receivers_vs_champion_temporal_huber": 0.00031805586459666144,
+        "huber_defenders_gaussian_receivers_vs_champion_gaussian": 0.0,
+        "gaussian_defenders_huber_receivers_vs_champion_temporal_huber": 0.0,
+        "gaussian_defenders_huber_receivers_vs_champion_gaussian": -0.00031657696409006727,
+        "huber_defenders_gaussian_receivers_vs_gaussian_defenders_huber_receivers": 0.0003173157667474112,
+        "champion_temporal_huber_vs_champion_gaussian": -0.0003173136156283449
+      }
+    }
+  ],
+  "stronger_reference": "champion_temporal_huber",
+  "practical_gain_target_yards": 0.005,
+  "pooled_rmse_target_yards": 0.47403334227097266,
+  "gain_over_stronger_reference_yards": 0.0013980203624399667,
+  "fraction_of_target": 0.27960407248799335,
+  "remaining_gain_yards": 0.0036019796375600334,
+  "code_sha256": "cb7c671ce874d952082b7d6ff9f43e77ff526dc310bf656371d9b8144aeb53d8",
+  "shared_scoring_sha256": "a29b8b3486cfec61b9607869a66b9f4527f9176790bb1806a020b5fc5fbe8b9a"
+}

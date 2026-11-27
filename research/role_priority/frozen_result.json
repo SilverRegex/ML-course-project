@@ -1,0 +1,68 @@
+{
+  "protocol_commit": "e04ccb4",
+  "script_sha256": "9ce31ae8195195b7f340e3c043e200e417ac26029b84581118e778cc3cd774b3",
+  "base_checkpoint_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "base_predictions_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+  "normalization_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "raw_hash": {
+    "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "train_rows_by_role": [
+    356646,
+    142203
+  ],
+  "development_rows": 62758,
+  "development_games": 32,
+  "base_replay_max_difference_yards": 8.827290471913329e-07,
+  "scores": {
+    "champion": 0.4790333422746576,
+    "shared": 0.4784613310281527,
+    "role": 0.47852799396318507
+  },
+  "paired_games": {
+    "shared_vs_champion": {
+      "improvement_yards": 0.000572011246504911,
+      "ci95_low_yards": 6.0212012096996784e-05,
+      "ci95_high_yards": 0.0011203560655518123,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    },
+    "role_vs_champion": {
+      "improvement_yards": 0.000505348311472531,
+      "ci95_low_yards": -3.180626645759021e-05,
+      "ci95_high_yards": 0.0010848784173125706,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    },
+    "role_vs_shared": {
+      "improvement_yards": -6.666293503237997e-05,
+      "ci95_low_yards": -0.0002909316707573481,
+      "ci95_high_yards": 0.00015760638920855606,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    }
+  },
+  "per_role": {
+    "champion": [
+      0.5258316890565637,
+      0.33500722397509186
+    ],
+    "shared": [
+      0.5253779502378779,
+      0.33392487003639637
+    ],
+    "role": [
+      0.5252236258066518,
+      0.33486249535357643
+    ]
+  },
+  "predictions_sha256": "042da636e9513bee591f75d3cdba72e5b35e6e8d55026f6cc9732af91c8a0a3a",
+  "coefficients_sha256": "92072c19f2a0dfcf80ceae856cb8d005ea77c706e9365248877cbda0b2e8a697",
+  "seconds": 77.99055717512965,
+  "threads": 8
+}

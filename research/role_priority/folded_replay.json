@@ -1,0 +1,17 @@
+{
+  "model": "single unchanged champion inference graph",
+  "source_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "training_rows": 498849,
+  "development_rows": 62758,
+  "seed": 0,
+  "pass_number": 120,
+  "modified_tensors": [
+    "head.head_mu.0.weight",
+    "head.head_mu.0.bias"
+  ],
+  "parameter_count": 5005452,
+  "score_rmse_yards": 0.47846133223283727,
+  "unfused_score_rmse_yards": 0.4784613310281527,
+  "folded_checkpoint_sha256": "f8aef7215104ef974fff6cf42b16dfaf42308b2bed6723d88009943d2f6b1b09",
+  "method": "Training-only true-release ridge correction folded into the point head; fixed normalization. The 32-game development set is not independent confirmation."
+}

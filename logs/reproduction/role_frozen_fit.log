@@ -1,0 +1,9 @@
+training 0 of 196 3.3 s
+training 30 of 196 11.9 s
+training 60 of 196 21.2 s
+training 90 of 196 30.6 s
+training 120 of 196 40.0 s
+training 150 of 196 49.4 s
+training 180 of 196 58.9 s
+validation 0 of 25 64.6 s
+{"champion": 0.4790333422746576, "shared": 0.4784613310281527, "role": 0.47852799396318507}
