@@ -1,0 +1,9 @@
+{
+  "raw_rows": 62758,
+  "games": 32,
+  "verified_scores": 45,
+  "verified_intervals": 72,
+  "max_score_difference_yards": 1.1102230246251565e-16,
+  "result_sha256": "b294c89185d67af4a9d53c12cd315b645097b478941847776711d44794d7dc5c",
+  "owned_bytes_excluding_verification": 13003038
+}
