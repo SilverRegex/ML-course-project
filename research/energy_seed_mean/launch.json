@@ -1,0 +1,31 @@
+{
+  "pid": 4109240,
+  "session": 4109240,
+  "utc": "2026-11-27T19:58:46.337896+00:00",
+  "cmd": [
+    "taskset",
+    "-c",
+    "66-67",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "-Bu",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/energy_seed_mean/evaluate.py",
+    "watch"
+  ],
+  "cpu_only": true,
+  "poll_seconds": 60,
+  "script_sha256": "701395bcb5d0d6b21ee6a04d0fef56385b822c9f1561fbde9a93fd70dff71204",
+  "initial_status": {
+    "stage": "waiting",
+    "utc": "2026-11-27T19:58:46Z",
+    "pid": 4109240,
+    "energy_seeds": {
+      "1": "waiting_for_corridor",
+      "2": "waiting_for_corridor"
+    },
+    "comparator": "waiting_for_both_seeds",
+    "heartbeat_age_seconds": {
+      "role_energy_confirmation": 11,
+      "seed_ensemble": 11
+    }
+  }
+}
