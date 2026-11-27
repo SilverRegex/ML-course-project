@@ -1,0 +1,516 @@
+{
+  "mode": "production",
+  "execution_only": false,
+  "plan_sha256": "4512180a93b0d038b67e531413a902192ba68a046a66f88392566811d77a7029",
+  "protocol_sha256": "9deeb2cdb30438373c985e1d7552217222c4191b5bcd781ff7d1bc36551ef005",
+  "source_checkpoint_sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+  "train_plays": 12544,
+  "dev_plays": 1559,
+  "train_games": 240,
+  "dev_games": 32,
+  "raw_dev_rows": 62758,
+  "train_rows": 498849,
+  "raw_dev_sha256": {
+    "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "forecasts_sha256": {
+    "energy_frozen": "0b30a6959f13f303679c7bcf97bfb8d34aa18264291e04339278cc19e860e5df",
+    "energy_end_to_end": "d0c2dab7a667c890e444788cb8e37a2998e066d0886bdfb41413433ff8d93187",
+    "mean_mse": "9904b4eaed188d954a44a3d9e17ab7b8ab41d6606704dec0aca9cfaec3aecc9b"
+  },
+  "fits": {
+    "energy_frozen": {
+      "initial_sha256": "ddf0917a7bf8d77452b17cd1b49a30daf7e8d8b285bea155a74916dc9dd21f90",
+      "model_state_sha256": "1e849e79e3c66968bbf6db0eca08e2ce58a2fe6794479c17a71be79e4f0a6d1a",
+      "checkpoint_sha256": "7857df87f9e8a431ad5a1b81f4006545eade4660fc673ffc78a758a2553f0976",
+      "updates": 1568,
+      "shuffle_sha256": "e2265679e6c2ac49aafafc0917e8ed94af97917ce9e2b50618c2a03bd3591329",
+      "history": [
+        {
+          "pass_number": 1,
+          "requested_rows": 498849,
+          "objective": 0.2277240733289246
+        },
+        {
+          "pass_number": 2,
+          "requested_rows": 498849,
+          "objective": 0.22589258617148872
+        },
+        {
+          "pass_number": 3,
+          "requested_rows": 498849,
+          "objective": 0.22557594788195387
+        },
+        {
+          "pass_number": 4,
+          "requested_rows": 498849,
+          "objective": 0.22538813193059093
+        },
+        {
+          "pass_number": 5,
+          "requested_rows": 498849,
+          "objective": 0.22520951741109962
+        },
+        {
+          "pass_number": 6,
+          "requested_rows": 498849,
+          "objective": 0.22497895501612825
+        },
+        {
+          "pass_number": 7,
+          "requested_rows": 498849,
+          "objective": 0.22486333613947443
+        },
+        {
+          "pass_number": 8,
+          "requested_rows": 498849,
+          "objective": 0.22475442954836872
+        }
+      ],
+      "gradient_max_unclipped": {
+        "encoder_stem": 0.0,
+        "player_attention": 0.0,
+        "native_decoder": 0.0,
+        "role_adapters": 0.0,
+        "probability_readout": 0.019266314506730355,
+        "velocity_readout": 0.1725990053078866
+      },
+      "centered_offset_max_yards": 4.440892098500626e-16,
+      "changed_tensors": [
+        "head.hidden.0.weight",
+        "head.hidden.0.bias",
+        "head.velocities.weight",
+        "head.velocities.bias",
+        "head.logits.weight",
+        "head.logits.bias"
+      ],
+      "parameters": 5021264,
+      "head_parameters": 4324,
+      "seconds": 1005.6942852884531
+    },
+    "energy_end_to_end": {
+      "initial_sha256": "ddf0917a7bf8d77452b17cd1b49a30daf7e8d8b285bea155a74916dc9dd21f90",
+      "model_state_sha256": "911f40266ac734419ac2a9615a0ea02eb571f7f0ef147a0ab368961aba0dad50",
+      "checkpoint_sha256": "9627831ac6cb93b29e7a036aa10e09abc97e40731e657dec5f6dbc02bcfc7f12",
+      "updates": 1568,
+      "shuffle_sha256": "e2265679e6c2ac49aafafc0917e8ed94af97917ce9e2b50618c2a03bd3591329",
+      "history": [
+        {
+          "pass_number": 1,
+          "requested_rows": 498849,
+          "objective": 0.22741946376945785
+        },
+        {
+          "pass_number": 2,
+          "requested_rows": 498849,
+          "objective": 0.2189890666517161
+        },
+        {
+          "pass_number": 3,
+          "requested_rows": 498849,
+          "objective": 0.21390842694279588
+        },
+        {
+          "pass_number": 4,
+          "requested_rows": 498849,
+          "objective": 0.20923945998963114
+        },
+        {
+          "pass_number": 5,
+          "requested_rows": 498849,
+          "objective": 0.20422545173984952
+        },
+        {
+          "pass_number": 6,
+          "requested_rows": 498849,
+          "objective": 0.1998707018288572
+        },
+        {
+          "pass_number": 7,
+          "requested_rows": 498849,
+          "objective": 0.19508951272159067
+        },
+        {
+          "pass_number": 8,
+          "requested_rows": 498849,
+          "objective": 0.18988906555619164
+        }
+      ],
+      "gradient_max_unclipped": {
+        "encoder_stem": 2.244860267718181,
+        "player_attention": 0.36542238692440654,
+        "native_decoder": 4.40215700483821,
+        "role_adapters": 0.3850278152219043,
+        "probability_readout": 0.024027266816109692,
+        "velocity_readout": 0.19091641354621627
+      },
+      "centered_offset_max_yards": 4.440892098500626e-16,
+      "changed_tensors": [
+        "role.backbone.sequence_stem.stem.weight",
+        "role.backbone.sequence_stem.blocks.0.block.0.weight",
+        "role.backbone.sequence_stem.blocks.0.block.0.bias",
+        "role.backbone.sequence_stem.blocks.0.block.2.weight",
+        "role.backbone.sequence_stem.blocks.0.block.3.weight",
+        "role.backbone.sequence_stem.blocks.0.block.3.bias",
+        "role.backbone.sequence_stem.blocks.0.block.5.weight",
+        "role.backbone.sequence_stem.blocks.1.block.0.weight",
+        "role.backbone.sequence_stem.blocks.1.block.0.bias",
+        "role.backbone.sequence_stem.blocks.1.block.2.weight",
+        "role.backbone.sequence_stem.blocks.1.block.3.weight",
+        "role.backbone.sequence_stem.blocks.1.block.3.bias",
+        "role.backbone.sequence_stem.blocks.1.block.5.weight",
+        "role.backbone.sequence_stem.blocks.2.block.0.weight",
+        "role.backbone.sequence_stem.blocks.2.block.0.bias",
+        "role.backbone.sequence_stem.blocks.2.block.2.weight",
+        "role.backbone.sequence_stem.blocks.2.block.3.weight",
+        "role.backbone.sequence_stem.blocks.2.block.3.bias",
+        "role.backbone.sequence_stem.blocks.2.block.5.weight",
+        "role.backbone.feature_stem.0.weight",
+        "role.backbone.feature_stem.1.weight",
+        "role.backbone.feature_stem.1.bias",
+        "role.backbone.merge_layer.0.weight",
+        "role.backbone.merge_layer.1.weight",
+        "role.backbone.merge_layer.1.bias",
+        "role.backbone.merge_layer.2.block.block.0.weight",
+        "role.backbone.merge_layer.2.block.block.0.bias",
+        "role.backbone.merge_layer.2.block.block.2.weight",
+        "role.backbone.merge_layer.2.block.block.3.weight",
+        "role.backbone.merge_layer.2.block.block.3.bias",
+        "role.backbone.merge_layer.2.block.block.5.weight",
+        "role.backbone.merge_layer.3.block.block.0.weight",
+        "role.backbone.merge_layer.3.block.block.0.bias",
+        "role.backbone.merge_layer.3.block.block.2.weight",
+        "role.backbone.merge_layer.3.block.block.3.weight",
+        "role.backbone.merge_layer.3.block.block.3.bias",
+        "role.backbone.merge_layer.3.block.block.5.weight",
+        "role.backbone.merge_layer.4.weight",
+        "role.backbone.merge_layer.4.bias",
+        "role.backbone.encoder.layers.0.self_attn.in_proj_weight",
+        "role.backbone.encoder.layers.0.self_attn.in_proj_bias",
+        "role.backbone.encoder.layers.0.self_attn.out_proj.weight",
+        "role.backbone.encoder.layers.0.self_attn.out_proj.bias",
+        "role.backbone.encoder.layers.0.linear1_w1.weight",
+        "role.backbone.encoder.layers.0.linear1_w1.bias",
+        "role.backbone.encoder.layers.0.linear1_w2.weight",
+        "role.backbone.encoder.layers.0.linear1_w2.bias",
+        "role.backbone.encoder.layers.0.linear2.weight",
+        "role.backbone.encoder.layers.0.linear2.bias",
+        "role.backbone.encoder.layers.0.norm1.weight",
+        "role.backbone.encoder.layers.0.norm1.bias",
+        "role.backbone.encoder.layers.0.norm2.weight",
+        "role.backbone.encoder.layers.0.norm2.bias",
+        "role.backbone.encoder.layers.1.self_attn.in_proj_weight",
+        "role.backbone.encoder.layers.1.self_attn.in_proj_bias",
+        "role.backbone.encoder.layers.1.self_attn.out_proj.weight",
+        "role.backbone.encoder.layers.1.self_attn.out_proj.bias",
+        "role.backbone.encoder.layers.1.linear1_w1.weight",
+        "role.backbone.encoder.layers.1.linear1_w1.bias",
+        "role.backbone.encoder.layers.1.linear1_w2.weight",
+        "role.backbone.encoder.layers.1.linear1_w2.bias",
+        "role.backbone.encoder.layers.1.linear2.weight",
+        "role.backbone.encoder.layers.1.linear2.bias",
+        "role.backbone.encoder.layers.1.norm1.weight",
+        "role.backbone.encoder.layers.1.norm1.bias",
+        "role.backbone.encoder.layers.1.norm2.weight",
+        "role.backbone.encoder.layers.1.norm2.bias",
+        "role.backbone.encoder.layers.2.self_attn.in_proj_weight",
+        "role.backbone.encoder.layers.2.self_attn.in_proj_bias",
+        "role.backbone.encoder.layers.2.self_attn.out_proj.weight",
+        "role.backbone.encoder.layers.2.self_attn.out_proj.bias",
+        "role.backbone.encoder.layers.2.linear1_w1.weight",
+        "role.backbone.encoder.layers.2.linear1_w1.bias",
+        "role.backbone.encoder.layers.2.linear1_w2.weight",
+        "role.backbone.encoder.layers.2.linear1_w2.bias",
+        "role.backbone.encoder.layers.2.linear2.weight",
+        "role.backbone.encoder.layers.2.linear2.bias",
+        "role.backbone.encoder.layers.2.norm1.weight",
+        "role.backbone.encoder.layers.2.norm1.bias",
+        "role.backbone.encoder.layers.2.norm2.weight",
+        "role.backbone.encoder.layers.2.norm2.bias",
+        "role.backbone.pred_sequence_layer.0.weight",
+        "role.backbone.pred_sequence_layer.0.bias",
+        "role.backbone.head.model.0.block.block.0.weight",
+        "role.backbone.head.model.0.block.block.0.bias",
+        "role.backbone.head.model.0.block.block.2.weight",
+        "role.backbone.head.model.0.block.block.3.weight",
+        "role.backbone.head.model.0.block.block.3.bias",
+        "role.backbone.head.model.0.block.block.5.weight",
+        "role.backbone.head.model.1.block.block.0.weight",
+        "role.backbone.head.model.1.block.block.0.bias",
+        "role.backbone.head.model.1.block.block.2.weight",
+        "role.backbone.head.model.1.block.block.3.weight",
+        "role.backbone.head.model.1.block.block.3.bias",
+        "role.backbone.head.model.1.block.block.5.weight",
+        "role.backbone.head.head_mu.0.weight",
+        "role.backbone.head.head_mu.0.bias",
+        "role.adapters.defender.0.weight",
+        "role.adapters.defender.0.bias",
+        "role.adapters.defender.2.weight",
+        "role.adapters.defender.2.bias",
+        "role.adapters.receiver.0.weight",
+        "role.adapters.receiver.0.bias",
+        "role.adapters.receiver.2.weight",
+        "role.adapters.receiver.2.bias",
+        "head.hidden.0.weight",
+        "head.hidden.0.bias",
+        "head.velocities.weight",
+        "head.velocities.bias",
+        "head.logits.weight",
+        "head.logits.bias"
+      ],
+      "parameters": 5021264,
+      "head_parameters": 4324,
+      "seconds": 2336.6354007795453
+    },
+    "mean_mse": {
+      "initial_sha256": "ddf0917a7bf8d77452b17cd1b49a30daf7e8d8b285bea155a74916dc9dd21f90",
+      "model_state_sha256": "4c1acd6764123752803347a211deef169102a73c85e6b2966e6adc16c7ba6598",
+      "checkpoint_sha256": "e0f1b9a968ddc2a8d058d3d74d5bc8dc0c93978a96fa0bf53786dda597c8f766",
+      "updates": 1568,
+      "shuffle_sha256": "e2265679e6c2ac49aafafc0917e8ed94af97917ce9e2b50618c2a03bd3591329",
+      "history": [
+        {
+          "pass_number": 1,
+          "requested_rows": 498849,
+          "objective": 0.1896857086674247
+        },
+        {
+          "pass_number": 2,
+          "requested_rows": 498849,
+          "objective": 0.17204864512292584
+        },
+        {
+          "pass_number": 3,
+          "requested_rows": 498849,
+          "objective": 0.16005761493442272
+        },
+        {
+          "pass_number": 4,
+          "requested_rows": 498849,
+          "objective": 0.14927272141416467
+        },
+        {
+          "pass_number": 5,
+          "requested_rows": 498849,
+          "objective": 0.1397720129176133
+        },
+        {
+          "pass_number": 6,
+          "requested_rows": 498849,
+          "objective": 0.1317606387325858
+        },
+        {
+          "pass_number": 7,
+          "requested_rows": 498849,
+          "objective": 0.12242801527669295
+        },
+        {
+          "pass_number": 8,
+          "requested_rows": 498849,
+          "objective": 0.11466795270791752
+        }
+      ],
+      "gradient_max_unclipped": {
+        "encoder_stem": 6.751980891597838,
+        "player_attention": 1.336195095071591,
+        "native_decoder": 9.534920043385315,
+        "role_adapters": 0.8301138285255889,
+        "probability_readout": 0.0,
+        "velocity_readout": 0.0
+      },
+      "centered_offset_max_yards": 0.0,
+      "changed_tensors": [
+        "role.backbone.sequence_stem.stem.weight",
+        "role.backbone.sequence_stem.blocks.0.block.0.weight",
+        "role.backbone.sequence_stem.blocks.0.block.0.bias",
+        "role.backbone.sequence_stem.blocks.0.block.2.weight",
+        "role.backbone.sequence_stem.blocks.0.block.3.weight",
+        "role.backbone.sequence_stem.blocks.0.block.3.bias",
+        "role.backbone.sequence_stem.blocks.0.block.5.weight",
+        "role.backbone.sequence_stem.blocks.1.block.0.weight",
+        "role.backbone.sequence_stem.blocks.1.block.0.bias",
+        "role.backbone.sequence_stem.blocks.1.block.2.weight",
+        "role.backbone.sequence_stem.blocks.1.block.3.weight",
+        "role.backbone.sequence_stem.blocks.1.block.3.bias",
+        "role.backbone.sequence_stem.blocks.1.block.5.weight",
+        "role.backbone.sequence_stem.blocks.2.block.0.weight",
+        "role.backbone.sequence_stem.blocks.2.block.0.bias",
+        "role.backbone.sequence_stem.blocks.2.block.2.weight",
+        "role.backbone.sequence_stem.blocks.2.block.3.weight",
+        "role.backbone.sequence_stem.blocks.2.block.3.bias",
+        "role.backbone.sequence_stem.blocks.2.block.5.weight",
+        "role.backbone.feature_stem.0.weight",
+        "role.backbone.feature_stem.1.weight",
+        "role.backbone.feature_stem.1.bias",
+        "role.backbone.merge_layer.0.weight",
+        "role.backbone.merge_layer.1.weight",
+        "role.backbone.merge_layer.1.bias",
+        "role.backbone.merge_layer.2.block.block.0.weight",
+        "role.backbone.merge_layer.2.block.block.0.bias",
+        "role.backbone.merge_layer.2.block.block.2.weight",
+        "role.backbone.merge_layer.2.block.block.3.weight",
+        "role.backbone.merge_layer.2.block.block.3.bias",
+        "role.backbone.merge_layer.2.block.block.5.weight",
+        "role.backbone.merge_layer.3.block.block.0.weight",
+        "role.backbone.merge_layer.3.block.block.0.bias",
+        "role.backbone.merge_layer.3.block.block.2.weight",
+        "role.backbone.merge_layer.3.block.block.3.weight",
+        "role.backbone.merge_layer.3.block.block.3.bias",
+        "role.backbone.merge_layer.3.block.block.5.weight",
+        "role.backbone.merge_layer.4.weight",
+        "role.backbone.merge_layer.4.bias",
+        "role.backbone.encoder.layers.0.self_attn.in_proj_weight",
+        "role.backbone.encoder.layers.0.self_attn.in_proj_bias",
+        "role.backbone.encoder.layers.0.self_attn.out_proj.weight",
+        "role.backbone.encoder.layers.0.self_attn.out_proj.bias",
+        "role.backbone.encoder.layers.0.linear1_w1.weight",
+        "role.backbone.encoder.layers.0.linear1_w1.bias",
+        "role.backbone.encoder.layers.0.linear1_w2.weight",
+        "role.backbone.encoder.layers.0.linear1_w2.bias",
+        "role.backbone.encoder.layers.0.linear2.weight",
+        "role.backbone.encoder.layers.0.linear2.bias",
+        "role.backbone.encoder.layers.0.norm1.weight",
+        "role.backbone.encoder.layers.0.norm1.bias",
+        "role.backbone.encoder.layers.0.norm2.weight",
+        "role.backbone.encoder.layers.0.norm2.bias",
+        "role.backbone.encoder.layers.1.self_attn.in_proj_weight",
+        "role.backbone.encoder.layers.1.self_attn.in_proj_bias",
+        "role.backbone.encoder.layers.1.self_attn.out_proj.weight",
+        "role.backbone.encoder.layers.1.self_attn.out_proj.bias",
+        "role.backbone.encoder.layers.1.linear1_w1.weight",
+        "role.backbone.encoder.layers.1.linear1_w1.bias",
+        "role.backbone.encoder.layers.1.linear1_w2.weight",
+        "role.backbone.encoder.layers.1.linear1_w2.bias",
+        "role.backbone.encoder.layers.1.linear2.weight",
+        "role.backbone.encoder.layers.1.linear2.bias",
+        "role.backbone.encoder.layers.1.norm1.weight",
+        "role.backbone.encoder.layers.1.norm1.bias",
+        "role.backbone.encoder.layers.1.norm2.weight",
+        "role.backbone.encoder.layers.1.norm2.bias",
+        "role.backbone.encoder.layers.2.self_attn.in_proj_weight",
+        "role.backbone.encoder.layers.2.self_attn.in_proj_bias",
+        "role.backbone.encoder.layers.2.self_attn.out_proj.weight",
+        "role.backbone.encoder.layers.2.self_attn.out_proj.bias",
+        "role.backbone.encoder.layers.2.linear1_w1.weight",
+        "role.backbone.encoder.layers.2.linear1_w1.bias",
+        "role.backbone.encoder.layers.2.linear1_w2.weight",
+        "role.backbone.encoder.layers.2.linear1_w2.bias",
+        "role.backbone.encoder.layers.2.linear2.weight",
+        "role.backbone.encoder.layers.2.linear2.bias",
+        "role.backbone.encoder.layers.2.norm1.weight",
+        "role.backbone.encoder.layers.2.norm1.bias",
+        "role.backbone.encoder.layers.2.norm2.weight",
+        "role.backbone.encoder.layers.2.norm2.bias",
+        "role.backbone.pred_sequence_layer.0.weight",
+        "role.backbone.pred_sequence_layer.0.bias",
+        "role.backbone.head.model.0.block.block.0.weight",
+        "role.backbone.head.model.0.block.block.0.bias",
+        "role.backbone.head.model.0.block.block.2.weight",
+        "role.backbone.head.model.0.block.block.3.weight",
+        "role.backbone.head.model.0.block.block.3.bias",
+        "role.backbone.head.model.0.block.block.5.weight",
+        "role.backbone.head.model.1.block.block.0.weight",
+        "role.backbone.head.model.1.block.block.0.bias",
+        "role.backbone.head.model.1.block.block.2.weight",
+        "role.backbone.head.model.1.block.block.3.weight",
+        "role.backbone.head.model.1.block.block.3.bias",
+        "role.backbone.head.model.1.block.block.5.weight",
+        "role.backbone.head.head_mu.0.weight",
+        "role.backbone.head.head_mu.0.bias",
+        "role.adapters.defender.0.weight",
+        "role.adapters.defender.0.bias",
+        "role.adapters.defender.2.weight",
+        "role.adapters.defender.2.bias",
+        "role.adapters.receiver.0.weight",
+        "role.adapters.receiver.0.bias",
+        "role.adapters.receiver.2.weight",
+        "role.adapters.receiver.2.bias"
+      ],
+      "parameters": 5021264,
+      "head_parameters": 4324,
+      "seconds": 2206.128555588424
+    }
+  },
+  "diagnostics": {
+    "energy_frozen": {
+      "max_center_error_yards": 2.220446049250313e-16,
+      "max_served_vs_native_yards": 0.0,
+      "max_abs_centered_velocity_yards_per_second": 2.107958940712086,
+      "mean_pair_separation_yards": 0.44316963809229487,
+      "mean_entropy_nats": 1.3828545201567495,
+      "exp_mean_entropy": 3.986264274047832
+    },
+    "energy_end_to_end": {
+      "max_center_error_yards": 1.6653345369377348e-16,
+      "max_served_vs_native_yards": 0.0,
+      "max_abs_centered_velocity_yards_per_second": 1.5809733622050386,
+      "mean_pair_separation_yards": 0.3705306506609571,
+      "mean_entropy_nats": 1.3849384820047874,
+      "exp_mean_entropy": 3.994580158694727
+    },
+    "mean_mse": {
+      "max_center_error_yards": 0.0,
+      "max_served_vs_native_yards": 0.0,
+      "max_abs_centered_velocity_yards_per_second": 0.34999998705412544,
+      "mean_pair_separation_yards": 0.633476099410398,
+      "mean_entropy_nats": 1.3862943611198906,
+      "exp_mean_entropy": 4.0
+    }
+  },
+  "raw_rmse_yards": {
+    "energy_frozen": 0.4770166081202262,
+    "energy_end_to_end": 0.49525177631447687,
+    "mean_mse": 0.4958742376568218
+  },
+  "raw_player_energy_yards": {
+    "energy_frozen": 0.2427270132203337,
+    "energy_end_to_end": 0.2517370334030665,
+    "mean_mse": 0.26451389491227273
+  },
+  "frozen_vs_verified_role_max_yards": 8.827290471913329e-07,
+  "paired_game_gains": {
+    "energy_end_to_end_vs_energy_frozen": {
+      "improvement_yards": -0.01823516819425064,
+      "ci95_low_yards": -0.03608300334200398,
+      "ci95_high_yards": -0.0025301411403918705,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    },
+    "energy_end_to_end_vs_mean_mse": {
+      "improvement_yards": 0.0006224613423449488,
+      "ci95_low_yards": -0.007040626534081658,
+      "ci95_high_yards": 0.006934109038249131,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    }
+  },
+  "cpu_affinities": {
+    "energy_frozen": [
+      60,
+      61,
+      62,
+      63
+    ],
+    "energy_end_to_end": [
+      64,
+      65,
+      66,
+      67
+    ],
+    "mean_mse": [
+      68,
+      69,
+      70,
+      71
+    ]
+  },
+  "production_gain_vs_mse_at_least_0_005": false,
+  "production_point_target_met": false,
+  "implementation_sha256": {
+    "model.py": "7c9855aa452a36e774ab1eab605c217188deceede0c5203827324414eefca1ed",
+    "experiment.py": "a7e264a5a9dd0f2ad12c6d89eaaa57ef1d90f5ed1a8e58cfd0757093e747f87c"
+  }
+}
