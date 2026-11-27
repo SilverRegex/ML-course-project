@@ -1,0 +1,372 @@
+{
+  "scores": {
+    "all": {
+      "rows": 62758,
+      "rmse_yards": {
+        "gls": 0.4774979732315146,
+        "mse": 0.4776572827930312,
+        "native": 0.47903334227097266
+      }
+    },
+    "defenders": {
+      "rows": 44792,
+      "rmse_yards": {
+        "gls": 0.5243367143390646,
+        "mse": 0.5244895401713986,
+        "native": 0.5258316890491024
+      }
+    },
+    "receivers": {
+      "rows": 17966,
+      "rmse_yards": {
+        "gls": 0.3331874612028638,
+        "mse": 0.33338536159382043,
+        "native": 0.335007223985884
+      }
+    },
+    "early": {
+      "rows": 46160,
+      "rmse_yards": {
+        "gls": 0.15620643597482156,
+        "mse": 0.15627223805046858,
+        "native": 0.15699338810239327
+      }
+    },
+    "late": {
+      "rows": 16598,
+      "rmse_yards": {
+        "gls": 0.8912005724315507,
+        "mse": 0.8914912354932231,
+        "native": 0.893927275336806
+      }
+    },
+    "early_defenders": {
+      "rows": 32260,
+      "rmse_yards": {
+        "gls": 0.1667101420998907,
+        "mse": 0.1667714523214525,
+        "native": 0.1676291585781533
+      }
+    },
+    "late_defenders": {
+      "rows": 12532,
+      "rmse_yards": {
+        "gls": 0.954521245295068,
+        "mse": 0.9547937358004557,
+        "native": 0.9570429815295026
+      }
+    },
+    "early_receivers": {
+      "rows": 13900,
+      "rmse_yards": {
+        "gls": 0.12856320664482934,
+        "mse": 0.1286441948585269,
+        "native": 0.12897242322995942
+      }
+    },
+    "late_receivers": {
+      "rows": 4066,
+      "rmse_yards": {
+        "gls": 0.6588026898848731,
+        "mse": 0.6591909064142685,
+        "native": 0.6625960459732996
+      }
+    }
+  },
+  "comparisons": {
+    "gls_vs_mse": {
+      "improvement_yards": 0.00015930956151660736,
+      "ci95_low_yards": 7.419714993347065e-05,
+      "ci95_high_yards": 0.00025622344512606917,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 23,
+      "ties": 0,
+      "losses": 9
+    },
+    "gls_vs_native": {
+      "improvement_yards": 0.0015353690394580566,
+      "ci95_low_yards": -1.1790439492481503e-06,
+      "ci95_high_yards": 0.0030439359982591713,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 21,
+      "ties": 0,
+      "losses": 11
+    },
+    "mse_vs_native": {
+      "improvement_yards": 0.0013760594779414492,
+      "ci95_low_yards": -0.000143624813205756,
+      "ci95_high_yards": 0.0028520873766319154,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 21,
+      "ties": 0,
+      "losses": 11
+    }
+  },
+  "training": {
+    "protocol_sha256": "75b7a80eace388dca29d7698766e9af6bf03fb817c2118965734f6cae4139534",
+    "source_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+    "matrices_sha256": "062df5459c09f83cc0af153ed06e0ad595479176bd2864277940e3f681eab463",
+    "updates_per_arm": 588,
+    "trainable": 407362,
+    "total_parameters": 5005452,
+    "identical_control_state_to_archive": true,
+    "packed_parity_yards_normalized": 0.0,
+    "epochs": [
+      {
+        "pass_number": 121,
+        "order_sha256": "fef34a33173167a6e5a5cb6df4a304313de5ea8b2f931f265fbdef466965c4d7",
+        "candidate_positives": 7868,
+        "target_rows": 498849,
+        "candidate_shift_sha256": "32df83e6c0ca33cb6331529b23cd17af372ce259c823e1b7ba724447bd158e5d",
+        "actual_shift_sha256": "c7ed01f07cdc4b4dcc076f195492aa8e5c1807b4aaa7ed597c0ccb77981f9a04",
+        "field_axes_rounded_sha256": "59191d17cb15a145e2ef624dcfa6160da56709c3f145292a2960b6ad0605e8ed",
+        "defender_rows": 356646,
+        "control_mse": 0.21742124029794907,
+        "gls_mse": 0.21732068380469458,
+        "gls_objective": 0.12200297823512095
+      },
+      {
+        "pass_number": 122,
+        "order_sha256": "ea1f9e5afb1a4e9d537e8e49eae5203cef6f880542afd8e303a5c40e62e7c054",
+        "candidate_positives": 7837,
+        "target_rows": 498849,
+        "candidate_shift_sha256": "2ebc449c1bc34b0db0505184e3ddbbd8fe9b83f33198440e279cfc14f77ec549",
+        "actual_shift_sha256": "c7ed01f07cdc4b4dcc076f195492aa8e5c1807b4aaa7ed597c0ccb77981f9a04",
+        "field_axes_rounded_sha256": "501162952bb5abd23f8fb9ffac683347f8b688eea1467b811bbc1d1495ff817e",
+        "defender_rows": 356646,
+        "control_mse": 0.21526683349631398,
+        "gls_mse": 0.21514905727902625,
+        "gls_objective": 0.12071483164370699
+      },
+      {
+        "pass_number": 123,
+        "order_sha256": "f3e5f02dde38c93a10eac7429dec82e6b941c15220d02612334a9fae26764ce3",
+        "candidate_positives": 7888,
+        "target_rows": 498849,
+        "candidate_shift_sha256": "ed02e988e03244d6e66bba8c8fb7aa8e141622fc8447831533d3d2f166b0f112",
+        "actual_shift_sha256": "c7ed01f07cdc4b4dcc076f195492aa8e5c1807b4aaa7ed597c0ccb77981f9a04",
+        "field_axes_rounded_sha256": "902043ac8817bda06bfff6cb2ab8bca3823c060432b3036613421d76437195b1",
+        "defender_rows": 356646,
+        "control_mse": 0.21445518664287455,
+        "gls_mse": 0.2143318342652912,
+        "gls_objective": 0.12032301961140203
+      }
+    ],
+    "model_sha256": {
+      "gls": "7fd94ef2715cb626dd738ec8de6e1fe254a71c022c7f2945c61b731c448af3a6",
+      "mse": "5a976827e93273699f24d96d96a9da9b8981783ab3318f6b64b01550bae76fa2"
+    },
+    "seconds": 199.79189270734787,
+    "implementation_sha256": {
+      "research/temporal_gls/fit.py": "17d9b97c284581b0442bd4ea471bbaa5d98209f2225933c435f81e70b5cfa8bc",
+      "research/temporal_gls/temporal.py": "d54759026cd18c000c8b26ec3105245163533a74c86a315d6cb4ebcf3e031803",
+      "research/defender_control_variate/train.py": "0772d567b472b7bdfe65e156466a5643d8f09f03ac59e5f7ebbcc99b99d49f0d",
+      "research/decoder_adaptation/run.py": "0646b5d0a0eeca2557f4a1e778d63e508486d030245fbe1e707fda82164a8b31"
+    }
+  },
+  "correlations": {
+    "roles": {
+      "Defensive Coverage": {
+        "trajectories": 28437,
+        "rows": 356646,
+        "empirical_min_eigen_before_projection": 0.006364043608077905,
+        "eigen_range": [
+          0.2547730327060586,
+          16.908362212704475
+        ],
+        "pairs": [
+          {
+            "frames": [
+              1,
+              2
+            ],
+            "tracks": 28437,
+            "raw": 0.8106717612413415,
+            "regularized": 0.6052793508074581
+          },
+          {
+            "frames": [
+              5,
+              6
+            ],
+            "tracks": 28346,
+            "raw": 0.9882367887156382,
+            "regularized": 0.7378457543618783
+          },
+          {
+            "frames": [
+              5,
+              10
+            ],
+            "tracks": 18367,
+            "raw": 0.8841643545535636,
+            "regularized": 0.6585339294438481
+          },
+          {
+            "frames": [
+              10,
+              11
+            ],
+            "tracks": 15229,
+            "raw": 0.9962118778368554,
+            "regularized": 0.7409313678246471
+          },
+          {
+            "frames": [
+              10,
+              20
+            ],
+            "tracks": 3462,
+            "raw": 0.8237599595137829,
+            "regularized": 0.5957918481553031
+          },
+          {
+            "frames": [
+              20,
+              21
+            ],
+            "tracks": 2927,
+            "raw": 0.9982016346261366,
+            "regularized": 0.7172838423610566
+          },
+          {
+            "frames": [
+              30,
+              40
+            ],
+            "tracks": 6,
+            "raw": 0.8339839529428567,
+            "regularized": 0.0
+          },
+          {
+            "frames": [
+              47,
+              48
+            ],
+            "tracks": 0,
+            "raw": 0.0,
+            "regularized": 0.0
+          }
+        ]
+      },
+      "Targeted Receiver": {
+        "trajectories": 12544,
+        "rows": 142203,
+        "empirical_min_eigen_before_projection": 0.013071401734812721,
+        "eigen_range": [
+          0.25980355130110966,
+          14.283842798026733
+        ],
+        "pairs": [
+          {
+            "frames": [
+              1,
+              2
+            ],
+            "tracks": 12544,
+            "raw": 0.8316296064806625,
+            "regularized": 0.6174219805689765
+          },
+          {
+            "frames": [
+              5,
+              6
+            ],
+            "tracks": 12405,
+            "raw": 0.985437006085551,
+            "regularized": 0.7315295256816758
+          },
+          {
+            "frames": [
+              5,
+              10
+            ],
+            "tracks": 6696,
+            "raw": 0.8392798202371922,
+            "regularized": 0.617652880602459
+          },
+          {
+            "frames": [
+              10,
+              11
+            ],
+            "tracks": 5279,
+            "raw": 0.9937548533369833,
+            "regularized": 0.7276722587524419
+          },
+          {
+            "frames": [
+              10,
+              20
+            ],
+            "tracks": 1078,
+            "raw": 0.793681929954137,
+            "regularized": 0.5320827863747267
+          },
+          {
+            "frames": [
+              20,
+              21
+            ],
+            "tracks": 911,
+            "raw": 0.9971736021321923,
+            "regularized": 0.6557448158390959
+          },
+          {
+            "frames": [
+              30,
+              40
+            ],
+            "tracks": 1,
+            "raw": 0.0,
+            "regularized": 0.0
+          },
+          {
+            "frames": [
+              47,
+              48
+            ],
+            "tracks": 0,
+            "raw": 0.0,
+            "regularized": 0.0
+          }
+        ]
+      }
+    },
+    "inputs_sha256": {
+      "train_features.parquet": "684ed0522b8ab53b1ecf12d08bdefa9c26fda470aaf145cb2f75cb54d9914640",
+      "train_labels.parquet": "d8278292c600d18702150643f95f2d65adf4daca42ad0978352ff02259a73c84"
+    },
+    "protocol_sha256": "75b7a80eace388dca29d7698766e9af6bf03fb817c2118965734f6cae4139534",
+    "matrices_sha256": "062df5459c09f83cc0af153ed06e0ad595479176bd2864277940e3f681eab463"
+  },
+  "goal": 0.45,
+  "gap_to_goal": 0.027497973231514594,
+  "raw_sha256": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "control_forecast_parity_max_yards": 0.0,
+  "verification_sha256": {
+    "native_predictions": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+    "archived_control_predictions": "deb60f7957d11372e85a7181c46011eb26b2b56148959dc0fc98fee943324d50",
+    "predictions": "20705895254a05cb909d585faa320f6501de02d5511fffd4fcc0196883729622",
+    "games": "1131f3d62bc8c29150aa4aac8f28f1ce82712d18e23c6c6d24cdc466e5968a4f",
+    "scorer": "8d128a127ae39661d5c7a2c5dd735a8d77a36a4812375f9499d29ac14aba697a"
+  },
+  "software": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  },
+  "scoring_seconds": 24.789363835006952
+}

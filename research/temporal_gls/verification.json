@@ -1,0 +1,12 @@
+{
+  "raw_rows": 62758,
+  "games": 32,
+  "scores": {
+    "gls": 0.4774979732315146,
+    "mse": 0.4776572827930312,
+    "native": 0.4790333422709726
+  },
+  "score_and_interval_tolerance": 1e-14,
+  "result_sha256": "215239725b9576525b6c3834ca42b1e925b3fd10508a86f31d946f2d4278967d",
+  "verification_code_sha256": "67a2c7e7e54370203a9f9cbe174f1f40c86ea5d7d755b209f10ac587c3858a57"
+}
