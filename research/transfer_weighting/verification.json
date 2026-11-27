@@ -1,0 +1,21 @@
+{
+  "raw_rows": 62758,
+  "dev_games": 32,
+  "inner_games": 192,
+  "feedback_games": 48,
+  "groups_per_pass": [
+    209891,
+    75352,
+    89282,
+    24266,
+    209855,
+    75352,
+    89246,
+    24266
+  ],
+  "optimizer_updates_per_arm": 471,
+  "first_updates_identical": true,
+  "weight_normalization_verified": true,
+  "max_score_or_interval_difference_yards": 4.3574085312192423e-16,
+  "result_sha256": "c8322d87773b6a97ea44fb033d5fe44f6b23a6edf478fa4ed53534cd7816d379"
+}
