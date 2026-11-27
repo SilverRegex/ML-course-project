@@ -1,0 +1,118 @@
+{
+  "rows": 62758,
+  "games": 32,
+  "plays": 1559,
+  "seed": 0,
+  "pass_number": 120,
+  "scores": {
+    "champion": {
+      "all": 0.47903334227097266,
+      "defender": 0.5258316890491024,
+      "receiver": 0.335007223985884,
+      "late_defender": 0.9570429815295026,
+      "week17": 0.47709207717683966,
+      "week18": 0.48118735601101
+    },
+    "role_shared": {
+      "all": 0.4798634680218229,
+      "defender": 0.5281135232491927,
+      "receiver": 0.3301735179164877,
+      "late_defender": 0.9614992608857402,
+      "week17": 0.47276735030839845,
+      "week18": 0.487649362754398
+    },
+    "role_specialized": {
+      "all": 0.4770166081498012,
+      "defender": 0.5258739176385245,
+      "receiver": 0.32462897189676426,
+      "late_defender": 0.9571114262497988,
+      "week17": 0.4682852554894759,
+      "week18": 0.4865618031522919
+    },
+    "role_shared_true_release": {
+      "all": 0.4902902509670162,
+      "defender": 0.541282231257978,
+      "receiver": 0.3305145196589138,
+      "late_defender": 0.9873545413809189,
+      "week17": 0.49347008008113713,
+      "week18": 0.4867223503817653
+    }
+  },
+  "paired": {
+    "role_specialized_vs_role_shared": {
+      "improvement_yards": 0.002846859872021712,
+      "ci95_low_yards": -0.0006411083602549772,
+      "ci95_high_yards": 0.006481008334889793,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 19,
+      "games_tied": 0
+    },
+    "role_specialized_vs_champion": {
+      "improvement_yards": 0.0020167341211714818,
+      "ci95_low_yards": -0.0064936526007049866,
+      "ci95_high_yards": 0.013812132689602812,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 15,
+      "games_tied": 0
+    },
+    "role_shared_true_release_vs_role_shared": {
+      "improvement_yards": -0.01042678294519328,
+      "ci95_low_yards": -0.03086080028709029,
+      "ci95_high_yards": 0.0036648451055740026,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 14,
+      "games_tied": 0
+    },
+    "role_shared_true_release_vs_champion": {
+      "improvement_yards": -0.01125690869604351,
+      "ci95_low_yards": -0.023619688338361193,
+      "ci95_high_yards": -0.0007690808603850741,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 13,
+      "games_tied": 0
+    }
+  },
+  "raw_targets": [
+    {
+      "path": "data/raw/train/output_2023_w17.csv",
+      "sha256": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "bytes": 1183218
+    },
+    {
+      "path": "data/raw/train/output_2023_w18.csv",
+      "sha256": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d",
+      "bytes": 1061178
+    }
+  ],
+  "replays": {
+    "champion": {
+      "prediction_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+      "checkpoint_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+      "replay_sha256": "9ea4746ff679c3b5f2ede8e74fa3d96f223a64e3e35c20bdc92344ce78d0745c"
+    },
+    "role_shared": {
+      "prediction_sha256": "bb9288429603a435d06bdcf061ffac80be295bb7dec7706a41842cd1415fa429",
+      "checkpoint_sha256": "66932516b7a6aa8f3f163dcf38d6f2ce5fa7053ea1c10d05bd4a21a4ec68a8be",
+      "replay_sha256": "dc28f69f459658b4f709972ac580c716bd8ee66ce018d8eada87dfcf77f34bea"
+    },
+    "role_specialized": {
+      "prediction_sha256": "e3fe643d963f90ff79939d697a14221053c93704dc7256f9f1d7930ee870c3c2",
+      "checkpoint_sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+      "replay_sha256": "2bdceec11d85ee49c5b83175518275568c6567402497eb34b86a6a9781b44654"
+    },
+    "role_shared_true_release": {
+      "prediction_sha256": "6736083c1a1d181ba901a5d81500967be0990a09227048ae7a9fb33353ccbab8",
+      "checkpoint_sha256": "af1a8f19c33678deef6e7ee0350473d0994580e75b04880d040e6c257e3f0476",
+      "replay_sha256": "18f55e4eab11a8cdeb88dcc7cb3d3338d50dfd24d5d1fd9438b1a34509f615c4"
+    }
+  },
+  "program_sha256": "f940a5c4b319b4ed4d8be3e68c4eba5679ba9dbb1a22a60deab0306e30c50920"
+}
