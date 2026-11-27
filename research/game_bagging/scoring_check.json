@@ -1,0 +1,9 @@
+{
+  "fixture": "synthetic coordinates only",
+  "member_forecasts": 4,
+  "fixed_means": 2,
+  "paired_comparisons": 9,
+  "diversity_decompositions": 2,
+  "member_pair_disagreements": 6,
+  "max_rmse_or_interval_difference": 2.220446049250313e-16
+}

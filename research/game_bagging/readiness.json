@@ -1,0 +1,37 @@
+{
+  "launch": {
+    "utc": "2026-11-27T18:13:11.389474+00:00",
+    "pid": 3921549,
+    "session_id": 3921549,
+    "producer": "fb16361988e0af7ea97ee9762605780b62ce3df5",
+    "producer_root": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/crossfit_full_cpu/fb16361988e0af7ea97ee9762605780b62ce3df5",
+    "cpus": [
+      158,
+      159
+    ],
+    "source_sha256": {
+      "protocol.md": "1e3ea9636ece919c8797039877b6c127cd05e7f344c3ec385916c64917ed6157",
+      "audit.py": "bd722e3c02acbfcacdc0c3190b95f10b7a1b2c3ac40eb1fbf1009a9bfad31a2c",
+      "score.py": "5a1fc573d651dd1949378b577167497ae9c8287132c796435ae737e864867dcc",
+      "after_merge.py": "0fa480cf928e80f7b5adba4cf4d10da64a56e4278e6afbb06e3d434c96dbbecc"
+    },
+    "protocol_sha256": "1e3ea9636ece919c8797039877b6c127cd05e7f344c3ec385916c64917ed6157",
+    "normalization_audit_sha256": "2577548af8fb0280ff78c44116ddefcb56e01030ce4b7492074e99a4d192e7fe",
+    "poll_seconds": 60
+  },
+  "stage_at_verification": {
+    "utc": "2026-11-27T18:13:11.390070+00:00",
+    "pid": 3921549,
+    "stage": "waiting_for_verified_merge",
+    "producer_stage": "training",
+    "producer_heartbeat": "2026-11-27T18:13:02.333925+00:00",
+    "passes": {
+      "1": 49,
+      "2": 45,
+      "3": 46
+    }
+  },
+  "real_training_only_smoke_sha256": "593eb430f4658ae4cf6303caad745c95597c79e330d23cc3ef79bbb095048d5a",
+  "synthetic_scoring_check_sha256": "df932c75882ed24acf3651f9e829ad0bc62e629916c06a76caadc62db741b52b",
+  "postmerge_output": "runtime/game_bagging/final/result.json"
+}

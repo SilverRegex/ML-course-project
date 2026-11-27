@@ -1,0 +1,10 @@
+{
+  "training_week": 1,
+  "plays": 37,
+  "rows": 1264,
+  "stage": "published_pass_2_smoke_only",
+  "key_parity": true,
+  "max_coordinate_difference_yards": 1.4210854715202004e-14,
+  "scored_development": false,
+  "production_merge_required": true
+}
