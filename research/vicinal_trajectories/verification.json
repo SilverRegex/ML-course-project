@@ -1,0 +1,11 @@
+{
+  "verified_train_tracks": 40981,
+  "verified_cross_game_pairs": 16631,
+  "no_development_donors": true,
+  "role_horizon_pass_side_and_motion_thresholds_verified": true,
+  "raw_dev_rows": 62758,
+  "raw_dev_games": 32,
+  "max_rmse_gain_or_ci_difference_yards": 1.0962639216544057e-16,
+  "result_sha256": "f220a5f9e4dd1b705c6abf20cc254ceb23635d8c339708db7bb6ab2b7f4cb0fb",
+  "verifier_sha256": "50f7ed9ee48a0a97daab3b3379bf20307f3c3a9ded8c77433e570b656ed4f3fa"
+}

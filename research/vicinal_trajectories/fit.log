@@ -1,0 +1,7 @@
+Training views locked; 16631 disjoint pairs, 7719 native fallback tracks; 16.4 s
+native pass 1 updates 161 seconds 5.8
+native pass 2 updates 322 seconds 10.8
+native pass 3 updates 483 seconds 15.8
+interpolated pass 1 updates 161 seconds 5.0
+interpolated pass 2 updates 322 seconds 10.0
+interpolated pass 3 updates 483 seconds 15.1

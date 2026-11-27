@@ -1,0 +1,226 @@
+{
+  "protocol_sha256": "fb8df795709fb2cdf39f022b44c329417e9c985d763c28a3ea2b62642195241b",
+  "fit": {
+    "protocol_sha256": "fb8df795709fb2cdf39f022b44c329417e9c985d763c28a3ea2b62642195241b",
+    "source_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+    "cache_sha256": "ebbd55d8d23faed36218175a34af96b0a3d434fbf08a7b2695ac4a65ae4b0381",
+    "pair_sha256": "745e062af20fdd75322b32b0b5e00ffebec0dc15cd4dfba531ca4d819a06746a",
+    "pair_count": 16631,
+    "fallback_tracks": 7719,
+    "coverage": {
+      "Defensive Coverage": {
+        "tracks": 28437,
+        "matched": 22284,
+        "rows": 356646,
+        "matched_rows": 262080
+      },
+      "Targeted Receiver": {
+        "tracks": 12544,
+        "matched": 10978,
+        "rows": 142203,
+        "matched_rows": 120316
+      }
+    },
+    "pair_distances": {
+      "cosine": {
+        "min": 0.7500060416123837,
+        "median": 0.9120008293144086,
+        "max": 0.9948629673677185
+      },
+      "velocity_gap": {
+        "min": 0.0,
+        "median": 0.8498398276226805,
+        "max": 2.4988935947004873
+      },
+      "flight_gap": {
+        "min": 0.0099945068359375,
+        "median": 2.471968042994448,
+        "max": 7.998560363935495
+      },
+      "landing_gap": {
+        "min": 0.01999664315737099,
+        "median": 1.6492409954450744,
+        "max": 5.994006002836617
+      }
+    },
+    "train_games": 240,
+    "train_plays": 12544,
+    "train_rows": 498849,
+    "training_replay_delta_yards": 2.206822610872905e-06,
+    "donor_target_weight": 0.25,
+    "second_view_fraction": 0.5,
+    "preparation_seconds": 16.411548756062984,
+    "fits": {
+      "native": {
+        "updates": 483,
+        "per_pass": [
+          {
+            "pass_number": 1,
+            "updates": 161,
+            "both_view_rows": 997698,
+            "mse": 0.19296024918722163
+          },
+          {
+            "pass_number": 2,
+            "updates": 161,
+            "both_view_rows": 997698,
+            "mse": 0.19115603439249607
+          },
+          {
+            "pass_number": 3,
+            "updates": 161,
+            "both_view_rows": 997698,
+            "mse": 0.18994160628441778
+          }
+        ],
+        "order_sha256": "280e2f831656610a76fcfbb6a73e54ef2d680e17bdfb52e2bb16efff2d8c7aa5",
+        "trainable_parameters": 407362,
+        "state_sha256": "f726da390e5c5fe63bc344af6903b639e6060ae2750fbf177a478081e486572e",
+        "wall_seconds": 15.816694807261229,
+        "cpu_seconds": 61.004064854000006
+      },
+      "interpolated": {
+        "updates": 483,
+        "per_pass": [
+          {
+            "pass_number": 1,
+            "updates": 161,
+            "both_view_rows": 997698,
+            "mse": 0.17578598340789708
+          },
+          {
+            "pass_number": 2,
+            "updates": 161,
+            "both_view_rows": 997698,
+            "mse": 0.17411821760657292
+          },
+          {
+            "pass_number": 3,
+            "updates": 161,
+            "both_view_rows": 997698,
+            "mse": 0.17297485170994983
+          }
+        ],
+        "order_sha256": "280e2f831656610a76fcfbb6a73e54ef2d680e17bdfb52e2bb16efff2d8c7aa5",
+        "trainable_parameters": 407362,
+        "state_sha256": "4cc5a09e0dc9e018bbb6d8216bcbd19c9a8abaeae768246ca160c7b36eacf656",
+        "wall_seconds": 15.075491659343243,
+        "cpu_seconds": 60.244198551
+      }
+    },
+    "script_sha256": "e659062e785a7cf2082efd450afc858862b6839fb1a2df6ebfe3c8856bc4b5b6",
+    "cpu_affinity": [
+      152,
+      153,
+      154,
+      155
+    ],
+    "wall_seconds": 47.31161753088236,
+    "cpu_seconds": 140.090934586
+  },
+  "development_games": 32,
+  "development_plays": 1559,
+  "development_rows": 62758,
+  "full_scores_yards": {
+    "all": {
+      "champion": 0.47903334227465766,
+      "native": 0.4770692016890181,
+      "interpolated": 0.47704576714254354
+    },
+    "week17": {
+      "champion": 0.47709207719119356,
+      "native": 0.47348368804843227,
+      "interpolated": 0.47350189723538844
+    },
+    "week18": {
+      "champion": 0.48118735600290746,
+      "native": 0.4810332190745479,
+      "interpolated": 0.4809641016558761
+    },
+    "defender": {
+      "champion": 0.5258316890565637,
+      "native": 0.5240649501525233,
+      "interpolated": 0.5240281027693388
+    },
+    "receiver": {
+      "champion": 0.33500722397509186,
+      "native": 0.33210617506843915,
+      "interpolated": 0.3321335447256387
+    },
+    "first_second": {
+      "champion": 0.156993388138047,
+      "native": 0.15635106236473306,
+      "interpolated": 0.15631898989846332
+    },
+    "after_one_second": {
+      "champion": 0.8939272753268587,
+      "native": 0.8902613050580709,
+      "interpolated": 0.8902294863595898
+    },
+    "late_defender": {
+      "champion": 0.957042981517106,
+      "native": 0.953924896502349,
+      "interpolated": 0.9538699666180491
+    }
+  },
+  "paired_gains": {
+    "interpolated_vs_native": {
+      "improvement_yards": 2.3434546474576656e-05,
+      "ci95_low_yards": -8.089786932552745e-05,
+      "ci95_high_yards": 0.00012713973796668607,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 20,
+      "ties": 0,
+      "losses": 12
+    },
+    "interpolated_vs_champion": {
+      "improvement_yards": 0.0019875751321141166,
+      "ci95_low_yards": -8.608474299024031e-05,
+      "ci95_high_yards": 0.004159200793244172,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 19,
+      "ties": 0,
+      "losses": 13
+    },
+    "native_vs_champion": {
+      "improvement_yards": 0.00196414058563954,
+      "ci95_low_yards": -0.00013063538420572535,
+      "ci95_high_yards": 0.0041822653694348726,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 19,
+      "ties": 0,
+      "losses": 13
+    }
+  },
+  "slice_rows": {
+    "all": 62758,
+    "week17": 33076,
+    "week18": 29682,
+    "defender": 44792,
+    "receiver": 17966,
+    "first_second": 46160,
+    "after_one_second": 16598,
+    "late_defender": 12532
+  },
+  "improvement_above_0_005_vs_native": false,
+  "gain_ge_0_005_vs_champion": false,
+  "meets_point45": false,
+  "raw_sha256": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "full_replay_max_coordinate_difference_yards": 8.827290471913329e-07,
+  "forecasts_sha256": "faab85c3cb09ff45cf913f42af703243fbc323fd2675874df53554d316cda122",
+  "game_sums_sha256": "cb6fc859d9b166d69975b1359756349b68f37cdf20b2c4585497376bec6215db",
+  "score_script_sha256": "37c0b77c69521fe4efecf42ddd8271e4176ded3f82922d0752769a759a3e33c5",
+  "wall_seconds": 46.120705891400576,
+  "cpu_seconds": 149.14679651199998
+}
