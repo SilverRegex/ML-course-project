@@ -1,0 +1,53 @@
+{
+  "protocol": "874556f",
+  "source_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "code_sha256": "669074b2dbd443a6b3425470725303c252e21a73e29f6611ffe5bd75f0521fe6",
+  "normalization": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "train_plays": 12544,
+  "validation_rows": 62758,
+  "raw_sha256": {
+    "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "scored_games": 32,
+  "bn_layers": 17,
+  "score": {
+    "source": 0.4790333422746576,
+    "true_release": 0.512692974556382,
+    "half": 0.4838318294206791
+  },
+  "arms": {
+    "source": {
+      "predictions_sha256": "0035e221cdcdb9474c3b42d58fdbadd9a9d5781ad71e5a860f90d13a72994230",
+      "buffer_tensors_changed": 0
+    },
+    "true_release": {
+      "predictions_sha256": "c4f3acd5aff490b4210bd634417fdd3357c8ae2a03bbe99b5968fa73df00293e",
+      "buffer_tensors_changed": 34,
+      "buffers_sha256": "6cd451e0f9ec9bfc3e76830edbe0d0a623a8b95a551b5a780703fc2cc1e8151c"
+    },
+    "half": {
+      "predictions_sha256": "7be4d1f179b06fefdef4c79424b9d3c4a2acf739231f7a95d7684bfe1d6b95aa",
+      "buffer_tensors_changed": 34,
+      "buffers_sha256": "c624e3fa95372b4a8ef988c15172e844a09aaf0aa69a6ae73ab16b07b1a5bacb"
+    }
+  },
+  "intervals": {
+    "true_release": {
+      "improvement_yards": -0.03365963228172436,
+      "ci95_low_yards": -0.04602932834068057,
+      "ci95_high_yards": -0.021821211759397264,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    },
+    "half": {
+      "improvement_yards": -0.004798487146021491,
+      "ci95_low_yards": -0.011377385694415772,
+      "ci95_high_yards": 0.0013014306267389085,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    }
+  }
+}
