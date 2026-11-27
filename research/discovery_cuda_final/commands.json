@@ -1,0 +1,154 @@
+[
+  {
+    "gpu": 0,
+    "family": "champion",
+    "pid": 2190947,
+    "command": [
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "-u",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/check_discovery_cuda.py",
+      "--plan",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_20261127_plan.json",
+      "--family",
+      "champion",
+      "--batch-size",
+      "64",
+      "--output",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_cuda_final/champion.json"
+    ],
+    "log": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/discovery_final_champion.log"
+  },
+  {
+    "gpu": 1,
+    "family": "discovery_encoder",
+    "pid": 2190948,
+    "command": [
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "-u",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/check_discovery_cuda.py",
+      "--plan",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_20261127_plan.json",
+      "--family",
+      "discovery_encoder",
+      "--batch-size",
+      "64",
+      "--output",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_cuda_final/discovery_encoder.json"
+    ],
+    "log": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/discovery_final_discovery_encoder.log"
+  },
+  {
+    "gpu": 2,
+    "family": "discovery_relations",
+    "pid": 2190949,
+    "command": [
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "-u",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/check_discovery_cuda.py",
+      "--plan",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_20261127_plan.json",
+      "--family",
+      "discovery_relations",
+      "--batch-size",
+      "64",
+      "--output",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_cuda_final/discovery_relations.json"
+    ],
+    "log": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/discovery_final_discovery_relations.log"
+  },
+  {
+    "gpu": 3,
+    "family": "discovery_geometry",
+    "pid": 2190950,
+    "command": [
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "-u",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/check_discovery_cuda.py",
+      "--plan",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_20261127_plan.json",
+      "--family",
+      "discovery_geometry",
+      "--batch-size",
+      "64",
+      "--output",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_cuda_final/discovery_geometry.json"
+    ],
+    "log": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/discovery_final_discovery_geometry.log"
+  },
+  {
+    "gpu": 4,
+    "family": "discovery_generative",
+    "pid": 2190951,
+    "command": [
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "-u",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/check_discovery_cuda.py",
+      "--plan",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_20261127_plan.json",
+      "--family",
+      "discovery_generative",
+      "--batch-size",
+      "64",
+      "--output",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_cuda_final/discovery_generative.json"
+    ],
+    "log": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/discovery_final_discovery_generative.log"
+  },
+  {
+    "gpu": 5,
+    "family": "discovery_path",
+    "pid": 2190952,
+    "command": [
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "-u",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/check_discovery_cuda.py",
+      "--plan",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_20261127_plan.json",
+      "--family",
+      "discovery_path",
+      "--batch-size",
+      "64",
+      "--output",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_cuda_final/discovery_path.json"
+    ],
+    "log": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/discovery_final_discovery_path.log"
+  },
+  {
+    "gpu": 6,
+    "family": "discovery_intent",
+    "pid": 2190953,
+    "command": [
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "-u",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/check_discovery_cuda.py",
+      "--plan",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_20261127_plan.json",
+      "--family",
+      "discovery_intent",
+      "--batch-size",
+      "64",
+      "--output",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_cuda_final/discovery_intent.json"
+    ],
+    "log": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/discovery_final_discovery_intent.log"
+  },
+  {
+    "gpu": 7,
+    "family": "discovery_history",
+    "pid": 2190954,
+    "command": [
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+      "-u",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/scripts/check_discovery_cuda.py",
+      "--plan",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_20261127_plan.json",
+      "--family",
+      "discovery_history",
+      "--batch-size",
+      "64",
+      "--output",
+      "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/discovery_cuda_final/discovery_history.json"
+    ],
+    "log": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/logs/reproduction/discovery_final_discovery_history.log"
+  }
+]

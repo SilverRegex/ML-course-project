@@ -254,7 +254,7 @@ def test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder(model,
                 if isinstance(key, ast.Constant) and key.value == 'source_sha256')
     # Evaluate only the actual Job constructor, not main or any allocation.
     jobs = next(keyword.value for keyword in call.keywords if keyword.arg == 'jobs')
-    args = SimpleNamespace(model=model, optimizer=optimizer, loss=loss, controls=controls)
+    args = SimpleNamespace(model=model, optimizer=optimizer, loss=loss, controls=controls, normalization=None)
     selected = eval(compile(ast.Expression(jobs), str(trainer), 'eval'), {'Job': Job, 'args': args})
     assert len(selected) == 1
     job = selected[0]

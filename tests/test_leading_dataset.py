@@ -114,6 +114,32 @@ def force_augmentations(configuration):
     assert configuration.x_bias_std == 1.0 and configuration.y_bias_std == 1.5
 
 
+@pytest.mark.parametrize('train', [False, True])
+def test_field_corners_follow_same_affine_map_as_observed_players(synthetic, train):
+    reference, config, frame, data = synthetic
+    force_augmentations(config)
+    dataset = LeadingPlayDataset(reference, config, frame, data, train=train, seed=71)
+    sample = dataset[2]
+    original = data[frame.iloc[2].game_play_id]['i_data']
+    if train:
+        transformed = dataset.source.last_geometry[0]
+        original = original[:, :transformed.shape[1]]
+    else:
+        transformed = original
+    source = original[..., :2].reshape(-1, 2).astype(np.float64)
+    target = transformed[..., :2].reshape(-1, 2).astype(np.float64)
+    affine, _, rank, _ = np.linalg.lstsq(np.column_stack((source, np.ones(len(source)))), target, rcond=None)
+    assert rank == 3
+    corners = np.array([[0., 0.], [120., 0.], [120., 53.3], [0., 53.3]])
+    expected = np.column_stack((corners, np.ones(4))) @ affine
+    np.testing.assert_allclose(sample['field_corners'].numpy(), expected, rtol=0, atol=1e-3)
+    axes = sample['field_axes'].numpy()
+    np.testing.assert_allclose(axes @ axes.T, np.eye(2), rtol=0, atol=1e-5)
+    batch = leading_collate([sample, sample])
+    assert batch['field_corners'].shape == (2, 4, 2)
+    assert batch['field_axes'].shape == (2, 2, 2)
+
+
 def assert_samples_equal(actual, expected):
     assert actual.keys() == expected.keys()
     for name in actual:

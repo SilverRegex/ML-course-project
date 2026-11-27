@@ -42,6 +42,58 @@ def pass_grad_scaler(optimizer_kind, device, precision, previous=None, *, scaler
                    enabled=torch.device(device).type == 'cuda' and precision == 'float16')
 
 
+def reconcile_uncommitted_artifacts(output, completed_pass):
+    """Quarantine only post-commit artifacts before explicit state continuation.
+
+    A complete state and selection have already been verified by the caller.
+    Nothing is deleted and no live process may call this concurrently.
+    """
+    state = output / 'training_state'
+    candidates = []
+    for path in (state / 'selected').glob('pass_*'):
+        suffix = path.name.removeprefix('pass_')
+        if suffix.isdigit() and int(suffix) > completed_pass:
+            candidates.append(path)
+    for path in state.glob('pass_*.pt'):
+        suffix = path.stem.removeprefix('pass_')
+        if suffix.isdigit() and int(suffix) > completed_pass:
+            candidates.append(path)
+    candidates.extend(path for path in state.glob('*.partial') if path.is_file())
+    if not candidates:
+        return
+    archive = output / 'uncommitted_recovery' / str(time.time_ns())
+    for path in candidates:
+        if path.is_symlink():
+            raise ValueError('Refuse symlink in uncommitted training state')
+    for path in candidates:
+        target = archive / path.relative_to(state)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        path.rename(target)
+
+
+def reconcile_epoch_log(output, completed_pass):
+    path = output / 'epochs.jsonl'
+    lines = path.read_text().splitlines()
+    committed = []
+    for index, line in enumerate(lines):
+        try:
+            value = json.loads(line)
+        except ValueError:
+            if index != len(lines) - 1 or len(committed) < completed_pass:
+                raise ValueError('Invalid committed/interior epoch log')
+            break
+        if value['pass'] <= completed_pass:
+            committed.append(value)
+    if [v['pass'] for v in committed] != list(range(1, completed_pass + 1)):
+        raise ValueError('Committed training pass log is incomplete or duplicated')
+    if len(committed) != len(lines):
+        archive = output / f'uncommitted_epoch_log_{time.time_ns()}.jsonl'
+        archive.write_text(path.read_text())
+        partial = path.with_suffix('.recovery.partial')
+        partial.write_text('\n'.join(json.dumps(v) for v in committed) + '\n')
+        partial.replace(path)
+
+
 def apply_optimizer_update(model, optimizer, scaler, *, optimizer_kind, device,
                            precision, clip_norm, ema=None):
     """Unscale/clip/update; Muon fails before clipping on any nonfinite gradient.
@@ -115,6 +167,27 @@ def make_model(name, hidden_dim=128, **controls):
     if name == 'parallel_relations':
         from nfl_parallel_relations import ParallelRelationsModel
         return ParallelRelationsModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_encoder':
+        from nfl_discovery_encoder import DiscoveryEncoderModel
+        return DiscoveryEncoderModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_relations':
+        from nfl_discovery_relations import DiscoveryRelationsModel
+        return DiscoveryRelationsModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_geometry':
+        from nfl_discovery_geometry import DiscoveryGeometryModel
+        return DiscoveryGeometryModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_generative':
+        from nfl_discovery_generative import DiscoveryGenerativeModel
+        return DiscoveryGenerativeModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_path':
+        from nfl_discovery_paths import DiscoveryPathModel
+        return DiscoveryPathModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_intent':
+        from nfl_discovery_intent import DiscoveryIntentModel
+        return DiscoveryIntentModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_history':
+        from nfl_discovery_history import DiscoveryHistoryModel
+        return DiscoveryHistoryModel(hidden_dim=hidden_dim, **controls)
     raise ValueError(f'Unknown model: {name}')
 
 
@@ -129,6 +202,10 @@ def validate_training_family(model, loss, mean_mse_weight, device,
         raise ValueError('Distribution/generative objective requires its matching model')
     if model == 'generative' and loss != 'generative':
         raise ValueError('Distribution/generative models require their declared objectives')
+    if loss == 'discovery' and not model.startswith('discovery_'):
+        raise ValueError('Discovery objective requires a discovery model')
+    if model.startswith('discovery_') and loss != 'discovery':
+        raise ValueError('Discovery model requires its declared objective')
     if model == 'probabilistic' and loss not in ('probabilistic', 'physical_mse'):
         raise ValueError('Distribution model requires its likelihood or explicit physical mean-only control')
     if model in ('geometric', 'path') and loss not in ('physical_mse', 'temporal_huber'):
@@ -160,7 +237,7 @@ def compute_training_objective(model, data, *, family, kind, mean_mse_weight=0.,
                                delta_yards=.5, time_decay=.03, noise_generator=None,
                                precision='float16', beta_nll_beta=None, auxiliary_nll_weight=None):
     """Keep model observations separate from supervised loss and request checks."""
-    if family in ('dynamic_relations', 'geometric', 'probabilistic', 'generative', 'path', 'engineered', 'parallel_relations'):
+    if family.startswith('discovery_') or family in ('dynamic_relations', 'geometric', 'probabilistic', 'generative', 'path', 'engineered', 'parallel_relations'):
         expected = request_mask(observation_inputs(data), model.horizon)
         mask = data['target_mask']
         if mask.shape != expected.shape or mask.dtype != torch.bool or mask.device != expected.device or not torch.equal(mask, expected):
@@ -171,11 +248,11 @@ def compute_training_objective(model, data, *, family, kind, mean_mse_weight=0.,
     autocast_dtype = torch.bfloat16 if precision == 'bfloat16' else torch.float16
     with torch.autocast(device_type=device_type, dtype=autocast_dtype,
                         enabled=device_type == 'cuda' and precision != 'float32'):
-        if kind == 'generative':
+        if kind in ('generative', 'discovery'):
             components = model.training_objective(data, generator=noise_generator)
         else:
             prediction = model(observation_inputs(data))
-    if kind != 'generative':
+    if kind not in ('generative', 'discovery'):
         if kind == 'probabilistic':
             from nfl_probabilistic import probabilistic_objective
             components = probabilistic_objective(prediction, data, mean_mse_weight=mean_mse_weight,
@@ -234,8 +311,11 @@ def main():
                                           'coarse_to_fine', 'selective', 'recurrent_delta',
                                           'rope_recurrent', 'dual_auxiliary', 'dynamic_relations',
                                           'geometric', 'probabilistic', 'generative', 'path',
-                                          'engineered', 'parallel_relations'], required=True)
+                                          'engineered', 'parallel_relations', 'discovery_encoder',
+                                          'discovery_relations', 'discovery_geometry', 'discovery_generative',
+                                          'discovery_path', 'discovery_intent', 'discovery_history'], required=True)
     parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
+    parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
     parser.add_argument('--epochs', type=int, default=120)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--batch-size', type=int, default=64)
@@ -246,7 +326,7 @@ def main():
     parser.add_argument('--ema-start', type=int, default=30)
     parser.add_argument('--ema-decay', type=float, default=0.9995)
     parser.add_argument('--loss', choices=['gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary',
-                                         'probabilistic', 'generative', 'beta_nll', 'physical_mse_aux'], default='gaussian')
+                                         'probabilistic', 'generative', 'beta_nll', 'physical_mse_aux', 'discovery'], default='gaussian')
     parser.add_argument('--beta-nll-beta', type=float, help='Required explicit detached variance exponent for beta_nll')
     parser.add_argument('--auxiliary-nll-weight', type=float, help='Required explicit Gaussian auxiliary coefficient for mean-risk controls')
     parser.add_argument('--mean-mse-weight', type=float, default=0., help='Explicit point-mean MSE weight for probability-distribution training')
@@ -315,6 +395,12 @@ def main():
         cache = pickle.load(stream)  # Locally built and checksum-verified only.
     source = ROOT / 'research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py'
     reference, config = _load_reference(source)
+    normalization = None
+    if args.normalization:
+        import fit_leading_normalization
+        normalization = fit_leading_normalization.load_contract(args.normalization, cache_sha256=manifest['cache_sha256'])
+        fit_leading_normalization.verify_cache_binding(normalization, cache)
+        reference = fit_leading_normalization.apply_normalization(reference, normalization)
     if json.loads(json.dumps(dict(config))) != cache['source_configuration']:
         raise ValueError('Cache and source configuration disagree')
     train, validation = cache['training'], cache['validation']
@@ -376,15 +462,20 @@ def main():
         'cache_sha256': manifest['cache_sha256'],
         'source_sha256': training_source_hashes(Path(__file__).resolve(), jobs=[
             Job(name='identity', model=args.model, optimizer=args.optimizer,
-                loss=args.loss, controls=args.controls)]),
+                loss=args.loss, controls=args.controls,
+                normalization=str(args.normalization) if args.normalization else None)]),
         'dependencies': {name: importlib.metadata.version(name) for name in ['torch', 'numpy', 'pandas']},
         'backend': device.type,
     }
+    if normalization is not None:
+        training_identity['normalization_contract_sha256'] = normalization['contract_sha256']
+        training_identity['source_sha256']['scripts/fit_leading_normalization.py'] = sha256(ROOT / 'scripts/fit_leading_normalization.py')
     conditions = {'arguments': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
                   'started_at_utc': datetime.now(timezone.utc).isoformat(),
                   'git_commit': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
                   'git_status': subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain'], text=True).splitlines(),
                   'cache_sha256': manifest['cache_sha256'], 'cache_manifest': manifest,
+                  'normalization': normalization,
                   # Retain every selected execution dependency, including EMA,
                   # checkpoint/launcher helpers and the pinned notebook source.
                   # Existing src-wide snapshots are retained for review.
@@ -402,7 +493,8 @@ def main():
                   'precision': (f'{args.precision} CUDA forward, FP32 validation; TF32 disabled; deterministic math attention'
                                 if device.type == 'cuda' else 'FP32 CPU training/validation; deterministic algorithms'),
                   'training_identity': training_identity,
-                  'loss': {'gaussian': '0.2 masked coordinate-mean Gaussian NLL + 0.8 masked auxiliary-coordinate-mean Gaussian NLL',
+                  'loss': {'discovery': 'Model-declared point/auxiliary research objective; all scalar components logged',
+                           'gaussian': '0.2 masked coordinate-mean Gaussian NLL + 0.8 masked auxiliary-coordinate-mean Gaussian NLL',
                            'temporal_huber': 'Position Huber in physical yards, once-weighted time numerator, unweighted valid-coordinate count',
                            'physical_mse': 'Unweighted coordinate-mean squared physical displacement error in yards',
                            'beta_nll': '0.2 detached-variance beta Gaussian primary plus explicit separately weighted Gaussian auxiliary; once-weighted time numerator',
@@ -465,15 +557,8 @@ def main():
                                      generator=generator, include_cuda=device.type == 'cuda')
         for name, record in selection.items():
             shutil.copyfile(output / 'training_state' / record['file'], output / name)
-        epoch_log = output / 'epochs.jsonl'
-        records = [json.loads(line) for line in epoch_log.read_text().splitlines()]
-        committed = [record for record in records if record['pass'] <= completed_pass]
-        if [record['pass'] for record in committed] != list(range(1, completed_pass + 1)):
-            raise ValueError('Committed training pass log is incomplete or duplicated')
-        if len(committed) != len(records):
-            abandoned = output / f'uncommitted_after_pass_{completed_pass:06d}.jsonl'
-            abandoned.write_text('\n'.join(json.dumps(record) for record in records[len(committed):]) + '\n')
-            epoch_log.write_text('\n'.join(json.dumps(record) for record in committed) + '\n')
+        reconcile_epoch_log(output, completed_pass)
+        reconcile_uncommitted_artifacts(output, completed_pass)
         with (output / 'resume_events.jsonl').open('a') as stream:
             stream.write(json.dumps({'event': 'resume', 'completed_pass': completed_pass,
                                      'restored_rng': True, 'cuda_visible_devices': os.environ.get('CUDA_VISIBLE_DEVICES'),

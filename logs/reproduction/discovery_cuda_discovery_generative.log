@@ -1,0 +1,4 @@
+{"event": "start", "job": "mean_residual_flow"}
+{"job": "mean_residual_flow", "status": "passed", "losses_execution_only": [17.48429298400879, 17.27633285522461], "seconds": 1.617120310664177, "peak_allocated_bytes": 484817920, "parameters": 6056516}
+{"event": "start", "job": "latent_path_flow"}
+{"job": "latent_path_flow", "status": "passed", "losses_execution_only": [17.506916046142578, 17.31817626953125], "seconds": 0.1873236671090126, "peak_allocated_bytes": 332719616, "parameters": 6056516}

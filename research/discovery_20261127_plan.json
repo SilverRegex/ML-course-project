@@ -1,0 +1,334 @@
+{
+  "status": "implemented_pending_admission_and_storage",
+  "host": "10-0-2-233",
+  "purpose": "Sixteen high-risk directions plus two champion references, eight available GPUs; learned history is priority.",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "jobs": [
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "champion_temporal_huber",
+      "model": "champion",
+      "loss": "temporal_huber",
+      "controls": {}
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "champion_gaussian",
+      "model": "champion",
+      "loss": "gaussian",
+      "controls": {}
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "early_interaction",
+      "model": "discovery_encoder",
+      "loss": "discovery",
+      "controls": {
+        "direction": "early_interaction"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "dual_timescale",
+      "model": "discovery_encoder",
+      "loss": "discovery",
+      "controls": {
+        "direction": "dual_timescale"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "multi_token",
+      "model": "discovery_encoder",
+      "loss": "discovery",
+      "controls": {
+        "direction": "multi_token"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "reliable_future",
+      "model": "discovery_relations",
+      "loss": "discovery",
+      "controls": {
+        "direction": "reliable_future"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "temporal_assignment",
+      "model": "discovery_relations",
+      "loss": "discovery",
+      "controls": {
+        "direction": "temporal_assignment"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "latent_geometry",
+      "model": "discovery_relations",
+      "loss": "discovery",
+      "controls": {
+        "direction": "latent_geometry"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "field_residual",
+      "model": "discovery_geometry",
+      "loss": "discovery",
+      "controls": {
+        "direction": "field_residual"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "inertial_control",
+      "model": "discovery_geometry",
+      "loss": "discovery",
+      "controls": {
+        "direction": "inertial_control"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "mean_residual_flow",
+      "model": "discovery_generative",
+      "loss": "discovery",
+      "controls": {
+        "direction": "mean_residual_flow"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "latent_path_flow",
+      "model": "discovery_generative",
+      "loss": "discovery",
+      "controls": {
+        "direction": "latent_path_flow"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "adaptive_segments",
+      "model": "discovery_path",
+      "loss": "discovery",
+      "controls": {
+        "direction": "adaptive_segments"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "endpoint_shape",
+      "model": "discovery_path",
+      "loss": "discovery",
+      "controls": {
+        "direction": "endpoint_shape"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "multiscale_path",
+      "model": "discovery_path",
+      "loss": "discovery",
+      "controls": {
+        "direction": "multiscale_path"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "scene_intents",
+      "model": "discovery_intent",
+      "loss": "discovery",
+      "controls": {
+        "direction": "scene_intents"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "masked_history",
+      "model": "discovery_history",
+      "loss": "discovery",
+      "controls": {
+        "direction": "masked_history"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "multiorigin_history",
+      "model": "discovery_history",
+      "loss": "discovery",
+      "controls": {
+        "direction": "multiorigin_history"
+      }
+    }
+  ],
+  "scientific_limits": [
+    "New train-only normalization changes comparison protocol; old scores are motivation, not current baseline.",
+    "Mixed explicit objectives/heads test complete systems; causal attribution deferred until a candidate succeeds.",
+    "Concurrency16 requires measured memory+throughput; otherwise rolling8.",
+    "Current disk1.4GB free blocks full jobs; user storage question pending."
+  ]
+}

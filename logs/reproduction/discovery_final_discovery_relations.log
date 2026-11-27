@@ -1,0 +1,6 @@
+{"event": "start", "job": "reliable_future"}
+{"job": "reliable_future", "status": "passed", "losses_execution_only": [18.66105842590332, 17.43113136291504], "seconds": 2.0911889262497425, "peak_allocated_bytes": 4893203968, "parameters": 5051171}
+{"event": "start", "job": "temporal_assignment"}
+{"job": "temporal_assignment", "status": "passed", "losses_execution_only": [18.64451026916504, 17.414581298828125], "seconds": 0.46031131967902184, "peak_allocated_bytes": 4493910528, "parameters": 5051100}
+{"event": "start", "job": "latent_geometry"}
+{"job": "latent_geometry", "status": "passed", "losses_execution_only": [18.64451026916504, 17.414520263671875], "seconds": 0.4114021211862564, "peak_allocated_bytes": 3836561920, "parameters": 5064188}

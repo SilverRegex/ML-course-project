@@ -1,0 +1,6 @@
+{"event": "start", "job": "early_interaction"}
+{"job": "early_interaction", "status": "passed", "losses_execution_only": [1.0691676139831543, 1.0672656297683716], "seconds": 1.7287723533809185, "peak_allocated_bytes": 1675144704, "parameters": 5019534}
+{"event": "start", "job": "dual_timescale"}
+{"job": "dual_timescale", "status": "passed", "losses_execution_only": [1.06968355178833, 1.0678644180297852], "seconds": 0.17608454450964928, "peak_allocated_bytes": 1307003392, "parameters": 5188172}
+{"event": "start", "job": "multi_token"}
+{"job": "multi_token", "status": "passed", "losses_execution_only": [1.0734567642211914, 1.0716426372528076], "seconds": 0.15105853974819183, "peak_allocated_bytes": 1373991936, "parameters": 5564556}

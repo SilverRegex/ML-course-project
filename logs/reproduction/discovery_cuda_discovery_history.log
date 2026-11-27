@@ -1,0 +1,4 @@
+{"event": "start", "job": "masked_history"}
+{"job": "masked_history", "status": "passed", "losses_execution_only": [18.529050827026367, 18.1563720703125], "seconds": 1.8044956848025322, "peak_allocated_bytes": 298812416, "parameters": 4668963}
+{"event": "start", "job": "multiorigin_history"}
+{"job": "multiorigin_history", "status": "passed", "losses_execution_only": [18.59788703918457, 18.224647521972656], "seconds": 0.31673067808151245, "peak_allocated_bytes": 323518464, "parameters": 4668963}

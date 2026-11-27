@@ -179,6 +179,8 @@ def execute(args, emit):
     with (cache_dir / 'data.pkl').open('rb') as stream:
         cache = pickle.load(stream)  # Verified local cache only.
     reference, config = _load_reference(SOURCE)
+    if run['conditions'].get('normalization') is not None:
+        raise ValueError('Train-only normalization checkpoints require matching preprocessing; this legacy TTA evaluator cannot evaluate them')
     # Match the trainer's serialization: literal fold_seeds is a tuple, JSON
     # stores it as a list. Compare every field after the same normalization.
     if (json.loads(json.dumps(dict(config))) != run['conditions']['cache_manifest']['source_configuration']

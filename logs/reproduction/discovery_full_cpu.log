@@ -1,0 +1,1849 @@
+........................................................................ [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........s...ssssssssssss................................................ [ 22%]
+......................................ssssssssss........................ [ 25%]
+........................................................................ [ 29%]
+.......................................................ssssssssssssss... [ 32%]
+........................................................................ [ 35%]
+........................ssss............................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+..............FFFF...................................................... [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+..........................................ssss.......................... [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+........................................................                 [100%]
+=================================== FAILURES ===================================
+_ test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder[rope_recurrent-muon_adamw-temporal_huber-controls0-src/nfl_muon.py] _
+
+model = 'rope_recurrent', optimizer = 'muon_adamw', loss = 'temporal_huber'
+controls = {}, required = 'src/nfl_muon.py'
+
+    @pytest.mark.parametrize('model,optimizer,loss,controls,required', [
+        ('rope_recurrent', 'muon_adamw', 'temporal_huber', {}, 'src/nfl_muon.py'),
+        ('champion', 'radam', 'beta_nll', {}, 'src/nfl_mean_risk.py'),
+        ('path', 'radam', 'physical_mse', {'encoder_kind': 'champion'}, 'src/nfl_champion_context.py'),
+        ('probabilistic', 'radam', 'probabilistic', {'encoder_kind': 'champion'}, 'src/nfl_champion_context.py'),
+    ])
+    def test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder(model, optimizer, loss, controls, required):
+        workspace = Path(__file__).resolve().parents[1]
+        trainer = workspace / 'scripts/train_leading.py'
+        main = next(node for node in ast.parse(trainer.read_text()).body
+                    if isinstance(node, ast.FunctionDef) and node.name == 'main')
+        identity = next(node.value for node in ast.walk(main) if isinstance(node, ast.Assign)
+                        and any(isinstance(target, ast.Name) and target.id == 'training_identity'
+                                for target in node.targets))
+        call = next(value for key, value in zip(identity.keys, identity.values)
+                    if isinstance(key, ast.Constant) and key.value == 'source_sha256')
+        # Evaluate only the actual Job constructor, not main or any allocation.
+        jobs = next(keyword.value for keyword in call.keywords if keyword.arg == 'jobs')
+        args = SimpleNamespace(model=model, optimizer=optimizer, loss=loss, controls=controls)
+>       selected = eval(compile(ast.Expression(jobs), str(trainer), 'eval'), {'Job': Job, 'args': args})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_muon_training_policy.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """Compare leading-method reconstructions under one numerical training recipe."""
+    import argparse
+    import copy
+    from datetime import datetime, timezone
+    import importlib.metadata
+    import json
+    import math
+    import os
+    from pathlib import Path
+    import pickle
+    import shutil
+    import subprocess
+    import sys
+    import time
+    
+    ROOT = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(ROOT / 'src'))
+    os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
+    import numpy as np
+    import torch
+    from torch.utils.data import DataLoader
+    
+    from nfl_leading_dataset import LeadingPlayDataset, leading_collate, reference_rows
+    from nfl_leading_objectives import leading_objective
+    from nfl_reference_predict import _load_reference
+    from nfl_sequence import sha256
+    from nfl_training_state import save_training_state, load_training_state, restore_training_state
+    from nfl_exploration_common import observation_inputs, request_mask
+    from run_leading_experiments import Job, training_source_hashes
+    from train_neural import set_seed, atomic_json
+    import train_champion_reference as reference_runner
+    reference_runner.torch = torch
+    ReferenceEma = reference_runner.ReferenceEma
+    
+    
+    def pass_grad_scaler(optimizer_kind, device, precision, previous=None, *, scaler_factory=None):
+        """Muon retains one scaler across passes/resume; legacy recreates each pass."""
+        if optimizer_kind == 'muon_adamw' and previous is not None:
+            return previous
+        factory = torch.amp.GradScaler if scaler_factory is None else scaler_factory
+        return factory('cuda', init_scale=1024.,
+                       enabled=torch.device(device).type == 'cuda' and precision == 'float16')
+    
+    
+    def apply_optimizer_update(model, optimizer, scaler, *, optimizer_kind, device,
+                               precision, clip_norm, ema=None):
+        """Unscale/clip/update; Muon fails before clipping on any nonfinite gradient.
+    
+        Legacy operation order and skipped-step EMA behavior remain unchanged.
+        Return the original preclip norm and whether GradScaler lowered its scale.
+        """
+        scaler.unscale_(optimizer)
+        muon = optimizer_kind == 'muon_adamw'
+        if muon:
+            for name, parameter in model.named_parameters():
+                if parameter.grad is not None and not torch.isfinite(parameter.grad).all():
+                    raise FloatingPointError(f'Nonfinite Muon unscaled gradient: {name}')
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), clip_norm)
+        if (muon or torch.device(device).type == 'cpu' or precision != 'float16') and not torch.isfinite(norm):
+            raise FloatingPointError('Nonfinite unscaled gradients')
+        previous_scale = scaler.get_scale()
+        scaler.step(optimizer)
+        scaler.update()
+        skipped = int(scaler.get_scale() < previous_scale)
+        if muon and skipped:
+            raise FloatingPointError('Muon optimizer step was skipped; refusing EMA/update continuation')
+        if ema is not None:
+            ema.update(model)
+        return norm, skipped
+    
+    
+    def make_model(name, hidden_dim=128, **controls):
+        if name == 'champion':
+            from nfl_champion import ChampionModel
+            return ChampionModel()
+        if name == 'target_interaction':
+            from nfl_target_interaction import TargetInteractionModel
+            return TargetInteractionModel(hidden_dim=hidden_dim, **controls)
+        if name == 'spatiotemporal':
+            from nfl_spatiotemporal import SpatioTemporalModel
+            return SpatioTemporalModel(hidden_dim=hidden_dim, **controls)
+        if name == 'coarse_to_fine':
+            from nfl_coarse_to_fine import CoarseToFineModel
+            return CoarseToFineModel(hidden_dim=hidden_dim, **controls)
+        if name == 'selective':
+            from nfl_selective import SelectiveTrajectoryModel
+            return SelectiveTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'recurrent_delta':
+            from nfl_recurrent_delta import RecurrentDeltaModel
+            return RecurrentDeltaModel(hidden_dim=hidden_dim, **controls)
+        if name == 'rope_recurrent':
+            from nfl_rope_recurrent import RoPERecurrentModel
+            return RoPERecurrentModel(hidden_dim=hidden_dim, **controls)
+        if name == 'dual_auxiliary':
+            from nfl_dual_auxiliary import DualAuxiliaryModel
+            return DualAuxiliaryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'dynamic_relations':
+            from nfl_dynamic_relations import DynamicRelationsModel
+            return DynamicRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'geometric':
+            from nfl_geometric import GeometricTrajectoryModel
+            return GeometricTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'probabilistic':
+            from nfl_probabilistic import ProbabilisticTrajectoryModel
+            return ProbabilisticTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'generative':
+            from nfl_generative import GenerativeTrajectoryModel
+            return GenerativeTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'path':
+            from nfl_path_models import PathTrajectoryModel
+            return PathTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'engineered':
+            from nfl_engineered import EngineeredTrajectoryModel
+            return EngineeredTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'parallel_relations':
+            from nfl_parallel_relations import ParallelRelationsModel
+            return ParallelRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_encoder':
+            from nfl_discovery_encoder import DiscoveryEncoderModel
+            return DiscoveryEncoderModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_relations':
+            from nfl_discovery_relations import DiscoveryRelationsModel
+            return DiscoveryRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_geometry':
+            from nfl_discovery_geometry import DiscoveryGeometryModel
+            return DiscoveryGeometryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_generative':
+            from nfl_discovery_generative import DiscoveryGenerativeModel
+            return DiscoveryGenerativeModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_path':
+            from nfl_discovery_paths import DiscoveryPathModel
+            return DiscoveryPathModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_intent':
+            from nfl_discovery_intent import DiscoveryIntentModel
+            return DiscoveryIntentModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_history':
+            from nfl_discovery_history import DiscoveryHistoryModel
+            return DiscoveryHistoryModel(hidden_dim=hidden_dim, **controls)
+        raise ValueError(f'Unknown model: {name}')
+    
+    
+    def validate_training_family(model, loss, mean_mse_weight, device,
+                                 beta_nll_beta=None, auxiliary_nll_weight=None):
+        """Reject unsupported objectives/backends before allocating a run directory."""
+        if loss == 'dual_auxiliary' and model != 'dual_auxiliary':
+            raise ValueError('Dense auxiliary loss requires the matching multi-head model')
+        if model == 'dual_auxiliary' and loss == 'gaussian':
+            raise ValueError('Dual-path model has placeholder variance fields; use physical objectives')
+        if loss in ('probabilistic', 'generative') and model != loss:
+            raise ValueError('Distribution/generative objective requires its matching model')
+        if model == 'generative' and loss != 'generative':
+            raise ValueError('Distribution/generative models require their declared objectives')
+        if loss == 'discovery' and not model.startswith('discovery_'):
+            raise ValueError('Discovery objective requires a discovery model')
+        if model.startswith('discovery_') and loss != 'discovery':
+            raise ValueError('Discovery model requires its declared objective')
+        if model == 'probabilistic' and loss not in ('probabilistic', 'physical_mse'):
+            raise ValueError('Distribution model requires its likelihood or explicit physical mean-only control')
+        if model in ('geometric', 'path') and loss not in ('physical_mse', 'temporal_huber'):
+            raise ValueError('This exploration model has compatibility fields; use a physical point objective')
+        if not math.isfinite(mean_mse_weight) or mean_mse_weight < 0:
+            raise ValueError('mean-mse-weight must be finite and nonnegative')
+        if mean_mse_weight and loss != 'probabilistic':
+            raise ValueError('mean-mse-weight applies only to the probabilistic objective')
+        risk_objective = loss in ('beta_nll', 'physical_mse_aux')
+        if risk_objective and model in ('dual_auxiliary', 'geometric', 'path', 'probabilistic', 'generative'):
+            raise ValueError('Mean-risk Gaussian auxiliary controls require real variance/auxiliary heads')
+        if loss == 'beta_nll':
+            if (isinstance(beta_nll_beta, bool) or not isinstance(beta_nll_beta, (int, float))
+                    or not math.isfinite(beta_nll_beta) or not 0 <= beta_nll_beta <= 1):
+                raise ValueError('beta_nll requires an explicit beta in [0,1]')
+        elif beta_nll_beta is not None:
+            raise ValueError('beta-nll-beta applies only to beta_nll')
+        if risk_objective:
+            if (isinstance(auxiliary_nll_weight, bool) or not isinstance(auxiliary_nll_weight, (int, float))
+                    or not math.isfinite(auxiliary_nll_weight) or auxiliary_nll_weight < 0):
+                raise ValueError('Mean-risk objectives require an explicit nonnegative auxiliary-nll-weight')
+        elif auxiliary_nll_weight is not None:
+            raise ValueError('auxiliary-nll-weight applies only to the named mean-risk controls')
+        if torch.device(device).type not in ('cpu', 'cuda'):
+            raise ValueError('Trajectory training supports CPU or CUDA devices')
+    
+    
+    def compute_training_objective(model, data, *, family, kind, mean_mse_weight=0.,
+                                   delta_yards=.5, time_decay=.03, noise_generator=None,
+                                   precision='float16', beta_nll_beta=None, auxiliary_nll_weight=None):
+        """Keep model observations separate from supervised loss and request checks."""
+        if family.startswith('discovery_') or family in ('dynamic_relations', 'geometric', 'probabilistic', 'generative', 'path', 'engineered', 'parallel_relations'):
+            expected = request_mask(observation_inputs(data), model.horizon)
+            mask = data['target_mask']
+            if mask.shape != expected.shape or mask.dtype != torch.bool or mask.device != expected.device or not torch.equal(mask, expected):
+                raise ValueError('target_mask must exactly match the explicit forecast request')
+        device_type = data['dynamic'].device.type
+        if precision not in ('float16', 'bfloat16', 'float32'):
+            raise ValueError('Unknown forward precision')
+        autocast_dtype = torch.bfloat16 if precision == 'bfloat16' else torch.float16
+        with torch.autocast(device_type=device_type, dtype=autocast_dtype,
+                            enabled=device_type == 'cuda' and precision != 'float32'):
+            if kind in ('generative', 'discovery'):
+                components = model.training_objective(data, generator=noise_generator)
+            else:
+                prediction = model(observation_inputs(data))
+        if kind not in ('generative', 'discovery'):
+            if kind == 'probabilistic':
+                from nfl_probabilistic import probabilistic_objective
+                components = probabilistic_objective(prediction, data, mean_mse_weight=mean_mse_weight,
+                                                    mean_mse_space='physical')
+            elif kind in ('beta_nll', 'physical_mse_aux'):
+                from nfl_mean_risk import beta_nll_objective, physical_mse_objective
+                if auxiliary_nll_weight is None or (kind == 'beta_nll' and beta_nll_beta is None):
+                    raise ValueError('Mean-risk objective coefficients must be explicit')
+                if kind == 'beta_nll':
+                    components = beta_nll_objective(prediction, data, beta=beta_nll_beta,
+                                                    primary_weight=.2, auxiliary_weight=auxiliary_nll_weight,
+                                                    time_decay=time_decay)
+                else:
+                    components = physical_mse_objective(prediction, data, primary_weight=1.,
+                                                        auxiliary_weight=auxiliary_nll_weight,
+                                                        time_decay=time_decay)
+            else:
+                components = leading_objective(prediction, data, kind=kind,
+                                               delta_yards=delta_yards, time_decay=time_decay)
+        if not isinstance(components, dict) or 'loss' not in components:
+            raise ValueError('Training objective must return named scalar components including loss')
+        for name, value in components.items():
+            if not isinstance(value, torch.Tensor) or value.ndim != 0 or not torch.isfinite(value):
+                raise FloatingPointError(f'Nonfinite or nonscalar training component: {name}')
+        return components
+    
+    
+    def evaluate(model, loader, dataset, device):
+        model.eval()
+        for module in model.modules():
+            if isinstance(module, torch.nn.RNNBase):
+                module.flatten_parameters()
+        predictions = []
+        with torch.inference_mode():
+            for batch in loader:
+                inputs = {key: value.to(device) for key, value in observation_inputs(batch).items()}
+                mean = model(inputs)['mean'].float().cpu().numpy()
+                if mean.shape != (len(batch['index']), 22, 48, 2) or not np.isfinite(mean).all():
+                    raise ValueError('Invalid validation output shape or coordinates')
+                predictions.extend(mean)
+        frame = reference_rows(dataset, predictions)
+        selected_plays = set(dataset.frame.game_play_id)
+        expected_rows = sum(item['o_data'].shape[0] * item['o_data'].shape[1]
+                            for play, item in dataset.data.items() if play in selected_plays)
+        if len(frame) != expected_rows:
+            raise ValueError('Validation does not cover every future key')
+        score = float(np.sqrt(np.square(frame[['pred_x', 'pred_y']].to_numpy(dtype=np.float64)
+                                       - frame[['x', 'y']].to_numpy(dtype=np.float64)).mean()))
+        return score, frame
+    
+    
+    def main():
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument('--output', type=Path, required=True)
+        parser.add_argument('--model', choices=['champion', 'target_interaction', 'spatiotemporal',
+                                              'coarse_to_fine', 'selective', 'recurrent_delta',
+                                              'rope_recurrent', 'dual_auxiliary', 'dynamic_relations',
+                                              'geometric', 'probabilistic', 'generative', 'path',
+                                              'engineered', 'parallel_relations', 'discovery_encoder',
+                                              'discovery_relations', 'discovery_geometry', 'discovery_generative',
+                                              'discovery_path', 'discovery_intent', 'discovery_history'], required=True)
+        parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
+        parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
+        parser.add_argument('--epochs', type=int, default=120)
+        parser.add_argument('--seed', type=int, default=0)
+        parser.add_argument('--batch-size', type=int, default=64)
+        parser.add_argument('--hidden-dim', type=int, default=128)
+        parser.add_argument('--device', default='cuda:0')
+        parser.add_argument('--workers', type=int, default=2)
+        parser.add_argument('--threads', type=int, default=4)
+        parser.add_argument('--ema-start', type=int, default=30)
+        parser.add_argument('--ema-decay', type=float, default=0.9995)
+        parser.add_argument('--loss', choices=['gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary',
+                                             'probabilistic', 'generative', 'beta_nll', 'physical_mse_aux', 'discovery'], default='gaussian')
+        parser.add_argument('--beta-nll-beta', type=float, help='Required explicit detached variance exponent for beta_nll')
+        parser.add_argument('--auxiliary-nll-weight', type=float, help='Required explicit Gaussian auxiliary coefficient for mean-risk controls')
+        parser.add_argument('--mean-mse-weight', type=float, default=0., help='Explicit point-mean MSE weight for probability-distribution training')
+        parser.add_argument('--huber-delta-yards', type=float, default=0.5)
+        parser.add_argument('--time-decay', type=float, default=0.03)
+        parser.add_argument('--optimizer', choices=['radam', 'adamw', 'muon_adamw'], default='radam')
+        parser.add_argument('--precision', choices=['float16', 'bfloat16', 'float32'], default='float16')
+        parser.add_argument('--muon-learning-rate', type=float)
+        parser.add_argument('--adamw-module-names', type=json.loads)
+        parser.add_argument('--ns-dtype', choices=['float32', 'bfloat16'], default='float32')
+        parser.add_argument('--learning-rate', type=float, default=5e-4)
+        parser.add_argument('--transformer-learning-rate', type=float)
+        parser.add_argument('--weight-decay', type=float, default=1e-4)
+        parser.add_argument('--clip-norm', type=float, default=200.)
+        parser.add_argument('--scheduler', choices=['constant', 'cosine'], default='constant')
+        parser.add_argument('--minimum-learning-rate', type=float, default=1e-5)
+        parser.add_argument('--controls', type=json.loads, default={})
+        parser.add_argument('--limit-train-plays', type=int)
+        parser.add_argument('--limit-val-plays', type=int)
+        parser.add_argument('--progress-seconds', type=float, default=30)
+        parser.add_argument('--resume', action='store_true', help='Restore the complete committed end-of-pass state in --output')
+        parser.add_argument('--stop-after-pass', type=int, help='Save complete state and stop at this pass; intended for controlled interruptions')
+        args = parser.parse_args()
+        if min(args.epochs, args.batch_size, args.threads) <= 0 or args.workers < 0:
+            raise ValueError('Invalid training dimensions')
+        positive = (args.learning_rate, args.clip_norm, args.huber_delta_yards,
+                    args.minimum_learning_rate)
+        if any(not math.isfinite(value) or value <= 0 for value in positive):
+            raise ValueError('Learning rates, Huber delta and gradient cap must be positive and finite')
+        if not 0 <= args.ema_decay < 1 or args.ema_start < 0:
+            raise ValueError('Invalid EMA conditions')
+        if any(not math.isfinite(value) or value < 0 for value in (args.weight_decay, args.time_decay)):
+            raise ValueError('Weight/time decay must be nonnegative and finite')
+        validate_training_family(args.model, args.loss, args.mean_mse_weight, args.device,
+                                 args.beta_nll_beta, args.auxiliary_nll_weight)
+        if args.optimizer == 'muon_adamw':
+            if args.muon_learning_rate is None or not math.isfinite(args.muon_learning_rate) or args.muon_learning_rate <= 0:
+                raise ValueError('Muon requires an explicit positive muon-learning-rate')
+            if (not isinstance(args.adamw_module_names, list) or not args.adamw_module_names
+                    or any(not isinstance(name, str) or not name for name in args.adamw_module_names)):
+                raise ValueError('Muon requires an explicit nonempty JSON list of AdamW output modules')
+            if args.transformer_learning_rate is not None:
+                raise ValueError('Muon grouping and separate Transformer learning rate are independent recipes')
+        elif args.muon_learning_rate is not None or args.adamw_module_names is not None:
+            raise ValueError('Muon options require the muon_adamw optimizer')
+        if args.stop_after_pass is not None and not 1 <= args.stop_after_pass <= args.epochs:
+            raise ValueError('stop-after-pass must lie within the training budget')
+        output = args.output.resolve()
+        if not output.is_relative_to(ROOT):
+            raise ValueError('Run must remain inside workspace')
+        if args.resume:
+            if not (output / 'training_state/latest.json').is_file():
+                raise ValueError('Complete training state is required; best.pt alone cannot resume optimization')
+        else:
+            output.mkdir(parents=True, exist_ok=False)
+        torch.set_num_threads(args.threads)
+        set_seed(args.seed)
+        device = torch.device(args.device)
+        if device.type == 'cuda':
+            torch.cuda.set_device(device)
+        cache_path = args.cache / 'data.pkl'
+        manifest = json.loads((args.cache / 'manifest.json').read_text())
+        if sha256(cache_path) != manifest['cache_sha256']:
+            raise ValueError('Shared cache checksum mismatch')
+        with cache_path.open('rb') as stream:
+            cache = pickle.load(stream)  # Locally built and checksum-verified only.
+        source = ROOT / 'research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py'
+        reference, config = _load_reference(source)
+        normalization = None
+        if args.normalization:
+            import fit_leading_normalization
+            normalization = fit_leading_normalization.load_contract(args.normalization, cache_sha256=manifest['cache_sha256'])
+            reference = fit_leading_normalization.apply_normalization(reference, normalization)
+        if json.loads(json.dumps(dict(config))) != cache['source_configuration']:
+            raise ValueError('Cache and source configuration disagree')
+        train, validation = cache['training'], cache['validation']
+        if args.limit_train_plays:
+            train = train.head(args.limit_train_plays)
+        if args.limit_val_plays:
+            validation = validation.head(args.limit_val_plays)
+        train_data = LeadingPlayDataset(reference, config, train, cache['data'], train=True, seed=args.seed)
+        val_data = LeadingPlayDataset(reference, config, validation, cache['data'])
+        generator = torch.Generator().manual_seed(args.seed)
+        options = {'batch_size': args.batch_size, 'num_workers': args.workers,
+                   'collate_fn': leading_collate, 'pin_memory': device.type == 'cuda'}
+        train_loader = DataLoader(train_data, shuffle=True, drop_last=True, generator=generator, **options)
+        val_loader = DataLoader(val_data, shuffle=False, drop_last=False, **options)
+        if not len(train_loader) or not len(val_loader):
+            raise ValueError('Empty train/validation loader')
+        model = make_model(args.model, hidden_dim=args.hidden_dim, **args.controls).to(device)
+        if device.type == 'cuda':
+            torch.cuda.reset_peak_memory_stats(device)
+        parameters = list(model.parameters())
+        parameter_groups = None
+        if args.transformer_learning_rate is not None:
+            if (not math.isfinite(args.transformer_learning_rate) or
+                    args.transformer_learning_rate <= 0):
+                raise ValueError('Transformer learning rate must be positive and finite')
+            attention_ids = {id(parameter) for module in model.modules()
+                             if isinstance(module, (torch.nn.MultiheadAttention,
+                                                    torch.nn.TransformerEncoderLayer))
+                             for parameter in module.parameters()}
+            if not attention_ids:
+                raise ValueError('Transformer rate requested for a model without attention parameters')
+            parameter_groups = [
+                {'params': [parameter for parameter in parameters if id(parameter) not in attention_ids],
+                 'lr': args.learning_rate, 'name': 'remaining'},
+                {'params': [parameter for parameter in parameters if id(parameter) in attention_ids],
+                 'lr': args.transformer_learning_rate, 'name': 'attention'},
+            ]
+            parameter_groups = [group for group in parameter_groups if group['params']]
+        optimizer_parameters = parameters if parameter_groups is None else parameter_groups
+        if args.optimizer == 'muon_adamw':
+            from nfl_muon import MuonAdamW, make_muon_groups
+            groups = make_muon_groups(model, muon_lr=args.muon_learning_rate, adamw_lr=args.learning_rate,
+                                      muon_weight_decay=args.weight_decay, adamw_weight_decay=args.weight_decay,
+                                      adamw_module_names=args.adamw_module_names)
+            optimizer = MuonAdamW(groups, ns_dtype=args.ns_dtype)
+        else:
+            optimizer_class = torch.optim.RAdam if args.optimizer == 'radam' else torch.optim.AdamW
+            optimizer_options = {'decoupled_weight_decay': True} if args.optimizer == 'radam' else {}
+            optimizer = optimizer_class(optimizer_parameters, lr=args.learning_rate,
+                                        weight_decay=args.weight_decay, **optimizer_options)
+        if args.scheduler == 'cosine' and args.minimum_learning_rate > min(group['lr'] for group in optimizer.param_groups):
+            raise ValueError('Minimum cosine rate exceeds an initial parameter-group rate')
+        scheduler = (torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer, T_max=args.epochs, eta_min=args.minimum_learning_rate)
+            if args.scheduler == 'cosine' else None)
+        training_identity = {
+            'arguments': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()
+                          if key not in ('output', 'resume', 'stop_after_pass', 'progress_seconds')},
+            'cache_sha256': manifest['cache_sha256'],
+            'source_sha256': training_source_hashes(Path(__file__).resolve(), jobs=[
+                Job(name='identity', model=args.model, optimizer=args.optimizer,
+                    loss=args.loss, controls=args.controls,
+>                   normalization=str(args.normalization) if args.normalization else None)]),
+                                                             ^^^^^^^^^^^^^^^^^^
+            'dependencies': {name: importlib.metadata.version(name) for name in ['torch', 'numpy', 'pandas']},
+            'backend': device.type,
+        }
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'normalization'
+
+scripts/train_leading.py:413: AttributeError
+_ test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder[champion-radam-beta_nll-controls1-src/nfl_mean_risk.py] _
+
+model = 'champion', optimizer = 'radam', loss = 'beta_nll', controls = {}
+required = 'src/nfl_mean_risk.py'
+
+    @pytest.mark.parametrize('model,optimizer,loss,controls,required', [
+        ('rope_recurrent', 'muon_adamw', 'temporal_huber', {}, 'src/nfl_muon.py'),
+        ('champion', 'radam', 'beta_nll', {}, 'src/nfl_mean_risk.py'),
+        ('path', 'radam', 'physical_mse', {'encoder_kind': 'champion'}, 'src/nfl_champion_context.py'),
+        ('probabilistic', 'radam', 'probabilistic', {'encoder_kind': 'champion'}, 'src/nfl_champion_context.py'),
+    ])
+    def test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder(model, optimizer, loss, controls, required):
+        workspace = Path(__file__).resolve().parents[1]
+        trainer = workspace / 'scripts/train_leading.py'
+        main = next(node for node in ast.parse(trainer.read_text()).body
+                    if isinstance(node, ast.FunctionDef) and node.name == 'main')
+        identity = next(node.value for node in ast.walk(main) if isinstance(node, ast.Assign)
+                        and any(isinstance(target, ast.Name) and target.id == 'training_identity'
+                                for target in node.targets))
+        call = next(value for key, value in zip(identity.keys, identity.values)
+                    if isinstance(key, ast.Constant) and key.value == 'source_sha256')
+        # Evaluate only the actual Job constructor, not main or any allocation.
+        jobs = next(keyword.value for keyword in call.keywords if keyword.arg == 'jobs')
+        args = SimpleNamespace(model=model, optimizer=optimizer, loss=loss, controls=controls)
+>       selected = eval(compile(ast.Expression(jobs), str(trainer), 'eval'), {'Job': Job, 'args': args})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_muon_training_policy.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """Compare leading-method reconstructions under one numerical training recipe."""
+    import argparse
+    import copy
+    from datetime import datetime, timezone
+    import importlib.metadata
+    import json
+    import math
+    import os
+    from pathlib import Path
+    import pickle
+    import shutil
+    import subprocess
+    import sys
+    import time
+    
+    ROOT = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(ROOT / 'src'))
+    os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
+    import numpy as np
+    import torch
+    from torch.utils.data import DataLoader
+    
+    from nfl_leading_dataset import LeadingPlayDataset, leading_collate, reference_rows
+    from nfl_leading_objectives import leading_objective
+    from nfl_reference_predict import _load_reference
+    from nfl_sequence import sha256
+    from nfl_training_state import save_training_state, load_training_state, restore_training_state
+    from nfl_exploration_common import observation_inputs, request_mask
+    from run_leading_experiments import Job, training_source_hashes
+    from train_neural import set_seed, atomic_json
+    import train_champion_reference as reference_runner
+    reference_runner.torch = torch
+    ReferenceEma = reference_runner.ReferenceEma
+    
+    
+    def pass_grad_scaler(optimizer_kind, device, precision, previous=None, *, scaler_factory=None):
+        """Muon retains one scaler across passes/resume; legacy recreates each pass."""
+        if optimizer_kind == 'muon_adamw' and previous is not None:
+            return previous
+        factory = torch.amp.GradScaler if scaler_factory is None else scaler_factory
+        return factory('cuda', init_scale=1024.,
+                       enabled=torch.device(device).type == 'cuda' and precision == 'float16')
+    
+    
+    def apply_optimizer_update(model, optimizer, scaler, *, optimizer_kind, device,
+                               precision, clip_norm, ema=None):
+        """Unscale/clip/update; Muon fails before clipping on any nonfinite gradient.
+    
+        Legacy operation order and skipped-step EMA behavior remain unchanged.
+        Return the original preclip norm and whether GradScaler lowered its scale.
+        """
+        scaler.unscale_(optimizer)
+        muon = optimizer_kind == 'muon_adamw'
+        if muon:
+            for name, parameter in model.named_parameters():
+                if parameter.grad is not None and not torch.isfinite(parameter.grad).all():
+                    raise FloatingPointError(f'Nonfinite Muon unscaled gradient: {name}')
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), clip_norm)
+        if (muon or torch.device(device).type == 'cpu' or precision != 'float16') and not torch.isfinite(norm):
+            raise FloatingPointError('Nonfinite unscaled gradients')
+        previous_scale = scaler.get_scale()
+        scaler.step(optimizer)
+        scaler.update()
+        skipped = int(scaler.get_scale() < previous_scale)
+        if muon and skipped:
+            raise FloatingPointError('Muon optimizer step was skipped; refusing EMA/update continuation')
+        if ema is not None:
+            ema.update(model)
+        return norm, skipped
+    
+    
+    def make_model(name, hidden_dim=128, **controls):
+        if name == 'champion':
+            from nfl_champion import ChampionModel
+            return ChampionModel()
+        if name == 'target_interaction':
+            from nfl_target_interaction import TargetInteractionModel
+            return TargetInteractionModel(hidden_dim=hidden_dim, **controls)
+        if name == 'spatiotemporal':
+            from nfl_spatiotemporal import SpatioTemporalModel
+            return SpatioTemporalModel(hidden_dim=hidden_dim, **controls)
+        if name == 'coarse_to_fine':
+            from nfl_coarse_to_fine import CoarseToFineModel
+            return CoarseToFineModel(hidden_dim=hidden_dim, **controls)
+        if name == 'selective':
+            from nfl_selective import SelectiveTrajectoryModel
+            return SelectiveTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'recurrent_delta':
+            from nfl_recurrent_delta import RecurrentDeltaModel
+            return RecurrentDeltaModel(hidden_dim=hidden_dim, **controls)
+        if name == 'rope_recurrent':
+            from nfl_rope_recurrent import RoPERecurrentModel
+            return RoPERecurrentModel(hidden_dim=hidden_dim, **controls)
+        if name == 'dual_auxiliary':
+            from nfl_dual_auxiliary import DualAuxiliaryModel
+            return DualAuxiliaryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'dynamic_relations':
+            from nfl_dynamic_relations import DynamicRelationsModel
+            return DynamicRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'geometric':
+            from nfl_geometric import GeometricTrajectoryModel
+            return GeometricTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'probabilistic':
+            from nfl_probabilistic import ProbabilisticTrajectoryModel
+            return ProbabilisticTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'generative':
+            from nfl_generative import GenerativeTrajectoryModel
+            return GenerativeTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'path':
+            from nfl_path_models import PathTrajectoryModel
+            return PathTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'engineered':
+            from nfl_engineered import EngineeredTrajectoryModel
+            return EngineeredTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'parallel_relations':
+            from nfl_parallel_relations import ParallelRelationsModel
+            return ParallelRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_encoder':
+            from nfl_discovery_encoder import DiscoveryEncoderModel
+            return DiscoveryEncoderModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_relations':
+            from nfl_discovery_relations import DiscoveryRelationsModel
+            return DiscoveryRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_geometry':
+            from nfl_discovery_geometry import DiscoveryGeometryModel
+            return DiscoveryGeometryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_generative':
+            from nfl_discovery_generative import DiscoveryGenerativeModel
+            return DiscoveryGenerativeModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_path':
+            from nfl_discovery_paths import DiscoveryPathModel
+            return DiscoveryPathModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_intent':
+            from nfl_discovery_intent import DiscoveryIntentModel
+            return DiscoveryIntentModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_history':
+            from nfl_discovery_history import DiscoveryHistoryModel
+            return DiscoveryHistoryModel(hidden_dim=hidden_dim, **controls)
+        raise ValueError(f'Unknown model: {name}')
+    
+    
+    def validate_training_family(model, loss, mean_mse_weight, device,
+                                 beta_nll_beta=None, auxiliary_nll_weight=None):
+        """Reject unsupported objectives/backends before allocating a run directory."""
+        if loss == 'dual_auxiliary' and model != 'dual_auxiliary':
+            raise ValueError('Dense auxiliary loss requires the matching multi-head model')
+        if model == 'dual_auxiliary' and loss == 'gaussian':
+            raise ValueError('Dual-path model has placeholder variance fields; use physical objectives')
+        if loss in ('probabilistic', 'generative') and model != loss:
+            raise ValueError('Distribution/generative objective requires its matching model')
+        if model == 'generative' and loss != 'generative':
+            raise ValueError('Distribution/generative models require their declared objectives')
+        if loss == 'discovery' and not model.startswith('discovery_'):
+            raise ValueError('Discovery objective requires a discovery model')
+        if model.startswith('discovery_') and loss != 'discovery':
+            raise ValueError('Discovery model requires its declared objective')
+        if model == 'probabilistic' and loss not in ('probabilistic', 'physical_mse'):
+            raise ValueError('Distribution model requires its likelihood or explicit physical mean-only control')
+        if model in ('geometric', 'path') and loss not in ('physical_mse', 'temporal_huber'):
+            raise ValueError('This exploration model has compatibility fields; use a physical point objective')
+        if not math.isfinite(mean_mse_weight) or mean_mse_weight < 0:
+            raise ValueError('mean-mse-weight must be finite and nonnegative')
+        if mean_mse_weight and loss != 'probabilistic':
+            raise ValueError('mean-mse-weight applies only to the probabilistic objective')
+        risk_objective = loss in ('beta_nll', 'physical_mse_aux')
+        if risk_objective and model in ('dual_auxiliary', 'geometric', 'path', 'probabilistic', 'generative'):
+            raise ValueError('Mean-risk Gaussian auxiliary controls require real variance/auxiliary heads')
+        if loss == 'beta_nll':
+            if (isinstance(beta_nll_beta, bool) or not isinstance(beta_nll_beta, (int, float))
+                    or not math.isfinite(beta_nll_beta) or not 0 <= beta_nll_beta <= 1):
+                raise ValueError('beta_nll requires an explicit beta in [0,1]')
+        elif beta_nll_beta is not None:
+            raise ValueError('beta-nll-beta applies only to beta_nll')
+        if risk_objective:
+            if (isinstance(auxiliary_nll_weight, bool) or not isinstance(auxiliary_nll_weight, (int, float))
+                    or not math.isfinite(auxiliary_nll_weight) or auxiliary_nll_weight < 0):
+                raise ValueError('Mean-risk objectives require an explicit nonnegative auxiliary-nll-weight')
+        elif auxiliary_nll_weight is not None:
+            raise ValueError('auxiliary-nll-weight applies only to the named mean-risk controls')
+        if torch.device(device).type not in ('cpu', 'cuda'):
+            raise ValueError('Trajectory training supports CPU or CUDA devices')
+    
+    
+    def compute_training_objective(model, data, *, family, kind, mean_mse_weight=0.,
+                                   delta_yards=.5, time_decay=.03, noise_generator=None,
+                                   precision='float16', beta_nll_beta=None, auxiliary_nll_weight=None):
+        """Keep model observations separate from supervised loss and request checks."""
+        if family.startswith('discovery_') or family in ('dynamic_relations', 'geometric', 'probabilistic', 'generative', 'path', 'engineered', 'parallel_relations'):
+            expected = request_mask(observation_inputs(data), model.horizon)
+            mask = data['target_mask']
+            if mask.shape != expected.shape or mask.dtype != torch.bool or mask.device != expected.device or not torch.equal(mask, expected):
+                raise ValueError('target_mask must exactly match the explicit forecast request')
+        device_type = data['dynamic'].device.type
+        if precision not in ('float16', 'bfloat16', 'float32'):
+            raise ValueError('Unknown forward precision')
+        autocast_dtype = torch.bfloat16 if precision == 'bfloat16' else torch.float16
+        with torch.autocast(device_type=device_type, dtype=autocast_dtype,
+                            enabled=device_type == 'cuda' and precision != 'float32'):
+            if kind in ('generative', 'discovery'):
+                components = model.training_objective(data, generator=noise_generator)
+            else:
+                prediction = model(observation_inputs(data))
+        if kind not in ('generative', 'discovery'):
+            if kind == 'probabilistic':
+                from nfl_probabilistic import probabilistic_objective
+                components = probabilistic_objective(prediction, data, mean_mse_weight=mean_mse_weight,
+                                                    mean_mse_space='physical')
+            elif kind in ('beta_nll', 'physical_mse_aux'):
+                from nfl_mean_risk import beta_nll_objective, physical_mse_objective
+                if auxiliary_nll_weight is None or (kind == 'beta_nll' and beta_nll_beta is None):
+                    raise ValueError('Mean-risk objective coefficients must be explicit')
+                if kind == 'beta_nll':
+                    components = beta_nll_objective(prediction, data, beta=beta_nll_beta,
+                                                    primary_weight=.2, auxiliary_weight=auxiliary_nll_weight,
+                                                    time_decay=time_decay)
+                else:
+                    components = physical_mse_objective(prediction, data, primary_weight=1.,
+                                                        auxiliary_weight=auxiliary_nll_weight,
+                                                        time_decay=time_decay)
+            else:
+                components = leading_objective(prediction, data, kind=kind,
+                                               delta_yards=delta_yards, time_decay=time_decay)
+        if not isinstance(components, dict) or 'loss' not in components:
+            raise ValueError('Training objective must return named scalar components including loss')
+        for name, value in components.items():
+            if not isinstance(value, torch.Tensor) or value.ndim != 0 or not torch.isfinite(value):
+                raise FloatingPointError(f'Nonfinite or nonscalar training component: {name}')
+        return components
+    
+    
+    def evaluate(model, loader, dataset, device):
+        model.eval()
+        for module in model.modules():
+            if isinstance(module, torch.nn.RNNBase):
+                module.flatten_parameters()
+        predictions = []
+        with torch.inference_mode():
+            for batch in loader:
+                inputs = {key: value.to(device) for key, value in observation_inputs(batch).items()}
+                mean = model(inputs)['mean'].float().cpu().numpy()
+                if mean.shape != (len(batch['index']), 22, 48, 2) or not np.isfinite(mean).all():
+                    raise ValueError('Invalid validation output shape or coordinates')
+                predictions.extend(mean)
+        frame = reference_rows(dataset, predictions)
+        selected_plays = set(dataset.frame.game_play_id)
+        expected_rows = sum(item['o_data'].shape[0] * item['o_data'].shape[1]
+                            for play, item in dataset.data.items() if play in selected_plays)
+        if len(frame) != expected_rows:
+            raise ValueError('Validation does not cover every future key')
+        score = float(np.sqrt(np.square(frame[['pred_x', 'pred_y']].to_numpy(dtype=np.float64)
+                                       - frame[['x', 'y']].to_numpy(dtype=np.float64)).mean()))
+        return score, frame
+    
+    
+    def main():
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument('--output', type=Path, required=True)
+        parser.add_argument('--model', choices=['champion', 'target_interaction', 'spatiotemporal',
+                                              'coarse_to_fine', 'selective', 'recurrent_delta',
+                                              'rope_recurrent', 'dual_auxiliary', 'dynamic_relations',
+                                              'geometric', 'probabilistic', 'generative', 'path',
+                                              'engineered', 'parallel_relations', 'discovery_encoder',
+                                              'discovery_relations', 'discovery_geometry', 'discovery_generative',
+                                              'discovery_path', 'discovery_intent', 'discovery_history'], required=True)
+        parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
+        parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
+        parser.add_argument('--epochs', type=int, default=120)
+        parser.add_argument('--seed', type=int, default=0)
+        parser.add_argument('--batch-size', type=int, default=64)
+        parser.add_argument('--hidden-dim', type=int, default=128)
+        parser.add_argument('--device', default='cuda:0')
+        parser.add_argument('--workers', type=int, default=2)
+        parser.add_argument('--threads', type=int, default=4)
+        parser.add_argument('--ema-start', type=int, default=30)
+        parser.add_argument('--ema-decay', type=float, default=0.9995)
+        parser.add_argument('--loss', choices=['gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary',
+                                             'probabilistic', 'generative', 'beta_nll', 'physical_mse_aux', 'discovery'], default='gaussian')
+        parser.add_argument('--beta-nll-beta', type=float, help='Required explicit detached variance exponent for beta_nll')
+        parser.add_argument('--auxiliary-nll-weight', type=float, help='Required explicit Gaussian auxiliary coefficient for mean-risk controls')
+        parser.add_argument('--mean-mse-weight', type=float, default=0., help='Explicit point-mean MSE weight for probability-distribution training')
+        parser.add_argument('--huber-delta-yards', type=float, default=0.5)
+        parser.add_argument('--time-decay', type=float, default=0.03)
+        parser.add_argument('--optimizer', choices=['radam', 'adamw', 'muon_adamw'], default='radam')
+        parser.add_argument('--precision', choices=['float16', 'bfloat16', 'float32'], default='float16')
+        parser.add_argument('--muon-learning-rate', type=float)
+        parser.add_argument('--adamw-module-names', type=json.loads)
+        parser.add_argument('--ns-dtype', choices=['float32', 'bfloat16'], default='float32')
+        parser.add_argument('--learning-rate', type=float, default=5e-4)
+        parser.add_argument('--transformer-learning-rate', type=float)
+        parser.add_argument('--weight-decay', type=float, default=1e-4)
+        parser.add_argument('--clip-norm', type=float, default=200.)
+        parser.add_argument('--scheduler', choices=['constant', 'cosine'], default='constant')
+        parser.add_argument('--minimum-learning-rate', type=float, default=1e-5)
+        parser.add_argument('--controls', type=json.loads, default={})
+        parser.add_argument('--limit-train-plays', type=int)
+        parser.add_argument('--limit-val-plays', type=int)
+        parser.add_argument('--progress-seconds', type=float, default=30)
+        parser.add_argument('--resume', action='store_true', help='Restore the complete committed end-of-pass state in --output')
+        parser.add_argument('--stop-after-pass', type=int, help='Save complete state and stop at this pass; intended for controlled interruptions')
+        args = parser.parse_args()
+        if min(args.epochs, args.batch_size, args.threads) <= 0 or args.workers < 0:
+            raise ValueError('Invalid training dimensions')
+        positive = (args.learning_rate, args.clip_norm, args.huber_delta_yards,
+                    args.minimum_learning_rate)
+        if any(not math.isfinite(value) or value <= 0 for value in positive):
+            raise ValueError('Learning rates, Huber delta and gradient cap must be positive and finite')
+        if not 0 <= args.ema_decay < 1 or args.ema_start < 0:
+            raise ValueError('Invalid EMA conditions')
+        if any(not math.isfinite(value) or value < 0 for value in (args.weight_decay, args.time_decay)):
+            raise ValueError('Weight/time decay must be nonnegative and finite')
+        validate_training_family(args.model, args.loss, args.mean_mse_weight, args.device,
+                                 args.beta_nll_beta, args.auxiliary_nll_weight)
+        if args.optimizer == 'muon_adamw':
+            if args.muon_learning_rate is None or not math.isfinite(args.muon_learning_rate) or args.muon_learning_rate <= 0:
+                raise ValueError('Muon requires an explicit positive muon-learning-rate')
+            if (not isinstance(args.adamw_module_names, list) or not args.adamw_module_names
+                    or any(not isinstance(name, str) or not name for name in args.adamw_module_names)):
+                raise ValueError('Muon requires an explicit nonempty JSON list of AdamW output modules')
+            if args.transformer_learning_rate is not None:
+                raise ValueError('Muon grouping and separate Transformer learning rate are independent recipes')
+        elif args.muon_learning_rate is not None or args.adamw_module_names is not None:
+            raise ValueError('Muon options require the muon_adamw optimizer')
+        if args.stop_after_pass is not None and not 1 <= args.stop_after_pass <= args.epochs:
+            raise ValueError('stop-after-pass must lie within the training budget')
+        output = args.output.resolve()
+        if not output.is_relative_to(ROOT):
+            raise ValueError('Run must remain inside workspace')
+        if args.resume:
+            if not (output / 'training_state/latest.json').is_file():
+                raise ValueError('Complete training state is required; best.pt alone cannot resume optimization')
+        else:
+            output.mkdir(parents=True, exist_ok=False)
+        torch.set_num_threads(args.threads)
+        set_seed(args.seed)
+        device = torch.device(args.device)
+        if device.type == 'cuda':
+            torch.cuda.set_device(device)
+        cache_path = args.cache / 'data.pkl'
+        manifest = json.loads((args.cache / 'manifest.json').read_text())
+        if sha256(cache_path) != manifest['cache_sha256']:
+            raise ValueError('Shared cache checksum mismatch')
+        with cache_path.open('rb') as stream:
+            cache = pickle.load(stream)  # Locally built and checksum-verified only.
+        source = ROOT / 'research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py'
+        reference, config = _load_reference(source)
+        normalization = None
+        if args.normalization:
+            import fit_leading_normalization
+            normalization = fit_leading_normalization.load_contract(args.normalization, cache_sha256=manifest['cache_sha256'])
+            reference = fit_leading_normalization.apply_normalization(reference, normalization)
+        if json.loads(json.dumps(dict(config))) != cache['source_configuration']:
+            raise ValueError('Cache and source configuration disagree')
+        train, validation = cache['training'], cache['validation']
+        if args.limit_train_plays:
+            train = train.head(args.limit_train_plays)
+        if args.limit_val_plays:
+            validation = validation.head(args.limit_val_plays)
+        train_data = LeadingPlayDataset(reference, config, train, cache['data'], train=True, seed=args.seed)
+        val_data = LeadingPlayDataset(reference, config, validation, cache['data'])
+        generator = torch.Generator().manual_seed(args.seed)
+        options = {'batch_size': args.batch_size, 'num_workers': args.workers,
+                   'collate_fn': leading_collate, 'pin_memory': device.type == 'cuda'}
+        train_loader = DataLoader(train_data, shuffle=True, drop_last=True, generator=generator, **options)
+        val_loader = DataLoader(val_data, shuffle=False, drop_last=False, **options)
+        if not len(train_loader) or not len(val_loader):
+            raise ValueError('Empty train/validation loader')
+        model = make_model(args.model, hidden_dim=args.hidden_dim, **args.controls).to(device)
+        if device.type == 'cuda':
+            torch.cuda.reset_peak_memory_stats(device)
+        parameters = list(model.parameters())
+        parameter_groups = None
+        if args.transformer_learning_rate is not None:
+            if (not math.isfinite(args.transformer_learning_rate) or
+                    args.transformer_learning_rate <= 0):
+                raise ValueError('Transformer learning rate must be positive and finite')
+            attention_ids = {id(parameter) for module in model.modules()
+                             if isinstance(module, (torch.nn.MultiheadAttention,
+                                                    torch.nn.TransformerEncoderLayer))
+                             for parameter in module.parameters()}
+            if not attention_ids:
+                raise ValueError('Transformer rate requested for a model without attention parameters')
+            parameter_groups = [
+                {'params': [parameter for parameter in parameters if id(parameter) not in attention_ids],
+                 'lr': args.learning_rate, 'name': 'remaining'},
+                {'params': [parameter for parameter in parameters if id(parameter) in attention_ids],
+                 'lr': args.transformer_learning_rate, 'name': 'attention'},
+            ]
+            parameter_groups = [group for group in parameter_groups if group['params']]
+        optimizer_parameters = parameters if parameter_groups is None else parameter_groups
+        if args.optimizer == 'muon_adamw':
+            from nfl_muon import MuonAdamW, make_muon_groups
+            groups = make_muon_groups(model, muon_lr=args.muon_learning_rate, adamw_lr=args.learning_rate,
+                                      muon_weight_decay=args.weight_decay, adamw_weight_decay=args.weight_decay,
+                                      adamw_module_names=args.adamw_module_names)
+            optimizer = MuonAdamW(groups, ns_dtype=args.ns_dtype)
+        else:
+            optimizer_class = torch.optim.RAdam if args.optimizer == 'radam' else torch.optim.AdamW
+            optimizer_options = {'decoupled_weight_decay': True} if args.optimizer == 'radam' else {}
+            optimizer = optimizer_class(optimizer_parameters, lr=args.learning_rate,
+                                        weight_decay=args.weight_decay, **optimizer_options)
+        if args.scheduler == 'cosine' and args.minimum_learning_rate > min(group['lr'] for group in optimizer.param_groups):
+            raise ValueError('Minimum cosine rate exceeds an initial parameter-group rate')
+        scheduler = (torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer, T_max=args.epochs, eta_min=args.minimum_learning_rate)
+            if args.scheduler == 'cosine' else None)
+        training_identity = {
+            'arguments': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()
+                          if key not in ('output', 'resume', 'stop_after_pass', 'progress_seconds')},
+            'cache_sha256': manifest['cache_sha256'],
+            'source_sha256': training_source_hashes(Path(__file__).resolve(), jobs=[
+                Job(name='identity', model=args.model, optimizer=args.optimizer,
+                    loss=args.loss, controls=args.controls,
+>                   normalization=str(args.normalization) if args.normalization else None)]),
+                                                             ^^^^^^^^^^^^^^^^^^
+            'dependencies': {name: importlib.metadata.version(name) for name in ['torch', 'numpy', 'pandas']},
+            'backend': device.type,
+        }
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'normalization'
+
+scripts/train_leading.py:413: AttributeError
+_ test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder[path-radam-physical_mse-controls2-src/nfl_champion_context.py] _
+
+model = 'path', optimizer = 'radam', loss = 'physical_mse'
+controls = {'encoder_kind': 'champion'}
+required = 'src/nfl_champion_context.py'
+
+    @pytest.mark.parametrize('model,optimizer,loss,controls,required', [
+        ('rope_recurrent', 'muon_adamw', 'temporal_huber', {}, 'src/nfl_muon.py'),
+        ('champion', 'radam', 'beta_nll', {}, 'src/nfl_mean_risk.py'),
+        ('path', 'radam', 'physical_mse', {'encoder_kind': 'champion'}, 'src/nfl_champion_context.py'),
+        ('probabilistic', 'radam', 'probabilistic', {'encoder_kind': 'champion'}, 'src/nfl_champion_context.py'),
+    ])
+    def test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder(model, optimizer, loss, controls, required):
+        workspace = Path(__file__).resolve().parents[1]
+        trainer = workspace / 'scripts/train_leading.py'
+        main = next(node for node in ast.parse(trainer.read_text()).body
+                    if isinstance(node, ast.FunctionDef) and node.name == 'main')
+        identity = next(node.value for node in ast.walk(main) if isinstance(node, ast.Assign)
+                        and any(isinstance(target, ast.Name) and target.id == 'training_identity'
+                                for target in node.targets))
+        call = next(value for key, value in zip(identity.keys, identity.values)
+                    if isinstance(key, ast.Constant) and key.value == 'source_sha256')
+        # Evaluate only the actual Job constructor, not main or any allocation.
+        jobs = next(keyword.value for keyword in call.keywords if keyword.arg == 'jobs')
+        args = SimpleNamespace(model=model, optimizer=optimizer, loss=loss, controls=controls)
+>       selected = eval(compile(ast.Expression(jobs), str(trainer), 'eval'), {'Job': Job, 'args': args})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_muon_training_policy.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """Compare leading-method reconstructions under one numerical training recipe."""
+    import argparse
+    import copy
+    from datetime import datetime, timezone
+    import importlib.metadata
+    import json
+    import math
+    import os
+    from pathlib import Path
+    import pickle
+    import shutil
+    import subprocess
+    import sys
+    import time
+    
+    ROOT = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(ROOT / 'src'))
+    os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
+    import numpy as np
+    import torch
+    from torch.utils.data import DataLoader
+    
+    from nfl_leading_dataset import LeadingPlayDataset, leading_collate, reference_rows
+    from nfl_leading_objectives import leading_objective
+    from nfl_reference_predict import _load_reference
+    from nfl_sequence import sha256
+    from nfl_training_state import save_training_state, load_training_state, restore_training_state
+    from nfl_exploration_common import observation_inputs, request_mask
+    from run_leading_experiments import Job, training_source_hashes
+    from train_neural import set_seed, atomic_json
+    import train_champion_reference as reference_runner
+    reference_runner.torch = torch
+    ReferenceEma = reference_runner.ReferenceEma
+    
+    
+    def pass_grad_scaler(optimizer_kind, device, precision, previous=None, *, scaler_factory=None):
+        """Muon retains one scaler across passes/resume; legacy recreates each pass."""
+        if optimizer_kind == 'muon_adamw' and previous is not None:
+            return previous
+        factory = torch.amp.GradScaler if scaler_factory is None else scaler_factory
+        return factory('cuda', init_scale=1024.,
+                       enabled=torch.device(device).type == 'cuda' and precision == 'float16')
+    
+    
+    def apply_optimizer_update(model, optimizer, scaler, *, optimizer_kind, device,
+                               precision, clip_norm, ema=None):
+        """Unscale/clip/update; Muon fails before clipping on any nonfinite gradient.
+    
+        Legacy operation order and skipped-step EMA behavior remain unchanged.
+        Return the original preclip norm and whether GradScaler lowered its scale.
+        """
+        scaler.unscale_(optimizer)
+        muon = optimizer_kind == 'muon_adamw'
+        if muon:
+            for name, parameter in model.named_parameters():
+                if parameter.grad is not None and not torch.isfinite(parameter.grad).all():
+                    raise FloatingPointError(f'Nonfinite Muon unscaled gradient: {name}')
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), clip_norm)
+        if (muon or torch.device(device).type == 'cpu' or precision != 'float16') and not torch.isfinite(norm):
+            raise FloatingPointError('Nonfinite unscaled gradients')
+        previous_scale = scaler.get_scale()
+        scaler.step(optimizer)
+        scaler.update()
+        skipped = int(scaler.get_scale() < previous_scale)
+        if muon and skipped:
+            raise FloatingPointError('Muon optimizer step was skipped; refusing EMA/update continuation')
+        if ema is not None:
+            ema.update(model)
+        return norm, skipped
+    
+    
+    def make_model(name, hidden_dim=128, **controls):
+        if name == 'champion':
+            from nfl_champion import ChampionModel
+            return ChampionModel()
+        if name == 'target_interaction':
+            from nfl_target_interaction import TargetInteractionModel
+            return TargetInteractionModel(hidden_dim=hidden_dim, **controls)
+        if name == 'spatiotemporal':
+            from nfl_spatiotemporal import SpatioTemporalModel
+            return SpatioTemporalModel(hidden_dim=hidden_dim, **controls)
+        if name == 'coarse_to_fine':
+            from nfl_coarse_to_fine import CoarseToFineModel
+            return CoarseToFineModel(hidden_dim=hidden_dim, **controls)
+        if name == 'selective':
+            from nfl_selective import SelectiveTrajectoryModel
+            return SelectiveTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'recurrent_delta':
+            from nfl_recurrent_delta import RecurrentDeltaModel
+            return RecurrentDeltaModel(hidden_dim=hidden_dim, **controls)
+        if name == 'rope_recurrent':
+            from nfl_rope_recurrent import RoPERecurrentModel
+            return RoPERecurrentModel(hidden_dim=hidden_dim, **controls)
+        if name == 'dual_auxiliary':
+            from nfl_dual_auxiliary import DualAuxiliaryModel
+            return DualAuxiliaryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'dynamic_relations':
+            from nfl_dynamic_relations import DynamicRelationsModel
+            return DynamicRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'geometric':
+            from nfl_geometric import GeometricTrajectoryModel
+            return GeometricTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'probabilistic':
+            from nfl_probabilistic import ProbabilisticTrajectoryModel
+            return ProbabilisticTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'generative':
+            from nfl_generative import GenerativeTrajectoryModel
+            return GenerativeTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'path':
+            from nfl_path_models import PathTrajectoryModel
+            return PathTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'engineered':
+            from nfl_engineered import EngineeredTrajectoryModel
+            return EngineeredTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'parallel_relations':
+            from nfl_parallel_relations import ParallelRelationsModel
+            return ParallelRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_encoder':
+            from nfl_discovery_encoder import DiscoveryEncoderModel
+            return DiscoveryEncoderModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_relations':
+            from nfl_discovery_relations import DiscoveryRelationsModel
+            return DiscoveryRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_geometry':
+            from nfl_discovery_geometry import DiscoveryGeometryModel
+            return DiscoveryGeometryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_generative':
+            from nfl_discovery_generative import DiscoveryGenerativeModel
+            return DiscoveryGenerativeModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_path':
+            from nfl_discovery_paths import DiscoveryPathModel
+            return DiscoveryPathModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_intent':
+            from nfl_discovery_intent import DiscoveryIntentModel
+            return DiscoveryIntentModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_history':
+            from nfl_discovery_history import DiscoveryHistoryModel
+            return DiscoveryHistoryModel(hidden_dim=hidden_dim, **controls)
+        raise ValueError(f'Unknown model: {name}')
+    
+    
+    def validate_training_family(model, loss, mean_mse_weight, device,
+                                 beta_nll_beta=None, auxiliary_nll_weight=None):
+        """Reject unsupported objectives/backends before allocating a run directory."""
+        if loss == 'dual_auxiliary' and model != 'dual_auxiliary':
+            raise ValueError('Dense auxiliary loss requires the matching multi-head model')
+        if model == 'dual_auxiliary' and loss == 'gaussian':
+            raise ValueError('Dual-path model has placeholder variance fields; use physical objectives')
+        if loss in ('probabilistic', 'generative') and model != loss:
+            raise ValueError('Distribution/generative objective requires its matching model')
+        if model == 'generative' and loss != 'generative':
+            raise ValueError('Distribution/generative models require their declared objectives')
+        if loss == 'discovery' and not model.startswith('discovery_'):
+            raise ValueError('Discovery objective requires a discovery model')
+        if model.startswith('discovery_') and loss != 'discovery':
+            raise ValueError('Discovery model requires its declared objective')
+        if model == 'probabilistic' and loss not in ('probabilistic', 'physical_mse'):
+            raise ValueError('Distribution model requires its likelihood or explicit physical mean-only control')
+        if model in ('geometric', 'path') and loss not in ('physical_mse', 'temporal_huber'):
+            raise ValueError('This exploration model has compatibility fields; use a physical point objective')
+        if not math.isfinite(mean_mse_weight) or mean_mse_weight < 0:
+            raise ValueError('mean-mse-weight must be finite and nonnegative')
+        if mean_mse_weight and loss != 'probabilistic':
+            raise ValueError('mean-mse-weight applies only to the probabilistic objective')
+        risk_objective = loss in ('beta_nll', 'physical_mse_aux')
+        if risk_objective and model in ('dual_auxiliary', 'geometric', 'path', 'probabilistic', 'generative'):
+            raise ValueError('Mean-risk Gaussian auxiliary controls require real variance/auxiliary heads')
+        if loss == 'beta_nll':
+            if (isinstance(beta_nll_beta, bool) or not isinstance(beta_nll_beta, (int, float))
+                    or not math.isfinite(beta_nll_beta) or not 0 <= beta_nll_beta <= 1):
+                raise ValueError('beta_nll requires an explicit beta in [0,1]')
+        elif beta_nll_beta is not None:
+            raise ValueError('beta-nll-beta applies only to beta_nll')
+        if risk_objective:
+            if (isinstance(auxiliary_nll_weight, bool) or not isinstance(auxiliary_nll_weight, (int, float))
+                    or not math.isfinite(auxiliary_nll_weight) or auxiliary_nll_weight < 0):
+                raise ValueError('Mean-risk objectives require an explicit nonnegative auxiliary-nll-weight')
+        elif auxiliary_nll_weight is not None:
+            raise ValueError('auxiliary-nll-weight applies only to the named mean-risk controls')
+        if torch.device(device).type not in ('cpu', 'cuda'):
+            raise ValueError('Trajectory training supports CPU or CUDA devices')
+    
+    
+    def compute_training_objective(model, data, *, family, kind, mean_mse_weight=0.,
+                                   delta_yards=.5, time_decay=.03, noise_generator=None,
+                                   precision='float16', beta_nll_beta=None, auxiliary_nll_weight=None):
+        """Keep model observations separate from supervised loss and request checks."""
+        if family.startswith('discovery_') or family in ('dynamic_relations', 'geometric', 'probabilistic', 'generative', 'path', 'engineered', 'parallel_relations'):
+            expected = request_mask(observation_inputs(data), model.horizon)
+            mask = data['target_mask']
+            if mask.shape != expected.shape or mask.dtype != torch.bool or mask.device != expected.device or not torch.equal(mask, expected):
+                raise ValueError('target_mask must exactly match the explicit forecast request')
+        device_type = data['dynamic'].device.type
+        if precision not in ('float16', 'bfloat16', 'float32'):
+            raise ValueError('Unknown forward precision')
+        autocast_dtype = torch.bfloat16 if precision == 'bfloat16' else torch.float16
+        with torch.autocast(device_type=device_type, dtype=autocast_dtype,
+                            enabled=device_type == 'cuda' and precision != 'float32'):
+            if kind in ('generative', 'discovery'):
+                components = model.training_objective(data, generator=noise_generator)
+            else:
+                prediction = model(observation_inputs(data))
+        if kind not in ('generative', 'discovery'):
+            if kind == 'probabilistic':
+                from nfl_probabilistic import probabilistic_objective
+                components = probabilistic_objective(prediction, data, mean_mse_weight=mean_mse_weight,
+                                                    mean_mse_space='physical')
+            elif kind in ('beta_nll', 'physical_mse_aux'):
+                from nfl_mean_risk import beta_nll_objective, physical_mse_objective
+                if auxiliary_nll_weight is None or (kind == 'beta_nll' and beta_nll_beta is None):
+                    raise ValueError('Mean-risk objective coefficients must be explicit')
+                if kind == 'beta_nll':
+                    components = beta_nll_objective(prediction, data, beta=beta_nll_beta,
+                                                    primary_weight=.2, auxiliary_weight=auxiliary_nll_weight,
+                                                    time_decay=time_decay)
+                else:
+                    components = physical_mse_objective(prediction, data, primary_weight=1.,
+                                                        auxiliary_weight=auxiliary_nll_weight,
+                                                        time_decay=time_decay)
+            else:
+                components = leading_objective(prediction, data, kind=kind,
+                                               delta_yards=delta_yards, time_decay=time_decay)
+        if not isinstance(components, dict) or 'loss' not in components:
+            raise ValueError('Training objective must return named scalar components including loss')
+        for name, value in components.items():
+            if not isinstance(value, torch.Tensor) or value.ndim != 0 or not torch.isfinite(value):
+                raise FloatingPointError(f'Nonfinite or nonscalar training component: {name}')
+        return components
+    
+    
+    def evaluate(model, loader, dataset, device):
+        model.eval()
+        for module in model.modules():
+            if isinstance(module, torch.nn.RNNBase):
+                module.flatten_parameters()
+        predictions = []
+        with torch.inference_mode():
+            for batch in loader:
+                inputs = {key: value.to(device) for key, value in observation_inputs(batch).items()}
+                mean = model(inputs)['mean'].float().cpu().numpy()
+                if mean.shape != (len(batch['index']), 22, 48, 2) or not np.isfinite(mean).all():
+                    raise ValueError('Invalid validation output shape or coordinates')
+                predictions.extend(mean)
+        frame = reference_rows(dataset, predictions)
+        selected_plays = set(dataset.frame.game_play_id)
+        expected_rows = sum(item['o_data'].shape[0] * item['o_data'].shape[1]
+                            for play, item in dataset.data.items() if play in selected_plays)
+        if len(frame) != expected_rows:
+            raise ValueError('Validation does not cover every future key')
+        score = float(np.sqrt(np.square(frame[['pred_x', 'pred_y']].to_numpy(dtype=np.float64)
+                                       - frame[['x', 'y']].to_numpy(dtype=np.float64)).mean()))
+        return score, frame
+    
+    
+    def main():
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument('--output', type=Path, required=True)
+        parser.add_argument('--model', choices=['champion', 'target_interaction', 'spatiotemporal',
+                                              'coarse_to_fine', 'selective', 'recurrent_delta',
+                                              'rope_recurrent', 'dual_auxiliary', 'dynamic_relations',
+                                              'geometric', 'probabilistic', 'generative', 'path',
+                                              'engineered', 'parallel_relations', 'discovery_encoder',
+                                              'discovery_relations', 'discovery_geometry', 'discovery_generative',
+                                              'discovery_path', 'discovery_intent', 'discovery_history'], required=True)
+        parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
+        parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
+        parser.add_argument('--epochs', type=int, default=120)
+        parser.add_argument('--seed', type=int, default=0)
+        parser.add_argument('--batch-size', type=int, default=64)
+        parser.add_argument('--hidden-dim', type=int, default=128)
+        parser.add_argument('--device', default='cuda:0')
+        parser.add_argument('--workers', type=int, default=2)
+        parser.add_argument('--threads', type=int, default=4)
+        parser.add_argument('--ema-start', type=int, default=30)
+        parser.add_argument('--ema-decay', type=float, default=0.9995)
+        parser.add_argument('--loss', choices=['gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary',
+                                             'probabilistic', 'generative', 'beta_nll', 'physical_mse_aux', 'discovery'], default='gaussian')
+        parser.add_argument('--beta-nll-beta', type=float, help='Required explicit detached variance exponent for beta_nll')
+        parser.add_argument('--auxiliary-nll-weight', type=float, help='Required explicit Gaussian auxiliary coefficient for mean-risk controls')
+        parser.add_argument('--mean-mse-weight', type=float, default=0., help='Explicit point-mean MSE weight for probability-distribution training')
+        parser.add_argument('--huber-delta-yards', type=float, default=0.5)
+        parser.add_argument('--time-decay', type=float, default=0.03)
+        parser.add_argument('--optimizer', choices=['radam', 'adamw', 'muon_adamw'], default='radam')
+        parser.add_argument('--precision', choices=['float16', 'bfloat16', 'float32'], default='float16')
+        parser.add_argument('--muon-learning-rate', type=float)
+        parser.add_argument('--adamw-module-names', type=json.loads)
+        parser.add_argument('--ns-dtype', choices=['float32', 'bfloat16'], default='float32')
+        parser.add_argument('--learning-rate', type=float, default=5e-4)
+        parser.add_argument('--transformer-learning-rate', type=float)
+        parser.add_argument('--weight-decay', type=float, default=1e-4)
+        parser.add_argument('--clip-norm', type=float, default=200.)
+        parser.add_argument('--scheduler', choices=['constant', 'cosine'], default='constant')
+        parser.add_argument('--minimum-learning-rate', type=float, default=1e-5)
+        parser.add_argument('--controls', type=json.loads, default={})
+        parser.add_argument('--limit-train-plays', type=int)
+        parser.add_argument('--limit-val-plays', type=int)
+        parser.add_argument('--progress-seconds', type=float, default=30)
+        parser.add_argument('--resume', action='store_true', help='Restore the complete committed end-of-pass state in --output')
+        parser.add_argument('--stop-after-pass', type=int, help='Save complete state and stop at this pass; intended for controlled interruptions')
+        args = parser.parse_args()
+        if min(args.epochs, args.batch_size, args.threads) <= 0 or args.workers < 0:
+            raise ValueError('Invalid training dimensions')
+        positive = (args.learning_rate, args.clip_norm, args.huber_delta_yards,
+                    args.minimum_learning_rate)
+        if any(not math.isfinite(value) or value <= 0 for value in positive):
+            raise ValueError('Learning rates, Huber delta and gradient cap must be positive and finite')
+        if not 0 <= args.ema_decay < 1 or args.ema_start < 0:
+            raise ValueError('Invalid EMA conditions')
+        if any(not math.isfinite(value) or value < 0 for value in (args.weight_decay, args.time_decay)):
+            raise ValueError('Weight/time decay must be nonnegative and finite')
+        validate_training_family(args.model, args.loss, args.mean_mse_weight, args.device,
+                                 args.beta_nll_beta, args.auxiliary_nll_weight)
+        if args.optimizer == 'muon_adamw':
+            if args.muon_learning_rate is None or not math.isfinite(args.muon_learning_rate) or args.muon_learning_rate <= 0:
+                raise ValueError('Muon requires an explicit positive muon-learning-rate')
+            if (not isinstance(args.adamw_module_names, list) or not args.adamw_module_names
+                    or any(not isinstance(name, str) or not name for name in args.adamw_module_names)):
+                raise ValueError('Muon requires an explicit nonempty JSON list of AdamW output modules')
+            if args.transformer_learning_rate is not None:
+                raise ValueError('Muon grouping and separate Transformer learning rate are independent recipes')
+        elif args.muon_learning_rate is not None or args.adamw_module_names is not None:
+            raise ValueError('Muon options require the muon_adamw optimizer')
+        if args.stop_after_pass is not None and not 1 <= args.stop_after_pass <= args.epochs:
+            raise ValueError('stop-after-pass must lie within the training budget')
+        output = args.output.resolve()
+        if not output.is_relative_to(ROOT):
+            raise ValueError('Run must remain inside workspace')
+        if args.resume:
+            if not (output / 'training_state/latest.json').is_file():
+                raise ValueError('Complete training state is required; best.pt alone cannot resume optimization')
+        else:
+            output.mkdir(parents=True, exist_ok=False)
+        torch.set_num_threads(args.threads)
+        set_seed(args.seed)
+        device = torch.device(args.device)
+        if device.type == 'cuda':
+            torch.cuda.set_device(device)
+        cache_path = args.cache / 'data.pkl'
+        manifest = json.loads((args.cache / 'manifest.json').read_text())
+        if sha256(cache_path) != manifest['cache_sha256']:
+            raise ValueError('Shared cache checksum mismatch')
+        with cache_path.open('rb') as stream:
+            cache = pickle.load(stream)  # Locally built and checksum-verified only.
+        source = ROOT / 'research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py'
+        reference, config = _load_reference(source)
+        normalization = None
+        if args.normalization:
+            import fit_leading_normalization
+            normalization = fit_leading_normalization.load_contract(args.normalization, cache_sha256=manifest['cache_sha256'])
+            reference = fit_leading_normalization.apply_normalization(reference, normalization)
+        if json.loads(json.dumps(dict(config))) != cache['source_configuration']:
+            raise ValueError('Cache and source configuration disagree')
+        train, validation = cache['training'], cache['validation']
+        if args.limit_train_plays:
+            train = train.head(args.limit_train_plays)
+        if args.limit_val_plays:
+            validation = validation.head(args.limit_val_plays)
+        train_data = LeadingPlayDataset(reference, config, train, cache['data'], train=True, seed=args.seed)
+        val_data = LeadingPlayDataset(reference, config, validation, cache['data'])
+        generator = torch.Generator().manual_seed(args.seed)
+        options = {'batch_size': args.batch_size, 'num_workers': args.workers,
+                   'collate_fn': leading_collate, 'pin_memory': device.type == 'cuda'}
+        train_loader = DataLoader(train_data, shuffle=True, drop_last=True, generator=generator, **options)
+        val_loader = DataLoader(val_data, shuffle=False, drop_last=False, **options)
+        if not len(train_loader) or not len(val_loader):
+            raise ValueError('Empty train/validation loader')
+        model = make_model(args.model, hidden_dim=args.hidden_dim, **args.controls).to(device)
+        if device.type == 'cuda':
+            torch.cuda.reset_peak_memory_stats(device)
+        parameters = list(model.parameters())
+        parameter_groups = None
+        if args.transformer_learning_rate is not None:
+            if (not math.isfinite(args.transformer_learning_rate) or
+                    args.transformer_learning_rate <= 0):
+                raise ValueError('Transformer learning rate must be positive and finite')
+            attention_ids = {id(parameter) for module in model.modules()
+                             if isinstance(module, (torch.nn.MultiheadAttention,
+                                                    torch.nn.TransformerEncoderLayer))
+                             for parameter in module.parameters()}
+            if not attention_ids:
+                raise ValueError('Transformer rate requested for a model without attention parameters')
+            parameter_groups = [
+                {'params': [parameter for parameter in parameters if id(parameter) not in attention_ids],
+                 'lr': args.learning_rate, 'name': 'remaining'},
+                {'params': [parameter for parameter in parameters if id(parameter) in attention_ids],
+                 'lr': args.transformer_learning_rate, 'name': 'attention'},
+            ]
+            parameter_groups = [group for group in parameter_groups if group['params']]
+        optimizer_parameters = parameters if parameter_groups is None else parameter_groups
+        if args.optimizer == 'muon_adamw':
+            from nfl_muon import MuonAdamW, make_muon_groups
+            groups = make_muon_groups(model, muon_lr=args.muon_learning_rate, adamw_lr=args.learning_rate,
+                                      muon_weight_decay=args.weight_decay, adamw_weight_decay=args.weight_decay,
+                                      adamw_module_names=args.adamw_module_names)
+            optimizer = MuonAdamW(groups, ns_dtype=args.ns_dtype)
+        else:
+            optimizer_class = torch.optim.RAdam if args.optimizer == 'radam' else torch.optim.AdamW
+            optimizer_options = {'decoupled_weight_decay': True} if args.optimizer == 'radam' else {}
+            optimizer = optimizer_class(optimizer_parameters, lr=args.learning_rate,
+                                        weight_decay=args.weight_decay, **optimizer_options)
+        if args.scheduler == 'cosine' and args.minimum_learning_rate > min(group['lr'] for group in optimizer.param_groups):
+            raise ValueError('Minimum cosine rate exceeds an initial parameter-group rate')
+        scheduler = (torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer, T_max=args.epochs, eta_min=args.minimum_learning_rate)
+            if args.scheduler == 'cosine' else None)
+        training_identity = {
+            'arguments': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()
+                          if key not in ('output', 'resume', 'stop_after_pass', 'progress_seconds')},
+            'cache_sha256': manifest['cache_sha256'],
+            'source_sha256': training_source_hashes(Path(__file__).resolve(), jobs=[
+                Job(name='identity', model=args.model, optimizer=args.optimizer,
+                    loss=args.loss, controls=args.controls,
+>                   normalization=str(args.normalization) if args.normalization else None)]),
+                                                             ^^^^^^^^^^^^^^^^^^
+            'dependencies': {name: importlib.metadata.version(name) for name in ['torch', 'numpy', 'pandas']},
+            'backend': device.type,
+        }
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'normalization'
+
+scripts/train_leading.py:413: AttributeError
+_ test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder[probabilistic-radam-probabilistic-controls3-src/nfl_champion_context.py] _
+
+model = 'probabilistic', optimizer = 'radam', loss = 'probabilistic'
+controls = {'encoder_kind': 'champion'}
+required = 'src/nfl_champion_context.py'
+
+    @pytest.mark.parametrize('model,optimizer,loss,controls,required', [
+        ('rope_recurrent', 'muon_adamw', 'temporal_huber', {}, 'src/nfl_muon.py'),
+        ('champion', 'radam', 'beta_nll', {}, 'src/nfl_mean_risk.py'),
+        ('path', 'radam', 'physical_mse', {'encoder_kind': 'champion'}, 'src/nfl_champion_context.py'),
+        ('probabilistic', 'radam', 'probabilistic', {'encoder_kind': 'champion'}, 'src/nfl_champion_context.py'),
+    ])
+    def test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder(model, optimizer, loss, controls, required):
+        workspace = Path(__file__).resolve().parents[1]
+        trainer = workspace / 'scripts/train_leading.py'
+        main = next(node for node in ast.parse(trainer.read_text()).body
+                    if isinstance(node, ast.FunctionDef) and node.name == 'main')
+        identity = next(node.value for node in ast.walk(main) if isinstance(node, ast.Assign)
+                        and any(isinstance(target, ast.Name) and target.id == 'training_identity'
+                                for target in node.targets))
+        call = next(value for key, value in zip(identity.keys, identity.values)
+                    if isinstance(key, ast.Constant) and key.value == 'source_sha256')
+        # Evaluate only the actual Job constructor, not main or any allocation.
+        jobs = next(keyword.value for keyword in call.keywords if keyword.arg == 'jobs')
+        args = SimpleNamespace(model=model, optimizer=optimizer, loss=loss, controls=controls)
+>       selected = eval(compile(ast.Expression(jobs), str(trainer), 'eval'), {'Job': Job, 'args': args})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_muon_training_policy.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """Compare leading-method reconstructions under one numerical training recipe."""
+    import argparse
+    import copy
+    from datetime import datetime, timezone
+    import importlib.metadata
+    import json
+    import math
+    import os
+    from pathlib import Path
+    import pickle
+    import shutil
+    import subprocess
+    import sys
+    import time
+    
+    ROOT = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(ROOT / 'src'))
+    os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
+    import numpy as np
+    import torch
+    from torch.utils.data import DataLoader
+    
+    from nfl_leading_dataset import LeadingPlayDataset, leading_collate, reference_rows
+    from nfl_leading_objectives import leading_objective
+    from nfl_reference_predict import _load_reference
+    from nfl_sequence import sha256
+    from nfl_training_state import save_training_state, load_training_state, restore_training_state
+    from nfl_exploration_common import observation_inputs, request_mask
+    from run_leading_experiments import Job, training_source_hashes
+    from train_neural import set_seed, atomic_json
+    import train_champion_reference as reference_runner
+    reference_runner.torch = torch
+    ReferenceEma = reference_runner.ReferenceEma
+    
+    
+    def pass_grad_scaler(optimizer_kind, device, precision, previous=None, *, scaler_factory=None):
+        """Muon retains one scaler across passes/resume; legacy recreates each pass."""
+        if optimizer_kind == 'muon_adamw' and previous is not None:
+            return previous
+        factory = torch.amp.GradScaler if scaler_factory is None else scaler_factory
+        return factory('cuda', init_scale=1024.,
+                       enabled=torch.device(device).type == 'cuda' and precision == 'float16')
+    
+    
+    def apply_optimizer_update(model, optimizer, scaler, *, optimizer_kind, device,
+                               precision, clip_norm, ema=None):
+        """Unscale/clip/update; Muon fails before clipping on any nonfinite gradient.
+    
+        Legacy operation order and skipped-step EMA behavior remain unchanged.
+        Return the original preclip norm and whether GradScaler lowered its scale.
+        """
+        scaler.unscale_(optimizer)
+        muon = optimizer_kind == 'muon_adamw'
+        if muon:
+            for name, parameter in model.named_parameters():
+                if parameter.grad is not None and not torch.isfinite(parameter.grad).all():
+                    raise FloatingPointError(f'Nonfinite Muon unscaled gradient: {name}')
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), clip_norm)
+        if (muon or torch.device(device).type == 'cpu' or precision != 'float16') and not torch.isfinite(norm):
+            raise FloatingPointError('Nonfinite unscaled gradients')
+        previous_scale = scaler.get_scale()
+        scaler.step(optimizer)
+        scaler.update()
+        skipped = int(scaler.get_scale() < previous_scale)
+        if muon and skipped:
+            raise FloatingPointError('Muon optimizer step was skipped; refusing EMA/update continuation')
+        if ema is not None:
+            ema.update(model)
+        return norm, skipped
+    
+    
+    def make_model(name, hidden_dim=128, **controls):
+        if name == 'champion':
+            from nfl_champion import ChampionModel
+            return ChampionModel()
+        if name == 'target_interaction':
+            from nfl_target_interaction import TargetInteractionModel
+            return TargetInteractionModel(hidden_dim=hidden_dim, **controls)
+        if name == 'spatiotemporal':
+            from nfl_spatiotemporal import SpatioTemporalModel
+            return SpatioTemporalModel(hidden_dim=hidden_dim, **controls)
+        if name == 'coarse_to_fine':
+            from nfl_coarse_to_fine import CoarseToFineModel
+            return CoarseToFineModel(hidden_dim=hidden_dim, **controls)
+        if name == 'selective':
+            from nfl_selective import SelectiveTrajectoryModel
+            return SelectiveTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'recurrent_delta':
+            from nfl_recurrent_delta import RecurrentDeltaModel
+            return RecurrentDeltaModel(hidden_dim=hidden_dim, **controls)
+        if name == 'rope_recurrent':
+            from nfl_rope_recurrent import RoPERecurrentModel
+            return RoPERecurrentModel(hidden_dim=hidden_dim, **controls)
+        if name == 'dual_auxiliary':
+            from nfl_dual_auxiliary import DualAuxiliaryModel
+            return DualAuxiliaryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'dynamic_relations':
+            from nfl_dynamic_relations import DynamicRelationsModel
+            return DynamicRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'geometric':
+            from nfl_geometric import GeometricTrajectoryModel
+            return GeometricTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'probabilistic':
+            from nfl_probabilistic import ProbabilisticTrajectoryModel
+            return ProbabilisticTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'generative':
+            from nfl_generative import GenerativeTrajectoryModel
+            return GenerativeTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'path':
+            from nfl_path_models import PathTrajectoryModel
+            return PathTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'engineered':
+            from nfl_engineered import EngineeredTrajectoryModel
+            return EngineeredTrajectoryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'parallel_relations':
+            from nfl_parallel_relations import ParallelRelationsModel
+            return ParallelRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_encoder':
+            from nfl_discovery_encoder import DiscoveryEncoderModel
+            return DiscoveryEncoderModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_relations':
+            from nfl_discovery_relations import DiscoveryRelationsModel
+            return DiscoveryRelationsModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_geometry':
+            from nfl_discovery_geometry import DiscoveryGeometryModel
+            return DiscoveryGeometryModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_generative':
+            from nfl_discovery_generative import DiscoveryGenerativeModel
+            return DiscoveryGenerativeModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_path':
+            from nfl_discovery_paths import DiscoveryPathModel
+            return DiscoveryPathModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_intent':
+            from nfl_discovery_intent import DiscoveryIntentModel
+            return DiscoveryIntentModel(hidden_dim=hidden_dim, **controls)
+        if name == 'discovery_history':
+            from nfl_discovery_history import DiscoveryHistoryModel
+            return DiscoveryHistoryModel(hidden_dim=hidden_dim, **controls)
+        raise ValueError(f'Unknown model: {name}')
+    
+    
+    def validate_training_family(model, loss, mean_mse_weight, device,
+                                 beta_nll_beta=None, auxiliary_nll_weight=None):
+        """Reject unsupported objectives/backends before allocating a run directory."""
+        if loss == 'dual_auxiliary' and model != 'dual_auxiliary':
+            raise ValueError('Dense auxiliary loss requires the matching multi-head model')
+        if model == 'dual_auxiliary' and loss == 'gaussian':
+            raise ValueError('Dual-path model has placeholder variance fields; use physical objectives')
+        if loss in ('probabilistic', 'generative') and model != loss:
+            raise ValueError('Distribution/generative objective requires its matching model')
+        if model == 'generative' and loss != 'generative':
+            raise ValueError('Distribution/generative models require their declared objectives')
+        if loss == 'discovery' and not model.startswith('discovery_'):
+            raise ValueError('Discovery objective requires a discovery model')
+        if model.startswith('discovery_') and loss != 'discovery':
+            raise ValueError('Discovery model requires its declared objective')
+        if model == 'probabilistic' and loss not in ('probabilistic', 'physical_mse'):
+            raise ValueError('Distribution model requires its likelihood or explicit physical mean-only control')
+        if model in ('geometric', 'path') and loss not in ('physical_mse', 'temporal_huber'):
+            raise ValueError('This exploration model has compatibility fields; use a physical point objective')
+        if not math.isfinite(mean_mse_weight) or mean_mse_weight < 0:
+            raise ValueError('mean-mse-weight must be finite and nonnegative')
+        if mean_mse_weight and loss != 'probabilistic':
+            raise ValueError('mean-mse-weight applies only to the probabilistic objective')
+        risk_objective = loss in ('beta_nll', 'physical_mse_aux')
+        if risk_objective and model in ('dual_auxiliary', 'geometric', 'path', 'probabilistic', 'generative'):
+            raise ValueError('Mean-risk Gaussian auxiliary controls require real variance/auxiliary heads')
+        if loss == 'beta_nll':
+            if (isinstance(beta_nll_beta, bool) or not isinstance(beta_nll_beta, (int, float))
+                    or not math.isfinite(beta_nll_beta) or not 0 <= beta_nll_beta <= 1):
+                raise ValueError('beta_nll requires an explicit beta in [0,1]')
+        elif beta_nll_beta is not None:
+            raise ValueError('beta-nll-beta applies only to beta_nll')
+        if risk_objective:
+            if (isinstance(auxiliary_nll_weight, bool) or not isinstance(auxiliary_nll_weight, (int, float))
+                    or not math.isfinite(auxiliary_nll_weight) or auxiliary_nll_weight < 0):
+                raise ValueError('Mean-risk objectives require an explicit nonnegative auxiliary-nll-weight')
+        elif auxiliary_nll_weight is not None:
+            raise ValueError('auxiliary-nll-weight applies only to the named mean-risk controls')
+        if torch.device(device).type not in ('cpu', 'cuda'):
+            raise ValueError('Trajectory training supports CPU or CUDA devices')
+    
+    
+    def compute_training_objective(model, data, *, family, kind, mean_mse_weight=0.,
+                                   delta_yards=.5, time_decay=.03, noise_generator=None,
+                                   precision='float16', beta_nll_beta=None, auxiliary_nll_weight=None):
+        """Keep model observations separate from supervised loss and request checks."""
+        if family.startswith('discovery_') or family in ('dynamic_relations', 'geometric', 'probabilistic', 'generative', 'path', 'engineered', 'parallel_relations'):
+            expected = request_mask(observation_inputs(data), model.horizon)
+            mask = data['target_mask']
+            if mask.shape != expected.shape or mask.dtype != torch.bool or mask.device != expected.device or not torch.equal(mask, expected):
+                raise ValueError('target_mask must exactly match the explicit forecast request')
+        device_type = data['dynamic'].device.type
+        if precision not in ('float16', 'bfloat16', 'float32'):
+            raise ValueError('Unknown forward precision')
+        autocast_dtype = torch.bfloat16 if precision == 'bfloat16' else torch.float16
+        with torch.autocast(device_type=device_type, dtype=autocast_dtype,
+                            enabled=device_type == 'cuda' and precision != 'float32'):
+            if kind in ('generative', 'discovery'):
+                components = model.training_objective(data, generator=noise_generator)
+            else:
+                prediction = model(observation_inputs(data))
+        if kind not in ('generative', 'discovery'):
+            if kind == 'probabilistic':
+                from nfl_probabilistic import probabilistic_objective
+                components = probabilistic_objective(prediction, data, mean_mse_weight=mean_mse_weight,
+                                                    mean_mse_space='physical')
+            elif kind in ('beta_nll', 'physical_mse_aux'):
+                from nfl_mean_risk import beta_nll_objective, physical_mse_objective
+                if auxiliary_nll_weight is None or (kind == 'beta_nll' and beta_nll_beta is None):
+                    raise ValueError('Mean-risk objective coefficients must be explicit')
+                if kind == 'beta_nll':
+                    components = beta_nll_objective(prediction, data, beta=beta_nll_beta,
+                                                    primary_weight=.2, auxiliary_weight=auxiliary_nll_weight,
+                                                    time_decay=time_decay)
+                else:
+                    components = physical_mse_objective(prediction, data, primary_weight=1.,
+                                                        auxiliary_weight=auxiliary_nll_weight,
+                                                        time_decay=time_decay)
+            else:
+                components = leading_objective(prediction, data, kind=kind,
+                                               delta_yards=delta_yards, time_decay=time_decay)
+        if not isinstance(components, dict) or 'loss' not in components:
+            raise ValueError('Training objective must return named scalar components including loss')
+        for name, value in components.items():
+            if not isinstance(value, torch.Tensor) or value.ndim != 0 or not torch.isfinite(value):
+                raise FloatingPointError(f'Nonfinite or nonscalar training component: {name}')
+        return components
+    
+    
+    def evaluate(model, loader, dataset, device):
+        model.eval()
+        for module in model.modules():
+            if isinstance(module, torch.nn.RNNBase):
+                module.flatten_parameters()
+        predictions = []
+        with torch.inference_mode():
+            for batch in loader:
+                inputs = {key: value.to(device) for key, value in observation_inputs(batch).items()}
+                mean = model(inputs)['mean'].float().cpu().numpy()
+                if mean.shape != (len(batch['index']), 22, 48, 2) or not np.isfinite(mean).all():
+                    raise ValueError('Invalid validation output shape or coordinates')
+                predictions.extend(mean)
+        frame = reference_rows(dataset, predictions)
+        selected_plays = set(dataset.frame.game_play_id)
+        expected_rows = sum(item['o_data'].shape[0] * item['o_data'].shape[1]
+                            for play, item in dataset.data.items() if play in selected_plays)
+        if len(frame) != expected_rows:
+            raise ValueError('Validation does not cover every future key')
+        score = float(np.sqrt(np.square(frame[['pred_x', 'pred_y']].to_numpy(dtype=np.float64)
+                                       - frame[['x', 'y']].to_numpy(dtype=np.float64)).mean()))
+        return score, frame
+    
+    
+    def main():
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument('--output', type=Path, required=True)
+        parser.add_argument('--model', choices=['champion', 'target_interaction', 'spatiotemporal',
+                                              'coarse_to_fine', 'selective', 'recurrent_delta',
+                                              'rope_recurrent', 'dual_auxiliary', 'dynamic_relations',
+                                              'geometric', 'probabilistic', 'generative', 'path',
+                                              'engineered', 'parallel_relations', 'discovery_encoder',
+                                              'discovery_relations', 'discovery_geometry', 'discovery_generative',
+                                              'discovery_path', 'discovery_intent', 'discovery_history'], required=True)
+        parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
+        parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
+        parser.add_argument('--epochs', type=int, default=120)
+        parser.add_argument('--seed', type=int, default=0)
+        parser.add_argument('--batch-size', type=int, default=64)
+        parser.add_argument('--hidden-dim', type=int, default=128)
+        parser.add_argument('--device', default='cuda:0')
+        parser.add_argument('--workers', type=int, default=2)
+        parser.add_argument('--threads', type=int, default=4)
+        parser.add_argument('--ema-start', type=int, default=30)
+        parser.add_argument('--ema-decay', type=float, default=0.9995)
+        parser.add_argument('--loss', choices=['gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary',
+                                             'probabilistic', 'generative', 'beta_nll', 'physical_mse_aux', 'discovery'], default='gaussian')
+        parser.add_argument('--beta-nll-beta', type=float, help='Required explicit detached variance exponent for beta_nll')
+        parser.add_argument('--auxiliary-nll-weight', type=float, help='Required explicit Gaussian auxiliary coefficient for mean-risk controls')
+        parser.add_argument('--mean-mse-weight', type=float, default=0., help='Explicit point-mean MSE weight for probability-distribution training')
+        parser.add_argument('--huber-delta-yards', type=float, default=0.5)
+        parser.add_argument('--time-decay', type=float, default=0.03)
+        parser.add_argument('--optimizer', choices=['radam', 'adamw', 'muon_adamw'], default='radam')
+        parser.add_argument('--precision', choices=['float16', 'bfloat16', 'float32'], default='float16')
+        parser.add_argument('--muon-learning-rate', type=float)
+        parser.add_argument('--adamw-module-names', type=json.loads)
+        parser.add_argument('--ns-dtype', choices=['float32', 'bfloat16'], default='float32')
+        parser.add_argument('--learning-rate', type=float, default=5e-4)
+        parser.add_argument('--transformer-learning-rate', type=float)
+        parser.add_argument('--weight-decay', type=float, default=1e-4)
+        parser.add_argument('--clip-norm', type=float, default=200.)
+        parser.add_argument('--scheduler', choices=['constant', 'cosine'], default='constant')
+        parser.add_argument('--minimum-learning-rate', type=float, default=1e-5)
+        parser.add_argument('--controls', type=json.loads, default={})
+        parser.add_argument('--limit-train-plays', type=int)
+        parser.add_argument('--limit-val-plays', type=int)
+        parser.add_argument('--progress-seconds', type=float, default=30)
+        parser.add_argument('--resume', action='store_true', help='Restore the complete committed end-of-pass state in --output')
+        parser.add_argument('--stop-after-pass', type=int, help='Save complete state and stop at this pass; intended for controlled interruptions')
+        args = parser.parse_args()
+        if min(args.epochs, args.batch_size, args.threads) <= 0 or args.workers < 0:
+            raise ValueError('Invalid training dimensions')
+        positive = (args.learning_rate, args.clip_norm, args.huber_delta_yards,
+                    args.minimum_learning_rate)
+        if any(not math.isfinite(value) or value <= 0 for value in positive):
+            raise ValueError('Learning rates, Huber delta and gradient cap must be positive and finite')
+        if not 0 <= args.ema_decay < 1 or args.ema_start < 0:
+            raise ValueError('Invalid EMA conditions')
+        if any(not math.isfinite(value) or value < 0 for value in (args.weight_decay, args.time_decay)):
+            raise ValueError('Weight/time decay must be nonnegative and finite')
+        validate_training_family(args.model, args.loss, args.mean_mse_weight, args.device,
+                                 args.beta_nll_beta, args.auxiliary_nll_weight)
+        if args.optimizer == 'muon_adamw':
+            if args.muon_learning_rate is None or not math.isfinite(args.muon_learning_rate) or args.muon_learning_rate <= 0:
+                raise ValueError('Muon requires an explicit positive muon-learning-rate')
+            if (not isinstance(args.adamw_module_names, list) or not args.adamw_module_names
+                    or any(not isinstance(name, str) or not name for name in args.adamw_module_names)):
+                raise ValueError('Muon requires an explicit nonempty JSON list of AdamW output modules')
+            if args.transformer_learning_rate is not None:
+                raise ValueError('Muon grouping and separate Transformer learning rate are independent recipes')
+        elif args.muon_learning_rate is not None or args.adamw_module_names is not None:
+            raise ValueError('Muon options require the muon_adamw optimizer')
+        if args.stop_after_pass is not None and not 1 <= args.stop_after_pass <= args.epochs:
+            raise ValueError('stop-after-pass must lie within the training budget')
+        output = args.output.resolve()
+        if not output.is_relative_to(ROOT):
+            raise ValueError('Run must remain inside workspace')
+        if args.resume:
+            if not (output / 'training_state/latest.json').is_file():
+                raise ValueError('Complete training state is required; best.pt alone cannot resume optimization')
+        else:
+            output.mkdir(parents=True, exist_ok=False)
+        torch.set_num_threads(args.threads)
+        set_seed(args.seed)
+        device = torch.device(args.device)
+        if device.type == 'cuda':
+            torch.cuda.set_device(device)
+        cache_path = args.cache / 'data.pkl'
+        manifest = json.loads((args.cache / 'manifest.json').read_text())
+        if sha256(cache_path) != manifest['cache_sha256']:
+            raise ValueError('Shared cache checksum mismatch')
+        with cache_path.open('rb') as stream:
+            cache = pickle.load(stream)  # Locally built and checksum-verified only.
+        source = ROOT / 'research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py'
+        reference, config = _load_reference(source)
+        normalization = None
+        if args.normalization:
+            import fit_leading_normalization
+            normalization = fit_leading_normalization.load_contract(args.normalization, cache_sha256=manifest['cache_sha256'])
+            reference = fit_leading_normalization.apply_normalization(reference, normalization)
+        if json.loads(json.dumps(dict(config))) != cache['source_configuration']:
+            raise ValueError('Cache and source configuration disagree')
+        train, validation = cache['training'], cache['validation']
+        if args.limit_train_plays:
+            train = train.head(args.limit_train_plays)
+        if args.limit_val_plays:
+            validation = validation.head(args.limit_val_plays)
+        train_data = LeadingPlayDataset(reference, config, train, cache['data'], train=True, seed=args.seed)
+        val_data = LeadingPlayDataset(reference, config, validation, cache['data'])
+        generator = torch.Generator().manual_seed(args.seed)
+        options = {'batch_size': args.batch_size, 'num_workers': args.workers,
+                   'collate_fn': leading_collate, 'pin_memory': device.type == 'cuda'}
+        train_loader = DataLoader(train_data, shuffle=True, drop_last=True, generator=generator, **options)
+        val_loader = DataLoader(val_data, shuffle=False, drop_last=False, **options)
+        if not len(train_loader) or not len(val_loader):
+            raise ValueError('Empty train/validation loader')
+        model = make_model(args.model, hidden_dim=args.hidden_dim, **args.controls).to(device)
+        if device.type == 'cuda':
+            torch.cuda.reset_peak_memory_stats(device)
+        parameters = list(model.parameters())
+        parameter_groups = None
+        if args.transformer_learning_rate is not None:
+            if (not math.isfinite(args.transformer_learning_rate) or
+                    args.transformer_learning_rate <= 0):
+                raise ValueError('Transformer learning rate must be positive and finite')
+            attention_ids = {id(parameter) for module in model.modules()
+                             if isinstance(module, (torch.nn.MultiheadAttention,
+                                                    torch.nn.TransformerEncoderLayer))
+                             for parameter in module.parameters()}
+            if not attention_ids:
+                raise ValueError('Transformer rate requested for a model without attention parameters')
+            parameter_groups = [
+                {'params': [parameter for parameter in parameters if id(parameter) not in attention_ids],
+                 'lr': args.learning_rate, 'name': 'remaining'},
+                {'params': [parameter for parameter in parameters if id(parameter) in attention_ids],
+                 'lr': args.transformer_learning_rate, 'name': 'attention'},
+            ]
+            parameter_groups = [group for group in parameter_groups if group['params']]
+        optimizer_parameters = parameters if parameter_groups is None else parameter_groups
+        if args.optimizer == 'muon_adamw':
+            from nfl_muon import MuonAdamW, make_muon_groups
+            groups = make_muon_groups(model, muon_lr=args.muon_learning_rate, adamw_lr=args.learning_rate,
+                                      muon_weight_decay=args.weight_decay, adamw_weight_decay=args.weight_decay,
+                                      adamw_module_names=args.adamw_module_names)
+            optimizer = MuonAdamW(groups, ns_dtype=args.ns_dtype)
+        else:
+            optimizer_class = torch.optim.RAdam if args.optimizer == 'radam' else torch.optim.AdamW
+            optimizer_options = {'decoupled_weight_decay': True} if args.optimizer == 'radam' else {}
+            optimizer = optimizer_class(optimizer_parameters, lr=args.learning_rate,
+                                        weight_decay=args.weight_decay, **optimizer_options)
+        if args.scheduler == 'cosine' and args.minimum_learning_rate > min(group['lr'] for group in optimizer.param_groups):
+            raise ValueError('Minimum cosine rate exceeds an initial parameter-group rate')
+        scheduler = (torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer, T_max=args.epochs, eta_min=args.minimum_learning_rate)
+            if args.scheduler == 'cosine' else None)
+        training_identity = {
+            'arguments': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()
+                          if key not in ('output', 'resume', 'stop_after_pass', 'progress_seconds')},
+            'cache_sha256': manifest['cache_sha256'],
+            'source_sha256': training_source_hashes(Path(__file__).resolve(), jobs=[
+                Job(name='identity', model=args.model, optimizer=args.optimizer,
+                    loss=args.loss, controls=args.controls,
+>                   normalization=str(args.normalization) if args.normalization else None)]),
+                                                             ^^^^^^^^^^^^^^^^^^
+            'dependencies': {name: importlib.metadata.version(name) for name in ['torch', 'numpy', 'pandas']},
+            'backend': device.type,
+        }
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'normalization'
+
+scripts/train_leading.py:413: AttributeError
+=============================== warnings summary ===============================
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+tests/test_leading_dataset.py::test_epoch_index_augmentation_is_independent_of_worker_seed_and_sample_order
+  /DATA/disk0/zuocy/miniconda3/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=2172660) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_muon_training_policy.py::test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder[rope_recurrent-muon_adamw-temporal_huber-controls0-src/nfl_muon.py]
+FAILED tests/test_muon_training_policy.py::test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder[champion-radam-beta_nll-controls1-src/nfl_mean_risk.py]
+FAILED tests/test_muon_training_policy.py::test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder[path-radam-physical_mse-controls2-src/nfl_champion_context.py]
+FAILED tests/test_muon_training_policy.py::test_actual_trainer_identity_pins_selected_optimizer_loss_and_encoder[probabilistic-radam-probabilistic-controls3-src/nfl_champion_context.py]
+4 failed, 2167 passed, 45 skipped, 4 warnings in 38.69s

@@ -9,6 +9,17 @@ secondary explanatory experiments. The eight-device allocation below supersedes
 the previous attribution-first16-run screen. Required correctness checks remain;
 extensive ablations follow a promising candidate rather than precede discovery.
 
+Latest execution specification: sixteen research directions plus two champion
+references are implemented in `research/discovery_20261127_plan.json`.
+Historical encoders receive three priority slots: early interaction, separate
+time scales and multiple historical tokens. Energy refinement, the standalone
+new diffusion variant and mean-scale separation are reserve directions rather
+than initial full-run slots. Full-training launch is blocked by persistent
+workspace capacity (about1.4GB free); the storage question is pending. All18
+configs passed two actual CUDA optimizer updates at batch64 across8local GPUs;
+this is execution acceptance, not forecasting evidence. The earlier eight-row
+table below records the original proposal, not the current18-job manifest.
+
 ## Objective and present evidence
 
 Develop one accurate, economical trajectory model with a defensible mechanism.

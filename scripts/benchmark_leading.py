@@ -462,6 +462,8 @@ def run(args):
         raise FileExistsError(f'Output must be new: {output}')
     directories = discover_runs(root)
     runs = [validate_run(directory, args.allow_smoke) for directory in directories]
+    if any(run['conditions'].get('normalization') is not None for run in runs):
+        raise ValueError('Train-only normalization checkpoints require matching preprocessing; this legacy benchmark cannot evaluate them')
     manifest = read_json(cache_dir / 'manifest.json')
     cache_path = cache_dir / 'data.pkl'
     cache_hash = digest(cache_path)

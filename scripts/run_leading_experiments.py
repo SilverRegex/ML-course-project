@@ -50,6 +50,13 @@ MODELS = {
     'path': None,
     'engineered': None,
     'parallel_relations': None,
+    'discovery_encoder': None,
+    'discovery_relations': None,
+    'discovery_geometry': None,
+    'discovery_generative': None,
+    'discovery_path': None,
+    'discovery_intent': None,
+    'discovery_history': None,
 }
 OPTIONAL_TRAINING_FIELDS = (
     'loss', 'ema_decay', 'optimizer', 'learning_rate', 'transformer_learning_rate',
@@ -58,6 +65,7 @@ OPTIONAL_TRAINING_FIELDS = (
     'mean_mse_weight',
     'beta_nll_beta', 'auxiliary_nll_weight',
     'precision', 'muon_learning_rate', 'adamw_module_names', 'ns_dtype',
+    'normalization',
 )
 OPTIONAL_SCHEDULING_FIELDS = ('min_free_mib',)
 OPTIONAL_JOB_FIELDS = OPTIONAL_TRAINING_FIELDS + OPTIONAL_SCHEDULING_FIELDS
@@ -98,6 +106,7 @@ class Job:
     adamw_module_names: list[str] = None
     ns_dtype: str = None
     min_free_mib: int = None
+    normalization: str = None
 
 
 @dataclass(frozen=True)
@@ -178,6 +187,9 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
             raise ValueError(f'Duplicate job name: {name}')
         if not isinstance(model, str) or model not in MODELS:
             raise ValueError(f'Unknown model: {model}')
+        normalization = row.get('normalization')
+        if normalization is not None and (not isinstance(normalization, str) or not normalization):
+            raise ValueError('normalization must be a nonempty workspace path')
         values = dict(seed=0, epochs=120, hidden_dim=hidden_dim,
                       limit_train_plays=limit_train_plays, limit_val_plays=limit_val_plays,
                       controls={})
@@ -198,7 +210,7 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
         except (ValueError, TypeError) as error:
             raise ValueError(f'{name}: controls must contain finite JSON values') from error
         for field, choices in [('loss', ('gaussian', 'temporal_huber', 'physical_mse', 'dual_auxiliary',
-                                         'probabilistic', 'generative', 'beta_nll', 'physical_mse_aux')),
+                                         'probabilistic', 'generative', 'beta_nll', 'physical_mse_aux', 'discovery')),
                                ('optimizer', ('radam', 'adamw', 'muon_adamw')),
                                ('precision', ('float16', 'bfloat16', 'float32')),
                                ('ns_dtype', ('float32', 'bfloat16')),
@@ -341,6 +353,17 @@ def validate_assets(jobs, cache, trainer, workspace=WORKSPACE):
     checksum = read_json(cache / 'manifest.json').get('cache_sha256')
     if checksum != digest(cache / 'data.pkl'):
         raise ValueError('Prebuilt cache checksum does not match manifest.json')
+    for job in jobs:
+        if job.normalization is not None:
+            contract = workspace_path(job.normalization, workspace)
+            if not contract.is_file():
+                raise ValueError('Missing normalization contract: ' + str(contract))
+            value = read_json(contract)
+            canonical = dict(value)
+            canonical.pop('contract_sha256', None)
+            encoded = json.dumps(canonical, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+            if value.get('parent_cache_sha256') != checksum or hashlib.sha256(encoded).hexdigest() != value.get('contract_sha256'):
+                raise ValueError('Normalization contract checksum/parent mismatch')
     return checksum
 
 
@@ -363,6 +386,9 @@ def training_source_hashes(trainer, workspace=WORKSPACE, jobs=()):
     for job in jobs:
         filename, _ = model_definition(job.model, trainer)
         paths.add(workspace / 'src' / filename)
+        if job.normalization is not None:
+            paths.add(workspace_path(job.normalization, workspace))
+            paths.add(workspace / 'scripts/fit_leading_normalization.py')
         if job.optimizer == 'muon_adamw':
             # The trainer may import this only inside its optimizer factory;
             # still pin the selected optimizer in every job-owned snapshot.
@@ -389,6 +415,8 @@ def training_source_hashes(trainer, workspace=WORKSPACE, jobs=()):
         if path in inspected:
             continue
         inspected.add(path)
+        if path.suffix != '.py':
+            continue
         tree = ast.parse(path.read_text(), filename=str(path))
         for name in executed_imports(tree):
             if '.' in name:

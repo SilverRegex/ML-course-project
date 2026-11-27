@@ -1,0 +1,133 @@
+{
+  "status": "all18_passed_bounded_cuda",
+  "checks": "batch64, first64verifiedtrainingplays, source-normalized with train-only contract, seed0, two FP32 RAdam updates and finite no-label inference per configuration",
+  "results": [
+    {
+      "job": "champion_temporal_huber",
+      "family": "champion",
+      "peak_allocated_bytes": 1289810432,
+      "minimum_free_mib": 3328,
+      "parameters": 5005452
+    },
+    {
+      "job": "champion_gaussian",
+      "family": "champion",
+      "peak_allocated_bytes": 1289819648,
+      "minimum_free_mib": 3328,
+      "parameters": 5005452
+    },
+    {
+      "job": "early_interaction",
+      "family": "discovery_encoder",
+      "peak_allocated_bytes": 1675144704,
+      "minimum_free_mib": 3840,
+      "parameters": 5019534
+    },
+    {
+      "job": "dual_timescale",
+      "family": "discovery_encoder",
+      "peak_allocated_bytes": 1307003392,
+      "minimum_free_mib": 3328,
+      "parameters": 5188172
+    },
+    {
+      "job": "multi_token",
+      "family": "discovery_encoder",
+      "peak_allocated_bytes": 1373991936,
+      "minimum_free_mib": 3328,
+      "parameters": 5564556
+    },
+    {
+      "job": "mean_residual_flow",
+      "family": "discovery_generative",
+      "peak_allocated_bytes": 2680763904,
+      "minimum_free_mib": 4864,
+      "parameters": 6056516
+    },
+    {
+      "job": "latent_path_flow",
+      "family": "discovery_generative",
+      "peak_allocated_bytes": 1495442944,
+      "minimum_free_mib": 3584,
+      "parameters": 6056516
+    },
+    {
+      "job": "field_residual",
+      "family": "discovery_geometry",
+      "peak_allocated_bytes": 8167225856,
+      "minimum_free_mib": 11776,
+      "parameters": 5057176
+    },
+    {
+      "job": "inertial_control",
+      "family": "discovery_geometry",
+      "peak_allocated_bytes": 1385034752,
+      "minimum_free_mib": 3328,
+      "parameters": 5023502
+    },
+    {
+      "job": "masked_history",
+      "family": "discovery_history",
+      "peak_allocated_bytes": 1390362112,
+      "minimum_free_mib": 3328,
+      "parameters": 4668963
+    },
+    {
+      "job": "multiorigin_history",
+      "family": "discovery_history",
+      "peak_allocated_bytes": 1593285120,
+      "minimum_free_mib": 3584,
+      "parameters": 4668963
+    },
+    {
+      "job": "scene_intents",
+      "family": "discovery_intent",
+      "peak_allocated_bytes": 3366401536,
+      "minimum_free_mib": 5888,
+      "parameters": 5061896
+    },
+    {
+      "job": "adaptive_segments",
+      "family": "discovery_path",
+      "peak_allocated_bytes": 1173561344,
+      "minimum_free_mib": 3072,
+      "parameters": 4601615
+    },
+    {
+      "job": "endpoint_shape",
+      "family": "discovery_path",
+      "peak_allocated_bytes": 1175009280,
+      "minimum_free_mib": 3072,
+      "parameters": 4692078
+    },
+    {
+      "job": "multiscale_path",
+      "family": "discovery_path",
+      "peak_allocated_bytes": 1175397376,
+      "minimum_free_mib": 3072,
+      "parameters": 4716398
+    },
+    {
+      "job": "reliable_future",
+      "family": "discovery_relations",
+      "peak_allocated_bytes": 4893203968,
+      "minimum_free_mib": 7680,
+      "parameters": 5051171
+    },
+    {
+      "job": "temporal_assignment",
+      "family": "discovery_relations",
+      "peak_allocated_bytes": 4493910528,
+      "minimum_free_mib": 7168,
+      "parameters": 5051100
+    },
+    {
+      "job": "latent_geometry",
+      "family": "discovery_relations",
+      "peak_allocated_bytes": 3836561920,
+      "minimum_free_mib": 6400,
+      "parameters": 5064188
+    }
+  ],
+  "limits": "No full trainer/checkpoint/replay or accuracy certification. GPU memory measured on one batch only. Persistent disk blocks full training."
+}

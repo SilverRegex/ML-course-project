@@ -1,0 +1,4 @@
+{"event": "start", "job": "champion_temporal_huber"}
+{"job": "champion_temporal_huber", "status": "passed", "losses_execution_only": [1.1111847162246704, 1.1053422689437866], "seconds": 1.7283278703689575, "peak_allocated_bytes": 293495808, "parameters": 5005452}
+{"event": "start", "job": "champion_gaussian"}
+{"job": "champion_gaussian", "status": "passed", "losses_execution_only": [1.0157803297042847, 0.9986388087272644], "seconds": 0.11840696632862091, "peak_allocated_bytes": 293505024, "parameters": 5005452}

@@ -1,0 +1,6 @@
+{"event": "start", "job": "adaptive_segments"}
+{"job": "adaptive_segments", "status": "passed", "losses_execution_only": [14.37277889251709, 11.153499603271484], "seconds": 1.6377081722021103, "peak_allocated_bytes": 1173561344, "parameters": 4601615}
+{"event": "start", "job": "endpoint_shape"}
+{"job": "endpoint_shape", "status": "passed", "losses_execution_only": [15.783182144165039, 15.534865379333496], "seconds": 0.15820255875587463, "peak_allocated_bytes": 1175009280, "parameters": 4692078}
+{"event": "start", "job": "multiscale_path"}
+{"job": "multiscale_path", "status": "passed", "losses_execution_only": [16.889558792114258, 16.00187110900879], "seconds": 0.14775501564145088, "peak_allocated_bytes": 1175397376, "parameters": 4716398}

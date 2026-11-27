@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "job": "early_interaction",
+      "status": "passed",
+      "losses_execution_only": [
+        1.1194467544555664,
+        1.1130661964416504
+      ],
+      "seconds": 1.7413539588451385,
+      "peak_allocated_bytes": 341819904,
+      "parameters": 5019534
+    },
+    {
+      "job": "dual_timescale",
+      "status": "passed",
+      "losses_execution_only": [
+        1.1203343868255615,
+        1.1136870384216309
+      ],
+      "seconds": 0.12931672483682632,
+      "peak_allocated_bytes": 298030592,
+      "parameters": 5188172
+    },
+    {
+      "job": "multi_token",
+      "status": "passed",
+      "losses_execution_only": [
+        1.1286370754241943,
+        1.1228265762329102
+      ],
+      "seconds": 0.12621516734361649,
+      "peak_allocated_bytes": 315644928,
+      "parameters": 5564556
+    }
+  ],
+  "batch_size": 8,
+  "cuda_visible_devices": "1",
+  "device": "NVIDIA A800-SXM4-80GB",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "normalization_contract_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "limitations": "Two CUDA updates on one training batch; no convergence/accuracy/EMA/full-trainer replay certification."
+}

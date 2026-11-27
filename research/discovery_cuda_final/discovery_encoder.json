@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "job": "early_interaction",
+      "status": "passed",
+      "losses_execution_only": [
+        1.0691676139831543,
+        1.0672656297683716
+      ],
+      "seconds": 1.7287723533809185,
+      "peak_allocated_bytes": 1675144704,
+      "parameters": 5019534
+    },
+    {
+      "job": "dual_timescale",
+      "status": "passed",
+      "losses_execution_only": [
+        1.06968355178833,
+        1.0678644180297852
+      ],
+      "seconds": 0.17608454450964928,
+      "peak_allocated_bytes": 1307003392,
+      "parameters": 5188172
+    },
+    {
+      "job": "multi_token",
+      "status": "passed",
+      "losses_execution_only": [
+        1.0734567642211914,
+        1.0716426372528076
+      ],
+      "seconds": 0.15105853974819183,
+      "peak_allocated_bytes": 1373991936,
+      "parameters": 5564556
+    }
+  ],
+  "batch_size": 64,
+  "source_sha256": {
+    "scripts/train_leading.py": "79aa21a26b4e23d865a832d3bedbd22b320393c572463df8634df0cfcf2ae0f1",
+    "scripts/check_discovery_cuda.py": "cdd02b2b454aa7e771ab01c30598337ac5777e832f151a24142b0ef539e65528",
+    "scripts/fit_leading_normalization.py": "228f3bb50940bb0a6f74829922a5ef7e6e8e5098451558ee0ab05b608f1f2cf9",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_champion_context.py": "ceea2a1e3033420c96378705d69c7547ada88256babb3c89c282eda105060b23",
+    "src/nfl_coarse_to_fine.py": "9b0e7ea752ffe917c2acf7027bf5043bb3766259e9d49dbd0723ee921bbda21a",
+    "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96",
+    "src/nfl_discovery_encoder.py": "2f32c5641cc85edb7f776f69e445b9308f26f4b249f5834ccc3edcedae8ef53a",
+    "src/nfl_discovery_generative.py": "69644bd4945a0f6bdc64343199b97aba947153d67f0526056849e6e73cf0b341",
+    "src/nfl_discovery_geometry.py": "1d30ee4722f2ccf34367292b182505a0a7176e41c177038c4d094173870a110f",
+    "src/nfl_discovery_history.py": "ebd54fd21891213fdf522885fa9556875343936ab67c04b69ac2de99bbd66740",
+    "src/nfl_discovery_intent.py": "37b8db3c65ec37dc603857b5eefc63b0125d43279c7afce5ea86605a762b8d71",
+    "src/nfl_discovery_paths.py": "8530a74e077726f273d3ce3b22624574f756c73124ce5359d6fc5fd8c94b7992",
+    "src/nfl_discovery_relations.py": "307a09711b716183c64c326fdad6301a1623914414430fee6e8a509282a6f848",
+    "src/nfl_dual_auxiliary.py": "8bc1ce6724f8a307fc4570f83793b85a060f57da21408d848c23c7e238f089f4",
+    "src/nfl_dynamic_relations.py": "b9320f7b1ea1e30e8b3f06ce23a2f85836619e06db8f280d4798988abe99d5be",
+    "src/nfl_engineered.py": "6795ff8945c23a7ec4b408745cc6e07716001b1455d9702cacefa7826008b8b8",
+    "src/nfl_eval.py": "eb087dadc5e95070b38249a3620e0ceac1fef7f1060bb3832f5955558cdbfa6b",
+    "src/nfl_exploration_common.py": "26a7758d958b520090d866d926eb7b62b1ef192f008714ea563e997f1e9af950",
+    "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+    "src/nfl_generative.py": "8bc30daabc5986bbb0d693c09469a7355388f4a88b712393c25eeddaff1851bd",
+    "src/nfl_geometric.py": "a83c19a8f3e620d433794064c38972fdfa2872a20179cf4cdb0261c7caada6d1",
+    "src/nfl_gru.py": "992ec3d1b11d09d4819f125ab3faac399c645cf7ac89ad7d0b503e1c698182fb",
+    "src/nfl_historical.py": "c68627ebada795b7584c84f07d224ef7f0a3eb4c4ac3af1cf9ee5b51dac29360",
+    "src/nfl_leading_dataset.py": "5974eae40626a7d770cdb0cf5127c8a6222151a64afd7087aa5a8225253b3930",
+    "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+    "src/nfl_leading_tta.py": "ad3f008989706acacbd76588a60c8faab0a0474bf1bf7ac9061dd5b5651a3a37",
+    "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+    "src/nfl_mean_risk.py": "0d57943a43b90d74cf5823627fd5a68a83601a7dfb28cb64b1f8919c33d61283",
+    "src/nfl_muon.py": "3feff08fb15799f440028cc67c0f90fa11f584a8ab1b7807a2e4f25ea8d78b99",
+    "src/nfl_neural_predict.py": "8bfa0c140fec8ce7e2866916b6855f606f164d5f59d2786e075170c174c92f18",
+    "src/nfl_parallel_relations.py": "200cbb62d8b241736687d08752cdaafc93c7ac289f6dd940c6e4964d85cbcd4a",
+    "src/nfl_path_models.py": "4a266cd14955c0deb33b932b4c6e50b16f81735e3dac416436f3cda5429deea1",
+    "src/nfl_predict.py": "b2edd89d912900a737a3bd520cf9d6ecb25295f3fd8d61257d2d0a26e84689cd",
+    "src/nfl_probabilistic.py": "6b44cb34736057f84d04a4135c70fc9c99d0582168d278b3a1fb4dc7b4f6e1f3",
+    "src/nfl_recurrent_delta.py": "07291d637b91eec59269955e58fb4af939bc961dba069db33c0d3048498c2c1c",
+    "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+    "src/nfl_robust_losses.py": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f",
+    "src/nfl_rope_recurrent.py": "6176de57ed557cb9e2105570db14140add584e30766494948b25e02e3b5ef6a5",
+    "src/nfl_selective.py": "1fcd3b8d4c88a756e4ae04c55cb2e6df88d2b610f69af49863177f5b3f652f02",
+    "src/nfl_sequence.py": "a3e4945b0c9fc0ed7ce23456f403b5fce79c43e568693f5f5ad4a7e79d484541",
+    "src/nfl_spatiotemporal.py": "07ca274fbbd75db7d73550634ec74706907e20161cbb138202e969bf16f24bd1",
+    "src/nfl_target_interaction.py": "3b879c3b22ba350312b78348aefb2ffeae973f320dc43d09fe0218436b67df16",
+    "src/nfl_training_state.py": "1111c4a49aadde8ddb7fb8b76d783607fee4d05e5b71cc3217b202ab67522728",
+    "src/nfl_xgb.py": "f4a68885bf420b6a2a65b40b84382e8899b48a0921111157141a3035fe290a5f"
+  },
+  "cuda_visible_devices": "1",
+  "device": "NVIDIA A800-SXM4-80GB",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "normalization_contract_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "limitations": "Two CUDA updates on one training batch; no convergence/accuracy/EMA/full-trainer replay certification."
+}

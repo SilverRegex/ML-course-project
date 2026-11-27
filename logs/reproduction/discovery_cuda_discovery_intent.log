@@ -1,0 +1,2 @@
+{"event": "start", "job": "scene_intents"}
+{"job": "scene_intents", "status": "passed", "losses_execution_only": [18.82779884338379, 18.704809188842773], "seconds": 1.7183446176350117, "peak_allocated_bytes": 557552640, "parameters": 5061896}

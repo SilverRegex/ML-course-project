@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "job": "field_residual",
+      "status": "passed",
+      "losses_execution_only": [
+        23.227577209472656,
+        19.089473724365234
+      ],
+      "seconds": 1.9218591824173927,
+      "peak_allocated_bytes": 1175578624,
+      "parameters": 5057176
+    },
+    {
+      "job": "inertial_control",
+      "status": "passed",
+      "losses_execution_only": [
+        23.227577209472656,
+        16.823261260986328
+      ],
+      "seconds": 0.5199502408504486,
+      "peak_allocated_bytes": 304309248,
+      "parameters": 5023502
+    }
+  ],
+  "batch_size": 8,
+  "cuda_visible_devices": "3",
+  "device": "NVIDIA A800-SXM4-80GB",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "normalization_contract_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "limitations": "Two CUDA updates on one training batch; no convergence/accuracy/EMA/full-trainer replay certification."
+}

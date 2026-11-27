@@ -18,6 +18,31 @@ class LeadingPlayDataset(Dataset):
         source_class = reference['TrainDataset']
 
         class GeometryDataset(source_class):
+            def __flipud__(self, i_data, o_data, ball_land_xy):
+                before = i_data[..., :2].copy()
+                history, future, ball = super().__flipud__(i_data, o_data, ball_land_xy)
+                flipped = before.copy()
+                flipped[..., 1] = 53.3 - flipped[..., 1]
+                same = np.array_equal(history[..., :2], before)
+                reflected = np.allclose(history[..., :2], flipped, rtol=0, atol=1e-5)
+                if same and not reflected:
+                    pass
+                elif reflected and not same:
+                    self.last_field_corners[:, 1] = 53.3 - self.last_field_corners[:, 1]
+                elif not same:
+                    raise ValueError('Cannot identify source field reflection')
+                elif self.flipud_rate:
+                    raise ValueError('Degenerate history cannot identify source field reflection')
+                return history, future, ball
+
+            def __rotation__(self, i_data, o_data, ball_land_xy):
+                center = i_data[:, -1, :2].mean(axis=0).copy()
+                history, future, ball, angle = super().__rotation__(i_data, o_data, ball_land_xy)
+                rotation = np.array([[np.cos(angle), -np.sin(angle)],
+                                     [np.sin(angle), np.cos(angle)]])
+                self.last_field_corners = (self.last_field_corners - center) @ rotation.T + center
+                return history, future, ball, angle
+
             def __frame_shift__(self, i_data, o_data):
                 history, future, shift = super().__frame_shift__(i_data, o_data)
                 # This records known pass timing, not elapsed displacement
@@ -27,7 +52,9 @@ class LeadingPlayDataset(Dataset):
                 return history, future, shift
 
             def __xy_shift__(self, i_data, o_data, ball_land_xy):
+                before = ball_land_xy.copy()
                 history, future, ball = super().__xy_shift__(i_data, o_data, ball_land_xy)
+                self.last_field_corners += ball - before
                 # This is the final augmentation in the pinned source. The
                 # geometry exactly matches the features built immediately after.
                 self.last_geometry = (history.copy(), ball.copy())
@@ -48,6 +75,9 @@ class LeadingPlayDataset(Dataset):
     def __getitem__(self, index):
         self.source.last_geometry = None
         self.source.last_forecast_shift = 0
+        # Already direction-unified by the source: corners carry semantic order.
+        self.source.last_field_corners = np.array([[0., 0.], [120., 0.],
+                                                  [120., 53.3], [0., 53.3]])
         python_state, numpy_state = random.getstate(), np.random.get_state()
         seed = int(np.random.SeedSequence([self.seed, self.epoch, index]).generate_state(1)[0])
         try:
@@ -77,7 +107,12 @@ class LeadingPlayDataset(Dataset):
         direction, facing = np.deg2rad(window[..., 4]), np.deg2rad(window[..., 5])
         velocities[:players, -length:] = np.stack([np.cos(direction), np.sin(direction)], axis=-1) * window[..., 2:3]
         orientation[:players, -length:] = np.stack([np.cos(facing), np.sin(facing)], axis=-1)
+        corners = self.source.last_field_corners
+        axes = np.stack(((corners[1] - corners[0]) / 120.,
+                         (corners[3] - corners[0]) / 53.3))
         return {'dynamic': sample['dynamic_feat'].permute(1, 2, 0).contiguous(),
+                'field_corners': torch.tensor(corners, dtype=torch.float32),
+                'field_axes': torch.tensor(axes, dtype=torch.float32),
                 'static': sample['static_feat'], 'player_mask': torch.arange(22) < players,
                 'history_mask': torch.arange(20) >= 20 - length,
                 'positions': torch.from_numpy(positions), 'velocities': torch.from_numpy(velocities),

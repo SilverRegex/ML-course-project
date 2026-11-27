@@ -1,0 +1,4 @@
+{"event": "start", "job": "field_residual"}
+{"job": "field_residual", "status": "passed", "losses_execution_only": [20.492801666259766, 18.76873779296875], "seconds": 1.8536344803869724, "peak_allocated_bytes": 8167225856, "parameters": 5057176}
+{"event": "start", "job": "inertial_control"}
+{"job": "inertial_control", "status": "passed", "losses_execution_only": [20.492801666259766, 17.36493492126465], "seconds": 0.6559757255017757, "peak_allocated_bytes": 1385034752, "parameters": 5023502}
