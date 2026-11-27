@@ -57,6 +57,7 @@ MODELS = {
     'discovery_path': None,
     'discovery_intent': None,
     'discovery_history': None,
+    'discovery_receiver_response': None,
 }
 OPTIONAL_TRAINING_FIELDS = (
     'loss', 'ema_decay', 'optimizer', 'learning_rate', 'transformer_learning_rate',

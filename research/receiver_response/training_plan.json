@@ -1,0 +1,47 @@
+{
+  "purpose": "Follow-up, separate from the active 18: compare the expected nonlinear defender response with the response to an expected receiver route.",
+  "jobs": [
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "receiver_response_alternatives",
+      "model": "discovery_receiver_response",
+      "loss": "discovery",
+      "controls": {
+        "response_mode": "alternatives",
+        "routes": 4,
+        "response_width": 32,
+        "receiver_nll_weight": 0.1
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "receiver_response_mean_only",
+      "model": "discovery_receiver_response",
+      "loss": "discovery",
+      "controls": {
+        "response_mode": "mean_only",
+        "routes": 4,
+        "response_width": 32,
+        "receiver_nll_weight": 0.1
+      }
+    }
+  ]
+}
