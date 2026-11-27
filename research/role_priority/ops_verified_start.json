@@ -1,0 +1,43 @@
+{
+  "verified_utc": "2026-11-27T15:01:27.834618+00:00",
+  "controller_pid": 23870,
+  "controller_creation_time": 1795791639.57,
+  "release_commit": "02fc567318d972e1f6fc80f32b46b12039db5e4f",
+  "command_verified": true,
+  "stage": "preflight_running",
+  "preflight_plan_id": "e17b3d4cc12b4c758482dd19fd4e1427",
+  "preflight_jobs": {
+    "preflight_role_shared": {
+      "state": "pending"
+    },
+    "preflight_role_shared_true_release": {
+      "state": "pending"
+    },
+    "preflight_role_specialized": {
+      "state": "pending"
+    }
+  },
+  "receiver_pins": {
+    "1": "GPU-66a270d6-41b0-1c26-de27-5284a5375f22",
+    "3": "GPU-84446106-909d-5648-1845-b928d77e0588"
+  },
+  "other_discovery_owners": {
+    "latent_path_flow": 5,
+    "masked_history": 7,
+    "multiorigin_history": 2,
+    "multiscale_path": 4,
+    "scene_intents": 0
+  },
+  "gpu_free_mib": {
+    "0": 8484,
+    "1": 32244,
+    "2": 11396,
+    "3": 3576,
+    "4": 26854,
+    "5": 11876,
+    "6": 7356,
+    "7": 25626
+  },
+  "free_mib_required_per_preflight": 8192,
+  "proxy_stage": "waiting_for_completed_queues_and_scores"
+}
