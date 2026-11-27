@@ -1,0 +1,8 @@
+{
+  "source": "archived flight_corridor.run.predict with role proposal tables and pinned moving weights",
+  "rows": 356646,
+  "max_training_residual_difference_yards": 0.0,
+  "mean_difference_yards": 0.0,
+  "differing_coordinates": 0,
+  "training_file_sha256": "54c7a26457c3c71fd10ccd0fc2c8035ebb67b16a68f94bb26a032ae001a13103"
+}

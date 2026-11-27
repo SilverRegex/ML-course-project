@@ -1,0 +1,52 @@
+{
+  "defender_rows": 356646,
+  "defender_tracks": 28437,
+  "missing_orientation": 0,
+  "total_rows": 498849,
+  "plays": 12544,
+  "games": 240,
+  "weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "protocol_sha256": "4a72ad02325a7b48e033ef2f9709e0c3929354d9cf2835b106862d2e3c77f3c2",
+  "training_sha256": "54c7a26457c3c71fd10ccd0fc2c8035ebb67b16a68f94bb26a032ae001a13103",
+  "raw_target_sha256": {
+    "output_2023_w01.csv": "b900eaf750f3189ea78b7785f317529fdb8e020ded614b8fc35d3b1d85de2136",
+    "output_2023_w02.csv": "2e8700a0f301cc640882a2df46e814575bb2cdc7df8972a91e4205e4b6e5dbf9",
+    "output_2023_w03.csv": "28f059362c11ff7ea91de7dd9961e7d2e1b573a0ab8f50609c08e2083daa17d3",
+    "output_2023_w04.csv": "0c2936db9933c99268b0b68a1aaec07b848652c831436b4f39e278eb1852b6b9",
+    "output_2023_w05.csv": "0db0024b360b1d104a95cef5ab18f4f9d10b8f7a9a1db11617a64751428bcdca",
+    "output_2023_w06.csv": "4d3cf3f8be1585dd7a45d4c4e746ae65da7eaf826c408ee746bc61548402fd9f",
+    "output_2023_w07.csv": "16cd64258b6c31066ce98fa306232352e17cfd9cc523fc2ba0201f56a6c8c9ff",
+    "output_2023_w08.csv": "81c67b0313a96e15a5e23d56e220c1fc2024c4f1d1188ef7eb4c3d06fe1ed73b",
+    "output_2023_w09.csv": "a68b926f052251c66375f30bdc9893f8ed06664bea5197dc5d355d58793c10e7",
+    "output_2023_w10.csv": "f682dac38f090e68c2b0a42f00e7f9235d54ce7743f4c1f6e8b3e4156055f7fc",
+    "output_2023_w11.csv": "4191bc1b041500bce6b49ff142f36592df157275990e216d305cf601fb6121a8",
+    "output_2023_w12.csv": "cf1a84fe1dc273fd694c37dc2bbfaa1e466736a2ab9fa3c75eeb64ccfabeddc7",
+    "output_2023_w13.csv": "df96f6c895a685c667a8ace0009d8a415b95b312b2534219e8c7eba93c0b69a7",
+    "output_2023_w14.csv": "460942e93c90ece6e91f2d1ee65e5ae05c6a127df8fcf43be0e3027b1b8dc2e3",
+    "output_2023_w15.csv": "69fa778947a9502d595dc67b5570c514a28ddeee9bd2d4572c4918a762ca72e1",
+    "output_2023_w16.csv": "f121c33addf6b45a5bd39e7c95968200eddebf05a0a818caa3724cff4a149c64"
+  },
+  "training_base_rmse_yards": 0.4329893821834087,
+  "source_sha256": {
+    "data.py": "08f4792a065f88a84c3995741a4fbe81fe6708253fed030c8a9a329a50e75d5c",
+    "geometry.py": "6b8772eb457375f92374741c01738a45ae02ae988f3cb1708691c3b19e16d14a"
+  },
+  "wall_seconds": 11.073540050536394
+}

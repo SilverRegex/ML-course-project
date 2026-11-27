@@ -1,0 +1,93 @@
+{
+  "mode": "control",
+  "parameters": 900,
+  "updates": 1176,
+  "passes": [
+    {
+      "pass_number": 1,
+      "order_sha256": "f851701a3ba573c6148bdc6c52487aa3f9e193006e3d8f271b38f49f24620557",
+      "rows": 356646,
+      "mse_yards2": 0.2195586492482052
+    },
+    {
+      "pass_number": 2,
+      "order_sha256": "829a688fa0ff87e936eb462a2f18795baf164504c0b24e76bebd1fffbbda2301",
+      "rows": 356646,
+      "mse_yards2": 0.21928966584660237
+    },
+    {
+      "pass_number": 3,
+      "order_sha256": "19fd5e4412207f913638421f0ea0ee56d5fdfd28d33b8bce4ca91567119bf697",
+      "rows": 356646,
+      "mse_yards2": 0.2192219167478648
+    },
+    {
+      "pass_number": 4,
+      "order_sha256": "6ad784aa4c34269e3c5fe1f5a9705a532e72f4d4570bc20e179f4b7332aaac25",
+      "rows": 356646,
+      "mse_yards2": 0.21932794052988863
+    },
+    {
+      "pass_number": 5,
+      "order_sha256": "aba37236f9c1a9878674a71d2c1b96d287d383d110051d4c6a92545e12706d4c",
+      "rows": 356646,
+      "mse_yards2": 0.21921558469652747
+    },
+    {
+      "pass_number": 6,
+      "order_sha256": "c1d07fa03c3f2a384ef81697d86f2e8adba936911ec4b5560450f026691beabe",
+      "rows": 356646,
+      "mse_yards2": 0.2192019078079119
+    },
+    {
+      "pass_number": 7,
+      "order_sha256": "36d008f5d334f44c441df1045312335324e1c9dac2b7345aea09f43ad48f64d7",
+      "rows": 356646,
+      "mse_yards2": 0.2191959809222919
+    },
+    {
+      "pass_number": 8,
+      "order_sha256": "e40874798f0904d12507c13cd08c01b96ca729adf6a09c814f8a671aeb908685",
+      "rows": 356646,
+      "mse_yards2": 0.21918395473100538
+    },
+    {
+      "pass_number": 9,
+      "order_sha256": "f5f07b67866379f8d50d44367ee79456d1d6b249fe16b762d9f3089a90550fe5",
+      "rows": 356646,
+      "mse_yards2": 0.21919161317596134
+    },
+    {
+      "pass_number": 10,
+      "order_sha256": "1c74110da107f1a4180363db94c63088774ac74489073547ba55ca5bb6182c87",
+      "rows": 356646,
+      "mse_yards2": 0.21910322783634717
+    },
+    {
+      "pass_number": 11,
+      "order_sha256": "cbf3636cf6830db6cd917d0f40c52eacf23eefd273cb984c42926903a7d5b06e",
+      "rows": 356646,
+      "mse_yards2": 0.2192075170641459
+    },
+    {
+      "pass_number": 12,
+      "order_sha256": "624d090fd074ec721e172ed92ca67ac4aeadf582d6d50aebe7cca2ab0be0322a",
+      "rows": 356646,
+      "mse_yards2": 0.2192316864185322
+    }
+  ],
+  "initial_sha256": "427ae22d86e42f42fa8cbc466d68125a29947230572bbb7b852e54e89cc06d61",
+  "final_sha256": "43ac3a3a6d99961dccdb3d5e29e12d8d89e82b29dd0b1d3ca989f76d0c133b80",
+  "head_sha256": "ef31665e8829c049230e2eb823174e087c1209eb4d45590e0081882741ba1101",
+  "protocol_sha256": "4a72ad02325a7b48e033ef2f9709e0c3929354d9cf2835b106862d2e3c77f3c2",
+  "training_sha256": "54c7a26457c3c71fd10ccd0fc2c8035ebb67b16a68f94bb26a032ae001a13103",
+  "source_sha256": "644f37b4e804be03fe004e72885e5acf2e098beb52337d44c1b2dfffaac23fb3",
+  "wall_seconds": 10.079631719738245,
+  "cpu_seconds": 19.053739689,
+  "peak_rss_kib": 659196,
+  "torch_threads": 2,
+  "affinity": [
+    24,
+    25
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "forecast_sha256": "d4b0d34b8bd68797df7de6c0c9812eb9d981d4c521550bd6968b7952d6211d9d",
+  "keys": [
+    "game_id",
+    "play_id",
+    "nfl_id",
+    "frame_id"
+  ],
+  "meta": {
+    "defender_rows": 44792,
+    "defender_tracks": 3479,
+    "missing_orientation": 0,
+    "total_rows": 62758,
+    "plays": 1559,
+    "games": 32,
+    "weeks": [
+      17,
+      18
+    ]
+  },
+  "protocol_sha256": "4a72ad02325a7b48e033ef2f9709e0c3929354d9cf2835b106862d2e3c77f3c2",
+  "original_role_sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+  "original_moving_sha256": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+  "weights": {
+    "control": "ef31665e8829c049230e2eb823174e087c1209eb4d45590e0081882741ba1101",
+    "view": "6d7530bbb47ca5ca53d7d645a35e94c8a85ba415be55f40fccaecc4954e650c2"
+  }
+}

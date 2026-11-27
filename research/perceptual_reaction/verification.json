@@ -1,0 +1,19 @@
+{
+  "forecasts_sha256": "d4b0d34b8bd68797df7de6c0c9812eb9d981d4c521550bd6968b7952d6211d9d",
+  "result_sha256": "bb5b2c0df5e5508e97d4099b9b7703bed2905829aab90a966da1099ac2560f08",
+  "rows": 62758,
+  "games": 32,
+  "scopes_verified": [
+    "all",
+    "long_defender"
+  ],
+  "max_score_or_interval_difference_yards": 2.1789753161527425e-16,
+  "max_dev_baseline_difference_yards": 0.0,
+  "unchanged_receiver_or_first_two_frame_rows": 24924,
+  "cpu_affinity": [
+    22
+  ],
+  "bytes_at_check": 41457746,
+  "tests": "11 passed in 1.90s",
+  "verification_source_sha256": "622249fb3cb744f110e2779273e33e4acb5fe1f2c801b73bad6219abf6fd72b4"
+}
