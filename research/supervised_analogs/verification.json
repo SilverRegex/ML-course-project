@@ -1,0 +1,11 @@
+{
+  "rows": 62758,
+  "exact_raw_keys": true,
+  "all_score_and_interval_tolerance": 1e-14,
+  "independent_unified_retrieval_max_difference_yards": 7.996712554358965e-07,
+  "independent_search_seconds": 0.7532215267419815,
+  "independent_slow_numpy_interpolation_seconds": 3.7505636028945446,
+  "verifier_seconds": 4.729490961879492,
+  "verification_sha256": "18dbd17e4982211ab052c4659d64185f1824e7db2ec1ec35c97c36a9ea3ad942",
+  "result_sha256": "6c100e3076403d3f6311b80a84344227c50ca1f5809c12ff6c4f200c89d3a0d0"
+}

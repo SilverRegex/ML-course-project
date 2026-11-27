@@ -1,0 +1,97 @@
+{
+  "publisher_repo": "amazon/chronos-bolt-tiny",
+  "revision": "a0e552de83495b5c28c14c71c374f3e33280b340",
+  "official_registry_url": "https://huggingface.co/api/models/amazon/chronos-bolt-tiny/revision/a0e552de83495b5c28c14c71c374f3e33280b340?blobs=true",
+  "weight_source": "https://hf-mirror.com/amazon/chronos-bolt-tiny/resolve/a0e552de83495b5c28c14c71c374f3e33280b340/model.safetensors",
+  "license": "apache-2.0",
+  "scope": "Registry metadata and pinned model card identify Apache-2.0. Upstream sample provenance, overlap with NFL data and original corpus licenses are unverified.",
+  "model_files": {
+    "model.safetensors": {
+      "bytes": 34622352,
+      "sha256": "75068728d376d2bec670379eeef4bfb4d24c0cfe24d957451f8d19b447030a32",
+      "registry_blob_id": "6a1433fbd9e9a67c208c7a96ca1164fd1360e600"
+    },
+    "config.json": {
+      "bytes": 1120,
+      "sha256": "278f0086733031635fb1c861cb01c1bad6477420c7fcb19381a2993e335785e0",
+      "registry_blob_id": "d57acc2ef40d0a0d71be5ecdeeec067256b59cc8"
+    },
+    "README.md": {
+      "bytes": 8659,
+      "sha256": "cc7f60bc7290b5e6146589dae9842a3c9b59d254e9d1d65fc2ef127f3c2498cd",
+      "registry_blob_id": "cdf6aaaa011d46b0fd612b43ec5b42e0f4c405b6"
+    }
+  },
+  "code_tag": "v1.5.3",
+  "code_commit": "fcd09fe8b6bf57643bde7847bf42a6719b7ee205",
+  "code_source": "https://github.com/amazon-science/chronos-forecasting",
+  "wheel_model_code_matches_first_party": true,
+  "wheel_packages": [
+    {
+      "package": "transformers",
+      "version": "4.49.0",
+      "file": "transformers-4.49.0-py3-none-any.whl",
+      "mirror_url": "https://mirrors.aliyun.com/pypi/packages/20/37/1f29af63e9c30156a3ed6ebc2754077016577c094f31de7b2631e5d379eb/transformers-4.49.0-py3-none-any.whl",
+      "official_url": "https://files.pythonhosted.org/packages/20/37/1f29af63e9c30156a3ed6ebc2754077016577c094f31de7b2631e5d379eb/transformers-4.49.0-py3-none-any.whl",
+      "pypi_sha256": "6b4fded1c5fee04d384b1014495b4235a2b53c87503d7d592423c06128cbbe03",
+      "download_bytes": 9970275
+    },
+    {
+      "package": "tokenizers",
+      "version": "0.21.4",
+      "file": "tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "mirror_url": "https://mirrors.aliyun.com/pypi/packages/f2/90/273b6c7ec78af547694eddeea9e05de771278bd20476525ab930cecaf7d8/tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "official_url": "https://files.pythonhosted.org/packages/f2/90/273b6c7ec78af547694eddeea9e05de771278bd20476525ab930cecaf7d8/tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "pypi_sha256": "51b7eabb104f46c1c50b486520555715457ae833d5aee9ff6ae853d1130506ff",
+      "download_bytes": 3115426
+    },
+    {
+      "package": "safetensors",
+      "version": "0.6.2",
+      "file": "safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "mirror_url": "https://mirrors.aliyun.com/pypi/packages/fe/5d/5a514d7b88e310c8b146e2404e0dc161282e78634d9358975fd56dfd14be/safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "official_url": "https://files.pythonhosted.org/packages/fe/5d/5a514d7b88e310c8b146e2404e0dc161282e78634d9358975fd56dfd14be/safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "pypi_sha256": "8045db2c872db8f4cbe3faa0495932d89c38c899c603f21e9b6486951a5ecb8f",
+      "download_bytes": 485835
+    },
+    {
+      "package": "huggingface-hub",
+      "version": "0.30.2",
+      "file": "huggingface_hub-0.30.2-py3-none-any.whl",
+      "mirror_url": "https://mirrors.aliyun.com/pypi/packages/93/27/1fb384a841e9661faad1c31cbfa62864f59632e876df5d795234da51c395/huggingface_hub-0.30.2-py3-none-any.whl",
+      "official_url": "https://files.pythonhosted.org/packages/93/27/1fb384a841e9661faad1c31cbfa62864f59632e876df5d795234da51c395/huggingface_hub-0.30.2-py3-none-any.whl",
+      "pypi_sha256": "68ff05969927058cfa41df4f2155d4bb48f5f54f719dd0390103eefa9b191e28",
+      "download_bytes": 481433
+    },
+    {
+      "package": "regex",
+      "version": "2025.9.18",
+      "file": "regex-2025.9.18-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "mirror_url": "https://mirrors.aliyun.com/pypi/packages/86/70/ba42d5ed606ee275f2465bfc0e2208755b06cdabd0f4c7c4b614d51b57ab/regex-2025.9.18-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "official_url": "https://files.pythonhosted.org/packages/86/70/ba42d5ed606ee275f2465bfc0e2208755b06cdabd0f4c7c4b614d51b57ab/regex-2025.9.18-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "pypi_sha256": "92a8e375ccdc1256401c90e9dc02b8642894443d549ff5e25e36d7cf8a80c783",
+      "download_bytes": 802059
+    },
+    {
+      "package": "chronos-forecasting",
+      "version": "1.5.3",
+      "file": "chronos_forecasting-1.5.3-py3-none-any.whl",
+      "mirror_url": "https://mirrors.aliyun.com/pypi/packages/2f/67/82047d9b57d3a43de2de785dc2929a6e308459d6df1ccb6c55984e822435/chronos_forecasting-1.5.3-py3-none-any.whl",
+      "official_url": "https://files.pythonhosted.org/packages/2f/67/82047d9b57d3a43de2de785dc2929a6e308459d6df1ccb6c55984e822435/chronos_forecasting-1.5.3-py3-none-any.whl",
+      "pypi_sha256": "1ed17963a7cb042bbb2bbd927e0f5c26133b09dc77300086832dedd8cf911cd2",
+      "download_bytes": 29457
+    },
+    {
+      "package": "einops",
+      "version": "0.8.1",
+      "file": "einops-0.8.1-py3-none-any.whl",
+      "mirror_url": "https://mirrors.aliyun.com/pypi/packages/87/62/9773de14fe6c45c23649e98b83231fffd7b9892b6cf863251dc2afa73643/einops-0.8.1-py3-none-any.whl",
+      "official_url": "https://files.pythonhosted.org/packages/87/62/9773de14fe6c45c23649e98b83231fffd7b9892b6cf863251dc2afa73643/einops-0.8.1-py3-none-any.whl",
+      "pypi_sha256": "919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737",
+      "download_bytes": 64359
+    }
+  ],
+  "local_dependencies_only": true,
+  "weight_config_card_and_wheels_payload_bytes": 49580975,
+  "other_transfers": "Small registry, package metadata, candidate card/config and license/source text requests. Only one weight file downloaded."
+}

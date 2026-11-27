@@ -1,0 +1,16 @@
+{
+  "protocol_sha256": "0e67136c427417e0a16f36e31d5aa364921e6361f35431c4433bb66320e3646b",
+  "features_sha256": "beed22c52fbb1d7240dfc89028db95c4b35c8323aae71f4dd09ccf25267a1f79",
+  "folds_sha256": "98241cec96b2682331b1e08642dd6774e43dc30ef57987145dd2dc1afa6d4eb0",
+  "champion": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "train_residual_key_parity_max_yards": 8.014469599970653e-06,
+  "train_games": 240,
+  "train_tracks": 40981,
+  "dev_tracks": 5038,
+  "wall_seconds": 25.91528705134988,
+  "output_sha256": {
+    "train_keys.parquet": "40680f3606906abbccc6c0a0d0a7f4b81963e4388d5c254c633f7a20aaad90a1",
+    "dev_keys.parquet": "502d8ba1f8a4b31d20ae52731e3daa0a7ec372881e454b01d34cee62686f4488",
+    "dev_observations.npz": "9caa2954fe420a6729ac8375e4d399cfe2c00ea72b20370b92ffed0fa09466bc"
+  }
+}

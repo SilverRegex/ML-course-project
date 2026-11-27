@@ -1,0 +1,15 @@
+{
+  "rows": 62758,
+  "games": 32,
+  "resolved_arrays": 7,
+  "paired_draws": 2000,
+  "max_abs_replay_yards": {
+    "pretrained": 0.0,
+    "random": 0.0
+  },
+  "persistent_file_bytes_excluding_this_receipt": 103711780,
+  "model_and_package_payload_bytes": 49580975,
+  "protocol_sha256": "d5c8e946dcf7d41036a19bf55fc34f18bcb2a4a597b1f67774ed30d457993710",
+  "source_receipt_sha256": "247235fe8e81dae44458ee4aad8f8bb22489c20ed1ad7f43e8cc43da5a98cef3",
+  "result_sha256": "e5f52877c73c75d207e153df8cb20c6f9637654f9f6f60eb30410386e2779acf"
+}

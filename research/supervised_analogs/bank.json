@@ -1,0 +1,73 @@
+{
+  "k": 24,
+  "train_tracks": 40981,
+  "dev_tracks": 5038,
+  "folds": [
+    {
+      "fold": 0,
+      "role": "Defensive Coverage",
+      "queries": 26162,
+      "donor_tracks": 5754
+    },
+    {
+      "fold": 0,
+      "role": "Targeted Receiver",
+      "queries": 11568,
+      "donor_tracks": 2535
+    },
+    {
+      "fold": 1,
+      "role": "Defensive Coverage",
+      "queries": 26058,
+      "donor_tracks": 5858
+    },
+    {
+      "fold": 1,
+      "role": "Targeted Receiver",
+      "queries": 11515,
+      "donor_tracks": 2588
+    },
+    {
+      "fold": 2,
+      "role": "Defensive Coverage",
+      "queries": 26376,
+      "donor_tracks": 5540
+    },
+    {
+      "fold": 2,
+      "role": "Targeted Receiver",
+      "queries": 11664,
+      "donor_tracks": 2439
+    },
+    {
+      "fold": 3,
+      "role": "Defensive Coverage",
+      "queries": 26400,
+      "donor_tracks": 5516
+    },
+    {
+      "fold": 3,
+      "role": "Targeted Receiver",
+      "queries": 11668,
+      "donor_tracks": 2435
+    },
+    {
+      "fold": 4,
+      "role": "Defensive Coverage",
+      "queries": 26147,
+      "donor_tracks": 5769
+    },
+    {
+      "fold": 4,
+      "role": "Targeted Receiver",
+      "queries": 11556,
+      "donor_tracks": 2547
+    }
+  ],
+  "seconds": 2.611513201147318,
+  "same_game_donors": 0,
+  "development_donors": 0,
+  "protocol_sha256": "0e67136c427417e0a16f36e31d5aa364921e6361f35431c4433bb66320e3646b",
+  "indices_sha256": "abe1387a69611731048ee2d86aaf191a6372d0e1c511d88ee205ecfa07267135",
+  "distances_sha256": "428daeef13ca6e8c570c3326a06ffdc2ace05d939d8d192a3973ec0945f013cb"
+}
