@@ -1,0 +1,14 @@
+{
+  "training_rows": 498849,
+  "training_games": 240,
+  "fallback_rows": 405286,
+  "score_checks": 24,
+  "paired_interval_checks": 28,
+  "max_rmse_delta_yards": 1.1102230246251565e-16,
+  "oracle_optimality_tracks_checked": 100,
+  "max_interpolation_delta_yards": 0.0,
+  "training_sse_headroom_to_045": 22257.42720778458,
+  "training_result_sha256": "501bff77c448e4740c6332a4d088da81ae6029d49d217041387f5ad8c97165ae",
+  "dev_evaluated": false,
+  "size_bytes_excluding_verification": 27432705
+}

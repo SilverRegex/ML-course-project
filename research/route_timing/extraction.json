@@ -1,0 +1,12 @@
+{
+  "protocol_sha256": "d9fb851ead28cc20968443aafe2d30045e55e11229ed148ef9809daf30ea231c",
+  "parent_sha256": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d",
+  "role_sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+  "corridor_sha256": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+  "feature_cache_sha256": "8d6a79c7efdb6d46d01f19b04c458ff9eff6ef13b1cb07d36941fc70f0d56048",
+  "proposal_sha256": "d0e8265364e3c3173d47e42eb3b2b8857f046f6ff42dfcf31b72144f99ddb126",
+  "rows": 498849,
+  "tracks": 40981,
+  "feature_max_difference": 0.0,
+  "elapsed_seconds": 139.91712133213878
+}

@@ -1,0 +1,1155 @@
+{
+  "protocol_sha256": "d9fb851ead28cc20968443aafe2d30045e55e11229ed148ef9809daf30ea231c",
+  "script_sha256": "cf60d69a2ff0027f0e3c33d19640a6bfabd25e3afe53c2e795fa2c0fcbd86e59",
+  "warp_code_sha256": "81d784860f85b2df39735e763e6f0f307165b4276f4ff1e0bb3707db4007c530",
+  "checksums": {
+    "protocol_sha256": "d9fb851ead28cc20968443aafe2d30045e55e11229ed148ef9809daf30ea231c",
+    "parent_sha256": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d",
+    "role_sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+    "corridor_sha256": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+    "feature_cache_sha256": "8d6a79c7efdb6d46d01f19b04c458ff9eff6ef13b1cb07d36941fc70f0d56048",
+    "proposal_sha256": "d0e8265364e3c3173d47e42eb3b2b8857f046f6ff42dfcf31b72144f99ddb126",
+    "rows": 498849,
+    "tracks": 40981,
+    "feature_max_difference": 0.0,
+    "elapsed_seconds": 139.91712133213878
+  },
+  "eligible_tracks": 15229,
+  "tracks": 40981,
+  "plays": 12544,
+  "games": 240,
+  "folders": [
+    {
+      "fold": 0,
+      "held_games": [
+        2023090700,
+        2023091001,
+        2023091011,
+        2023091012,
+        2023091705,
+        2023092100,
+        2023092401,
+        2023092402,
+        2023092407,
+        2023092409,
+        2023092412,
+        2023100101,
+        2023100106,
+        2023100111,
+        2023100802,
+        2023100804,
+        2023100807,
+        2023100810,
+        2023100811,
+        2023101502,
+        2023101508,
+        2023102300,
+        2023102900,
+        2023102902,
+        2023102910,
+        2023110501,
+        2023110506,
+        2023110507,
+        2023110600,
+        2023111210,
+        2023111211,
+        2023111300,
+        2023111904,
+        2023111909,
+        2023111910,
+        2023112606,
+        2023120310,
+        2023121000,
+        2023121007,
+        2023121101,
+        2023121601,
+        2023121602,
+        2023121704,
+        2023121710,
+        2023122100,
+        2023122301,
+        2023122405,
+        2023122406
+      ],
+      "fit_games": 192,
+      "fit_tracks": 12106,
+      "held_tracks": 3123,
+      "rows": 102589,
+      "rmse_yards": {
+        "identity": 0.41813895732893197,
+        "learned": 0.418259490657674,
+        "shuffled": 0.42105606326179934,
+        "oracle": 0.36770640970335566,
+        "oracle_clamped": 0.3738863288002146,
+        "oracle_fixed_endpoint": 0.39456479922647875
+      },
+      "gain_yards": -0.00012053332874201184
+    },
+    {
+      "fold": 1,
+      "held_games": [
+        2023091004,
+        2023091005,
+        2023091006,
+        2023091701,
+        2023091702,
+        2023091704,
+        2023091707,
+        2023091711,
+        2023092406,
+        2023092500,
+        2023092501,
+        2023092800,
+        2023100102,
+        2023100103,
+        2023100112,
+        2023100801,
+        2023101505,
+        2023101507,
+        2023101510,
+        2023102200,
+        2023102201,
+        2023102202,
+        2023102210,
+        2023103000,
+        2023110504,
+        2023111200,
+        2023111206,
+        2023111208,
+        2023111905,
+        2023111911,
+        2023112600,
+        2023112605,
+        2023112700,
+        2023120302,
+        2023120306,
+        2023120400,
+        2023120700,
+        2023121001,
+        2023121002,
+        2023121005,
+        2023121009,
+        2023121011,
+        2023121600,
+        2023121701,
+        2023121703,
+        2023121705,
+        2023121709,
+        2023122408
+      ],
+      "fit_games": 192,
+      "fit_tracks": 12041,
+      "held_tracks": 3188,
+      "rows": 102114,
+      "rmse_yards": {
+        "identity": 0.40589588624405665,
+        "learned": 0.406950462621373,
+        "shuffled": 0.4105381566369913,
+        "oracle": 0.3496156164442308,
+        "oracle_clamped": 0.3569273131926906,
+        "oracle_fixed_endpoint": 0.3789648681286981
+      },
+      "gain_yards": -0.001054576377316374
+    },
+    {
+      "fold": 2,
+      "held_games": [
+        2023091008,
+        2023091009,
+        2023091010,
+        2023091700,
+        2023091703,
+        2023091706,
+        2023091708,
+        2023092400,
+        2023092404,
+        2023092411,
+        2023100113,
+        2023100500,
+        2023100800,
+        2023100808,
+        2023100809,
+        2023100900,
+        2023101504,
+        2023101506,
+        2023101509,
+        2023101900,
+        2023102203,
+        2023102207,
+        2023102904,
+        2023102905,
+        2023102909,
+        2023102912,
+        2023110500,
+        2023110503,
+        2023110509,
+        2023110511,
+        2023111202,
+        2023111900,
+        2023111907,
+        2023111908,
+        2023112301,
+        2023112603,
+        2023120304,
+        2023120307,
+        2023120308,
+        2023121003,
+        2023121006,
+        2023121400,
+        2023121708,
+        2023122300,
+        2023122402,
+        2023122404,
+        2023122410,
+        2023122500
+      ],
+      "fit_games": 192,
+      "fit_tracks": 12024,
+      "held_tracks": 3205,
+      "rows": 102479,
+      "rmse_yards": {
+        "identity": 0.4542834288889721,
+        "learned": 0.4548826094577473,
+        "shuffled": 0.45848835952397066,
+        "oracle": 0.39101707394960145,
+        "oracle_clamped": 0.3975218227649772,
+        "oracle_fixed_endpoint": 0.4248725561114307
+      },
+      "gain_yards": -0.0005991805687751706
+    },
+    {
+      "fold": 3,
+      "held_games": [
+        2023091002,
+        2023091003,
+        2023091013,
+        2023091100,
+        2023091712,
+        2023091801,
+        2023092408,
+        2023092410,
+        2023100105,
+        2023100107,
+        2023100108,
+        2023100200,
+        2023100805,
+        2023100806,
+        2023101200,
+        2023101500,
+        2023102204,
+        2023102205,
+        2023102209,
+        2023102600,
+        2023102901,
+        2023102903,
+        2023102906,
+        2023102907,
+        2023102911,
+        2023110502,
+        2023110508,
+        2023110900,
+        2023111201,
+        2023111205,
+        2023111903,
+        2023112300,
+        2023112302,
+        2023112602,
+        2023112604,
+        2023112607,
+        2023112608,
+        2023112610,
+        2023120300,
+        2023120303,
+        2023120305,
+        2023120309,
+        2023121004,
+        2023121700,
+        2023121702,
+        2023122407,
+        2023122411,
+        2023122502
+      ],
+      "fit_games": 192,
+      "fit_tracks": 12383,
+      "held_tracks": 2846,
+      "rows": 94076,
+      "rmse_yards": {
+        "identity": 0.4186104666424118,
+        "learned": 0.41894215792301004,
+        "shuffled": 0.4209928249060031,
+        "oracle": 0.3642492723004313,
+        "oracle_clamped": 0.37023906556923925,
+        "oracle_fixed_endpoint": 0.3932644281627744
+      },
+      "gain_yards": -0.00033169128059823416
+    },
+    {
+      "fold": 4,
+      "held_games": [
+        2023091000,
+        2023091007,
+        2023091400,
+        2023091709,
+        2023091710,
+        2023091800,
+        2023092403,
+        2023092405,
+        2023100100,
+        2023100104,
+        2023100109,
+        2023100110,
+        2023100803,
+        2023101501,
+        2023101503,
+        2023101511,
+        2023101512,
+        2023101600,
+        2023102206,
+        2023102208,
+        2023102908,
+        2023102913,
+        2023110200,
+        2023110505,
+        2023110510,
+        2023111203,
+        2023111204,
+        2023111207,
+        2023111209,
+        2023111600,
+        2023111901,
+        2023111902,
+        2023111906,
+        2023112000,
+        2023112400,
+        2023112601,
+        2023112609,
+        2023113000,
+        2023120301,
+        2023121008,
+        2023121010,
+        2023121100,
+        2023121706,
+        2023121711,
+        2023121801,
+        2023122403,
+        2023122409,
+        2023122501
+      ],
+      "fit_games": 192,
+      "fit_tracks": 12362,
+      "held_tracks": 2867,
+      "rows": 97591,
+      "rmse_yards": {
+        "identity": 0.4233863488225855,
+        "learned": 0.42345400849757603,
+        "shuffled": 0.42563000672827445,
+        "oracle": 0.3663382366670454,
+        "oracle_clamped": 0.37309937578941704,
+        "oracle_fixed_endpoint": 0.39681519306222424
+      },
+      "gain_yards": -6.765967499050562e-05
+    }
+  ],
+  "estimator_features": 296,
+  "grid_pairs": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      -0.35,
+      -0.35
+    ],
+    [
+      -0.35,
+      -0.175
+    ],
+    [
+      -0.35,
+      0.0
+    ],
+    [
+      -0.35,
+      0.175
+    ],
+    [
+      -0.35,
+      0.35
+    ],
+    [
+      -0.175,
+      -0.35
+    ],
+    [
+      -0.175,
+      -0.175
+    ],
+    [
+      -0.175,
+      0.0
+    ],
+    [
+      -0.175,
+      0.175
+    ],
+    [
+      -0.175,
+      0.35
+    ],
+    [
+      0.0,
+      -0.35
+    ],
+    [
+      0.0,
+      -0.175
+    ],
+    [
+      0.0,
+      0.175
+    ],
+    [
+      0.0,
+      0.35
+    ],
+    [
+      0.175,
+      -0.35
+    ],
+    [
+      0.175,
+      -0.175
+    ],
+    [
+      0.175,
+      0.0
+    ],
+    [
+      0.175,
+      0.175
+    ],
+    [
+      0.175,
+      0.35
+    ],
+    [
+      0.35,
+      -0.35
+    ],
+    [
+      0.35,
+      -0.175
+    ],
+    [
+      0.35,
+      0.0
+    ],
+    [
+      0.35,
+      0.175
+    ],
+    [
+      0.35,
+      0.35
+    ]
+  ],
+  "counts": {
+    "learned": {
+      "counts_in_grid_order": [
+        7758,
+        618,
+        167,
+        211,
+        191,
+        44,
+        243,
+        259,
+        633,
+        430,
+        208,
+        272,
+        1209,
+        730,
+        176,
+        260,
+        322,
+        366,
+        177,
+        163,
+        35,
+        93,
+        129,
+        106,
+        429
+      ],
+      "identity_tracks": 7758,
+      "endpoint_extended_tracks": 2577
+    },
+    "shuffled": {
+      "counts_in_grid_order": [
+        7758,
+        618,
+        167,
+        211,
+        191,
+        44,
+        243,
+        259,
+        633,
+        430,
+        208,
+        272,
+        1209,
+        730,
+        176,
+        260,
+        322,
+        366,
+        177,
+        163,
+        35,
+        93,
+        129,
+        106,
+        429
+      ],
+      "identity_tracks": 7758,
+      "endpoint_extended_tracks": 2577
+    },
+    "oracle": {
+      "counts_in_grid_order": [
+        1933,
+        2547,
+        467,
+        466,
+        248,
+        52,
+        168,
+        361,
+        744,
+        359,
+        178,
+        141,
+        625,
+        909,
+        230,
+        78,
+        291,
+        1010,
+        490,
+        249,
+        39,
+        129,
+        552,
+        533,
+        2430
+      ],
+      "identity_tracks": 1933,
+      "endpoint_extended_tracks": 6710
+    },
+    "oracle_clamped": {
+      "counts_in_grid_order": [
+        3110,
+        2547,
+        467,
+        466,
+        248,
+        53,
+        168,
+        361,
+        744,
+        302,
+        103,
+        141,
+        627,
+        905,
+        182,
+        80,
+        649,
+        690,
+        360,
+        170,
+        905,
+        205,
+        335,
+        244,
+        1167
+      ],
+      "identity_tracks": 3110,
+      "endpoint_extended_tracks": 0
+    },
+    "oracle_fixed_endpoint": {
+      "counts_in_grid_order": [
+        5438,
+        0,
+        0,
+        0,
+        0,
+        2993,
+        0,
+        0,
+        0,
+        1602,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1953,
+        0,
+        0,
+        0,
+        3243,
+        0,
+        0,
+        0,
+        0
+      ],
+      "identity_tracks": 5438,
+      "endpoint_extended_tracks": 0
+    }
+  },
+  "scores": {
+    "all": {
+      "rows": 498849,
+      "games": 240,
+      "rmse_yards": {
+        "identity": 0.42448936144030297,
+        "learned": 0.4249269700656553,
+        "shuffled": 0.42779532391537434,
+        "oracle": 0.368118560490434,
+        "oracle_clamped": 0.3746634271316892,
+        "oracle_fixed_endpoint": 0.39808091783977984
+      },
+      "identity_sse": 179776.41779221542,
+      "target_sse_reduction_needed_global_yards2": -22257.42720778458,
+      "fixed_outside_rmse_floor": 0.0,
+      "required_subset_rmse_to_hit_045": 0.45,
+      "fraction_subset_sse_reduction_needed": -0.12380615589698529,
+      "paired": {
+        "oracle_over_identity": {
+          "improvement_yards": 0.05637080094986896,
+          "ci95_low_yards": 0.05325698867274805,
+          "ci95_high_yards": 0.05964553720524728,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        },
+        "oracle_clamped_over_identity": {
+          "improvement_yards": 0.04982593430861376,
+          "ci95_low_yards": 0.046815263156966366,
+          "ci95_high_yards": 0.05304789350047767,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        },
+        "oracle_fixed_endpoint_over_identity": {
+          "improvement_yards": 0.026408443600523135,
+          "ci95_low_yards": 0.024783010054487742,
+          "ci95_high_yards": 0.028128222977848262,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        },
+        "learned_over_identity": {
+          "improvement_yards": -0.0004376086253523037,
+          "ci95_low_yards": -0.000707976775236141,
+          "ci95_high_yards": -0.00017616374540204848,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 95,
+          "ties": 0,
+          "losses": 145
+        },
+        "learned_over_shuffled": {
+          "improvement_yards": 0.002868353849719063,
+          "ci95_low_yards": 0.0022603083449531493,
+          "ci95_high_yards": 0.0034590934832154237,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 189,
+          "ties": 0,
+          "losses": 51
+        },
+        "shuffled_over_identity": {
+          "improvement_yards": -0.0033059624750713668,
+          "ci95_low_yards": -0.0038556025119779623,
+          "ci95_high_yards": -0.0027683900514036647,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 37,
+          "ties": 0,
+          "losses": 203
+        },
+        "oracle_over_oracle_clamped": {
+          "improvement_yards": 0.006544866641255198,
+          "ci95_low_yards": 0.00609435343474374,
+          "ci95_high_yards": 0.007013833706497761,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "identity": {
+          "sse_yards2": 179776.41779221542,
+          "sse_reduction_yards2": 0.0,
+          "fraction_slice_removed": 0.0,
+          "signed_fraction_global_gap_closed": null
+        },
+        "learned": {
+          "sse_yards2": 180147.27402457342,
+          "sse_reduction_yards2": -370.8562323579972,
+          "fraction_slice_removed": -0.002062874746935,
+          "signed_fraction_global_gap_closed": null
+        },
+        "shuffled": {
+          "sse_yards2": 182587.55281610484,
+          "sse_reduction_yards2": -2811.135023889423,
+          "fraction_slice_removed": -0.015636839683492398,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle": {
+          "sse_yards2": 135199.32762347182,
+          "sse_reduction_yards2": 44577.0901687436,
+          "fraction_slice_removed": 0.24795849598174521,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle_clamped": {
+          "sse_yards2": 140049.54571234618,
+          "sse_reduction_yards2": 39726.87207986924,
+          "fraction_slice_removed": 0.22097932847780588,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle_fixed_endpoint": {
+          "sse_yards2": 158103.62285188647,
+          "sse_reduction_yards2": 21672.794940328953,
+          "fraction_slice_removed": 0.12055415947478856,
+          "signed_fraction_global_gap_closed": null
+        }
+      }
+    },
+    "late_defenders": {
+      "rows": 93563,
+      "games": 240,
+      "rmse_yards": {
+        "identity": 0.8521647433895525,
+        "learned": 0.8533267855389824,
+        "shuffled": 0.8609340481438504,
+        "oracle": 0.6985449879439586,
+        "oracle_clamped": 0.7168574689662658,
+        "oracle_fixed_endpoint": 0.7812589131498917
+      },
+      "identity_sse": 135888.0475053304,
+      "target_sse_reduction_needed_global_yards2": -22257.42720778458,
+      "fixed_outside_rmse_floor": 0.20973706020952074,
+      "required_subset_rmse_to_hit_045": 0.9193085885677762,
+      "fraction_subset_sse_reduction_needed": -0.16379238363044035,
+      "paired": {
+        "oracle_over_identity": {
+          "improvement_yards": 0.15361975544559392,
+          "ci95_low_yards": 0.14679774714755578,
+          "ci95_high_yards": 0.16092174862458095,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        },
+        "oracle_clamped_over_identity": {
+          "improvement_yards": 0.13530727442328672,
+          "ci95_low_yards": 0.12854567294429095,
+          "ci95_high_yards": 0.1424166080109369,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        },
+        "oracle_fixed_endpoint_over_identity": {
+          "improvement_yards": 0.0709058302396608,
+          "ci95_low_yards": 0.06731038528206137,
+          "ci95_high_yards": 0.07475483831613514,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        },
+        "learned_over_identity": {
+          "improvement_yards": -0.0011620421494299427,
+          "ci95_low_yards": -0.0018789069690277466,
+          "ci95_high_yards": -0.00046642431541433257,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 95,
+          "ties": 0,
+          "losses": 145
+        },
+        "learned_over_shuffled": {
+          "improvement_yards": 0.0076072626048679926,
+          "ci95_low_yards": 0.006014286992490947,
+          "ci95_high_yards": 0.009118190136838145,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 189,
+          "ties": 0,
+          "losses": 51
+        },
+        "shuffled_over_identity": {
+          "improvement_yards": -0.008769304754297935,
+          "ci95_low_yards": -0.010223441744248444,
+          "ci95_high_yards": -0.0073549126360382385,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 37,
+          "ties": 0,
+          "losses": 203
+        },
+        "oracle_over_oracle_clamped": {
+          "improvement_yards": 0.018312481022307203,
+          "ci95_low_yards": 0.017120393056549894,
+          "ci95_high_yards": 0.01957225999613304,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "identity": {
+          "sse_yards2": 135888.0475053304,
+          "sse_reduction_yards2": 0.0,
+          "fraction_slice_removed": 0.0,
+          "signed_fraction_global_gap_closed": null
+        },
+        "learned": {
+          "sse_yards2": 136258.9037376884,
+          "sse_reduction_yards2": -370.8562323579972,
+          "fraction_slice_removed": -0.002729130627500184,
+          "signed_fraction_global_gap_closed": null
+        },
+        "shuffled": {
+          "sse_yards2": 138699.18252921983,
+          "sse_reduction_yards2": -2811.135023889423,
+          "fraction_slice_removed": -0.020687139711674435,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle": {
+          "sse_yards2": 91310.95733658681,
+          "sse_reduction_yards2": 44577.0901687436,
+          "fraction_slice_removed": 0.32804276010364336,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle_clamped": {
+          "sse_yards2": 96161.17542546117,
+          "sse_reduction_yards2": 39726.87207986924,
+          "fraction_slice_removed": 0.29235001024141505,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle_fixed_endpoint": {
+          "sse_yards2": 114215.25256500146,
+          "sse_reduction_yards2": 21672.794940328953,
+          "fraction_slice_removed": 0.15949007538340562,
+          "signed_fraction_global_gap_closed": null
+        }
+      }
+    },
+    "all_endpoints": {
+      "rows": 40981,
+      "games": 240,
+      "rmse_yards": {
+        "identity": 0.6561019587072535,
+        "learned": 0.6576051626900873,
+        "shuffled": 0.6657146902370754,
+        "oracle": 0.565466983196137,
+        "oracle_clamped": 0.6034109646054453,
+        "oracle_fixed_endpoint": 0.6561019587072535
+      },
+      "identity_sse": 35282.164126350224,
+      "target_sse_reduction_needed_global_yards2": -22257.42720778458,
+      "fixed_outside_rmse_floor": 0.3805622773069473,
+      "required_subset_rmse_to_hit_045": 0.8378709108423722,
+      "fraction_subset_sse_reduction_needed": -0.630840759316172,
+      "paired": {
+        "oracle_over_identity": {
+          "improvement_yards": 0.09063497551111654,
+          "ci95_low_yards": 0.08675586681787717,
+          "ci95_high_yards": 0.0947294172735767,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        },
+        "oracle_clamped_over_identity": {
+          "improvement_yards": 0.05269099410180822,
+          "ci95_low_yards": 0.04921253260977495,
+          "ci95_high_yards": 0.05624782177433342,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        },
+        "oracle_fixed_endpoint_over_identity": {
+          "improvement_yards": 0.0,
+          "ci95_low_yards": 0.0,
+          "ci95_high_yards": 0.0,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 0,
+          "ties": 240,
+          "losses": 0
+        },
+        "learned_over_identity": {
+          "improvement_yards": -0.0015032039828337673,
+          "ci95_low_yards": -0.0021489505783369362,
+          "ci95_high_yards": -0.0008670173600350383,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 87,
+          "ties": 0,
+          "losses": 153
+        },
+        "learned_over_shuffled": {
+          "improvement_yards": 0.008109527546988127,
+          "ci95_low_yards": 0.006770105764357032,
+          "ci95_high_yards": 0.009341723718424372,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 197,
+          "ties": 0,
+          "losses": 43
+        },
+        "shuffled_over_identity": {
+          "improvement_yards": -0.009612731529821894,
+          "ci95_low_yards": -0.010747538093067974,
+          "ci95_high_yards": -0.008444631720892878,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 25,
+          "ties": 0,
+          "losses": 215
+        },
+        "oracle_over_oracle_clamped": {
+          "improvement_yards": 0.037943981409308325,
+          "ci95_low_yards": 0.035604823829326254,
+          "ci95_high_yards": 0.04035584578093931,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "identity": {
+          "sse_yards2": 35282.164126350224,
+          "sse_reduction_yards2": 0.0,
+          "fraction_slice_removed": 0.0,
+          "signed_fraction_global_gap_closed": null
+        },
+        "learned": {
+          "sse_yards2": 35444.02020682593,
+          "sse_reduction_yards2": -161.85608047570713,
+          "fraction_slice_removed": -0.0045874759806705315,
+          "signed_fraction_global_gap_closed": null
+        },
+        "shuffled": {
+          "sse_yards2": 36323.595311536206,
+          "sse_reduction_yards2": -1041.431185185982,
+          "fraction_slice_removed": -0.02951721389471676,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle": {
+          "sse_yards2": 26207.58793441987,
+          "sse_reduction_yards2": 9074.576191930355,
+          "fraction_slice_removed": 0.2572001014289561,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle_clamped": {
+          "sse_yards2": 29842.756978794238,
+          "sse_reduction_yards2": 5439.407147555987,
+          "fraction_slice_removed": 0.1541687501956153,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle_fixed_endpoint": {
+          "sse_yards2": 35282.164126350224,
+          "sse_reduction_yards2": 0.0,
+          "fraction_slice_removed": 0.0,
+          "signed_fraction_global_gap_closed": null
+        }
+      }
+    },
+    "eligible_defender_endpoints": {
+      "rows": 15229,
+      "games": 240,
+      "rmse_yards": {
+        "identity": 0.9449055208507942,
+        "learned": 0.9477133099271764,
+        "shuffled": 0.9628285479090616,
+        "oracle": 0.7713034945293957,
+        "oracle_clamped": 0.8451386289273546,
+        "oracle_fixed_endpoint": 0.9449055208507942
+      },
+      "identity_sse": 27194.31697107643,
+      "target_sse_reduction_needed_global_yards2": -22257.42720778458,
+      "fixed_outside_rmse_floor": 0.39106796755361656,
+      "required_subset_rmse_to_hit_045": 1.2742073790289592,
+      "fraction_subset_sse_reduction_needed": -0.8184587695825319,
+      "paired": {
+        "oracle_over_identity": {
+          "improvement_yards": 0.17360202632139843,
+          "ci95_low_yards": 0.16731749648995262,
+          "ci95_high_yards": 0.18009810568202705,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        },
+        "oracle_clamped_over_identity": {
+          "improvement_yards": 0.09976689192343957,
+          "ci95_low_yards": 0.09361689455158695,
+          "ci95_high_yards": 0.10627971509062663,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        },
+        "oracle_fixed_endpoint_over_identity": {
+          "improvement_yards": 0.0,
+          "ci95_low_yards": 0.0,
+          "ci95_high_yards": 0.0,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 0,
+          "ties": 240,
+          "losses": 0
+        },
+        "learned_over_identity": {
+          "improvement_yards": -0.002807789076382239,
+          "ci95_low_yards": -0.0040119562500335,
+          "ci95_high_yards": -0.0016285986311613385,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 87,
+          "ties": 0,
+          "losses": 153
+        },
+        "learned_over_shuffled": {
+          "improvement_yards": 0.015115237981885188,
+          "ci95_low_yards": 0.012618654881935523,
+          "ci95_high_yards": 0.017424289705506395,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 197,
+          "ties": 0,
+          "losses": 43
+        },
+        "shuffled_over_identity": {
+          "improvement_yards": -0.017923027058267427,
+          "ci95_low_yards": -0.020013848105789614,
+          "ci95_high_yards": -0.015808517341069656,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 25,
+          "ties": 0,
+          "losses": 215
+        },
+        "oracle_over_oracle_clamped": {
+          "improvement_yards": 0.07383513439795886,
+          "ci95_low_yards": 0.06941804076899429,
+          "ci95_high_yards": 0.07819935708759405,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 240,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "identity": {
+          "sse_yards2": 27194.31697107643,
+          "sse_reduction_yards2": 0.0,
+          "fraction_slice_removed": 0.0,
+          "signed_fraction_global_gap_closed": null
+        },
+        "learned": {
+          "sse_yards2": 27356.17305155214,
+          "sse_reduction_yards2": -161.85608047571077,
+          "fraction_slice_removed": -0.005951834739878155,
+          "signed_fraction_global_gap_closed": null
+        },
+        "shuffled": {
+          "sse_yards2": 28235.748156262416,
+          "sse_reduction_yards2": -1041.4311851859857,
+          "fraction_slice_removed": -0.03829591257223486,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle": {
+          "sse_yards2": 18119.740779146083,
+          "sse_reduction_yards2": 9074.576191930348,
+          "fraction_slice_removed": 0.3336938449890823,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle_clamped": {
+          "sse_yards2": 21754.90982352045,
+          "sse_reduction_yards2": 5439.4071475559795,
+          "fraction_slice_removed": 0.20001999510931903,
+          "signed_fraction_global_gap_closed": null
+        },
+        "oracle_fixed_endpoint": {
+          "sse_yards2": 27194.31697107643,
+          "sse_reduction_yards2": 0.0,
+          "fraction_slice_removed": 0.0,
+          "signed_fraction_global_gap_closed": null
+        }
+      }
+    }
+  },
+  "positive_folds": 0,
+  "prospective_gate": false,
+  "rows_sha256": "a8a2c1c18fb5738338f06901549f6442270005ed4a4c6dc37643d869a7a90374",
+  "elapsed_screen_seconds": 3.297323916107416
+}
