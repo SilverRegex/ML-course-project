@@ -1,0 +1,446 @@
+{
+  "captured_utc": "2026-11-27T14:08:56.418693+00:00",
+  "scheduler_utc": "2026-11-27T14:08:50.064693+00:00",
+  "plan_id": "6d6964b2a5804a3baca00424fd2717a3",
+  "training_commit": "56f234fe00c0549821d668b38084716544ee59b0",
+  "conditions": "Weeks 1-16 training; weeks 17-18 development. 12,544 training plays, 32 validation games, 1,559 validation plays, 62,758 rows. FP32, batch 64, seed 0. Confirmed comparisons use pass 120 EMA, pooled per-coordinate RMSE in yards; not official Kaggle scores.",
+  "queue_counts": {
+    "complete": 10,
+    "running": 7,
+    "pending": 1
+  },
+  "raw_csv_sha256": {
+    "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "jobs": {
+    "adaptive_segments": {
+      "state": "complete",
+      "pass_number": 120,
+      "trainer_current": 0.6057328404315103,
+      "trainer_best": 0.6053364362281058,
+      "best_pass": 117,
+      "skipped_updates": 0,
+      "fixed_pass_rmse_yards": 0.6057328350810722,
+      "prediction_sha256": "f274a7fc3e25f09fffb9e53d1c564ad42a9e33a049fad11161fc417aee4584b1",
+      "final_report_sha256": "7b3d512a5a6e13a84dc06c97f1c2660301af42bf6c4d120daa4314b07b9f9237"
+    },
+    "champion_gaussian": {
+      "state": "complete",
+      "pass_number": 120,
+      "trainer_current": 0.4798731290523,
+      "trainer_best": 0.47956098617680437,
+      "best_pass": 117,
+      "skipped_updates": 0,
+      "fixed_pass_rmse_yards": 0.4798731279591866,
+      "prediction_sha256": "8702a217465b87b11c6af2e21cf60dd883b328b5e1b31cb30a2a016a1b61ce61",
+      "final_report_sha256": "11c55dbb1fef4a71768daaeb4da6cdf689d4e7317a8f822fbd9e2a29b87b6701"
+    },
+    "champion_temporal_huber": {
+      "state": "complete",
+      "pass_number": 120,
+      "trainer_current": 0.47903335985815326,
+      "trainer_best": 0.4766727899655079,
+      "best_pass": 116,
+      "skipped_updates": 0,
+      "fixed_pass_rmse_yards": 0.47903334227097266,
+      "prediction_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+      "final_report_sha256": "9ea4746ff679c3b5f2ede8e74fa3d96f223a64e3e35c20bdc92344ce78d0745c"
+    },
+    "dual_timescale": {
+      "state": "complete",
+      "pass_number": 120,
+      "trainer_current": 0.4885525064836419,
+      "trainer_best": 0.4872502632346843,
+      "best_pass": 115,
+      "skipped_updates": 0,
+      "fixed_pass_rmse_yards": 0.4885524990336083,
+      "prediction_sha256": "facad4cfe07488c2cb132eb10c4556e8cdc5a19dcb441533dedf2153e24f10d4",
+      "final_report_sha256": "59a4d315e33b2f6ae7b2372ca238eb331e7bb1298de6f3f359e0b17fe6d27178"
+    },
+    "early_interaction": {
+      "state": "complete",
+      "pass_number": 120,
+      "trainer_current": 0.48040436031290923,
+      "trainer_best": 0.4791307621648835,
+      "best_pass": 116,
+      "skipped_updates": 0,
+      "fixed_pass_rmse_yards": 0.4804043677372509,
+      "prediction_sha256": "aa66252ca7680a04980067179b3d48478b3672160f82627df78b97667c158834",
+      "final_report_sha256": "fe386fd11cd11625b4420c6e00c54c16816bc1c0e08aa1807a8737356431a1b4"
+    },
+    "endpoint_shape": {
+      "state": "running",
+      "pass_number": 78,
+      "trainer_current": 0.5253303616902842,
+      "trainer_best": 0.5253303616902842,
+      "best_pass": 78,
+      "skipped_updates": 0,
+      "gpu": 2,
+      "estimated_remaining_minutes": 23.6
+    },
+    "field_residual": {
+      "state": "complete",
+      "pass_number": 120,
+      "trainer_current": 0.5049816860418477,
+      "trainer_best": 0.5043544711726022,
+      "best_pass": 117,
+      "skipped_updates": 0,
+      "fixed_pass_rmse_yards": 0.5049816806341255,
+      "prediction_sha256": "4e9bb7e68575bb145c9d4dc53600a1e433ad97d14dc6e563dfbbf4c50fcba59f",
+      "final_report_sha256": "8f40e994b99286af4f86fc54021e31ad0293741197fe8d89fa3f5c65ba4501b7"
+    },
+    "inertial_control": {
+      "state": "running",
+      "pass_number": 86,
+      "trainer_current": 0.5204874152679568,
+      "trainer_best": 0.5204874152679568,
+      "best_pass": 86,
+      "skipped_updates": 0,
+      "gpu": 1,
+      "estimated_remaining_minutes": 48.3
+    },
+    "latent_geometry": {
+      "state": "complete",
+      "pass_number": 120,
+      "trainer_current": 0.5084182214277342,
+      "trainer_best": 0.5084182214277342,
+      "best_pass": 120,
+      "skipped_updates": 0,
+      "fixed_pass_rmse_yards": 0.5084182284643092,
+      "prediction_sha256": "ce68a96f0e6e834aeb3f13a44f07e309110b5d350df76db00b7f1399bae6dc9a",
+      "final_report_sha256": "c5f41070ce5c97cb7af0035ab63b076099c02878dcd3d755483fa99df92ce92b"
+    },
+    "latent_path_flow": {
+      "state": "running",
+      "pass_number": 43,
+      "trainer_current": 0.5622112084235905,
+      "trainer_best": 0.5622112084235905,
+      "best_pass": 43,
+      "skipped_updates": 0,
+      "gpu": 5,
+      "estimated_remaining_minutes": 153.5
+    },
+    "masked_history": {
+      "state": "running",
+      "pass_number": 7,
+      "trainer_current": 0.7136523330004984,
+      "trainer_best": 0.7136523330004984,
+      "best_pass": 7,
+      "skipped_updates": 0,
+      "gpu": 7,
+      "estimated_remaining_minutes": 81.0
+    },
+    "mean_residual_flow": {
+      "state": "running",
+      "pass_number": 86,
+      "trainer_current": 0.5255194731531094,
+      "trainer_best": 0.5255194731531094,
+      "best_pass": 86,
+      "skipped_updates": 0,
+      "gpu": 3,
+      "estimated_remaining_minutes": 37.4
+    },
+    "multi_token": {
+      "state": "complete",
+      "pass_number": 120,
+      "trainer_current": 0.4864466177077674,
+      "trainer_best": 0.48602236323294284,
+      "best_pass": 117,
+      "skipped_updates": 0,
+      "fixed_pass_rmse_yards": 0.48644661842680287,
+      "prediction_sha256": "f8601628a8f1c92ccebc67f6c357fb98606af017badb9eae06a828112f0b8989",
+      "final_report_sha256": "dc698d0167334c24cd3dc2ec0e3b62137d3911fc6634bcc8b37fffcdbcbbfb5c"
+    },
+    "multiorigin_history": {
+      "state": "pending"
+    },
+    "multiscale_path": {
+      "state": "running",
+      "pass_number": 25,
+      "trainer_current": 0.7469512023156756,
+      "trainer_best": 0.623200952520182,
+      "best_pass": 23,
+      "skipped_updates": 0,
+      "gpu": 4,
+      "estimated_remaining_minutes": 52.0
+    },
+    "reliable_future": {
+      "state": "complete",
+      "pass_number": 120,
+      "trainer_current": 0.5021585898909656,
+      "trainer_best": 0.5002978437046479,
+      "best_pass": 114,
+      "skipped_updates": 0,
+      "fixed_pass_rmse_yards": 0.5021585819474819,
+      "prediction_sha256": "b49a232b6b35fa93c586310430354ab15b250ef84dba45b9700c1d7f91720301",
+      "final_report_sha256": "e41d402d96ae092510d4a9e8888206f88275fbba828105e7181c6de9d5c9377c"
+    },
+    "scene_intents": {
+      "state": "running",
+      "pass_number": 11,
+      "trainer_current": 0.7589681706900223,
+      "trainer_best": 0.7589681706900223,
+      "best_pass": 11,
+      "skipped_updates": 0,
+      "gpu": 0,
+      "estimated_remaining_minutes": 109.7
+    },
+    "temporal_assignment": {
+      "state": "complete",
+      "pass_number": 120,
+      "trainer_current": 0.5062066141394428,
+      "trainer_best": 0.5037695974602361,
+      "best_pass": 112,
+      "skipped_updates": 0,
+      "fixed_pass_rmse_yards": 0.5062066062343938,
+      "prediction_sha256": "9d4dbd302ebdbd0fb11413615fe4127450ea51607fd9a4136fd2e3def8efe354",
+      "final_report_sha256": "efcaea7c3292a1d9633886894068241cddd59d65007cf6827912eb5a3d192af5"
+    }
+  },
+  "fixed_pass_comparison": {
+    "reference_rmse": {
+      "champion_temporal_huber": 0.47903334227097266,
+      "champion_gaussian": 0.4798731279591866
+    },
+    "stronger_reference": "champion_temporal_huber",
+    "practical_gain_yards": 0.005,
+    "criterion": "Fixed pass 120, full pooled coordinate RMSE. Positive paired difference favors candidate. Intervals condition on a single seed and are not adjusted for the 16-way search.",
+    "candidates": [
+      {
+        "candidate": "early_interaction",
+        "rmse_yards": 0.4804043677372509,
+        "after_one_second_rmse": 0.8967390573871107,
+        "comparisons": {
+          "champion_temporal_huber": {
+            "improvement_yards": -0.001371025466278264,
+            "ci95_low_yards": -0.005233137993152571,
+            "ci95_high_yards": 0.002303955563708912,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          },
+          "champion_gaussian": {
+            "improvement_yards": -0.0005312397780643519,
+            "ci95_low_yards": -0.010017503255660785,
+            "ci95_high_yards": 0.009391711754130033,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          }
+        },
+        "meets_practical_screen": false
+      },
+      {
+        "candidate": "multi_token",
+        "rmse_yards": 0.48644661842680287,
+        "after_one_second_rmse": 0.9089009723698925,
+        "comparisons": {
+          "champion_temporal_huber": {
+            "improvement_yards": -0.007413276155830206,
+            "ci95_low_yards": -0.013297331483389596,
+            "ci95_high_yards": -0.0021789231504854506,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          },
+          "champion_gaussian": {
+            "improvement_yards": -0.006573490467616294,
+            "ci95_low_yards": -0.015212530833943617,
+            "ci95_high_yards": 0.0015911601757868236,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          }
+        },
+        "meets_practical_screen": false
+      },
+      {
+        "candidate": "dual_timescale",
+        "rmse_yards": 0.4885524990336083,
+        "after_one_second_rmse": 0.9135814996550768,
+        "comparisons": {
+          "champion_temporal_huber": {
+            "improvement_yards": -0.00951915676263565,
+            "ci95_low_yards": -0.028390355075871825,
+            "ci95_high_yards": 0.0030035181203222137,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          },
+          "champion_gaussian": {
+            "improvement_yards": -0.008679371074421738,
+            "ci95_low_yards": -0.023351887708804975,
+            "ci95_high_yards": 0.0027123301902694723,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          }
+        },
+        "meets_practical_screen": false
+      },
+      {
+        "candidate": "reliable_future",
+        "rmse_yards": 0.5021585819474819,
+        "after_one_second_rmse": 0.9331888586211389,
+        "comparisons": {
+          "champion_temporal_huber": {
+            "improvement_yards": -0.0231252396765092,
+            "ci95_low_yards": -0.03212369859282411,
+            "ci95_high_yards": -0.014077970975467145,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          },
+          "champion_gaussian": {
+            "improvement_yards": -0.02228545398829529,
+            "ci95_low_yards": -0.036023091930901,
+            "ci95_high_yards": -0.007088563803821023,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          }
+        },
+        "meets_practical_screen": false
+      },
+      {
+        "candidate": "field_residual",
+        "rmse_yards": 0.5049816806341255,
+        "after_one_second_rmse": 0.9389150229045624,
+        "comparisons": {
+          "champion_temporal_huber": {
+            "improvement_yards": -0.025948338363152856,
+            "ci95_low_yards": -0.03150701883137799,
+            "ci95_high_yards": -0.020619723019417724,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          },
+          "champion_gaussian": {
+            "improvement_yards": -0.025108552674938944,
+            "ci95_low_yards": -0.03282949303366806,
+            "ci95_high_yards": -0.017279458840820293,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          }
+        },
+        "meets_practical_screen": false
+      },
+      {
+        "candidate": "temporal_assignment",
+        "rmse_yards": 0.5062066062343938,
+        "after_one_second_rmse": 0.9408946342537589,
+        "comparisons": {
+          "champion_temporal_huber": {
+            "improvement_yards": -0.02717326396342118,
+            "ci95_low_yards": -0.03392049166386675,
+            "ci95_high_yards": -0.021269924453897433,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          },
+          "champion_gaussian": {
+            "improvement_yards": -0.026333478275207267,
+            "ci95_low_yards": -0.03695137093064901,
+            "ci95_high_yards": -0.01575748077984396,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          }
+        },
+        "meets_practical_screen": false
+      },
+      {
+        "candidate": "latent_geometry",
+        "rmse_yards": 0.5084182284643092,
+        "after_one_second_rmse": 0.9447152734646014,
+        "comparisons": {
+          "champion_temporal_huber": {
+            "improvement_yards": -0.029384886193336512,
+            "ci95_low_yards": -0.03846198945481445,
+            "ci95_high_yards": -0.020679289420806598,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          },
+          "champion_gaussian": {
+            "improvement_yards": -0.0285451005051226,
+            "ci95_low_yards": -0.04070492336530167,
+            "ci95_high_yards": -0.015755063757703892,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          }
+        },
+        "meets_practical_screen": false
+      },
+      {
+        "candidate": "adaptive_segments",
+        "rmse_yards": 0.6057328350810722,
+        "after_one_second_rmse": 1.0246192913236034,
+        "comparisons": {
+          "champion_temporal_huber": {
+            "improvement_yards": -0.12669949281009957,
+            "ci95_low_yards": -0.14160250942872735,
+            "ci95_high_yards": -0.11065940109465018,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          },
+          "champion_gaussian": {
+            "improvement_yards": -0.12585970712188566,
+            "ci95_low_yards": -0.14223064389132548,
+            "ci95_high_yards": -0.10706243217372423,
+            "game_clusters": 32,
+            "resamples": 2000,
+            "seed": 0
+          }
+        },
+        "meets_practical_screen": false
+      }
+    ],
+    "all_replays_verified": false,
+    "shortlist": [],
+    "plan_id": "6d6964b2a5804a3baca00424fd2717a3"
+  },
+  "early_interaction_vs_matched_huber": {
+    "horizon_slices": {
+      "up_to_one_second": {
+        "rows": 46160,
+        "rmse_yards": {
+          "early_interaction": 0.1569231621818357,
+          "champion_temporal_huber": 0.15699338810239327,
+          "champion_gaussian": 0.15345051604239276
+        },
+        "excess_sse_early_interaction_minus_huber": -2.035201667612812
+      },
+      "after_one_second": {
+        "rows": 16598,
+        "rmse_yards": {
+          "early_interaction": 0.8967390573871107,
+          "champion_temporal_huber": 0.893927275336806,
+          "champion_gaussian": 0.8973346930773298
+        },
+        "excess_sse_early_interaction_minus_huber": 167.14064676713951
+      }
+    },
+    "games_with_lower_sse": 14,
+    "games": 32,
+    "total_excess_sse": 165.10544509952666
+  },
+  "watchdog_alert": false,
+  "scorer_failures": {},
+  "receiver_response_follow_up": {
+    "stage": "waiting_for_two_released_slots",
+    "pid": 15500,
+    "time_utc": "2026-11-27T14:08:53.052886+00:00",
+    "predecessor": {
+      "complete": 10,
+      "running": 7,
+      "pending": 1,
+      "failed": 0
+    },
+    "eligible": []
+  }
+}
