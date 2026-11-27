@@ -1,0 +1,89 @@
+{
+  "clock": "arrival",
+  "updates": 2352,
+  "epochs": [
+    {
+      "epoch": 1,
+      "rows": 498849,
+      "batch_order_sha256": "1a39c04799d4f75d5b1fa798931fb1439a1f7be4e77c7a7edc72c7a422702efa",
+      "training_mse_yards2": 0.19312553319885933
+    },
+    {
+      "epoch": 2,
+      "rows": 498849,
+      "batch_order_sha256": "54444cd30cf7ecbdfaca42ce82a5c1bdf751562eb57287f88fe6926b4dee2aec",
+      "training_mse_yards2": 0.19197204736910814
+    },
+    {
+      "epoch": 3,
+      "rows": 498849,
+      "batch_order_sha256": "1efdfe5c3af1addd794f6b3b24675f83e0ef6f063abdd495e0deaf8e04f219a1",
+      "training_mse_yards2": 0.19115109947209805
+    },
+    {
+      "epoch": 4,
+      "rows": 498849,
+      "batch_order_sha256": "c385cd3f2cd9e3c0ac25920e9eee072cf4925c6c87ada8fc01c5a29f84f30074",
+      "training_mse_yards2": 0.19064598115384074
+    },
+    {
+      "epoch": 5,
+      "rows": 498849,
+      "batch_order_sha256": "0ab68b59c60a6d9b8e9f3d47d14942d6f2be0894817b05bc42a48abe060ce356",
+      "training_mse_yards2": 0.1897212291753233
+    },
+    {
+      "epoch": 6,
+      "rows": 498849,
+      "batch_order_sha256": "3f7f01c4b54af08fccac40f795f6e51b7b0a1d2a201d84055ce6a0b03fd6b511",
+      "training_mse_yards2": 0.18942657939494686
+    },
+    {
+      "epoch": 7,
+      "rows": 498849,
+      "batch_order_sha256": "6aac55add40ca01ffa682e2e63af032035feb39a59bb175bd5e44f476d1665dd",
+      "training_mse_yards2": 0.18859984883810932
+    },
+    {
+      "epoch": 8,
+      "rows": 498849,
+      "batch_order_sha256": "4ae31d5d1ae696097874e6ecf23271bf5635ec80324d746d1c4051e56d578a80",
+      "training_mse_yards2": 0.18791021142706643
+    },
+    {
+      "epoch": 9,
+      "rows": 498849,
+      "batch_order_sha256": "69c2367269256f8d3315a5dcbf52b2f0cbbba99da4916254e0530a9ac601271e",
+      "training_mse_yards2": 0.1873001711585578
+    },
+    {
+      "epoch": 10,
+      "rows": 498849,
+      "batch_order_sha256": "6827f0529737c6189e4117aa20d30b8ebaba5651e9523ad539d3549be3473bcd",
+      "training_mse_yards2": 0.18659452931497916
+    },
+    {
+      "epoch": 11,
+      "rows": 498849,
+      "batch_order_sha256": "331ac77f70018fd95a48e350701c41bba1f2ed00a903bcf5d1c6949715fb34c7",
+      "training_mse_yards2": 0.1860122685711081
+    },
+    {
+      "epoch": 12,
+      "rows": 498849,
+      "batch_order_sha256": "834a7484c231483edc44239e676bf1f996ffefaf87749172f5c44a5862860c4a",
+      "training_mse_yards2": 0.18525211546990938
+    }
+  ],
+  "training_seed": 531,
+  "protocol_sha256": "62d88e831f096ad81256b2f78cf9ec15cce3158c858c46c9303700c313b4304d",
+  "initial_sha256": "5bdc4b37c7476464eecfdd6926f17decb9ad1c2474341ea791a56214460939e5",
+  "ema_sha256": "1d54b0710b90ea41ffe352b9460c99ec4adbe4b571823ae363fe79c783c201f1",
+  "weight_sha256": "625b81eb63c862f82a160435bce6924d46a2c7a4eec0ca67879bf0b9774a8309",
+  "features_sha256": "beed22c52fbb1d7240dfc89028db95c4b35c8323aae71f4dd09ccf25267a1f79",
+  "parameters": 36882,
+  "torch_threads": 2,
+  "wall_seconds": 6.665119517594576,
+  "cpu_seconds": 13.928974421,
+  "maxrss_kib": 642272
+}

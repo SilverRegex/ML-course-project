@@ -1,0 +1,30 @@
+{
+  "verified_rows": 62758,
+  "verified_raw_coordinate_scores": true,
+  "frozen_parent_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "receipt_sha256": "0a0b034cd2e6e52a5ae4a845784384f8113945cd8cbc294ed621ee3aa2e0cbf7",
+  "test_sha256": "73f3c4d2fd477b9578645599714f2ba8f11f4e6c48b565c1a5320615b0e061ef",
+  "inference": {
+    "cpu_torch_threads": 8,
+    "plays": 64,
+    "requested_trajectories": 199,
+    "warmups_each": 3,
+    "measured_calls_each": 25,
+    "order_seed": 0,
+    "includes": "in-memory packed champion point forecast plus installed residual",
+    "arms": {
+      "champion": {
+        "median_batch_ms": 339.901526,
+        "p95_batch_ms": 368.9908332
+      },
+      "physical": {
+        "median_batch_ms": 334.056178,
+        "p95_batch_ms": 353.2141946
+      },
+      "arrival": {
+        "median_batch_ms": 336.858385,
+        "p95_batch_ms": 355.1332576
+      }
+    }
+  }
+}

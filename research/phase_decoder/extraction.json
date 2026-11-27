@@ -1,0 +1,33 @@
+{
+  "plays": 12544,
+  "games": 240,
+  "rows": 498849,
+  "trajectories": 40981,
+  "weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "protocol_sha256": "62d88e831f096ad81256b2f78cf9ec15cce3158c858c46c9303700c313b4304d",
+  "checkpoint_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "normalization_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "features_sha256": "beed22c52fbb1d7240dfc89028db95c4b35c8323aae71f4dd09ccf25267a1f79",
+  "wall_seconds": 63.54974542558193,
+  "cpu_seconds": 449.197564906,
+  "worker_cpu_seconds": 19.42908,
+  "maxrss_kib": 1607940
+}
