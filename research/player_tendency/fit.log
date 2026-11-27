@@ -1,0 +1,14 @@
+Completed 10/130 paired-axis fit tasks in 4.6s
+Completed 20/130 paired-axis fit tasks in 5.0s
+Completed 30/130 paired-axis fit tasks in 8.3s
+Completed 40/130 paired-axis fit tasks in 8.9s
+Completed 50/130 paired-axis fit tasks in 11.6s
+Completed 60/130 paired-axis fit tasks in 12.0s
+Completed 70/130 paired-axis fit tasks in 14.3s
+Completed 80/130 paired-axis fit tasks in 15.0s
+Completed 90/130 paired-axis fit tasks in 16.5s
+Completed 100/130 paired-axis fit tasks in 17.0s
+Completed 110/130 paired-axis fit tasks in 18.1s
+Completed 120/130 paired-axis fit tasks in 18.5s
+Completed 130/130 paired-axis fit tasks in 20.7s
+{"gain_yards": -0.009948033280965163, "gain_ci95": [-0.015602825331155562, -0.004576145468628978], "coordinate_mse_reduction_yards2": -0.0315314362522966, "games_won": 97, "games_tied": 0, "games_lost": 143, "fold_gains": {"0": -0.012512834901283076, "1": -0.02434578049257463, "2": -0.004219608276790465, "3": -0.0031967327309445626, "4": -0.004835883017469511}}

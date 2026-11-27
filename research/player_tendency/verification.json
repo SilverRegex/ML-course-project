@@ -1,0 +1,10 @@
+{
+  "rows": 14424,
+  "games": 240,
+  "raw_endpoint_and_metadata_exact": true,
+  "training_exposures_verified": true,
+  "unseen_fallback_exact": true,
+  "all_pooled_scores_and_intervals_verified": true,
+  "pooled_game_sums_sha256": "a60f731b7e532e2d9582946df2b20c07612e12baea5d8e2607385c1b747f64a4",
+  "prediction_sha256": "e4d2720877cd5f96fde8b7e64299993a57ef55edab73a1bfd39bbc82cf02dbd3"
+}
