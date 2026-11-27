@@ -1,0 +1,16 @@
+{
+  "seal_sha256": "fb293d5798b3e68937b1a2e372ff7340cfc861906dfd87147e8786a1eeee5ef7",
+  "forecasts_sha256": "7748159a745c2df569d564d6a4d27d2950da2cf866daaea4b7513cb5a5d3a10f",
+  "champion_sha256": "4bbfbc59823eee23a45fa8ddf0ed90e55848be488756699f6c69ef6b3930f20b",
+  "mapping_sha256": "4fd6f64dbc394f9a28f66059a0685d70b043c7ede0cf82c33001743daca0b258",
+  "rows": 62758,
+  "mapping": {
+    "plays": 1559,
+    "without_match": 6,
+    "median_matched_games": 15.0,
+    "mean_matched_games": 13.525978191148171,
+    "maximum_matched_games": 15,
+    "ambiguous_games": 0,
+    "mapping_digest": "c40e20d1527ef2bdba5af0ec7eec4a6a16496e00482d7b92b5a06d1255da48b2"
+  }
+}
