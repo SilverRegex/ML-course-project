@@ -1,0 +1,90 @@
+{
+  "arm": "virtual",
+  "rmse": 0.48171928202570286,
+  "model_sha256": "9b01e60868af99c3259ba7ce3192afe663bb119d931a8024af9ad76c973f7f0c",
+  "prediction_sha256": "1d4cf36e91681a4e99dcd1065e5c030c80fbbe4ead47aace272df158d27ad8a7",
+  "training": [
+    {
+      "epoch": 121,
+      "main_order": "0794ca5c61e5dbfaf802d4ff908ad4372829428eeee532d7bf9108e208f75c16",
+      "main_geometry_and_shift": "bf5ea51dbd8ad5d5d4ebb658208d753e11c28685b8496a7fb1e8ef274570bcd5",
+      "extra_design": "12322942370f879cf8ecb96fb5e279984d1d9025824184ea83a8cd097a2fde65",
+      "main_rows": 626394,
+      "extra_rows": 101922
+    },
+    {
+      "epoch": 122,
+      "main_order": "6e24e1ac48d61c7e2083f089caff2e8b12811213442e13f934ec0d91094c2fda",
+      "main_geometry_and_shift": "0fc748efb39b95ef6901d74b7a823d8a84ceca606450009c5588698e2607905f",
+      "extra_design": "b7e3f984eb9cd731f64eb1d38bb5a7fe7abe1a89d2a15e34c68345c78cc414ec",
+      "main_rows": 625581,
+      "extra_rows": 102144
+    },
+    {
+      "epoch": 123,
+      "main_order": "74ff39f82a652b2ddacd79c029668671cee07d614c618f0bc857011a595b88eb",
+      "main_geometry_and_shift": "24fa22c58e4bf3c19872c46373fc6ea42cb8ec9288fd1803bfcb5b6c64bddbfc",
+      "extra_design": "6ee30a69abc010b52cf39176f7cfb60e4e36afb003a3eaebfe46f4dfe25829af",
+      "main_rows": 625022,
+      "extra_rows": 102117
+    }
+  ],
+  "source_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "normalization_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "eligible": 11892,
+  "changes": [
+    "encoder.layers.2.linear1_w1.bias",
+    "encoder.layers.2.linear1_w1.weight",
+    "encoder.layers.2.linear1_w2.bias",
+    "encoder.layers.2.linear1_w2.weight",
+    "encoder.layers.2.linear2.bias",
+    "encoder.layers.2.linear2.weight",
+    "encoder.layers.2.norm1.bias",
+    "encoder.layers.2.norm1.weight",
+    "encoder.layers.2.norm2.bias",
+    "encoder.layers.2.norm2.weight",
+    "encoder.layers.2.self_attn.in_proj_bias",
+    "encoder.layers.2.self_attn.in_proj_weight",
+    "encoder.layers.2.self_attn.out_proj.bias",
+    "encoder.layers.2.self_attn.out_proj.weight",
+    "head.head_mu.0.bias",
+    "head.head_mu.0.weight",
+    "head.model.0.block.block.0.bias",
+    "head.model.0.block.block.0.weight",
+    "head.model.0.block.block.2.weight",
+    "head.model.0.block.block.3.bias",
+    "head.model.0.block.block.3.weight",
+    "head.model.0.block.block.5.weight",
+    "head.model.1.block.block.0.bias",
+    "head.model.1.block.block.0.weight",
+    "head.model.1.block.block.2.weight",
+    "head.model.1.block.block.3.bias",
+    "head.model.1.block.block.3.weight",
+    "head.model.1.block.block.5.weight",
+    "pred_sequence_layer.0.bias",
+    "pred_sequence_layer.0.weight"
+  ],
+  "updates": 588,
+  "original_target_hashes": {
+    "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "dependencies": {
+    "research/hindsight_routes/train.py": "ba337271862e5855417611dd0aede8232edddf51f5af2deef6c9281981d92d5a",
+    "research/hindsight_routes/protocol.md": "a43d5d1dca441f1dcf2451dc09362b5b9a41f619c3f5fae7ed737ba248153f67",
+    "research/hindsight_routes/data.py": "1cf9f682c194394859cd081e2c562933b91269fe64846de0edec90acbacc436d",
+    "research/decoder_adaptation/run.py": "0646b5d0a0eeca2557f4a1e778d63e508486d030245fbe1e707fda82164a8b31"
+  },
+  "seconds": 232.86989646032453,
+  "threads": 8,
+  "command": [
+    "research/hindsight_routes/train.py",
+    "--arm",
+    "virtual",
+    "--output",
+    "runtime/hindsight_routes/virtual",
+    "--threads",
+    "8"
+  ]
+}

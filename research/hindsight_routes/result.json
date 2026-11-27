@@ -1,0 +1,77 @@
+{
+  "rows": 62758,
+  "games": 32,
+  "scores": {
+    "champion": {
+      "all": 0.47903334227097266,
+      "late_defender": 0.9570429815295026,
+      "receiver": 0.335007223985884,
+      "week17": 0.47709207717683966,
+      "week18": 0.48118735601101
+    },
+    "real": {
+      "all": 0.4782243628230083,
+      "late_defender": 0.9571949082948875,
+      "receiver": 0.33111724730429076,
+      "week17": 0.4757787627462071,
+      "week18": 0.48093495580112183
+    },
+    "virtual": {
+      "all": 0.4817192820257028,
+      "late_defender": 0.9627966861425798,
+      "receiver": 0.330537305190334,
+      "week17": 0.480589330925692,
+      "week18": 0.48297532354242256
+    }
+  },
+  "pairs": {
+    "virtual_vs_real": {
+      "improvement_yards": -0.003494919202694513,
+      "ci95_low_yards": -0.008886123514883215,
+      "ci95_high_yards": 0.0020628606879076576,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 8
+    },
+    "real_vs_champion": {
+      "improvement_yards": 0.0008089794479643753,
+      "ci95_low_yards": -0.002357241632799395,
+      "ci95_high_yards": 0.004458421837498172,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 15
+    },
+    "virtual_vs_champion": {
+      "improvement_yards": -0.002685939754730138,
+      "ci95_low_yards": -0.010110100511808672,
+      "ci95_high_yards": 0.005137753283327317,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 12
+    }
+  },
+  "forecasts": {
+    "champion": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+    "real": "e2c8c972a2a005e9efcb6be5159495ec64e19ba0262a3ff90b2d97f070b36270",
+    "virtual": "1d4cf36e91681a4e99dcd1065e5c030c80fbbe4ead47aace272df158d27ad8a7"
+  },
+  "training_receipts": {
+    "real": "7a518d80be75964dfd942f9cffbb4bdb04a7e7bea5ba7d3ceeb266ab87ad558b",
+    "virtual": "ce0a1e4718144a912f012431deb8460f25779f6349763e85b3368e1e0f6d4bdc"
+  },
+  "raw_targets": [
+    {
+      "path": "data/raw/train/output_2023_w17.csv",
+      "sha256": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "bytes": 1183218
+    },
+    {
+      "path": "data/raw/train/output_2023_w18.csv",
+      "sha256": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d",
+      "bytes": 1061178
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "git": "9d68628878d4d86e41bbb47ecd4d167d64967a7b",
+  "started": 1795794916.8414423,
+  "jobs": {
+    "real": {
+      "pid": 3633042,
+      "command": [
+        "taskset",
+        "-c",
+        "4-17",
+        ".venv-neural/bin/python",
+        "-u",
+        "research/hindsight_routes/train.py",
+        "--arm",
+        "real",
+        "--output",
+        "runtime/hindsight_routes/real",
+        "--threads",
+        "8"
+      ],
+      "log": "runtime/hindsight_routes/real.log",
+      "start_ticks": "2309097631"
+    },
+    "virtual": {
+      "pid": 3633043,
+      "command": [
+        "taskset",
+        "-c",
+        "44-57",
+        ".venv-neural/bin/python",
+        "-u",
+        "research/hindsight_routes/train.py",
+        "--arm",
+        "virtual",
+        "--output",
+        "runtime/hindsight_routes/virtual",
+        "--threads",
+        "8"
+      ],
+      "log": "runtime/hindsight_routes/virtual.log",
+      "start_ticks": "2309097631"
+    }
+  }
+}
