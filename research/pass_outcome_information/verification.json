@@ -1,0 +1,55 @@
+{
+  "raw_keys": 498849,
+  "games": 240,
+  "unique_play_labels": 12544,
+  "all_receiver_predictions_common": true,
+  "original_train_coordinates_exact": true,
+  "independently_verified_paired_mse_and_rmse_intervals": 60,
+  "late_champion_rmse_by_actual_outcome": {
+    "completion": {
+      "late_rows": 40170,
+      "native": 0.7621160143964666,
+      "pooled": 0.7648089609635612,
+      "release": 0.7705710217703098,
+      "oracle": 0.7638399138984138
+    },
+    "incompletion": {
+      "late_rows": 47583,
+      "native": 0.9667010750572388,
+      "pooled": 0.9696326063834975,
+      "release": 0.9747144546842933,
+      "oracle": 0.9808590934609343
+    },
+    "interception": {
+      "late_rows": 5810,
+      "native": 0.971676826418399,
+      "pooled": 0.9714332431382183,
+      "release": 0.9773011086675273,
+      "oracle": 1.0097153224801754
+    }
+  },
+  "classification_paired_game_improvements": {
+    "log_loss": {
+      "release_improvement": 0.17765297428506258,
+      "ci95": [
+        0.1683385899592203,
+        0.18736382891596717
+      ]
+    },
+    "brier": {
+      "release_improvement": 0.1301883931805091,
+      "ci95": [
+        0.12324118772709339,
+        0.13738606086239313
+      ]
+    },
+    "accuracy": {
+      "release_improvement": 0.09143813775510204,
+      "ci95": [
+        0.08340609925737191,
+        0.10010276951704623
+      ]
+    }
+  },
+  "result_sha256": "88f1d1ee4f4f02a12fdfd6d5812747401f2b97778e30de558bfd7757905c0e8b"
+}

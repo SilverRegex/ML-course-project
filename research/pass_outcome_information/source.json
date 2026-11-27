@@ -1,0 +1,22 @@
+{
+  "attribution": "nflverse contributors, 2023 nflfastR play-by-play data, distributed through nflverse/nflverse-data",
+  "release": "https://github.com/nflverse/nflverse-data/releases/tag/pbp",
+  "release_id": 58152862,
+  "asset_url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet",
+  "asset_api": "https://api.github.com/repos/nflverse/nflverse-data/releases/assets/790703203",
+  "asset_id": 790703203,
+  "asset_updated_utc": "2026-11-25T08:25:02Z",
+  "asset_bytes": 22398245,
+  "asset_sha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher_license": "https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md",
+  "publisher_license_sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+  "loader_documentation": "https://nflreadr.nflverse.com/reference/load_pbp.html",
+  "loader_documentation_sha256": "211f3fe4fecedc25c4575ffca88ab599ef5aea94292fcf5f5abb72ecd15c06e0",
+  "field_dictionary": "https://nflreadr.nflverse.com/articles/dictionary_pbp.html",
+  "field_dictionary_sha256": "6fa8d6c22a8a1b635322d8af9d7cb69fcb2d4c3b5acee0dbf2d94bf40d5e29cc",
+  "fields": ["old_game_id", "game_id", "play_id", "season", "season_type", "week", "pass_attempt", "complete_pass", "incomplete_pass", "interception"],
+  "changes": "Filtered to retained 2023 regular-season training games and plays in weeks 1–16, verified the game and week mapping, mapped the three pass-result flags to one outcome per play, and calculated aggregate and game-held-out statistics. The original downloaded annual asset is retained unmodified.",
+  "local_asset": "runtime/pass_outcome_information/play_by_play_2023.parquet"
+}
