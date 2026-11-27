@@ -7,6 +7,12 @@ runs completed; the recovery controller is dead, one control is interrupted,
 one is unstarted and the original Muon run remains stopped. Historical
 descriptions below retain the reasoning history and are not live queue status.
 
+Latest user steering prioritizes risky discovery over secondary explanation:
+the first wave is six substantial candidates and two champion baselines on the
+current host's eight available GPUs. Detailed ablations follow promising results.
+The user has updated the earlier local-GPU restriction; no training was launched
+by this planning update. The remote `t_a800` host has different GPUs and occupancy.
+
 User clarification, 2026-11-25: original architecture proposals, core modeling
 alternatives and engineering integration have equal standing. Questions about
 basic assumptions broaden the exploration; they do not replace the original
@@ -43,9 +49,10 @@ effective engineering combination merely because it is not a new base algorithm.
 Likewise, do not adopt a new model class solely for novelty. Clear technical
 explanation, integration quality and reproducibility are part of the outcome.
 
-Current execution authorization: use SSH host `t_a800` GPUs with enough
+Historical execution authorization: use SSH host `t_a800` GPUs with enough
 remaining memory, including busy-compute sharing. The newer user authorization
-supersedes the CPU-only pause and cards0/1 restriction for this remote host.
-Local GPUs remain unused; old interrupted processes remain terminated.
+superseded the CPU-only pause and cards0/1 restriction for that remote phase.
+The current eight-local-device allocation above is the latest resource steering;
+old interrupted processes remain terminated.
 Future independent threads must receive this priority ledger alongside their
 bounded tasks so that new modeling proposals do not displace the original ones.

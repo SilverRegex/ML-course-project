@@ -4,6 +4,11 @@ Decision date: 2026-11-27. This is a planning artifact, not a launched experimen
 or evidence of novelty. It supersedes the priority order of the prepared
 22-job plan, without modifying that plan, frozen releases or old results.
 
+User steering: prioritize risky, potentially substantial improvements over
+secondary explanatory experiments. The eight-device allocation below supersedes
+the previous attribution-first16-run screen. Required correctness checks remain;
+extensive ablations follow a promising candidate rather than precede discovery.
+
 ## Objective and present evidence
 
 Develop one accurate, economical trajectory model with a defensible mechanism.
@@ -45,7 +50,8 @@ There are currently no live owned trainers. The recovery controller exited at
 2026-11-26 09:38 UTC with a process-command identity exception. Its children
 completed independently. Exact cause is unproven; do not bypass identity checks.
 
-Before launching anything:
+Before launching anything, restore operational safety. Items3–5 can proceed
+alongside candidate implementation; they do not gate all new research:
 
 1. Preserve the controller's stale state, traceback and process receipts.
    Test process-exit/command-read races and PID reuse. Distinguish a dead
@@ -145,42 +151,68 @@ plus centered stochastic residual or mean distillation only if distribution
 evidence justifies it. Preserve direct supervised-only and equal-extra-update
 controls; never call a plausible sample a better RMSE prediction.
 
-## Adaptive experiment budget
+## Eight device discovery allocation
 
-Complete ongoing attribution first; do not launch the stale22-job batch blindly.
-Use immutable new releases and measured CUDA admission on `t_a800` only.
-One owned full-training job per available device; use up to eight concurrent
-arms when current authorization and shared-server resource policy permit.
-Long jobs leave one or two completely free cards when more than half are idle,
-unless the user explicitly authorizes overriding that standing policy.
+The user reports all eight GPUs on the current machine available. Read-only
+inventory confirms eight idle A80080GB devices on host10-0-2-233. This updates
+the previous local-GPU restriction for this planning allocation; `t_a800` is a
+different host whose cards are currently occupied by other work. Do not confuse
+their indices, migrate old resume states to different UUIDs, or launch anything
+merely because this plan exists. Use new immutable releases and CUDA admission
+on the selected host; record host/UUID and environment for every run. The explicit
+eight-device request permits planning all eight cards for the following wave.
 
-The initial scientific screen has a **maximum16 full runs**, seed0:
+| GPU | Discovery candidate | High-upside hypothesis and implementation boundary |
+|---|---|---|
+| 0 | Champion Huber baseline | Current-host baseline and complete training identity; reference recipe, not a new claim |
+| 1 | Champion Gaussian baseline | Alternative strong supervision recipe; auxiliary differences remain explicit |
+| 2 | Reliable predicted-scene refinement | Learn when uncertain context-player futures should be used, replaced with observed context or ignored; basic refinement exists, reliability/supervision extension does not |
+| 3 | All-player historical motion pretraining | Reconstruct hidden trajectory suffixes for every observed player, then fine-tune champion forecasting; no fabricated post-pass labels or validation-game pretraining |
+| 4 | Conditional mean plus stochastic trajectory residual | Champion observation encoder and direct mean; train flow/diffusion in low-dimensional trajectory residual coordinates, with a separately supervised physical mean |
+| 5 | Learned turning events and adaptive path segments | Predict soft change-point times and segment motion jointly rather than fixing uniformly spaced spline knots; endpoints remain learned player positions |
+| 6 | Field-aware geometric interaction dynamics | Learn vector corrections conditioned on co-transformed field axes/boundaries and evolving motion, using a strong proposal to avoid rebuilding all forecasting from restricted invariants |
+| 7 | Latent intent experts with conditional-mean readout | Jointly learn a small set of scene-conditioned route alternatives and probabilities; output their weighted mean, train with mean risk plus a declared distribution objective |
 
-* Four loss/architecture cells: champion versus late softmax context crossed
-  with Huber versus Gaussian. Match precision, source inputs, auxiliary policy,
-  initialization where possible and augmentation streams.
-* Four future-relation controls on the Huber champion: frozen, dynamic with
-  one refinement, dynamic with two refinements, and no-player. No-correction
-  is a verified identity to the matching champion; do not duplicate an
-  equivalent training run unnecessarily.
-* Three risk controls: beta0, beta0.5 and physical mean MSE, with the same
-  separately specified auxiliary coefficient. Beta0 only reuses the Gaussian
-  cell if **all** reduction/time/auxiliary settings are identical.
-* Three matched path heads: direct, spline and endpoint/shape bridge.
-* Two geometry arms: with/without co-transformed field context, same structured
-  model. Geometric hybrid/capacity controls enter a later gate if justified.
+GPU numbers are planned assignments, not evidence of active work. All six
+research candidates require new code or substantial integration before CUDA
+acceptance. Do not describe their full implementations as already complete.
+The last candidate is a hypothesis beyond the existing compact Gaussian mixture:
+it needs the strong encoder and route-level latent conditioning, not a renamed
+rerun of the0.520455 mixture experiment.
 
-These are a budget/order specification, not executable configs or admission
-acceptance. Some modules exist; geometry field context and reliability learning
-need implementation. Freeze exact configs before observing their scores.
-Sampler diagnostics have a separate logged inference budget. Do not reduce
-training budgets mid-run based on an unpromising intermediate validation score.
+Start with **eight full runs**, not sixteen mostly explanatory controls. Use
+the same raw training split, train-only preprocessing,120-pass forecasting
+budget and primary scoring protocol. Every candidate declares its closest
+baseline recipe before launch. Pretraining receives an explicit additional
+budget; a gain at higher compute is a discovery result until an equal-compute
+champion control follows. All pipelines expose masks, units, sample RNG,
+train/inference feature access and complete states before long training.
 
-Then promote at most **two mechanisms**, each compared with its exact control
-at additional seeds1 and2: at most eight further full runs, with compatible
-completed controls reused. Reliability extension and justified two-mechanism
-integration receive at most four additional screening runs, contingent on the
-earlier results. Record any budget expansion and reason before launching.
+For the stochastic-residual candidate, subtract the learned residual sample
+mean when constructing its centered residual distribution; merely initializing
+residuals at zero does not guarantee centering. If the final predictor is the
+direct mean, any improvement must arise from shared representation/training,
+not a supposed contribution from adding exactly zero-mean sampled residuals.
+Compare eventually with an equal-capacity deterministic mean head. This path
+retains generation without treating plausible samples as lower point error.
+
+Learned change points may collapse, intent experts may become identical, and
+historical reliability may fail after the pass. Record these as failure modes
+and instrument them; avoid hard heuristic constraints that conceal collapse.
+No winning novelty claim follows from using these established families alone.
+
+Keep the existing sampler-budget audit and interrupted controls as bounded
+background work rather than prerequisites for every discovery run. Muon
+stability work remains bounded and cannot occupy a full discovery slot until
+it passes the already specified acceptance checks.
+
+After the first wave, choose at most two candidates for confirmation. Initially
+allocate eight follow-up slots as two additional seeds of each candidate and
+its exact control (eight full runs); compatible baseline runs can be reused.
+Capacity, supervision and equal-compute ablations concentrate on those finalists.
+Nonpromising directions receive design review or a specific justified revision,
+not an automatic family-wide parameter sweep. Record any new discovery wave's
+six candidate hypotheses and budgets before launching it.
 
 Do not promise wall-clock dates from old timings. Profile120-pass durations
 and inference memory on each admitted family, then report measured ETA and
