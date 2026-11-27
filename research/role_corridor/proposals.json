@@ -1,0 +1,54 @@
+{
+  "protocol_sha256": "f03146e81d6311caac6df50250ee3d3871e529b6bfd8b3a1755d0731e8c66f85",
+  "checkpoint_sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+  "remote_export": "t_a800:/AIRvePFS/dair/zcy-data/nfl-trajectory/replay_20261128/role_final_pair/role_specialized/final.pt",
+  "source_training_commit": "02fc567318d972e1f6fc80f32b46b12039db5e4f",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "normalization_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "source_sha256": {
+    "research/role_corridor/proposals.py": "c36eea15a03eeff7cc7fae7de02fa9b68821e6c46d227101a49966b37288fdbb",
+    "research/origin_innovation/extract.py": "0e7640bdcfcd5df5d8d9b446db8ed85db044a3ee93b7668b58beae74ae2c5f6f"
+  },
+  "splits": {
+    "train": {
+      "rows": 498849,
+      "plays": 12544,
+      "games": 240,
+      "tracks": 40981,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "sha256": "023b039270a8c2e354183fb6de62fe47cf16d061976d1e513e1b29b1b2f3c91d"
+    },
+    "dev": {
+      "rows": 62758,
+      "plays": 1559,
+      "games": 32,
+      "tracks": 5038,
+      "weeks": [
+        17,
+        18
+      ],
+      "sha256": "4464bf77c2fb2854d1bfb30913e91d53d5c79853b1e31d698cf8c5d462f9aa44",
+      "max_abs_coordinate_difference_yards": 1.4210854715202004e-14
+    }
+  },
+  "seconds": 64.40087812393904,
+  "workers": 6,
+  "threads_per_worker": 2
+}

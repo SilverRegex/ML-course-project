@@ -1,0 +1,10 @@
+{
+  "training_proposal_rows": 498849,
+  "development_rows": 62758,
+  "games": 32,
+  "raw_keys_exact": true,
+  "role_routing_exact": true,
+  "paired_contrasts": 15,
+  "max_score_or_interval_difference_yards": 2.1925278433088113e-16,
+  "result_sha256": "82e43868d034d6a61986c94523ef88dff2ed59af3c811ecb20b6c0204059b88d"
+}

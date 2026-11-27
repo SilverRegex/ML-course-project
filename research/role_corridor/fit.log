@@ -1,0 +1,26 @@
+Fitting static and moving with 498849 original training labels and 40981 tracks
+static: pass 1/12, cumulative updates 161, training coordinate MSE 0.188665
+static: pass 2/12, cumulative updates 322, training coordinate MSE 0.188319
+static: pass 3/12, cumulative updates 483, training coordinate MSE 0.188081
+static: pass 4/12, cumulative updates 644, training coordinate MSE 0.188096
+static: pass 5/12, cumulative updates 805, training coordinate MSE 0.188084
+static: pass 6/12, cumulative updates 966, training coordinate MSE 0.188010
+static: pass 7/12, cumulative updates 1127, training coordinate MSE 0.187969
+static: pass 8/12, cumulative updates 1288, training coordinate MSE 0.187924
+static: pass 9/12, cumulative updates 1449, training coordinate MSE 0.187885
+static: pass 10/12, cumulative updates 1610, training coordinate MSE 0.187915
+static: pass 11/12, cumulative updates 1771, training coordinate MSE 0.187798
+static: pass 12/12, cumulative updates 1932, training coordinate MSE 0.187943
+moving: pass 1/12, cumulative updates 161, training coordinate MSE 0.188559
+moving: pass 2/12, cumulative updates 322, training coordinate MSE 0.188224
+moving: pass 3/12, cumulative updates 483, training coordinate MSE 0.187972
+moving: pass 4/12, cumulative updates 644, training coordinate MSE 0.187978
+moving: pass 5/12, cumulative updates 805, training coordinate MSE 0.187964
+moving: pass 6/12, cumulative updates 966, training coordinate MSE 0.187879
+moving: pass 7/12, cumulative updates 1127, training coordinate MSE 0.187860
+moving: pass 8/12, cumulative updates 1288, training coordinate MSE 0.187823
+moving: pass 9/12, cumulative updates 1449, training coordinate MSE 0.187772
+moving: pass 10/12, cumulative updates 1610, training coordinate MSE 0.187796
+moving: pass 11/12, cumulative updates 1771, training coordinate MSE 0.187676
+moving: pass 12/12, cumulative updates 1932, training coordinate MSE 0.187821
+{"role": 0.47701660814980124, "static": 0.47522149822806087, "moving": 0.47462162481402564, "static_receiver_only": 0.47676026274419203, "static_defender_only": 0.47547867323041193, "moving_receiver_only": 0.47666668456697003, "moving_defender_only": 0.4749730550418406, "original_champion": 0.47903334227097266, "original_moving": 0.4768956473433884, "original_static": 0.4773636462846724}
