@@ -1,0 +1,102 @@
+Finished 1/40: (15, 1, 'y', 'recent'), 2.04s
+Finished 2/40: (15, 2, 'y', 'recent'), 2.20s
+Finished 3/40: (15, 0, 'y', 'recent'), 2.23s
+Finished 4/40: (15, 1, 'x', 'recent'), 2.23s
+Finished 5/40: (15, 0, 'x', 'recent'), 2.29s
+Finished 6/40: (15, 2, 'x', 'recent'), 2.33s
+Finished 7/40: (15, 2, 'y', 'older'), 3.24s
+Finished 8/40: (15, 1, 'y', 'older'), 3.32s
+Finished 9/40: (15, 0, 'y', 'older'), 3.37s
+Finished 10/40: (15, 0, 'x', 'older'), 3.44s
+Finished 11/40: (15, 1, 'x', 'older'), 3.45s
+Finished 12/40: (15, 2, 'x', 'older'), 3.61s
+Finished 13/40: (15, 3, 'x', 'recent'), 2.19s
+Finished 14/40: (15, 3, 'y', 'recent'), 2.18s
+Finished 15/40: (15, 4, 'x', 'recent'), 2.24s
+Finished 16/40: (20, 0, 'x', 'recent'), 1.60s
+Finished 17/40: (20, 0, 'y', 'recent'), 1.55s
+Finished 18/40: (15, 4, 'y', 'recent'), 2.21s
+Finished 19/40: (15, 3, 'y', 'older'), 3.22s
+Finished 20/40: (15, 3, 'x', 'older'), 3.40s
+Finished 21/40: (15, 4, 'x', 'older'), 3.34s
+Finished 22/40: (20, 1, 'x', 'recent'), 1.53s
+Finished 23/40: (20, 0, 'x', 'older'), 2.41s
+Finished 24/40: (20, 0, 'y', 'older'), 2.38s
+Finished 25/40: (20, 1, 'y', 'recent'), 1.50s
+Finished 26/40: (20, 2, 'x', 'recent'), 1.58s
+Finished 27/40: (15, 4, 'y', 'older'), 3.26s
+Finished 28/40: (20, 1, 'x', 'older'), 2.38s
+Finished 29/40: (20, 2, 'y', 'recent'), 1.55s
+Finished 30/40: (20, 3, 'x', 'recent'), 1.55s
+Finished 31/40: (20, 1, 'y', 'older'), 2.31s
+Finished 32/40: (20, 3, 'y', 'recent'), 1.57s
+Finished 33/40: (20, 4, 'x', 'recent'), 1.55s
+Finished 34/40: (20, 2, 'x', 'older'), 2.42s
+Finished 35/40: (20, 2, 'y', 'older'), 2.38s
+Finished 36/40: (20, 3, 'x', 'older'), 2.29s
+Finished 37/40: (20, 4, 'y', 'recent'), 1.53s
+Finished 38/40: (20, 3, 'y', 'older'), 2.31s
+Finished 39/40: (20, 4, 'x', 'older'), 2.34s
+Finished 40/40: (20, 4, 'y', 'older'), 2.31s
+{
+  "gate_passed": false,
+  "covered": {
+    "rows": 10605,
+    "games": 240,
+    "plays": 2301,
+    "tracks": 7244,
+    "rmse_yards": {
+      "inertia": 3.5712814719038497,
+      "recent": 1.6911306117482563,
+      "older": 1.699530412767284
+    },
+    "gain_yards": -0.008399801019027597,
+    "gain_ci95": [
+      -0.017210584745558494,
+      0.0007097404328578087
+    ],
+    "games_won": 107,
+    "games_tied": 0,
+    "games_lost": 133,
+    "folds": [
+      {
+        "fold": 0,
+        "rows": 2017,
+        "games": 48,
+        "gain_yards": -0.015479653434516516
+      },
+      {
+        "fold": 1,
+        "rows": 2259,
+        "games": 48,
+        "gain_yards": -0.0012198071867066673
+      },
+      {
+        "fold": 2,
+        "rows": 2185,
+        "games": 48,
+        "gain_yards": -0.006198875833123063
+      },
+      {
+        "fold": 3,
+        "rows": 2042,
+        "games": 48,
+        "gain_yards": -0.006575463141812676
+      },
+      {
+        "fold": 4,
+        "rows": 2102,
+        "games": 48,
+        "gain_yards": -0.013373301140384264
+      }
+    ]
+  },
+  "costs": {
+    "table_seconds": 35.63739683479071,
+    "fit_and_score_wall_seconds": 9.280110694468021,
+    "total_fit_cpu_seconds": 94.80260664800001,
+    "peak_individual_worker_mib": 217.9140625,
+    "processes": 12,
+    "threads_per_process": 1
+  }
+}

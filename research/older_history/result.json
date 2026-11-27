@@ -1,0 +1,1223 @@
+{
+  "gate_passed": false,
+  "subsets": {
+    "covered": {
+      "pooled": {
+        "rows": 10605,
+        "games": 240,
+        "plays": 2301,
+        "tracks": 7244,
+        "rmse_yards": {
+          "inertia": 3.5712814719038497,
+          "recent": 1.6911306117482563,
+          "older": 1.699530412767284
+        },
+        "gain_yards": -0.008399801019027597,
+        "gain_ci95": [
+          -0.017210584745558494,
+          0.0007097404328578087
+        ],
+        "games_won": 107,
+        "games_tied": 0,
+        "games_lost": 133,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 2017,
+            "games": 48,
+            "gain_yards": -0.015479653434516516
+          },
+          {
+            "fold": 1,
+            "rows": 2259,
+            "games": 48,
+            "gain_yards": -0.0012198071867066673
+          },
+          {
+            "fold": 2,
+            "rows": 2185,
+            "games": 48,
+            "gain_yards": -0.006198875833123063
+          },
+          {
+            "fold": 3,
+            "rows": 2042,
+            "games": 48,
+            "gain_yards": -0.006575463141812676
+          },
+          {
+            "fold": 4,
+            "rows": 2102,
+            "games": 48,
+            "gain_yards": -0.013373301140384264
+          }
+        ]
+      },
+      "15": {
+        "rows": 7244,
+        "games": 240,
+        "plays": 2301,
+        "tracks": 7244,
+        "rmse_yards": {
+          "inertia": 3.1174578737649465,
+          "recent": 1.4156696431982254,
+          "older": 1.4219520474588365
+        },
+        "gain_yards": -0.0062824042606111075,
+        "gain_ci95": [
+          -0.012775340208099784,
+          0.0005415701865549034
+        ],
+        "games_won": 106,
+        "games_tied": 0,
+        "games_lost": 134,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 1380,
+            "games": 48,
+            "gain_yards": -0.004372254802467834
+          },
+          {
+            "fold": 1,
+            "rows": 1553,
+            "games": 48,
+            "gain_yards": -0.00028075134606986296
+          },
+          {
+            "fold": 2,
+            "rows": 1488,
+            "games": 48,
+            "gain_yards": -0.010407353658298257
+          },
+          {
+            "fold": 3,
+            "rows": 1388,
+            "games": 48,
+            "gain_yards": -0.00402095292412552
+          },
+          {
+            "fold": 4,
+            "rows": 1435,
+            "games": 48,
+            "gain_yards": -0.012400053521137488
+          }
+        ]
+      },
+      "20": {
+        "rows": 3361,
+        "games": 236,
+        "plays": 1043,
+        "tracks": 3361,
+        "rmse_yards": {
+          "inertia": 4.3927797993712545,
+          "recent": 2.1689727034352124,
+          "older": 2.18079932569715
+        },
+        "gain_yards": -0.011826622261937647,
+        "gain_ci95": [
+          -0.030105796946687635,
+          0.006375656607413404
+        ],
+        "games_won": 109,
+        "games_tied": 0,
+        "games_lost": 127,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 637,
+            "games": 47,
+            "gain_yards": -0.03190072941929856
+          },
+          {
+            "fold": 1,
+            "rows": 706,
+            "games": 47,
+            "gain_yards": -0.0026340829018254297
+          },
+          {
+            "fold": 2,
+            "rows": 697,
+            "games": 48,
+            "gain_yards": -0.0008485813891021543
+          },
+          {
+            "fold": 3,
+            "rows": 654,
+            "games": 46,
+            "gain_yards": -0.010487626339010347
+          },
+          {
+            "fold": 4,
+            "rows": 667,
+            "games": 48,
+            "gain_yards": -0.015417409949374683
+          }
+        ]
+      }
+    },
+    "all": {
+      "pooled": {
+        "rows": 10947,
+        "games": 240,
+        "plays": 2398,
+        "tracks": 7485,
+        "rmse_yards": {
+          "inertia": 3.5642492228602207,
+          "recent": 1.6924718590708903,
+          "older": 1.7006034482354955
+        },
+        "gain_yards": -0.008131589164605213,
+        "gain_ci95": [
+          -0.016657065445488062,
+          0.0006873008864276886
+        ],
+        "games_won": 107,
+        "games_tied": 0,
+        "games_lost": 133,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 2065,
+            "games": 48,
+            "gain_yards": -0.015172190593361945
+          },
+          {
+            "fold": 1,
+            "rows": 2329,
+            "games": 48,
+            "gain_yards": -0.001180480974174003
+          },
+          {
+            "fold": 2,
+            "rows": 2261,
+            "games": 48,
+            "gain_yards": -0.005944166423439201
+          },
+          {
+            "fold": 3,
+            "rows": 2134,
+            "games": 48,
+            "gain_yards": -0.006293858041700018
+          },
+          {
+            "fold": 4,
+            "rows": 2158,
+            "games": 48,
+            "gain_yards": -0.01307172024857084
+          }
+        ]
+      },
+      "15": {
+        "rows": 7485,
+        "games": 240,
+        "plays": 2398,
+        "tracks": 7485,
+        "rmse_yards": {
+          "inertia": 3.1095396873923753,
+          "recent": 1.417003250752485,
+          "older": 1.4230781101341685
+        },
+        "gain_yards": -0.006074859381683506,
+        "gain_ci95": [
+          -0.012379059398963999,
+          0.0005260823088880053
+        ],
+        "games_won": 106,
+        "games_tied": 0,
+        "games_lost": 134,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 1419,
+            "games": 48,
+            "gain_yards": -0.004253319767719477
+          },
+          {
+            "fold": 1,
+            "rows": 1604,
+            "games": 48,
+            "gain_yards": -0.0002699173561002688
+          },
+          {
+            "fold": 2,
+            "rows": 1536,
+            "games": 48,
+            "gain_yards": -0.010063953701413997
+          },
+          {
+            "fold": 3,
+            "rows": 1450,
+            "games": 48,
+            "gain_yards": -0.0038577973371400898
+          },
+          {
+            "fold": 4,
+            "rows": 1476,
+            "games": 48,
+            "gain_yards": -0.012085880272347804
+          }
+        ]
+      },
+      "20": {
+        "rows": 3462,
+        "games": 237,
+        "plays": 1078,
+        "tracks": 3462,
+        "rmse_yards": {
+          "inertia": 4.3891788661953255,
+          "recent": 2.1717247348078543,
+          "older": 2.18319276266293
+        },
+        "gain_yards": -0.011468027855075835,
+        "gain_ci95": [
+          -0.029909609904815358,
+          0.006458659522656807
+        ],
+        "games_won": 109,
+        "games_tied": 1,
+        "games_lost": 127,
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 646,
+            "games": 47,
+            "gain_yards": -0.031569730846370714
+          },
+          {
+            "fold": 1,
+            "rows": 725,
+            "games": 47,
+            "gain_yards": -0.002568018295257435
+          },
+          {
+            "fold": 2,
+            "rows": 725,
+            "games": 48,
+            "gain_yards": -0.0008066448341939036
+          },
+          {
+            "fold": 3,
+            "rows": 684,
+            "games": 47,
+            "gain_yards": -0.01001455253447281
+          },
+          {
+            "fold": 4,
+            "rows": 682,
+            "games": 48,
+            "gain_yards": -0.015128146585591917
+          }
+        ]
+      }
+    }
+  },
+  "eligible_by_week": [
+    {
+      "week": 1,
+      "retained_plays": 817,
+      "requested_defenders": 1848,
+      "reaching_15": 398,
+      "eligible_15": 398,
+      "reaching_20": 185,
+      "eligible_20": 185
+    },
+    {
+      "week": 2,
+      "retained_plays": 850,
+      "requested_defenders": 1908,
+      "reaching_15": 382,
+      "eligible_15": 382,
+      "reaching_20": 192,
+      "eligible_20": 192
+    },
+    {
+      "week": 3,
+      "retained_plays": 904,
+      "requested_defenders": 2055,
+      "reaching_15": 556,
+      "eligible_15": 556,
+      "reaching_20": 267,
+      "eligible_20": 267
+    },
+    {
+      "week": 4,
+      "retained_plays": 779,
+      "requested_defenders": 1738,
+      "reaching_15": 448,
+      "eligible_15": 448,
+      "reaching_20": 175,
+      "eligible_20": 175
+    },
+    {
+      "week": 5,
+      "retained_plays": 742,
+      "requested_defenders": 1707,
+      "reaching_15": 426,
+      "eligible_15": 426,
+      "reaching_20": 183,
+      "eligible_20": 183
+    },
+    {
+      "week": 6,
+      "retained_plays": 793,
+      "requested_defenders": 1815,
+      "reaching_15": 447,
+      "eligible_15": 447,
+      "reaching_20": 210,
+      "eligible_20": 210
+    },
+    {
+      "week": 7,
+      "retained_plays": 693,
+      "requested_defenders": 1599,
+      "reaching_15": 411,
+      "eligible_15": 411,
+      "reaching_20": 167,
+      "eligible_20": 167
+    },
+    {
+      "week": 8,
+      "retained_plays": 827,
+      "requested_defenders": 1878,
+      "reaching_15": 498,
+      "eligible_15": 498,
+      "reaching_20": 241,
+      "eligible_20": 241
+    },
+    {
+      "week": 9,
+      "retained_plays": 711,
+      "requested_defenders": 1570,
+      "reaching_15": 458,
+      "eligible_15": 458,
+      "reaching_20": 191,
+      "eligible_20": 191
+    },
+    {
+      "week": 10,
+      "retained_plays": 721,
+      "requested_defenders": 1644,
+      "reaching_15": 464,
+      "eligible_15": 464,
+      "reaching_20": 205,
+      "eligible_20": 205
+    },
+    {
+      "week": 11,
+      "retained_plays": 707,
+      "requested_defenders": 1591,
+      "reaching_15": 370,
+      "eligible_15": 370,
+      "reaching_20": 221,
+      "eligible_20": 221
+    },
+    {
+      "week": 12,
+      "retained_plays": 853,
+      "requested_defenders": 1851,
+      "reaching_15": 455,
+      "eligible_15": 455,
+      "reaching_20": 201,
+      "eligible_20": 201
+    },
+    {
+      "week": 13,
+      "retained_plays": 666,
+      "requested_defenders": 1574,
+      "reaching_15": 518,
+      "eligible_15": 518,
+      "reaching_20": 292,
+      "eligible_20": 292
+    },
+    {
+      "week": 14,
+      "retained_plays": 795,
+      "requested_defenders": 1813,
+      "reaching_15": 571,
+      "eligible_15": 571,
+      "reaching_20": 263,
+      "eligible_20": 263
+    },
+    {
+      "week": 15,
+      "retained_plays": 791,
+      "requested_defenders": 1822,
+      "reaching_15": 529,
+      "eligible_15": 529,
+      "reaching_20": 248,
+      "eligible_20": 248
+    },
+    {
+      "week": 16,
+      "retained_plays": 895,
+      "requested_defenders": 2024,
+      "reaching_15": 554,
+      "eligible_15": 554,
+      "reaching_20": 221,
+      "eligible_20": 221
+    }
+  ],
+  "recent_features": [
+    "observations",
+    "requested_horizon",
+    "defender_field_x",
+    "defender_field_y",
+    "receiver_field_x",
+    "receiver_field_y",
+    "ball_field_x",
+    "ball_field_y",
+    "receiver_gap_x",
+    "receiver_gap_y",
+    "receiver_gap_distance",
+    "ball_gap_x",
+    "ball_gap_y",
+    "ball_gap_distance",
+    "receiver_ball_gap_x",
+    "receiver_ball_gap_y",
+    "receiver_ball_gap_distance",
+    "defender_lag1_x",
+    "defender_lag1_y",
+    "defender_lag2_x",
+    "defender_lag2_y",
+    "defender_lag3_x",
+    "defender_lag3_y",
+    "defender_lag4_x",
+    "defender_lag4_y",
+    "defender_lag5_x",
+    "defender_lag5_y",
+    "defender_lag6_x",
+    "defender_lag6_y",
+    "defender_lag7_x",
+    "defender_lag7_y",
+    "defender_lag8_x",
+    "defender_lag8_y",
+    "defender_lag9_x",
+    "defender_lag9_y",
+    "defender_lag10_x",
+    "defender_lag10_y",
+    "defender_lag11_x",
+    "defender_lag11_y",
+    "defender_lag12_x",
+    "defender_lag12_y",
+    "defender_lag13_x",
+    "defender_lag13_y",
+    "defender_lag14_x",
+    "defender_lag14_y",
+    "defender_lag15_x",
+    "defender_lag15_y",
+    "defender_lag16_x",
+    "defender_lag16_y",
+    "defender_lag17_x",
+    "defender_lag17_y",
+    "defender_lag18_x",
+    "defender_lag18_y",
+    "defender_lag19_x",
+    "defender_lag19_y",
+    "defender_recent4_first_x",
+    "defender_recent4_first_y",
+    "defender_recent4_last_x",
+    "defender_recent4_last_y",
+    "defender_recent4_mean_x",
+    "defender_recent4_mean_y",
+    "defender_recent4_velocity_x",
+    "defender_recent4_velocity_y",
+    "defender_recent4_path",
+    "defender_recent4_speed",
+    "defender_recent4_straightness",
+    "defender_recent4_turn_excess",
+    "defender_recent10_first_x",
+    "defender_recent10_first_y",
+    "defender_recent10_last_x",
+    "defender_recent10_last_y",
+    "defender_recent10_mean_x",
+    "defender_recent10_mean_y",
+    "defender_recent10_velocity_x",
+    "defender_recent10_velocity_y",
+    "defender_recent10_path",
+    "defender_recent10_speed",
+    "defender_recent10_straightness",
+    "defender_recent10_turn_excess",
+    "defender_recent20_first_x",
+    "defender_recent20_first_y",
+    "defender_recent20_last_x",
+    "defender_recent20_last_y",
+    "defender_recent20_mean_x",
+    "defender_recent20_mean_y",
+    "defender_recent20_velocity_x",
+    "defender_recent20_velocity_y",
+    "defender_recent20_path",
+    "defender_recent20_speed",
+    "defender_recent20_straightness",
+    "defender_recent20_turn_excess",
+    "defender_tracking_speed",
+    "defender_tracking_acceleration",
+    "defender_tracking_velocity_x",
+    "defender_tracking_velocity_y",
+    "defender_tracking_facing_x",
+    "defender_tracking_facing_y",
+    "receiver_lag1_x",
+    "receiver_lag1_y",
+    "receiver_lag2_x",
+    "receiver_lag2_y",
+    "receiver_lag3_x",
+    "receiver_lag3_y",
+    "receiver_lag4_x",
+    "receiver_lag4_y",
+    "receiver_lag5_x",
+    "receiver_lag5_y",
+    "receiver_lag6_x",
+    "receiver_lag6_y",
+    "receiver_lag7_x",
+    "receiver_lag7_y",
+    "receiver_lag8_x",
+    "receiver_lag8_y",
+    "receiver_lag9_x",
+    "receiver_lag9_y",
+    "receiver_lag10_x",
+    "receiver_lag10_y",
+    "receiver_lag11_x",
+    "receiver_lag11_y",
+    "receiver_lag12_x",
+    "receiver_lag12_y",
+    "receiver_lag13_x",
+    "receiver_lag13_y",
+    "receiver_lag14_x",
+    "receiver_lag14_y",
+    "receiver_lag15_x",
+    "receiver_lag15_y",
+    "receiver_lag16_x",
+    "receiver_lag16_y",
+    "receiver_lag17_x",
+    "receiver_lag17_y",
+    "receiver_lag18_x",
+    "receiver_lag18_y",
+    "receiver_lag19_x",
+    "receiver_lag19_y",
+    "receiver_recent4_first_x",
+    "receiver_recent4_first_y",
+    "receiver_recent4_last_x",
+    "receiver_recent4_last_y",
+    "receiver_recent4_mean_x",
+    "receiver_recent4_mean_y",
+    "receiver_recent4_velocity_x",
+    "receiver_recent4_velocity_y",
+    "receiver_recent4_path",
+    "receiver_recent4_speed",
+    "receiver_recent4_straightness",
+    "receiver_recent4_turn_excess",
+    "receiver_recent10_first_x",
+    "receiver_recent10_first_y",
+    "receiver_recent10_last_x",
+    "receiver_recent10_last_y",
+    "receiver_recent10_mean_x",
+    "receiver_recent10_mean_y",
+    "receiver_recent10_velocity_x",
+    "receiver_recent10_velocity_y",
+    "receiver_recent10_path",
+    "receiver_recent10_speed",
+    "receiver_recent10_straightness",
+    "receiver_recent10_turn_excess",
+    "receiver_recent20_first_x",
+    "receiver_recent20_first_y",
+    "receiver_recent20_last_x",
+    "receiver_recent20_last_y",
+    "receiver_recent20_mean_x",
+    "receiver_recent20_mean_y",
+    "receiver_recent20_velocity_x",
+    "receiver_recent20_velocity_y",
+    "receiver_recent20_path",
+    "receiver_recent20_speed",
+    "receiver_recent20_straightness",
+    "receiver_recent20_turn_excess",
+    "receiver_tracking_speed",
+    "receiver_tracking_acceleration",
+    "receiver_tracking_velocity_x",
+    "receiver_tracking_velocity_y",
+    "receiver_tracking_facing_x",
+    "receiver_tracking_facing_y",
+    "receiver_inertial_1.5_x",
+    "receiver_inertial_1.5_y",
+    "receiver_distance_1.5",
+    "ball_inertial_1.5_x",
+    "ball_inertial_1.5_y",
+    "ball_distance_1.5",
+    "receiver_ball_inertial_1.5_x",
+    "receiver_ball_inertial_1.5_y",
+    "receiver_ball_distance_1.5",
+    "receiver_inertial_2.0_x",
+    "receiver_inertial_2.0_y",
+    "receiver_distance_2.0",
+    "ball_inertial_2.0_x",
+    "ball_inertial_2.0_y",
+    "ball_distance_2.0",
+    "receiver_ball_inertial_2.0_x",
+    "receiver_ball_inertial_2.0_y",
+    "receiver_ball_distance_2.0"
+  ],
+  "additional_older_features": [
+    "older_whole_defender_first_x",
+    "older_whole_defender_first_y",
+    "older_whole_defender_last_x",
+    "older_whole_defender_last_y",
+    "older_whole_defender_mean_x",
+    "older_whole_defender_mean_y",
+    "older_whole_defender_velocity_x",
+    "older_whole_defender_velocity_y",
+    "older_whole_defender_path",
+    "older_whole_defender_speed",
+    "older_whole_defender_straightness",
+    "older_whole_defender_turn_excess",
+    "older_whole_receiver_first_x",
+    "older_whole_receiver_first_y",
+    "older_whole_receiver_last_x",
+    "older_whole_receiver_last_y",
+    "older_whole_receiver_mean_x",
+    "older_whole_receiver_mean_y",
+    "older_whole_receiver_velocity_x",
+    "older_whole_receiver_velocity_y",
+    "older_whole_receiver_path",
+    "older_whole_receiver_speed",
+    "older_whole_receiver_straightness",
+    "older_whole_receiver_turn_excess",
+    "older_whole_separation_first_x",
+    "older_whole_separation_first_y",
+    "older_whole_separation_last_x",
+    "older_whole_separation_last_y",
+    "older_whole_separation_mean_x",
+    "older_whole_separation_mean_y",
+    "older_whole_separation_velocity_x",
+    "older_whole_separation_velocity_y",
+    "older_whole_separation_path",
+    "older_whole_separation_speed",
+    "older_whole_separation_straightness",
+    "older_whole_separation_turn_excess",
+    "older_whole_initial_separation",
+    "older_whole_end_separation",
+    "older_whole_mean_separation_vector_length",
+    "older_last10_defender_first_x",
+    "older_last10_defender_first_y",
+    "older_last10_defender_last_x",
+    "older_last10_defender_last_y",
+    "older_last10_defender_mean_x",
+    "older_last10_defender_mean_y",
+    "older_last10_defender_velocity_x",
+    "older_last10_defender_velocity_y",
+    "older_last10_defender_path",
+    "older_last10_defender_speed",
+    "older_last10_defender_straightness",
+    "older_last10_defender_turn_excess",
+    "older_last10_receiver_first_x",
+    "older_last10_receiver_first_y",
+    "older_last10_receiver_last_x",
+    "older_last10_receiver_last_y",
+    "older_last10_receiver_mean_x",
+    "older_last10_receiver_mean_y",
+    "older_last10_receiver_velocity_x",
+    "older_last10_receiver_velocity_y",
+    "older_last10_receiver_path",
+    "older_last10_receiver_speed",
+    "older_last10_receiver_straightness",
+    "older_last10_receiver_turn_excess",
+    "older_last10_separation_first_x",
+    "older_last10_separation_first_y",
+    "older_last10_separation_last_x",
+    "older_last10_separation_last_y",
+    "older_last10_separation_mean_x",
+    "older_last10_separation_mean_y",
+    "older_last10_separation_velocity_x",
+    "older_last10_separation_velocity_y",
+    "older_last10_separation_path",
+    "older_last10_separation_speed",
+    "older_last10_separation_straightness",
+    "older_last10_separation_turn_excess",
+    "older_last10_initial_separation",
+    "older_last10_end_separation",
+    "older_last10_mean_separation_vector_length"
+  ],
+  "fits": [
+    {
+      "endpoint": 15,
+      "fold": 0,
+      "axis": "x",
+      "arm": "older",
+      "train_rows": 6066,
+      "score_rows": 1419,
+      "seconds": 3.4392819218337536,
+      "cpu_seconds": 3.4391455040000003,
+      "worker_max_rss_mib": 217.91015625
+    },
+    {
+      "endpoint": 15,
+      "fold": 0,
+      "axis": "x",
+      "arm": "recent",
+      "train_rows": 6066,
+      "score_rows": 1419,
+      "seconds": 2.2898411713540554,
+      "cpu_seconds": 2.289732567,
+      "worker_max_rss_mib": 209.21484375
+    },
+    {
+      "endpoint": 15,
+      "fold": 0,
+      "axis": "y",
+      "arm": "older",
+      "train_rows": 6066,
+      "score_rows": 1419,
+      "seconds": 3.372167617082596,
+      "cpu_seconds": 3.372059502,
+      "worker_max_rss_mib": 217.4609375
+    },
+    {
+      "endpoint": 15,
+      "fold": 0,
+      "axis": "y",
+      "arm": "recent",
+      "train_rows": 6066,
+      "score_rows": 1419,
+      "seconds": 2.232153009623289,
+      "cpu_seconds": 2.2319514060000003,
+      "worker_max_rss_mib": 209.265625
+    },
+    {
+      "endpoint": 15,
+      "fold": 1,
+      "axis": "x",
+      "arm": "older",
+      "train_rows": 5881,
+      "score_rows": 1604,
+      "seconds": 3.4521927051246166,
+      "cpu_seconds": 3.452096194,
+      "worker_max_rss_mib": 217.7109375
+    },
+    {
+      "endpoint": 15,
+      "fold": 1,
+      "axis": "x",
+      "arm": "recent",
+      "train_rows": 5881,
+      "score_rows": 1604,
+      "seconds": 2.2325719706714153,
+      "cpu_seconds": 2.232529339,
+      "worker_max_rss_mib": 208.9140625
+    },
+    {
+      "endpoint": 15,
+      "fold": 1,
+      "axis": "y",
+      "arm": "older",
+      "train_rows": 5881,
+      "score_rows": 1604,
+      "seconds": 3.3159829266369343,
+      "cpu_seconds": 3.3158236860000003,
+      "worker_max_rss_mib": 217.09765625
+    },
+    {
+      "endpoint": 15,
+      "fold": 1,
+      "axis": "y",
+      "arm": "recent",
+      "train_rows": 5881,
+      "score_rows": 1604,
+      "seconds": 2.03574750572443,
+      "cpu_seconds": 2.03567919,
+      "worker_max_rss_mib": 208.69140625
+    },
+    {
+      "endpoint": 15,
+      "fold": 2,
+      "axis": "x",
+      "arm": "older",
+      "train_rows": 5949,
+      "score_rows": 1536,
+      "seconds": 3.6075737066566944,
+      "cpu_seconds": 3.6073706160000003,
+      "worker_max_rss_mib": 217.9140625
+    },
+    {
+      "endpoint": 15,
+      "fold": 2,
+      "axis": "x",
+      "arm": "recent",
+      "train_rows": 5949,
+      "score_rows": 1536,
+      "seconds": 2.327046535909176,
+      "cpu_seconds": 2.326820626,
+      "worker_max_rss_mib": 209.2265625
+    },
+    {
+      "endpoint": 15,
+      "fold": 2,
+      "axis": "y",
+      "arm": "older",
+      "train_rows": 5949,
+      "score_rows": 1536,
+      "seconds": 3.2393756844103336,
+      "cpu_seconds": 3.239176966,
+      "worker_max_rss_mib": 217.88671875
+    },
+    {
+      "endpoint": 15,
+      "fold": 2,
+      "axis": "y",
+      "arm": "recent",
+      "train_rows": 5949,
+      "score_rows": 1536,
+      "seconds": 2.2030459344387054,
+      "cpu_seconds": 2.202974395,
+      "worker_max_rss_mib": 209.296875
+    },
+    {
+      "endpoint": 15,
+      "fold": 3,
+      "axis": "x",
+      "arm": "older",
+      "train_rows": 6035,
+      "score_rows": 1450,
+      "seconds": 3.3951989971101284,
+      "cpu_seconds": 3.395107672,
+      "worker_max_rss_mib": 217.84375
+    },
+    {
+      "endpoint": 15,
+      "fold": 3,
+      "axis": "x",
+      "arm": "recent",
+      "train_rows": 6035,
+      "score_rows": 1450,
+      "seconds": 2.192293841391802,
+      "cpu_seconds": 2.192262433,
+      "worker_max_rss_mib": 209.5546875
+    },
+    {
+      "endpoint": 15,
+      "fold": 3,
+      "axis": "y",
+      "arm": "older",
+      "train_rows": 6035,
+      "score_rows": 1450,
+      "seconds": 3.2174156233668327,
+      "cpu_seconds": 3.217358806,
+      "worker_max_rss_mib": 217.61328125
+    },
+    {
+      "endpoint": 15,
+      "fold": 3,
+      "axis": "y",
+      "arm": "recent",
+      "train_rows": 6035,
+      "score_rows": 1450,
+      "seconds": 2.1787339486181736,
+      "cpu_seconds": 2.178543119,
+      "worker_max_rss_mib": 209.3671875
+    },
+    {
+      "endpoint": 15,
+      "fold": 4,
+      "axis": "x",
+      "arm": "older",
+      "train_rows": 6009,
+      "score_rows": 1476,
+      "seconds": 3.339485786855221,
+      "cpu_seconds": 3.3394134070000003,
+      "worker_max_rss_mib": 217.83984375
+    },
+    {
+      "endpoint": 15,
+      "fold": 4,
+      "axis": "x",
+      "arm": "recent",
+      "train_rows": 6009,
+      "score_rows": 1476,
+      "seconds": 2.2419040873646736,
+      "cpu_seconds": 2.2418643699999996,
+      "worker_max_rss_mib": 209.30859375
+    },
+    {
+      "endpoint": 15,
+      "fold": 4,
+      "axis": "y",
+      "arm": "older",
+      "train_rows": 6009,
+      "score_rows": 1476,
+      "seconds": 3.264248091727495,
+      "cpu_seconds": 3.2641824890000004,
+      "worker_max_rss_mib": 217.52734375
+    },
+    {
+      "endpoint": 15,
+      "fold": 4,
+      "axis": "y",
+      "arm": "recent",
+      "train_rows": 6009,
+      "score_rows": 1476,
+      "seconds": 2.209915030747652,
+      "cpu_seconds": 2.20977797,
+      "worker_max_rss_mib": 217.88671875
+    },
+    {
+      "endpoint": 20,
+      "fold": 0,
+      "axis": "x",
+      "arm": "older",
+      "train_rows": 2816,
+      "score_rows": 646,
+      "seconds": 2.4067975729703903,
+      "cpu_seconds": 2.4067380839999997,
+      "worker_max_rss_mib": 217.91015625
+    },
+    {
+      "endpoint": 20,
+      "fold": 0,
+      "axis": "x",
+      "arm": "recent",
+      "train_rows": 2816,
+      "score_rows": 646,
+      "seconds": 1.598199512809515,
+      "cpu_seconds": 1.598126057,
+      "worker_max_rss_mib": 217.4609375
+    },
+    {
+      "endpoint": 20,
+      "fold": 0,
+      "axis": "y",
+      "arm": "older",
+      "train_rows": 2816,
+      "score_rows": 646,
+      "seconds": 2.3782459385693073,
+      "cpu_seconds": 2.37817979,
+      "worker_max_rss_mib": 217.9140625
+    },
+    {
+      "endpoint": 20,
+      "fold": 0,
+      "axis": "y",
+      "arm": "recent",
+      "train_rows": 2816,
+      "score_rows": 646,
+      "seconds": 1.5467885620892048,
+      "cpu_seconds": 1.5467617320000002,
+      "worker_max_rss_mib": 217.7109375
+    },
+    {
+      "endpoint": 20,
+      "fold": 1,
+      "axis": "x",
+      "arm": "older",
+      "train_rows": 2737,
+      "score_rows": 725,
+      "seconds": 2.384106568992138,
+      "cpu_seconds": 2.3838186950000004,
+      "worker_max_rss_mib": 209.3671875
+    },
+    {
+      "endpoint": 20,
+      "fold": 1,
+      "axis": "x",
+      "arm": "recent",
+      "train_rows": 2737,
+      "score_rows": 725,
+      "seconds": 1.533446840941906,
+      "cpu_seconds": 1.5334006599999999,
+      "worker_max_rss_mib": 209.5546875
+    },
+    {
+      "endpoint": 20,
+      "fold": 1,
+      "axis": "y",
+      "arm": "older",
+      "train_rows": 2737,
+      "score_rows": 725,
+      "seconds": 2.311770975589752,
+      "cpu_seconds": 2.3116925989999997,
+      "worker_max_rss_mib": 217.4609375
+    },
+    {
+      "endpoint": 20,
+      "fold": 1,
+      "axis": "y",
+      "arm": "recent",
+      "train_rows": 2737,
+      "score_rows": 725,
+      "seconds": 1.4964611642062664,
+      "cpu_seconds": 1.4964126750000002,
+      "worker_max_rss_mib": 209.30859375
+    },
+    {
+      "endpoint": 20,
+      "fold": 2,
+      "axis": "x",
+      "arm": "older",
+      "train_rows": 2737,
+      "score_rows": 725,
+      "seconds": 2.415467645972967,
+      "cpu_seconds": 2.4150534980000007,
+      "worker_max_rss_mib": 217.88671875
+    },
+    {
+      "endpoint": 20,
+      "fold": 2,
+      "axis": "x",
+      "arm": "recent",
+      "train_rows": 2737,
+      "score_rows": 725,
+      "seconds": 1.5815900601446629,
+      "cpu_seconds": 1.581561915,
+      "worker_max_rss_mib": 217.7109375
+    },
+    {
+      "endpoint": 20,
+      "fold": 2,
+      "axis": "y",
+      "arm": "older",
+      "train_rows": 2737,
+      "score_rows": 725,
+      "seconds": 2.3764756321907043,
+      "cpu_seconds": 2.3763297220000004,
+      "worker_max_rss_mib": 217.84375
+    },
+    {
+      "endpoint": 20,
+      "fold": 2,
+      "axis": "y",
+      "arm": "recent",
+      "train_rows": 2737,
+      "score_rows": 725,
+      "seconds": 1.5484341830015182,
+      "cpu_seconds": 1.5483813269999995,
+      "worker_max_rss_mib": 217.61328125
+    },
+    {
+      "endpoint": 20,
+      "fold": 3,
+      "axis": "x",
+      "arm": "older",
+      "train_rows": 2778,
+      "score_rows": 684,
+      "seconds": 2.291935458779335,
+      "cpu_seconds": 2.2918945730000004,
+      "worker_max_rss_mib": 209.5546875
+    },
+    {
+      "endpoint": 20,
+      "fold": 3,
+      "axis": "x",
+      "arm": "recent",
+      "train_rows": 2778,
+      "score_rows": 684,
+      "seconds": 1.5482191406190395,
+      "cpu_seconds": 1.5482007269999993,
+      "worker_max_rss_mib": 217.83984375
+    },
+    {
+      "endpoint": 20,
+      "fold": 3,
+      "axis": "y",
+      "arm": "older",
+      "train_rows": 2778,
+      "score_rows": 684,
+      "seconds": 2.3140148743987083,
+      "cpu_seconds": 2.3139823589999997,
+      "worker_max_rss_mib": 217.9140625
+    },
+    {
+      "endpoint": 20,
+      "fold": 3,
+      "axis": "y",
+      "arm": "recent",
+      "train_rows": 2778,
+      "score_rows": 684,
+      "seconds": 1.5662242360413074,
+      "cpu_seconds": 1.566155642,
+      "worker_max_rss_mib": 217.91015625
+    },
+    {
+      "endpoint": 20,
+      "fold": 4,
+      "axis": "x",
+      "arm": "older",
+      "train_rows": 2780,
+      "score_rows": 682,
+      "seconds": 2.336428377777338,
+      "cpu_seconds": 2.3345686809999995,
+      "worker_max_rss_mib": 217.7109375
+    },
+    {
+      "endpoint": 20,
+      "fold": 4,
+      "axis": "x",
+      "arm": "recent",
+      "train_rows": 2780,
+      "score_rows": 682,
+      "seconds": 1.551851712167263,
+      "cpu_seconds": 1.5518213130000005,
+      "worker_max_rss_mib": 209.30859375
+    },
+    {
+      "endpoint": 20,
+      "fold": 4,
+      "axis": "y",
+      "arm": "older",
+      "train_rows": 2780,
+      "score_rows": 682,
+      "seconds": 2.3060862459242344,
+      "cpu_seconds": 2.306045107000001,
+      "worker_max_rss_mib": 209.3984375
+    },
+    {
+      "endpoint": 20,
+      "fold": 4,
+      "axis": "y",
+      "arm": "recent",
+      "train_rows": 2780,
+      "score_rows": 682,
+      "seconds": 1.5299262329936028,
+      "cpu_seconds": 1.529611235,
+      "worker_max_rss_mib": 217.52734375
+    }
+  ],
+  "estimator": {
+    "loss": "squared_error",
+    "max_iter": 180,
+    "learning_rate": 0.065,
+    "max_leaf_nodes": 23,
+    "min_samples_leaf": 30,
+    "l2_regularization": 3.0,
+    "max_bins": 127,
+    "random_state": 31,
+    "early_stopping": false
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "pyarrow": "22.0.0",
+    "scipy": "1.18.1"
+  },
+  "python": "3.13.11",
+  "coverage": {
+    "total_plays": 12544,
+    "total_requested_defenders": 28437,
+    "eligible_15": 7485,
+    "eligible_20": 3462
+  },
+  "costs": {
+    "table_seconds": 35.63739683479071,
+    "fit_and_score_wall_seconds": 9.280110694468021,
+    "total_fit_cpu_seconds": 94.80260664800001,
+    "peak_individual_worker_mib": 217.9140625,
+    "processes": 12,
+    "threads_per_process": 1
+  },
+  "hashes": {
+    "build_table.py": "0fee69adfdc7cc919e7b6e785e612c6eb31bfa17590d43e2a8175cf13259135a",
+    "screen.py": "68f2f2c7887d1e0609c8cb316ffe308a892f959fcf0c6a83ffc9058baf48ab60",
+    "protocol.md": "076fcc653967c64596d032a49dc72344d2e7d7d3bd16f1ba0ad6e2e89d3190ef",
+    "endpoints.parquet": "b7faa0397fffa966590d2dc8fe76dccbfaaf11fc3b9d7a838be4906dc079f445",
+    "recent_features.parquet": "71ad84bc0db74d8825a4a6cbc74e027ac4a012e40215b344dd39af219799742b",
+    "older_features.parquet": "b441cfd86e37c1542bb772472f967848471a9b66616fa0f435a080f19bfdbdea",
+    "table_receipt.json": "47449ff15568b46b4c313e4ac37b36017423a1bd955c463685cf6e54389a49f1",
+    "oof_predictions.parquet": "f500876fb0f525bf81becf8956c1831a588afbb144e0d489b791e538a7b1bbbc"
+  }
+}

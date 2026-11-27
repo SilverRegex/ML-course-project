@@ -1,0 +1,4 @@
+# Derived weekly features; rebuild from the pinned input CSVs with screen.py --rebuild.
+/endpoints.parquet
+/recent_features.parquet
+/older_features.parquet

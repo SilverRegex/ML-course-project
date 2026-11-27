@@ -1,0 +1,29 @@
+{
+  "endpoint_rows": 10947,
+  "games": 240,
+  "verified_raw_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "max_score_or_fold_gain_difference_yards": 4.440892098500626e-16,
+  "raw_truth_exact": true,
+  "inertia_tolerance_yards": 1e-13,
+  "endpoint_key_sets_equal": true,
+  "folds_and_game_wins_verified": true,
+  "protocol_sha256": "076fcc653967c64596d032a49dc72344d2e7d7d3bd16f1ba0ad6e2e89d3190ef",
+  "forecast_sha256": "f500876fb0f525bf81becf8956c1831a588afbb144e0d489b791e538a7b1bbbc"
+}
