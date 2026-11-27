@@ -1,0 +1,82 @@
+{
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "eligible": 2398,
+  "eligible_play_digest": "bf29aac6ad56438e57d1b80798fa28f578a8a4e764a305d39a55439a6f6d15dc",
+  "real_games": 240,
+  "eligible_games": 240,
+  "eligible_training_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "original_horizon_counts": {
+    "15": 381,
+    "16": 324,
+    "17": 242,
+    "18": 206,
+    "19": 168,
+    "20": 167,
+    "21": 128,
+    "22": 116,
+    "23": 121,
+    "24": 113,
+    "25": 80,
+    "26": 75,
+    "27": 73,
+    "28": 66,
+    "29": 54,
+    "30": 28,
+    "31": 31,
+    "32": 10,
+    "33": 9,
+    "34": 4,
+    "36": 2
+  },
+  "excluded_long_horizons": [
+    40
+  ],
+  "effective_ratio_range": [
+    1.2352941176470589,
+    1.2777777777777777
+  ],
+  "raw_endpoints_release_positions_landing_roles_and_kinematic_scaling_verified": true,
+  "scheduled": [
+    {
+      "epoch": 121,
+      "extra_design": "dbfdecc3f335447fa1c8a70fba8799399a77e18ac8e9626c7204f9a8d8a26b45",
+      "supplemental_draws": 3136,
+      "unique_supplemental_plays": 2398,
+      "real_rows": 260083,
+      "dilated_rows": 326623
+    },
+    {
+      "epoch": 122,
+      "extra_design": "6bacc710453ac3df8763cf1e044a6c03c378a22fab71f1d4eca1b171b93ed5aa",
+      "supplemental_draws": 3136,
+      "unique_supplemental_plays": 2398,
+      "real_rows": 259609,
+      "dilated_rows": 326011
+    },
+    {
+      "epoch": 123,
+      "extra_design": "f11cb9745e1bcd44806907b3779470b89687379e27615ba3055b0a96421f1799",
+      "supplemental_draws": 3136,
+      "unique_supplemental_plays": 2398,
+      "real_rows": 259752,
+      "dilated_rows": 326223
+    }
+  ]
+}
