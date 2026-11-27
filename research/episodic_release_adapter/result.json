@@ -1,0 +1,435 @@
+{
+  "protocol_sha256": "58a49b07df563db39c90ef3622b74e0be5efb718c60f1d4f09b6f2677270c1ab",
+  "training": {
+    "protocol_sha256": "58a49b07df563db39c90ef3622b74e0be5efb718c60f1d4f09b6f2677270c1ab",
+    "training_games": 240,
+    "plays": 12544,
+    "eligible_plays": 12540,
+    "rows": 498849,
+    "eligible_rows": 498777,
+    "support_vectors": 163892,
+    "seed": 713,
+    "threads": 2,
+    "batch_plays": 96,
+    "role_support_means": [
+      [
+        [
+          -0.0008401033701375127,
+          -0.0008159778080880642
+        ],
+        [
+          -0.002961146179586649,
+          -0.00146478193346411
+        ],
+        [
+          2.2025466023478657e-05,
+          -0.0005053733475506306
+        ],
+        [
+          0.004863551817834377,
+          0.0016187112778425217
+        ]
+      ],
+      [
+        [
+          -0.00019596220226958394,
+          -3.991488483734429e-05
+        ],
+        [
+          -0.0018795097712427378,
+          -0.0006028430070728064
+        ],
+        [
+          0.0022867145016789436,
+          -0.000761505332775414
+        ],
+        [
+          0.0070609841495752335,
+          0.0002107557957060635
+        ]
+      ]
+    ],
+    "fits": {
+      "mean_support": {
+        "seconds": 9.31584008038044,
+        "epochs": [
+          {
+            "epoch": 1,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19338996893983645
+          },
+          {
+            "epoch": 2,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.1932098211294023
+          },
+          {
+            "epoch": 3,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19311146670490464
+          },
+          {
+            "epoch": 4,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.1930073925562387
+          },
+          {
+            "epoch": 5,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19289735987615766
+          },
+          {
+            "epoch": 6,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19274219146663965
+          },
+          {
+            "epoch": 7,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19275373831748024
+          },
+          {
+            "epoch": 8,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.1926903272781523
+          },
+          {
+            "epoch": 9,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19264156359417078
+          },
+          {
+            "epoch": 10,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19256285847893245
+          },
+          {
+            "epoch": 11,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19253099529056036
+          },
+          {
+            "epoch": 12,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19250982887882145
+          }
+        ],
+        "updates": 1572,
+        "initial_sha256": "c72ed50b657910c252002aa3210b808b9ae2f722bf90198300a7e512ec49bc2a",
+        "shuffle_sha256": "a8b0306c8582d03ea91dbe5902e814969d212914c2c289bfea2c0a0389be077a",
+        "parameters": 874,
+        "checkpoint_sha256": "075c3cec393cdae021117c0650c960aa131fedcaec47ac53699ae3edbf5aec82"
+      },
+      "observed_support": {
+        "seconds": 8.271807320415974,
+        "epochs": [
+          {
+            "epoch": 1,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19338602394062376
+          },
+          {
+            "epoch": 2,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19317779548871422
+          },
+          {
+            "epoch": 3,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19305825575698474
+          },
+          {
+            "epoch": 4,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19293277460822483
+          },
+          {
+            "epoch": 5,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.1927979543538284
+          },
+          {
+            "epoch": 6,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19260902792588916
+          },
+          {
+            "epoch": 7,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19259737151963088
+          },
+          {
+            "epoch": 8,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19250106849479132
+          },
+          {
+            "epoch": 9,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19242084540073043
+          },
+          {
+            "epoch": 10,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19231932305385163
+          },
+          {
+            "epoch": 11,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19225139062765198
+          },
+          {
+            "epoch": 12,
+            "updates": 131,
+            "rows": 498849,
+            "mse": 0.19219475578858305
+          }
+        ],
+        "updates": 1572,
+        "initial_sha256": "c72ed50b657910c252002aa3210b808b9ae2f722bf90198300a7e512ec49bc2a",
+        "shuffle_sha256": "a8b0306c8582d03ea91dbe5902e814969d212914c2c289bfea2c0a0389be077a",
+        "parameters": 874,
+        "checkpoint_sha256": "a35625e9fdce9c12c6faaba69b03f7a1101057fe0292652ede17e265fc356536"
+      }
+    },
+    "inputs": {
+      "train_features.parquet": "684ed0522b8ab53b1ecf12d08bdefa9c26fda470aaf145cb2f75cb54d9914640",
+      "train_labels.parquet": "d8278292c600d18702150643f95f2d65adf4daca42ad0978352ff02259a73c84"
+    },
+    "code_sha256": {
+      "fit.py": "9be5142f44a1d893fe09a8b38e6561de7a779b2def7d10c5c7fdd66714eefd2d",
+      "episodes.py": "ea2c5b722616df68bdaa31db4f1184c46f86567a0165bf541e1d9ad412819ff3"
+    }
+  },
+  "guarded_prediction": {
+    "protocol_sha256": "58a49b07df563db39c90ef3622b74e0be5efb718c60f1d4f09b6f2677270c1ab",
+    "landlock_abi": 1,
+    "forbidden_reads_probed": [
+      "data/raw/train/output_2023_w17.csv",
+      "data/raw/train/output_2023_w18.csv",
+      "data/cache/leading_reference/data.pkl",
+      "runtime/discovery_slices/champion_temporal_huber/evaluation/final_predictions.parquet",
+      "runtime/origin_innovation/extraction/dev_labels.parquet",
+      "runtime/origin_innovation/extraction/dev_features.parquet"
+    ],
+    "project_inputs": [
+      "research/episodic_release_adapter/protocol.md",
+      "research/episodic_release_adapter/fit.py",
+      "research/episodic_release_adapter/episodes.py",
+      "research/episodic_release_adapter/predict.py",
+      "research/origin_innovation/extract.py",
+      "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py",
+      "runtime/role_priority/champion_huber_final.pt",
+      "data/cache/leading_reference/split.json",
+      "runtime/episodic_release_adapter/fit/fit.json",
+      "runtime/episodic_release_adapter/fit/mean_support.pt",
+      "runtime/episodic_release_adapter/fit/observed_support.pt",
+      "data/raw/train/input_2023_w17.csv",
+      "data/raw/train/input_2023_w18.csv"
+    ],
+    "raw_inputs_sha256": {
+      "input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2"
+    },
+    "observations_sha256": "bdacfa984fc129845cf3179f0bcc13782aa2a0f4b4871417263a1bef7932ad0c",
+    "forecasts_sha256": "63d226ec2d973a864e54024179b61c079ef3a943a17c5f936876153bdd2e4a96",
+    "source_sha256": "b7b0a5c7d6509f59ee640a353a7dcfaae6890c15f2ee0727ebac2b3e040840d5",
+    "plays": 1559,
+    "rows": 62758,
+    "costs": {
+      "mean_support": {
+        "seconds": 0.0305410735309124,
+        "max_shuffled_difference_yards": 7.450580596923828e-09,
+        "max_solo_difference_yards": 1.4901161193847656e-08,
+        "rms_state": 0.001180916908197105,
+        "rms_correction_yards": 0.026941025629639626,
+        "no_support_fallback_exact": true
+      },
+      "observed_support": {
+        "seconds": 0.029217641800642014,
+        "max_shuffled_difference_yards": 1.1175870895385742e-08,
+        "max_solo_difference_yards": 2.9802322387695312e-08,
+        "rms_state": 0.025226294994354248,
+        "rms_correction_yards": 0.02968139573931694,
+        "no_support_fallback_exact": true
+      }
+    },
+    "wall_seconds": 65.20095374807715
+  },
+  "scores": {
+    "all": {
+      "rows": 62758,
+      "rmse_yards": {
+        "champion": 0.47903334227097266,
+        "mean_support": 0.4783669427554081,
+        "observed_support": 0.4786748169557567,
+        "same_weights_mean": 0.47817858390053136
+      }
+    },
+    "defenders": {
+      "rows": 44792,
+      "rmse_yards": {
+        "champion": 0.5258316890491025,
+        "mean_support": 0.5252465896917456,
+        "observed_support": 0.5256460140352825,
+        "same_weights_mean": 0.5251082184923601
+      }
+    },
+    "receivers": {
+      "rows": 17966,
+      "rmse_yards": {
+        "champion": 0.33500722398588395,
+        "mean_support": 0.33396769608142246,
+        "observed_support": 0.33394186309928775,
+        "same_weights_mean": 0.33356768320939284
+      }
+    },
+    "first_second": {
+      "rows": 46160,
+      "rmse_yards": {
+        "champion": 0.1569933881023933,
+        "mean_support": 0.15687205923888295,
+        "observed_support": 0.15696453031263857,
+        "same_weights_mean": 0.1568823398033727
+      }
+    },
+    "after_one_second": {
+      "rows": 16598,
+      "rmse_yards": {
+        "champion": 0.893927275336806,
+        "mean_support": 0.892636276426065,
+        "observed_support": 0.8932149217161136,
+        "same_weights_mean": 0.8922495748566986
+      }
+    },
+    "defenders_first_second": {
+      "rows": 32260,
+      "rmse_yards": {
+        "champion": 0.1676291585781533,
+        "mean_support": 0.16744133223722685,
+        "observed_support": 0.16752757151610828,
+        "same_weights_mean": 0.1674524268483245
+      }
+    },
+    "defenders_after_one_second": {
+      "rows": 12532,
+      "rmse_yards": {
+        "champion": 0.9570429815295027,
+        "mean_support": 0.9559786557301946,
+        "observed_support": 0.9567241555959616,
+        "same_weights_mean": 0.9557019169712048
+      }
+    },
+    "receivers_first_second": {
+      "rows": 13900,
+      "rmse_yards": {
+        "champion": 0.12897242322995944,
+        "mean_support": 0.12904839419930605,
+        "observed_support": 0.12916198470090298,
+        "same_weights_mean": 0.12905648579376305
+      }
+    },
+    "receivers_after_one_second": {
+      "rows": 4066,
+      "rmse_yards": {
+        "champion": 0.6625960459732996,
+        "mean_support": 0.6602224919526181,
+        "observed_support": 0.6600888060469577,
+        "same_weights_mean": 0.6593229363000487
+      }
+    }
+  },
+  "paired_game_gains": {
+    "observed_support_vs_mean_support": {
+      "improvement_yards": -0.00030787420034861235,
+      "ci95_low_yards": -0.001144062368109816,
+      "ci95_high_yards": 0.0007103009926392593,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 13,
+      "ties": 0,
+      "losses": 19
+    },
+    "observed_support_vs_champion": {
+      "improvement_yards": 0.00035852531521596287,
+      "ci95_low_yards": -0.0008740276951339901,
+      "ci95_high_yards": 0.0016856631378223531,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 17,
+      "ties": 0,
+      "losses": 15
+    },
+    "mean_support_vs_champion": {
+      "improvement_yards": 0.0006663995155645752,
+      "ci95_low_yards": -0.0004143893921171468,
+      "ci95_high_yards": 0.0018860633681408382,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 18,
+      "ties": 0,
+      "losses": 14
+    },
+    "observed_support_vs_same_weights_mean": {
+      "improvement_yards": -0.0004962330552253369,
+      "ci95_low_yards": -0.0013449431021939407,
+      "ci95_high_yards": 0.0004485109092992786,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 11,
+      "ties": 0,
+      "losses": 21
+    }
+  },
+  "target_yards": 0.45,
+  "raw_sha256": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "independent_input_max_abs_deltas_yards": {
+    "release": 0.0,
+    "direct": 0.0,
+    "earlier": 0.0,
+    "suffix_support": 0.0
+  },
+  "game_totals_sha256": "8bc49f0177d73ac75f7f3801a3f7b2bad06243f4ddd786c6cd030bcc12eb3afb",
+  "source_champion_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "source_normalization_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "scoring_script_sha256": "2475d45d8fc3b3e82a73d6e9cd93dd1b3c9de835917291eb4cb754aaecca03a3",
+  "software": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  },
+  "python": "3.13.11"
+}
