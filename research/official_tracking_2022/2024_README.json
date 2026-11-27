@@ -1,0 +1,12 @@
+{
+  "edition": "2024",
+  "slug": "nfl-big-data-bowl-2024",
+  "file": "README",
+  "operation": "download",
+  "sdk": "2.2.5",
+  "state": "failed",
+  "error_type": "HTTPError",
+  "http_status": 403,
+  "reason": "HTTP 403 access denied; cause unconfirmed; no agreement accepted",
+  "finished_utc": "2026-11-27T15:58:20.897662+00:00"
+}

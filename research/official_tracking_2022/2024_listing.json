@@ -1,0 +1,17 @@
+{
+  "edition": "2024",
+  "slug": "nfl-big-data-bowl-2024",
+  "sdk": "2.2.5",
+  "started_utc": "2026-11-27T15:57:38.434530+00:00",
+  "operation": "list",
+  "file": null,
+  "files": [
+    {
+      "name": "README",
+      "bytes_listed": 78,
+      "created": "2025-08-14 17:08:34.062000"
+    }
+  ],
+  "state": "complete",
+  "finished_utc": "2026-11-27T15:57:39.417533+00:00"
+}

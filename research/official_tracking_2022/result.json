@@ -1,0 +1,54 @@
+{
+  "state": "blocked_at_official_file_access",
+  "editions": {
+    "2024": {
+      "listing": "2024_listing.json",
+      "download": "2024_README.json",
+      "source_rules_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2024/rules",
+      "source_schema_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2024/data",
+      "documented_example_game_id": "2022091101",
+      "example_id_source": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2024/discussion/448035",
+      "example_id_matches": {
+        "training": 0,
+        "validation": 0
+      }
+    },
+    "2025": {
+      "listing": "2025_listing.json",
+      "download": "2025_README.json",
+      "source_rules_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2025/rules",
+      "source_schema_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2025/data",
+      "documented_example_game_id": "2022091808",
+      "example_id_source": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2025/discussion/543119",
+      "example_id_matches": {
+        "training": 0,
+        "validation": 0
+      }
+    }
+  },
+  "source_terms": "Section 7.A limits use to non-commercial purposes, including the respective competition and academic research/education. Section 7.B restricts disclosure to people outside the competition. No express 2026 prize-competition clearance verified.",
+  "destination_requirements_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-prediction/overview/timeline",
+  "access_denial_cause": "unconfirmed",
+  "official_tracking_csvs_listed": 0,
+  "file_payload_bytes_saved": 0,
+  "verified_additional_player_frames": 0,
+  "measured_ball_destinations": null,
+  "valid_release_to_arrival_plays": null,
+  "historical_target_player_count": null,
+  "full_source_game_id_intersection_with_training": null,
+  "full_source_game_id_intersection_with_development": null,
+  "split_manifest_sha256": "c0c979e0572556c80ade0f72bff93551b122d3b1900e326a132ab0989d6ea48a",
+  "current_split_game_counts": {
+    "training": 240,
+    "validation": 32
+  },
+  "consent_actions": 0,
+  "model_fits": 0,
+  "file_or_code_sha256": {
+    "2024_listing.json": "07df172578e60a6b2598387420a2497f989103adf7aacfaa9ac4e2354b0aaf86",
+    "2024_README.json": "1875cc605a946a7bb30fbc9f01485a9c84546124c6561b24c1e2d2e955a5ac02",
+    "2025_listing.json": "6b7e3cd564f863c7fa5311eef5effc6a780222ec1bbc8b867556407b93223c20",
+    "2025_README.json": "531d2d20f0faa59fdd6109f239d6659fe4cbedd510e6ae0701d89592de4b22b8",
+    "probe.py": "062d9d2f5cfc4969fa7cb3e53a5916ec59ba0479fab67970bb03967b66502728"
+  }
+}
