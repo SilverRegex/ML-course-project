@@ -1,0 +1,27 @@
+1/196 matched augmented batches, 0.8s
+10/196 matched augmented batches, 6.1s
+20/196 matched augmented batches, 12.2s
+30/196 matched augmented batches, 18.2s
+40/196 matched augmented batches, 24.2s
+50/196 matched augmented batches, 30.1s
+60/196 matched augmented batches, 36.0s
+70/196 matched augmented batches, 41.9s
+80/196 matched augmented batches, 47.9s
+90/196 matched augmented batches, 53.9s
+100/196 matched augmented batches, 59.9s
+110/196 matched augmented batches, 65.9s
+120/196 matched augmented batches, 71.8s
+130/196 matched augmented batches, 77.8s
+140/196 matched augmented batches, 83.7s
+150/196 matched augmented batches, 89.7s
+160/196 matched augmented batches, 95.7s
+170/196 matched augmented batches, 101.6s
+180/196 matched augmented batches, 107.7s
+190/196 matched augmented batches, 113.6s
+196/196 matched augmented batches, 117.2s
+Calibration complete; beginning frozen development scoring.
+midpoint_source 2.1138609478323764
+midpoint_calibrated 1.5176637021078672
+huber_source 0.47903334257242386
+huber_calibrated 0.4807407865673349
+PASS {'midpoint_source': 2.1138609478323764, 'midpoint_calibrated': 1.5176637021078672, 'huber_source': 0.47903334257242386, 'huber_calibrated': 0.4807407865673349}

@@ -1,0 +1,270 @@
+{
+  "protocol_sha256": "14b0ddefc157292a0b8029a0a8ab0b05ca4ae406b2551b2b1533cf02c382557b",
+  "script_sha256": "bd7b1d9df87fe5c4b0bf4ca7eaa433114ac9b7dfdb3cc24c6b019a19589c0b43",
+  "software": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3"
+  },
+  "source_checkpoints": {
+    "midpoint": [
+      "runtime/weight_interpolation/midpoint/model.pt",
+      "957f38f7ecaf11bfa1a7dcfdbe11b64049f3cc9b91b3ecba9e85773849548f4a"
+    ],
+    "huber": [
+      "runtime/role_priority/champion_huber_final.pt",
+      "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c"
+    ]
+  },
+  "split_sha256": "d15003dd4e0f0648ae03092247cff70a6dd62e38a3004abcfb47663e3fe488bd",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "normalization_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "raw_sha256": {
+    "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "resources": {
+    "cpu_only": true,
+    "threads_per_model": 6,
+    "models_parallel": 2,
+    "loader_workers": 2
+  },
+  "calibration": {
+    "seed": 0,
+    "pass_number": 120,
+    "batch_size": 64,
+    "batches": 196,
+    "plays": 12544,
+    "shift_counts": {
+      "0": 4717,
+      "1": 1193,
+      "2": 1066,
+      "3": 1063,
+      "4": 929,
+      "5": 758,
+      "6": 668,
+      "7": 522,
+      "8": 423,
+      "9": 325,
+      "10": 256,
+      "11": 174,
+      "12": 144,
+      "13": 107,
+      "14": 71,
+      "15": 54,
+      "16": 21,
+      "17": 23,
+      "18": 10,
+      "19": 20
+    },
+    "augmented_input_sha256": "c284556e52b138850711af91db00dbb34747003ebf9b4f5013776cb75c30252e",
+    "index_order_sha256": "534040f86ce0e14ed152f53ac2e89348bf994bacc7f64186c6d5685f9f3fc55c",
+    "paired_wall_seconds": 117.23627047613263,
+    "augmentation": {
+      "frame_shift_rate": 0.675,
+      "max_shift_size": 20,
+      "angle_uni_rate": 0.5,
+      "angle_std_rate": 0.0,
+      "angle_std": 1.0,
+      "flipud_rate": 0.5,
+      "x_bias_std": 1.0,
+      "y_bias_std": 1.5
+    },
+    "models": {
+      "midpoint": {
+        "forward_wall_seconds": 107.06011569872499,
+        "changed_tensors": [
+          "feature_stem.1.running_mean",
+          "feature_stem.1.running_var",
+          "head.model.0.block.block.0.running_mean",
+          "head.model.0.block.block.0.running_var",
+          "head.model.0.block.block.3.running_mean",
+          "head.model.0.block.block.3.running_var",
+          "head.model.1.block.block.0.running_mean",
+          "head.model.1.block.block.0.running_var",
+          "head.model.1.block.block.3.running_mean",
+          "head.model.1.block.block.3.running_var",
+          "merge_layer.1.running_mean",
+          "merge_layer.1.running_var",
+          "merge_layer.2.block.block.0.running_mean",
+          "merge_layer.2.block.block.0.running_var",
+          "merge_layer.2.block.block.3.running_mean",
+          "merge_layer.2.block.block.3.running_var",
+          "merge_layer.3.block.block.0.running_mean",
+          "merge_layer.3.block.block.0.running_var",
+          "merge_layer.3.block.block.3.running_mean",
+          "merge_layer.3.block.block.3.running_var",
+          "merge_layer.4.running_mean",
+          "merge_layer.4.running_var",
+          "sequence_stem.blocks.0.block.0.running_mean",
+          "sequence_stem.blocks.0.block.0.running_var",
+          "sequence_stem.blocks.0.block.3.running_mean",
+          "sequence_stem.blocks.0.block.3.running_var",
+          "sequence_stem.blocks.1.block.0.running_mean",
+          "sequence_stem.blocks.1.block.0.running_var",
+          "sequence_stem.blocks.1.block.3.running_mean",
+          "sequence_stem.blocks.1.block.3.running_var",
+          "sequence_stem.blocks.2.block.0.running_mean",
+          "sequence_stem.blocks.2.block.0.running_var",
+          "sequence_stem.blocks.2.block.3.running_mean",
+          "sequence_stem.blocks.2.block.3.running_var"
+        ],
+        "pooled_entries_per_channel": {
+          "sequence_stem.blocks.0.block.0": 4967424,
+          "sequence_stem.blocks.0.block.3": 4415488,
+          "sequence_stem.blocks.1.block.0": 3863552,
+          "sequence_stem.blocks.1.block.3": 3311616,
+          "sequence_stem.blocks.2.block.0": 2759680,
+          "sequence_stem.blocks.2.block.3": 2207744,
+          "feature_stem.1": 275968,
+          "merge_layer.1": 275968,
+          "merge_layer.2.block.block.0": 275968,
+          "merge_layer.2.block.block.3": 275968,
+          "merge_layer.3.block.block.0": 275968,
+          "merge_layer.3.block.block.3": 275968,
+          "merge_layer.4": 275968,
+          "head.model.0.block.block.0": 13246464,
+          "head.model.0.block.block.3": 13246464,
+          "head.model.1.block.block.0": 13246464,
+          "head.model.1.block.block.3": 13246464
+        },
+        "buffer_sha256": "e65dc474d239e633089ce76e24cb87081ad8960c100897a3cbaa9f5b1baafb70",
+        "source_replay_max_coordinate_difference_yards": 1.7654580943826659e-06,
+        "source_parquet_sha256": "3d57248eb814964acb18c87b4ca817256bc5cf9b76d55565d0fac50c63b4533d"
+      },
+      "huber": {
+        "forward_wall_seconds": 116.37671673297882,
+        "changed_tensors": [
+          "feature_stem.1.running_mean",
+          "feature_stem.1.running_var",
+          "head.model.0.block.block.0.running_mean",
+          "head.model.0.block.block.0.running_var",
+          "head.model.0.block.block.3.running_mean",
+          "head.model.0.block.block.3.running_var",
+          "head.model.1.block.block.0.running_mean",
+          "head.model.1.block.block.0.running_var",
+          "head.model.1.block.block.3.running_mean",
+          "head.model.1.block.block.3.running_var",
+          "merge_layer.1.running_mean",
+          "merge_layer.1.running_var",
+          "merge_layer.2.block.block.0.running_mean",
+          "merge_layer.2.block.block.0.running_var",
+          "merge_layer.2.block.block.3.running_mean",
+          "merge_layer.2.block.block.3.running_var",
+          "merge_layer.3.block.block.0.running_mean",
+          "merge_layer.3.block.block.0.running_var",
+          "merge_layer.3.block.block.3.running_mean",
+          "merge_layer.3.block.block.3.running_var",
+          "merge_layer.4.running_mean",
+          "merge_layer.4.running_var",
+          "sequence_stem.blocks.0.block.0.running_mean",
+          "sequence_stem.blocks.0.block.0.running_var",
+          "sequence_stem.blocks.0.block.3.running_mean",
+          "sequence_stem.blocks.0.block.3.running_var",
+          "sequence_stem.blocks.1.block.0.running_mean",
+          "sequence_stem.blocks.1.block.0.running_var",
+          "sequence_stem.blocks.1.block.3.running_mean",
+          "sequence_stem.blocks.1.block.3.running_var",
+          "sequence_stem.blocks.2.block.0.running_mean",
+          "sequence_stem.blocks.2.block.0.running_var",
+          "sequence_stem.blocks.2.block.3.running_mean",
+          "sequence_stem.blocks.2.block.3.running_var"
+        ],
+        "pooled_entries_per_channel": {
+          "sequence_stem.blocks.0.block.0": 4967424,
+          "sequence_stem.blocks.0.block.3": 4415488,
+          "sequence_stem.blocks.1.block.0": 3863552,
+          "sequence_stem.blocks.1.block.3": 3311616,
+          "sequence_stem.blocks.2.block.0": 2759680,
+          "sequence_stem.blocks.2.block.3": 2207744,
+          "feature_stem.1": 275968,
+          "merge_layer.1": 275968,
+          "merge_layer.2.block.block.0": 275968,
+          "merge_layer.2.block.block.3": 275968,
+          "merge_layer.3.block.block.0": 275968,
+          "merge_layer.3.block.block.3": 275968,
+          "merge_layer.4": 275968,
+          "head.model.0.block.block.0": 13246464,
+          "head.model.0.block.block.3": 13246464,
+          "head.model.1.block.block.0": 13246464,
+          "head.model.1.block.block.3": 13246464
+        },
+        "buffer_sha256": "825930181f97456ac58ddff32151686f94d7922234976bb44e9b893517fb4b93",
+        "source_replay_max_coordinate_difference_yards": 1.9000549116299226e-06,
+        "source_parquet_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae"
+      }
+    }
+  },
+  "validation": {
+    "weeks": [
+      17,
+      18
+    ],
+    "plays": 1559,
+    "games": 32,
+    "player_frames": 62758,
+    "scored_coordinates": 125516,
+    "replay_seconds": {
+      "midpoint_source": 10.321219712495804,
+      "midpoint_calibrated": 11.214936275035143,
+      "huber_source": 10.333248376846313,
+      "huber_calibrated": 10.642637748271227
+    }
+  },
+  "pooled_coordinate_rmse_yards": {
+    "midpoint_source": 2.1138609478323764,
+    "midpoint_calibrated": 1.5176637021078672,
+    "huber_source": 0.47903334257242386,
+    "huber_calibrated": 0.4807407865673349
+  },
+  "paired_whole_game_intervals": {
+    "midpoint_calibrated_over_huber_source": {
+      "improvement_yards": -1.0386303595354434,
+      "ci95_low_yards": -1.102647316200602,
+      "ci95_high_yards": -0.9696000263514315,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 0
+    },
+    "midpoint_calibrated_over_midpoint_source": {
+      "improvement_yards": 0.5961972457245093,
+      "ci95_low_yards": 0.5608952715130985,
+      "ci95_high_yards": 0.6274096220686999,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 32
+    },
+    "midpoint_calibrated_over_huber_calibrated": {
+      "improvement_yards": -1.0369229155405324,
+      "ci95_low_yards": -1.1020618856341713,
+      "ci95_high_yards": -0.9674758800323088,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 0
+    },
+    "huber_calibrated_over_huber_source": {
+      "improvement_yards": -0.0017074439949110176,
+      "ci95_low_yards": -0.00277806886423161,
+      "ci95_high_yards": -0.0006956583135432975,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 8
+    }
+  },
+  "paired_gain_interaction": {
+    "midpoint_minus_huber_calibration_gain_yards": 0.5979046897194202,
+    "ci95_yards": [
+      0.562221362035253,
+      0.6286980667913405
+    ]
+  },
+  "meets_practical_gain_vs_original_huber": false,
+  "total_wall_seconds": 165.97590728849173,
+  "predictions_sha256": "99d2cdbbc3e201e3b306dc8e9f636bb42857466537daf61e83c84fa456c42149",
+  "games_sha256": "3273dedaf60878d9693421543c106159132fd185bda12a5c12d40554d0d890eb"
+}
