@@ -1,0 +1,18 @@
+{
+  "split_sha256": "c0c979e0572556c80ade0f72bff93551b122d3b1900e326a132ab0989d6ea48a",
+  "manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+  "conditions": "Retained training weeks 1\u201316 only; one row per forecast defender per play; native 10 Hz coordinates.",
+  "definition": "First of two consecutive future frames with chord speed >=2 yards/s and heading >=35 degrees from final pre-pass chord, using 2- or 3-frame chords. Zero means no detected event before censoring at end of available targets.",
+  "training_plays": 12544,
+  "all_defender_tracks": 28437,
+  "tracks_beyond_one_second": 15229,
+  "comparable_long_tracks": 13790,
+  "two_frame_events": 7051,
+  "three_frame_events": 7092,
+  "either_event": 7251,
+  "both_event": 6892,
+  "event_jaccard": 0.9504895876430837,
+  "within_two_frames_given_both": 0.9947765525246662,
+  "within_two_frames_given_either": 0.9455247552061785,
+  "scope": "Joint eligibility requires >=2 yards/s at release with both chords. This measures definition sensitivity, not reaction time, causality, forecastability or scoring gain."
+}
