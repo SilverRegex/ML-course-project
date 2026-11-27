@@ -1,0 +1,13 @@
+{
+  "competition": "nfl-big-data-bowl-2023",
+  "file": "games.csv",
+  "listing_sha256": "d3b317d793a8e052aa748d792c22cca579e7ceaabf69630596edd9760e9a22dd",
+  "sdk": "2.2.5",
+  "listed_bytes": 6737,
+  "utc": "2026-11-27T16:42:13.540116+00:00",
+  "source": "Official Kaggle API; no rules agreement",
+  "state": "unavailable",
+  "error_type": "HTTPError",
+  "http_status": 403,
+  "reason": "HTTP 403 access denied; cause unconfirmed; no agreement accepted"
+}

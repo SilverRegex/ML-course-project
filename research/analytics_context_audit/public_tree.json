@@ -1,0 +1,951 @@
+{
+  "sha": "a08c29fdceeae973eee0c151f4014cc2e3cd066a",
+  "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/a08c29fdceeae973eee0c151f4014cc2e3cd066a",
+  "tree": [
+    {
+      "path": ".DS_Store",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba6b91d9b388605f29ab8f98527afeba951ad7d4",
+      "size": 6148,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/ba6b91d9b388605f29ab8f98527afeba951ad7d4"
+    },
+    {
+      "path": ".RDataTmp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78f1741a99f288d0676bbfd2c987f75e567142d3",
+      "size": 9895946,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/78f1741a99f288d0676bbfd2c987f75e567142d3"
+    },
+    {
+      "path": ".RDataTmp1",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a87f6fde809cc7aa1eacf0c3bf4057ba908ccd08",
+      "size": 7979018,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/a87f6fde809cc7aa1eacf0c3bf4057ba908ccd08"
+    },
+    {
+      "path": ".RDataTmp2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c13bea95cd0c6d4c88e3db6c0c61bb229b81f788",
+      "size": 8617994,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/c13bea95cd0c6d4c88e3db6c0c61bb229b81f788"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5eec6e115cdf16611be455f41fa3dcc1597495f6",
+      "size": 70,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/5eec6e115cdf16611be455f41fa3dcc1597495f6"
+    },
+    {
+      "path": "Before_After_BYE_Movement.qmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "584ac1430ff92e852bf825ee106b24eeed69b431",
+      "size": 60212,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/584ac1430ff92e852bf825ee106b24eeed69b431"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b255c2a4ed2531823519e6482df25b21517be369",
+      "size": 5022,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/b255c2a4ed2531823519e6482df25b21517be369"
+    },
+    {
+      "path": "Results_ADOT.qmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "384762bccb477facb24f8365a45aa72360ccff51",
+      "size": 6599,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/384762bccb477facb24f8365a45aa72360ccff51"
+    },
+    {
+      "path": "Results_Formation_Vs_Coverage.qmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ea6764e278da6f8710d7acf65c582ab6f21382d",
+      "size": 11746,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/6ea6764e278da6f8710d7acf65c582ab6f21382d"
+    },
+    {
+      "path": "Results_Separation_Analysis.qmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eec4cb67fa0801286f97b4887edcd7e12d80425a",
+      "size": 12483,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/eec4cb67fa0801286f97b4887edcd7e12d80425a"
+    },
+    {
+      "path": "Timezones.qmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "195c0769ca4c932cf506cd5dc03729555768dac8",
+      "size": 3399,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/195c0769ca4c932cf506cd5dc03729555768dac8"
+    },
+    {
+      "path": "_quarto.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b89caf3127ef8f536df34966442192de109e7fb1",
+      "size": 696,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/b89caf3127ef8f536df34966442192de109e7fb1"
+    },
+    {
+      "path": "conclusion.qmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a31263ca7f3b279cb19dc71c2d6c61bfc2dbf60b",
+      "size": 1754,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/a31263ca7f3b279cb19dc71c2d6c61bfc2dbf60b"
+    },
+    {
+      "path": "data.qmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a437deca65acda3aac76097e7a6781319756123",
+      "size": 7797,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/1a437deca65acda3aac76097e7a6781319756123"
+    },
+    {
+      "path": "data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bf1bf97c4f112505aa4864483308b0754c512619",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/bf1bf97c4f112505aa4864483308b0754c512619"
+    },
+    {
+      "path": "data/.DS_Store",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcdf81a50c9d300577c2954438975b0a12942d15",
+      "size": 6148,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/dcdf81a50c9d300577c2954438975b0a12942d15"
+    },
+    {
+      "path": "data/2023NFLSCORES.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bc5fcdfc5f38deb37402c84f8b4a39067e05414",
+      "size": 4499,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/9bc5fcdfc5f38deb37402c84f8b4a39067e05414"
+    },
+    {
+      "path": "data/supplementary_data.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df9ecb4a99c464c279f42b4e67d770443e4f0e67",
+      "size": 7763752,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/df9ecb4a99c464c279f42b4e67d770443e4f0e67"
+    },
+    {
+      "path": "data/train",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "32485b66d4847faae4cb613262b1160a61dcf797",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/32485b66d4847faae4cb613262b1160a61dcf797"
+    },
+    {
+      "path": "data/train/input_2023_w01.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edbf59d36ca1a3cd9cc08f91f5fa2ac41236f44c",
+      "size": 48950314,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/edbf59d36ca1a3cd9cc08f91f5fa2ac41236f44c"
+    },
+    {
+      "path": "data/train/input_2023_w02.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bc3cb4284db1c832dc85d30e6fcea18f566a0b3",
+      "size": 49485029,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/6bc3cb4284db1c832dc85d30e6fcea18f566a0b3"
+    },
+    {
+      "path": "data/train/input_2023_w03.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85a82512f8f11f4a77098194dc37661af02952c4",
+      "size": 51062128,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/85a82512f8f11f4a77098194dc37661af02952c4"
+    },
+    {
+      "path": "data/train/input_2023_w04.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ba0e84e62043a77ca3dd39c33a64a85072bcd63",
+      "size": 46685806,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/8ba0e84e62043a77ca3dd39c33a64a85072bcd63"
+    },
+    {
+      "path": "data/train/input_2023_w05.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0cc91354bfff1d0fc7b6656a55395b59f7e0b54",
+      "size": 43574971,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/a0cc91354bfff1d0fc7b6656a55395b59f7e0b54"
+    },
+    {
+      "path": "data/train/input_2023_w06.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0473154e60ef262573f952dea9dff3bacb7143c9",
+      "size": 46320079,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/0473154e60ef262573f952dea9dff3bacb7143c9"
+    },
+    {
+      "path": "data/train/input_2023_w07.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec8868109d412a4f236e83dfc3828f50832ef627",
+      "size": 39972688,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/ec8868109d412a4f236e83dfc3828f50832ef627"
+    },
+    {
+      "path": "data/train/input_2023_w08.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "807d4d16988668ca5dac9c728b1ea7a64bbec748",
+      "size": 48114622,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/807d4d16988668ca5dac9c728b1ea7a64bbec748"
+    },
+    {
+      "path": "data/train/input_2023_w09.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5458f129e96c42ced36393bbc67846808ed38e0",
+      "size": 43224522,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/f5458f129e96c42ced36393bbc67846808ed38e0"
+    },
+    {
+      "path": "data/train/input_2023_w10.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e590cbc619db039b9d00b4059a95ed7bbd19c04b",
+      "size": 44660215,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/e590cbc619db039b9d00b4059a95ed7bbd19c04b"
+    },
+    {
+      "path": "data/train/input_2023_w11.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8935dfeb8242e47229ee3e4da3c3f26cc2d83ab2",
+      "size": 41687928,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/8935dfeb8242e47229ee3e4da3c3f26cc2d83ab2"
+    },
+    {
+      "path": "data/train/input_2023_w12.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b880da81c8ff8eb652cb3877ca1bfaab9ff7bfd8",
+      "size": 50591754,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/b880da81c8ff8eb652cb3877ca1bfaab9ff7bfd8"
+    },
+    {
+      "path": "data/train/input_2023_w13.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13de852f97d641f417fa2310c7387010687c3e7d",
+      "size": 40083483,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/13de852f97d641f417fa2310c7387010687c3e7d"
+    },
+    {
+      "path": "data/train/input_2023_w14.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16a25eb173e70f6a66fb962af14986f221870e8d",
+      "size": 48010868,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/16a25eb173e70f6a66fb962af14986f221870e8d"
+    },
+    {
+      "path": "data/train/input_2023_w15.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b9e66383d03e09ef3e898019ada6ece374ac865",
+      "size": 48234805,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/2b9e66383d03e09ef3e898019ada6ece374ac865"
+    },
+    {
+      "path": "data/train/input_2023_w16.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5143231effc13f60c9be52d747ee2e1f6ffd8a02",
+      "size": 54152852,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/5143231effc13f60c9be52d747ee2e1f6ffd8a02"
+    },
+    {
+      "path": "data/train/input_2023_w17.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcbcb0cba5b897aa0899fed23a27c0eb153201cd",
+      "size": 47524865,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/dcbcb0cba5b897aa0899fed23a27c0eb153201cd"
+    },
+    {
+      "path": "data/train/input_2023_w18.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2edcab47dc8f14948563d1522409c37923a339e0",
+      "size": 43583927,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/2edcab47dc8f14948563d1522409c37923a339e0"
+    },
+    {
+      "path": "data/train/output_2023_w01.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ee9f703d3d38da53a3d0f144dbb2b7f6e9f0f06",
+      "size": 1149693,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/2ee9f703d3d38da53a3d0f144dbb2b7f6e9f0f06"
+    },
+    {
+      "path": "data/train/output_2023_w02.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4fce00fb89ef0e9f1ad86a2a85e4b6c2b80c0e9",
+      "size": 1151878,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/a4fce00fb89ef0e9f1ad86a2a85e4b6c2b80c0e9"
+    },
+    {
+      "path": "data/train/output_2023_w03.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1981764c4bdbab912d6b143c1e83a0e6c895e366",
+      "size": 1290818,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/1981764c4bdbab912d6b143c1e83a0e6c895e366"
+    },
+    {
+      "path": "data/train/output_2023_w04.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b69a026583b68c865a5f4c9413b519572dcf3c34",
+      "size": 1079548,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/b69a026583b68c865a5f4c9413b519572dcf3c34"
+    },
+    {
+      "path": "data/train/output_2023_w05.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60a9b10d068e702b556b061fd0e502344984f48e",
+      "size": 1049295,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/60a9b10d068e702b556b061fd0e502344984f48e"
+    },
+    {
+      "path": "data/train/output_2023_w06.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20177d51c8bf698cf5777ba4a65f0aba0af0ed76",
+      "size": 1115599,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/20177d51c8bf698cf5777ba4a65f0aba0af0ed76"
+    },
+    {
+      "path": "data/train/output_2023_w07.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bad82a67e6a4ba949f37ad30e698e36c2bc002cf",
+      "size": 982134,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/bad82a67e6a4ba949f37ad30e698e36c2bc002cf"
+    },
+    {
+      "path": "data/train/output_2023_w08.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a2a27021a618c1f1efe23088599c5b93cdef078",
+      "size": 1182503,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/5a2a27021a618c1f1efe23088599c5b93cdef078"
+    },
+    {
+      "path": "data/train/output_2023_w09.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "149efcc99c4824b2c297716c47edc12347856153",
+      "size": 1013617,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/149efcc99c4824b2c297716c47edc12347856153"
+    },
+    {
+      "path": "data/train/output_2023_w10.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1ff4c3c363406eabeb57ea22e3cc9adadb26bd5",
+      "size": 1038748,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/d1ff4c3c363406eabeb57ea22e3cc9adadb26bd5"
+    },
+    {
+      "path": "data/train/output_2023_w11.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3ccfb362406fb8ecb52715e71a4d4f2f8c9204b",
+      "size": 988263,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/a3ccfb362406fb8ecb52715e71a4d4f2f8c9204b"
+    },
+    {
+      "path": "data/train/output_2023_w12.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "726fe11f526daba5a6416d284d8a27187fe414df",
+      "size": 1149533,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/726fe11f526daba5a6416d284d8a27187fe414df"
+    },
+    {
+      "path": "data/train/output_2023_w13.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f83a8f13d7e539d7d657ab6298218bac16534e58",
+      "size": 1058825,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/f83a8f13d7e539d7d657ab6298218bac16534e58"
+    },
+    {
+      "path": "data/train/output_2023_w14.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f565406f772a7942f1b817aaa5fe11c85ec32638",
+      "size": 1178663,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/f565406f772a7942f1b817aaa5fe11c85ec32638"
+    },
+    {
+      "path": "data/train/output_2023_w15.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a3f221aa527a37c102641bafa36a22321a4d55a",
+      "size": 1172906,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/0a3f221aa527a37c102641bafa36a22321a4d55a"
+    },
+    {
+      "path": "data/train/output_2023_w16.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "198fa3a9c6f6c8d0d0a37af124fa2443a3d9ba70",
+      "size": 1306552,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/198fa3a9c6f6c8d0d0a37af124fa2443a3d9ba70"
+    },
+    {
+      "path": "data/train/output_2023_w17.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "466fcda604e2416a1df8982882eabe0585c2418b",
+      "size": 1183218,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/466fcda604e2416a1df8982882eabe0585c2418b"
+    },
+    {
+      "path": "data/train/output_2023_w18.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da9fb8d490a8fdd9e0cd1eb9953a9989d77cf1bc",
+      "size": 1061178,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/da9fb8d490a8fdd9e0cd1eb9953a9989d77cf1bc"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3d71c0fe1d7a597a240bf8b5339f4689d71d6688",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/3d71c0fe1d7a597a240bf8b5339f4689d71d6688"
+    },
+    {
+      "path": "docs/Before_After_BYE_Movement.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95431eb4aa06faa41217ef006858f5ecf9858cfa",
+      "size": 356168,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/95431eb4aa06faa41217ef006858f5ecf9858cfa"
+    },
+    {
+      "path": "docs/Before_After_BYE_Movement_files",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d446e400b1d6a4715422f3f9b1938df4e5363a0d",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/d446e400b1d6a4715422f3f9b1938df4e5363a0d"
+    },
+    {
+      "path": "docs/Before_After_BYE_Movement_files/figure-html",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bb9b71c7e07bd6ad17ea9a1145ece6d19e457f16",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/bb9b71c7e07bd6ad17ea9a1145ece6d19e457f16"
+    },
+    {
+      "path": "docs/Before_After_BYE_Movement_files/figure-html/unnamed-chunk-2-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5723c149ab8fac0a66e593721b0556fff6e962c",
+      "size": 87660,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/c5723c149ab8fac0a66e593721b0556fff6e962c"
+    },
+    {
+      "path": "docs/Before_After_BYE_Movement_files/figure-html/unnamed-chunk-34-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80db37833b90bfe3e70a1246b7d55396bcd3d7a4",
+      "size": 85302,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/80db37833b90bfe3e70a1246b7d55396bcd3d7a4"
+    },
+    {
+      "path": "docs/Before_After_BYE_Movement_files/figure-html/unnamed-chunk-36-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa324c6dd7778b6d79138a8ae77cd36c9905b0b6",
+      "size": 271482,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/fa324c6dd7778b6d79138a8ae77cd36c9905b0b6"
+    },
+    {
+      "path": "docs/Before_After_BYE_Movement_files/figure-html/unnamed-chunk-38-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "947565a1b950127e55e264a3205af24c394085d5",
+      "size": 84416,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/947565a1b950127e55e264a3205af24c394085d5"
+    },
+    {
+      "path": "docs/Results_ADOT.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fbcc33a9cbbc8820a05dd6979e2e7f87c4b96b5",
+      "size": 53833,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/3fbcc33a9cbbc8820a05dd6979e2e7f87c4b96b5"
+    },
+    {
+      "path": "docs/Results_ADOT_files",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ee7849e43fe2f24a9cb861887cd98cc4ac6fb1a7",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/ee7849e43fe2f24a9cb861887cd98cc4ac6fb1a7"
+    },
+    {
+      "path": "docs/Results_ADOT_files/figure-html",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8bf576384d1be4640d337347c6dd47c37651c108",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/8bf576384d1be4640d337347c6dd47c37651c108"
+    },
+    {
+      "path": "docs/Results_ADOT_files/figure-html/unnamed-chunk-2-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6410074f804e96c334e03255578233c9780c6b3",
+      "size": 137549,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/b6410074f804e96c334e03255578233c9780c6b3"
+    },
+    {
+      "path": "docs/Results_Formation_Vs_Coverage.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aeb3002c6415760d71aa36b7c7249cff878e9f5f",
+      "size": 70142,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/aeb3002c6415760d71aa36b7c7249cff878e9f5f"
+    },
+    {
+      "path": "docs/Results_Formation_Vs_Coverage_files",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d74c5a9eab61a93d39054a5786eaaf0b7d19bc81",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/d74c5a9eab61a93d39054a5786eaaf0b7d19bc81"
+    },
+    {
+      "path": "docs/Results_Formation_Vs_Coverage_files/figure-html",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4e7deef1e8c55d4f2e868b3cdb57fb9625e3e351",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/4e7deef1e8c55d4f2e868b3cdb57fb9625e3e351"
+    },
+    {
+      "path": "docs/Results_Formation_Vs_Coverage_files/figure-html/unnamed-chunk-2-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d43aad5ed214521307fccbd8912b8b59f3e0cee",
+      "size": 508133,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/8d43aad5ed214521307fccbd8912b8b59f3e0cee"
+    },
+    {
+      "path": "docs/Results_Formation_Vs_Coverage_files/figure-html/unnamed-chunk-3-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56610af09363ae8fb7ea200e67ec428bcda1e826",
+      "size": 254606,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/56610af09363ae8fb7ea200e67ec428bcda1e826"
+    },
+    {
+      "path": "docs/Results_Formation_Vs_Coverage_files/figure-html/unnamed-chunk-4-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f3e9d659bd56315328132c84371cf24de340ba4",
+      "size": 223246,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/0f3e9d659bd56315328132c84371cf24de340ba4"
+    },
+    {
+      "path": "docs/Results_Separation_Analysis.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb84c80929d24d0a5c2b11687f2ca33a98bcdd8b",
+      "size": 78014,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/fb84c80929d24d0a5c2b11687f2ca33a98bcdd8b"
+    },
+    {
+      "path": "docs/Results_Separation_Analysis_files",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a916409177b2cecd1a091aefa12045a66b7b12aa",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/a916409177b2cecd1a091aefa12045a66b7b12aa"
+    },
+    {
+      "path": "docs/Results_Separation_Analysis_files/figure-html",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2338ae238855089e1861f6925fc6471ec66605bc",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/2338ae238855089e1861f6925fc6471ec66605bc"
+    },
+    {
+      "path": "docs/Results_Separation_Analysis_files/figure-html/unnamed-chunk-1-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92c917c32e8f837479bd20f38b36f4c7a4790791",
+      "size": 148898,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/92c917c32e8f837479bd20f38b36f4c7a4790791"
+    },
+    {
+      "path": "docs/Results_Separation_Analysis_files/figure-html/unnamed-chunk-2-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a587db0b1af0bc9d04cbafbbf272afcef623642",
+      "size": 216221,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/1a587db0b1af0bc9d04cbafbbf272afcef623642"
+    },
+    {
+      "path": "docs/Results_Separation_Analysis_files/figure-html/unnamed-chunk-3-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "698bda64b0e05c98ea19487e23936d52f1a74c92",
+      "size": 141802,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/698bda64b0e05c98ea19487e23936d52f1a74c92"
+    },
+    {
+      "path": "docs/Timezones.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45ae1cda2e147a24176c60f95d4198a995c5a403",
+      "size": 41826,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/45ae1cda2e147a24176c60f95d4198a995c5a403"
+    },
+    {
+      "path": "docs/Timezones_files",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2d3f6f25ee95fd9dfe37f53f7d282281aa3df0e8",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/2d3f6f25ee95fd9dfe37f53f7d282281aa3df0e8"
+    },
+    {
+      "path": "docs/Timezones_files/figure-html",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f9fa3139b63cc89c811382808f48f3de922dde93",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/f9fa3139b63cc89c811382808f48f3de922dde93"
+    },
+    {
+      "path": "docs/Timezones_files/figure-html/unnamed-chunk-1-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "604c09e5d44425af35b2ce26d31f2bbb9391bff2",
+      "size": 98641,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/604c09e5d44425af35b2ce26d31f2bbb9391bff2"
+    },
+    {
+      "path": "docs/conclusion.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4167d404b2ba4ec9b45f8b2c4779c3fa36ce4853",
+      "size": 26690,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/4167d404b2ba4ec9b45f8b2c4779c3fa36ce4853"
+    },
+    {
+      "path": "docs/data.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "501711a513537bfe19473e6c04a3575bb106950c",
+      "size": 58565,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/501711a513537bfe19473e6c04a3575bb106950c"
+    },
+    {
+      "path": "docs/data_files",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "26d6ae06ad62cee87a8930afe72f79b843cb75b3",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/26d6ae06ad62cee87a8930afe72f79b843cb75b3"
+    },
+    {
+      "path": "docs/data_files/figure-html",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1666094a603edff6f6799899a72261e3eceb5c43",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/1666094a603edff6f6799899a72261e3eceb5c43"
+    },
+    {
+      "path": "docs/data_files/figure-html/unnamed-chunk-1-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01fa4117d5db1186a338c1d2470d6e4926bd513d",
+      "size": 94744,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/01fa4117d5db1186a338c1d2470d6e4926bd513d"
+    },
+    {
+      "path": "docs/data_files/figure-html/unnamed-chunk-2-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da274538dd22fb7d5fce4b91c1b8c02d5f1343bd",
+      "size": 113192,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/da274538dd22fb7d5fce4b91c1b8c02d5f1343bd"
+    },
+    {
+      "path": "docs/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "003115d565eaccd67dd928e9f1e6bbdd36f0fad5",
+      "size": 27366,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/003115d565eaccd67dd928e9f1e6bbdd36f0fad5"
+    },
+    {
+      "path": "docs/search.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "898be6c75ecab36ff7cab0a90210992e7e3be28b",
+      "size": 120324,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/898be6c75ecab36ff7cab0a90210992e7e3be28b"
+    },
+    {
+      "path": "docs/site_libs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "44364cf214f64f3517c89047ae4cf9c8a78c476a",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/44364cf214f64f3517c89047ae4cf9c8a78c476a"
+    },
+    {
+      "path": "docs/site_libs/bootstrap",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d989c7c96c4f0c9452fdf7f75b038ce7a2091635",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/d989c7c96c4f0c9452fdf7f75b038ce7a2091635"
+    },
+    {
+      "path": "docs/site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e4ee047322ecee55a228471bb4d87667d56e860",
+      "size": 498080,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/2e4ee047322ecee55a228471bb4d87667d56e860"
+    },
+    {
+      "path": "docs/site_libs/bootstrap/bootstrap-icons.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82b40f57e13c36328902a8a9fa18d1239e7508d3",
+      "size": 99464,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/82b40f57e13c36328902a8a9fa18d1239e7508d3"
+    },
+    {
+      "path": "docs/site_libs/bootstrap/bootstrap-icons.woff",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4fa4f024c2171080ebaf3112fccbf90cdb98479",
+      "size": 180288,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/a4fa4f024c2171080ebaf3112fccbf90cdb98479"
+    },
+    {
+      "path": "docs/site_libs/bootstrap/bootstrap.min.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8f21f703f7bb4e9ab84daca93c9ee1d5358a316",
+      "size": 80668,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/e8f21f703f7bb4e9ab84daca93c9ee1d5358a316"
+    },
+    {
+      "path": "docs/site_libs/clipboard",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8262fae1126a912bf73b1c06c1b0dcf182e178ac",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/8262fae1126a912bf73b1c06c1b0dcf182e178ac"
+    },
+    {
+      "path": "docs/site_libs/clipboard/clipboard.min.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1103f811ed80f17985ecf61e0d50e3359484244f",
+      "size": 9160,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/1103f811ed80f17985ecf61e0d50e3359484244f"
+    },
+    {
+      "path": "docs/site_libs/quarto-html",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "518b7d50fcf1203b94e00b9ed38944c1f1f2e818",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/518b7d50fcf1203b94e00b9ed38944c1f1f2e818"
+    },
+    {
+      "path": "docs/site_libs/quarto-html/anchor.min.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ac814d1e2bf288721fe5f4d9f0aae2a6283903e",
+      "size": 5888,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/5ac814d1e2bf288721fe5f4d9f0aae2a6283903e"
+    },
+    {
+      "path": "docs/site_libs/quarto-html/axe",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "57d8955b357e0c74581ab4a84cd23a514f9726a7",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/57d8955b357e0c74581ab4a84cd23a514f9726a7"
+    },
+    {
+      "path": "docs/site_libs/quarto-html/axe/axe-check.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88080850403606b84fd607e5c760f110f7e7a4f9",
+      "size": 4884,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/88080850403606b84fd607e5c760f110f7e7a4f9"
+    },
+    {
+      "path": "docs/site_libs/quarto-html/popper.min.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3726d728b717eb344760b3db47f7e9b142ed0fb",
+      "size": 20084,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/e3726d728b717eb344760b3db47f7e9b142ed0fb"
+    },
+    {
+      "path": "docs/site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fc5b6793ccedb7c97760e0f88e15842cfaf3f9d",
+      "size": 3678,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/7fc5b6793ccedb7c97760e0f88e15842cfaf3f9d"
+    },
+    {
+      "path": "docs/site_libs/quarto-html/quarto.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84574cacad2348037332537fd3ef61c4ae5d3088",
+      "size": 26885,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/84574cacad2348037332537fd3ef61c4ae5d3088"
+    },
+    {
+      "path": "docs/site_libs/quarto-html/tabsets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1f4022c298a6a78b58297d8bab0d71965c5ac1b8",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/1f4022c298a6a78b58297d8bab0d71965c5ac1b8"
+    },
+    {
+      "path": "docs/site_libs/quarto-html/tabsets/tabsets.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51345d0ed715c5ae4af9ff21bd99e3a81cb9e71f",
+      "size": 2882,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/51345d0ed715c5ae4af9ff21bd99e3a81cb9e71f"
+    },
+    {
+      "path": "docs/site_libs/quarto-html/tippy.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6ae635cb1f82b176c18afa80dfa029c7a536e70",
+      "size": 1409,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/e6ae635cb1f82b176c18afa80dfa029c7a536e70"
+    },
+    {
+      "path": "docs/site_libs/quarto-html/tippy.umd.min.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca292be32b252f9a40e231f3a3e696b2506f7c96",
+      "size": 24033,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/ca292be32b252f9a40e231f3a3e696b2506f7c96"
+    },
+    {
+      "path": "docs/site_libs/quarto-nav",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "868c2d0ac48f64eed099ace02fd2ad44aa0c7c59",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/868c2d0ac48f64eed099ace02fd2ad44aa0c7c59"
+    },
+    {
+      "path": "docs/site_libs/quarto-nav/headroom.min.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b08f1dffbbdae0ace4eb2510b43666c8491546d3",
+      "size": 4570,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/b08f1dffbbdae0ace4eb2510b43666c8491546d3"
+    },
+    {
+      "path": "docs/site_libs/quarto-nav/quarto-nav.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38cc43057bdfaae23727b4b638cf62a7594712c2",
+      "size": 9636,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/38cc43057bdfaae23727b4b638cf62a7594712c2"
+    },
+    {
+      "path": "docs/site_libs/quarto-search",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "244ec82074b7e967c882e1bc4f82deb859d4be0a",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/244ec82074b7e967c882e1bc4f82deb859d4be0a"
+    },
+    {
+      "path": "docs/site_libs/quarto-search/autocomplete.umd.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6090a552e6fac367563a3c1747108b80178cb849",
+      "size": 96397,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/6090a552e6fac367563a3c1747108b80178cb849"
+    },
+    {
+      "path": "docs/site_libs/quarto-search/fuse.min.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adc28356e2f591038d4e691cb5b418d7a490bfb1",
+      "size": 23539,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/adc28356e2f591038d4e691cb5b418d7a490bfb1"
+    },
+    {
+      "path": "docs/site_libs/quarto-search/quarto-search.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d788a9581279377b7798e76c8d79e19cac85ad8c",
+      "size": 37174,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/d788a9581279377b7798e76c8d79e19cac85ad8c"
+    },
+    {
+      "path": "index.qmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b99a4b13b4d4f27b783630847859fb5ea2c2a995",
+      "size": 1220,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/b99a4b13b4d4f27b783630847859fb5ea2c2a995"
+    },
+    {
+      "path": "quarto-edav-template.Rproj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b42a3ccb7fc4dd5520d806d65e507c4968fc3c24",
+      "size": 256,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/b42a3ccb7fc4dd5520d806d65e507c4968fc3c24"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6bc45800d98586dcd208fb04aa91bd8713103f0d",
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/6bc45800d98586dcd208fb04aa91bd8713103f0d"
+    },
+    {
+      "path": "scripts/myscript.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17aa069986170803777e8086bbe32f0366d3ab6e",
+      "size": 39,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/blobs/17aa069986170803777e8086bbe32f0366d3ab6e"
+    }
+  ],
+  "truncated": false
+}

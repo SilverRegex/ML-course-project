@@ -1,0 +1,5 @@
+# Can the 2023 competition edition supply another season of tracking?
+
+The historical game-roster request returned **HTTP 403** through the configured Kaggle SDK. The official listing had named eight weekly files and a game roster, but listing is not evidence of download rights. We received no data and did not request the 127.8 MB week-one tracking file after the roster denial. This concerns the older **2023 competition edition**, not the 2023 NFL season used in the current prediction task. No conclusions about its flight coverage, landing coordinates or license follow from this access check. [Official listing](../leading_sources/historical_metadata/nfl-big-data-bowl-2023.json) · [Sanitized download receipt](games.csv.json).
+
+The bounded acquisition entry point is `research/historical_pass_rush/probe.py games.csv` with the project Python. It refuses an existing attempt and requires official roster access before requesting `week1.csv`. Retry only after a real access-state change. No rule agreement was accepted; no historical example was mixed into training.

@@ -1,0 +1,84 @@
+{
+  "audit_date_local": "2026-11-28",
+  "network": "anonymous public metadata, documentation and one unsuccessful official week-one request",
+  "all_saved_download_response_bytes_including_exploration": 412041,
+  "remote_tracking_payload_bytes": 0,
+  "sources": {
+    "listing.response": {
+      "status": 404,
+      "url": "https://www.kaggle.com/api/v1/competitions/data/list/nfl-big-data-bowl-2026-analytics?pageSize=100",
+      "body_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data.html": {
+      "status": 404,
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics/data",
+      "body_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rules.html": {
+      "status": 404,
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics/rules",
+      "body_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "output_w01.response": {
+      "status": 404,
+      "url": "https://www.kaggle.com/api/v1/competitions/data/download/nfl-big-data-bowl-2026-analytics/train%2Foutput_2023_w01.csv",
+      "body_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nfl.html": {
+      "status": 200,
+      "url": "https://operations.nfl.com/platforms-initiatives/innovation/big-data-bowl/",
+      "body_bytes": 229767,
+      "sha256": "00e332101f87505b7c6118a50466808416dec226c6ebd6dffde9dedb25276c53"
+    },
+    "nfl_tree.json": {
+      "status": 200,
+      "url": "https://api.github.com/repos/nfl-football-ops/Big-Data-Bowl/git/trees/master?recursive=1",
+      "body_bytes": 9072,
+      "sha256": "19cdbe374af8a88b6189760183137e3410cc6175c9010a23dea591eda06f0d4d"
+    },
+    "repo.json": {
+      "status": 200,
+      "url": "https://api.github.com/repos/nfl-football-ops/Big-Data-Bowl",
+      "body_bytes": 6209,
+      "sha256": "8990003715754c2b30b32c4c0e6aa513f27cac80aa1cef376c0d5c8678ab6cfe"
+    },
+    "participant_week_tree.json": {
+      "status": 200,
+      "url": "https://api.github.com/repos/colettak16/AWSxNFL-Big-Data-Bowl/git/trees/main?recursive=1",
+      "body_bytes": 38056,
+      "sha256": "3910409ad5e6884e7f1ed90b4c8350c697d8fd52fcc2acf7c5a62a38db65e3be"
+    },
+    "participant_week_data.qmd": {
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/colettak16/AWSxNFL-Big-Data-Bowl/a08c29fdceeae973eee0c151f4014cc2e3cd066a/data.qmd",
+      "body_bytes": 7797,
+      "sha256": "53c74b798fd299791b86648ac3fc68b5464c85ee55b170a08f39e1194ed77e0f"
+    },
+    "participant_week_index.qmd": {
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/colettak16/AWSxNFL-Big-Data-Bowl/a08c29fdceeae973eee0c151f4014cc2e3cd066a/index.qmd",
+      "body_bytes": 1220,
+      "sha256": "f1e77829088e4a6669c913efc939a522b996fdd33724e3bd17444e58604f535e"
+    },
+    "participant_readme.md": {
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/SIAMSADMAN01/nfl_big_data_bowl_2026/aa030b8b90d276767aed3b89ffffdbe7a6906112/README.md",
+      "body_bytes": 8308,
+      "sha256": "4c2b8ced5a07f672afc0609e3e52e11af9a27f4a9642eae87985555b160b587d"
+    }
+  },
+  "organizer_repository_data_files": [
+    "Data/games.csv",
+    "Data/players.csv",
+    "Data/plays.csv",
+    "Data/tracking_gameId_2017090700.csv"
+  ],
+  "organizer_repository_license_field": null,
+  "official_analytics_cross_competition_training_grant": "unverified",
+  "official_analytics_archive_completeness": "unverified",
+  "replay_script_sha256": "4fc649bd21b15940daa275b32acc6c4f92862dc02b3f9124818f0269b1162354"
+}

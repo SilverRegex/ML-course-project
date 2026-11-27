@@ -1,0 +1,396 @@
+{
+  "public_tree_sha256": "3910409ad5e6884e7f1ed90b4c8350c697d8fd52fcc2acf7c5a62a38db65e3be",
+  "split_sha256": "c0c979e0572556c80ade0f72bff93551b122d3b1900e326a132ab0989d6ea48a",
+  "cache_manifest_sha256": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+  "schema": {
+    "input": [
+      "game_id",
+      "play_id",
+      "player_to_predict",
+      "nfl_id",
+      "frame_id",
+      "play_direction",
+      "absolute_yardline_number",
+      "player_name",
+      "player_height",
+      "player_weight",
+      "player_birth_date",
+      "player_position",
+      "player_side",
+      "player_role",
+      "x",
+      "y",
+      "s",
+      "a",
+      "dir",
+      "o",
+      "num_frames_output",
+      "ball_land_x",
+      "ball_land_y"
+    ],
+    "output": [
+      "game_id",
+      "play_id",
+      "nfl_id",
+      "frame_id",
+      "x",
+      "y"
+    ]
+  },
+  "verified_file_count": 32,
+  "files": {
+    "input_2023_w01.csv": {
+      "bytes": 48950314,
+      "local_sha256": "68a13183084adf52eb8bba7980a4b57d4131b4178016fb0eb32d307cbd044dc5",
+      "public_and_local_git_blob_sha1": "edbf59d36ca1a3cd9cc08f91f5fa2ac41236f44c"
+    },
+    "output_2023_w01.csv": {
+      "bytes": 1149693,
+      "local_sha256": "b900eaf750f3189ea78b7785f317529fdb8e020ded614b8fc35d3b1d85de2136",
+      "public_and_local_git_blob_sha1": "2ee9f703d3d38da53a3d0f144dbb2b7f6e9f0f06"
+    },
+    "input_2023_w02.csv": {
+      "bytes": 49485029,
+      "local_sha256": "140eedd3bedc846918c92c934d47a02a49c5c3984bf325ddb9a607b7b4410d4e",
+      "public_and_local_git_blob_sha1": "6bc3cb4284db1c832dc85d30e6fcea18f566a0b3"
+    },
+    "output_2023_w02.csv": {
+      "bytes": 1151878,
+      "local_sha256": "2e8700a0f301cc640882a2df46e814575bb2cdc7df8972a91e4205e4b6e5dbf9",
+      "public_and_local_git_blob_sha1": "a4fce00fb89ef0e9f1ad86a2a85e4b6c2b80c0e9"
+    },
+    "input_2023_w03.csv": {
+      "bytes": 51062128,
+      "local_sha256": "57c58758286b82f9a41d240d9bd09bce47417e9bc1a6f467b14d9c2c1ef04dc6",
+      "public_and_local_git_blob_sha1": "85a82512f8f11f4a77098194dc37661af02952c4"
+    },
+    "output_2023_w03.csv": {
+      "bytes": 1290818,
+      "local_sha256": "28f059362c11ff7ea91de7dd9961e7d2e1b573a0ab8f50609c08e2083daa17d3",
+      "public_and_local_git_blob_sha1": "1981764c4bdbab912d6b143c1e83a0e6c895e366"
+    },
+    "input_2023_w04.csv": {
+      "bytes": 46685806,
+      "local_sha256": "915ca6f1524316d8cac84a4a8914b14c1221badb81e0dd1731b4d27106d3cdb5",
+      "public_and_local_git_blob_sha1": "8ba0e84e62043a77ca3dd39c33a64a85072bcd63"
+    },
+    "output_2023_w04.csv": {
+      "bytes": 1079548,
+      "local_sha256": "0c2936db9933c99268b0b68a1aaec07b848652c831436b4f39e278eb1852b6b9",
+      "public_and_local_git_blob_sha1": "b69a026583b68c865a5f4c9413b519572dcf3c34"
+    },
+    "input_2023_w05.csv": {
+      "bytes": 43574971,
+      "local_sha256": "9c4c55b22caaa39657116c8029eba55096fe97b96263829d9e2caec6e9ee29a9",
+      "public_and_local_git_blob_sha1": "a0cc91354bfff1d0fc7b6656a55395b59f7e0b54"
+    },
+    "output_2023_w05.csv": {
+      "bytes": 1049295,
+      "local_sha256": "0db0024b360b1d104a95cef5ab18f4f9d10b8f7a9a1db11617a64751428bcdca",
+      "public_and_local_git_blob_sha1": "60a9b10d068e702b556b061fd0e502344984f48e"
+    },
+    "input_2023_w06.csv": {
+      "bytes": 46320079,
+      "local_sha256": "87dd1ec5c2def42a1994ba51ffd9292b8b342784d2e2323278d5fe6a0d904f84",
+      "public_and_local_git_blob_sha1": "0473154e60ef262573f952dea9dff3bacb7143c9"
+    },
+    "output_2023_w06.csv": {
+      "bytes": 1115599,
+      "local_sha256": "4d3cf3f8be1585dd7a45d4c4e746ae65da7eaf826c408ee746bc61548402fd9f",
+      "public_and_local_git_blob_sha1": "20177d51c8bf698cf5777ba4a65f0aba0af0ed76"
+    },
+    "input_2023_w07.csv": {
+      "bytes": 39972688,
+      "local_sha256": "e4e3f50735501114451c306744f7e0257f17b5b4ebe15b8405573084359ef38b",
+      "public_and_local_git_blob_sha1": "ec8868109d412a4f236e83dfc3828f50832ef627"
+    },
+    "output_2023_w07.csv": {
+      "bytes": 982134,
+      "local_sha256": "16cd64258b6c31066ce98fa306232352e17cfd9cc523fc2ba0201f56a6c8c9ff",
+      "public_and_local_git_blob_sha1": "bad82a67e6a4ba949f37ad30e698e36c2bc002cf"
+    },
+    "input_2023_w08.csv": {
+      "bytes": 48114622,
+      "local_sha256": "b672e029414ad956cbdf937c58f7d9a3780e451815fd0e34162fd6605118b685",
+      "public_and_local_git_blob_sha1": "807d4d16988668ca5dac9c728b1ea7a64bbec748"
+    },
+    "output_2023_w08.csv": {
+      "bytes": 1182503,
+      "local_sha256": "81c67b0313a96e15a5e23d56e220c1fc2024c4f1d1188ef7eb4c3d06fe1ed73b",
+      "public_and_local_git_blob_sha1": "5a2a27021a618c1f1efe23088599c5b93cdef078"
+    },
+    "input_2023_w09.csv": {
+      "bytes": 43224522,
+      "local_sha256": "bdf9d37757c0dd916abf18c4846c5c8f0642dad6f878ef202efacd96b9ae0044",
+      "public_and_local_git_blob_sha1": "f5458f129e96c42ced36393bbc67846808ed38e0"
+    },
+    "output_2023_w09.csv": {
+      "bytes": 1013617,
+      "local_sha256": "a68b926f052251c66375f30bdc9893f8ed06664bea5197dc5d355d58793c10e7",
+      "public_and_local_git_blob_sha1": "149efcc99c4824b2c297716c47edc12347856153"
+    },
+    "input_2023_w10.csv": {
+      "bytes": 44660215,
+      "local_sha256": "f06e97b348815c7712d49d9a25d3b529096698a4127f0fa6797ef4f257b9f7d6",
+      "public_and_local_git_blob_sha1": "e590cbc619db039b9d00b4059a95ed7bbd19c04b"
+    },
+    "output_2023_w10.csv": {
+      "bytes": 1038748,
+      "local_sha256": "f682dac38f090e68c2b0a42f00e7f9235d54ce7743f4c1f6e8b3e4156055f7fc",
+      "public_and_local_git_blob_sha1": "d1ff4c3c363406eabeb57ea22e3cc9adadb26bd5"
+    },
+    "input_2023_w11.csv": {
+      "bytes": 41687928,
+      "local_sha256": "461f0f2cfb57eb58110f522a819c210db6441668a41476c430348d3fdfed8165",
+      "public_and_local_git_blob_sha1": "8935dfeb8242e47229ee3e4da3c3f26cc2d83ab2"
+    },
+    "output_2023_w11.csv": {
+      "bytes": 988263,
+      "local_sha256": "4191bc1b041500bce6b49ff142f36592df157275990e216d305cf601fb6121a8",
+      "public_and_local_git_blob_sha1": "a3ccfb362406fb8ecb52715e71a4d4f2f8c9204b"
+    },
+    "input_2023_w12.csv": {
+      "bytes": 50591754,
+      "local_sha256": "cc2a6bfc4874b257117cbb54b30fcefca230e74301010d09f639ed40df1f3774",
+      "public_and_local_git_blob_sha1": "b880da81c8ff8eb652cb3877ca1bfaab9ff7bfd8"
+    },
+    "output_2023_w12.csv": {
+      "bytes": 1149533,
+      "local_sha256": "cf1a84fe1dc273fd694c37dc2bbfaa1e466736a2ab9fa3c75eeb64ccfabeddc7",
+      "public_and_local_git_blob_sha1": "726fe11f526daba5a6416d284d8a27187fe414df"
+    },
+    "input_2023_w13.csv": {
+      "bytes": 40083483,
+      "local_sha256": "494424cbb67da50cc126418fd8a76fc2db9c715f6ea1cd7f216eac02cc742b6a",
+      "public_and_local_git_blob_sha1": "13de852f97d641f417fa2310c7387010687c3e7d"
+    },
+    "output_2023_w13.csv": {
+      "bytes": 1058825,
+      "local_sha256": "df96f6c895a685c667a8ace0009d8a415b95b312b2534219e8c7eba93c0b69a7",
+      "public_and_local_git_blob_sha1": "f83a8f13d7e539d7d657ab6298218bac16534e58"
+    },
+    "input_2023_w14.csv": {
+      "bytes": 48010868,
+      "local_sha256": "00f0284711f8f3b8a83309ba36622af4b8fa52486f989c615098bd618820a744",
+      "public_and_local_git_blob_sha1": "16a25eb173e70f6a66fb962af14986f221870e8d"
+    },
+    "output_2023_w14.csv": {
+      "bytes": 1178663,
+      "local_sha256": "460942e93c90ece6e91f2d1ee65e5ae05c6a127df8fcf43be0e3027b1b8dc2e3",
+      "public_and_local_git_blob_sha1": "f565406f772a7942f1b817aaa5fe11c85ec32638"
+    },
+    "input_2023_w15.csv": {
+      "bytes": 48234805,
+      "local_sha256": "28b50a8b52341296b58203767e392da33b6f3954c208e6194202f46443477f0e",
+      "public_and_local_git_blob_sha1": "2b9e66383d03e09ef3e898019ada6ece374ac865"
+    },
+    "output_2023_w15.csv": {
+      "bytes": 1172906,
+      "local_sha256": "69fa778947a9502d595dc67b5570c514a28ddeee9bd2d4572c4918a762ca72e1",
+      "public_and_local_git_blob_sha1": "0a3f221aa527a37c102641bafa36a22321a4d55a"
+    },
+    "input_2023_w16.csv": {
+      "bytes": 54152852,
+      "local_sha256": "474ded452014b53cf0076c63787977ef1c08e62f065f2b9653e5cb37e3fee1ba",
+      "public_and_local_git_blob_sha1": "5143231effc13f60c9be52d747ee2e1f6ffd8a02"
+    },
+    "output_2023_w16.csv": {
+      "bytes": 1306552,
+      "local_sha256": "f121c33addf6b45a5bd39e7c95968200eddebf05a0a818caa3724cff4a149c64",
+      "public_and_local_git_blob_sha1": "198fa3a9c6f6c8d0d0a37af124fa2443a3d9ba70"
+    }
+  },
+  "by_week": [
+    {
+      "week": 1,
+      "games": 16,
+      "plays": 817,
+      "requested_tracks": 2665,
+      "unrequested_tracks": 7400,
+      "requested_future_rows": 31258,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 2,
+      "games": 16,
+      "plays": 850,
+      "requested_tracks": 2758,
+      "unrequested_tracks": 7760,
+      "requested_future_rows": 32180,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 3,
+      "games": 16,
+      "plays": 904,
+      "requested_tracks": 2959,
+      "unrequested_tracks": 8054,
+      "requested_future_rows": 36080,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 4,
+      "games": 16,
+      "plays": 779,
+      "requested_tracks": 2517,
+      "unrequested_tracks": 7078,
+      "requested_future_rows": 30147,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 5,
+      "games": 14,
+      "plays": 742,
+      "requested_tracks": 2449,
+      "unrequested_tracks": 6620,
+      "requested_future_rows": 29319,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 6,
+      "games": 15,
+      "plays": 793,
+      "requested_tracks": 2608,
+      "unrequested_tracks": 7121,
+      "requested_future_rows": 31162,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 7,
+      "games": 13,
+      "plays": 693,
+      "requested_tracks": 2292,
+      "unrequested_tracks": 6166,
+      "requested_future_rows": 27443,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 8,
+      "games": 16,
+      "plays": 827,
+      "requested_tracks": 2705,
+      "unrequested_tracks": 7469,
+      "requested_future_rows": 33017,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 9,
+      "games": 14,
+      "plays": 711,
+      "requested_tracks": 2281,
+      "unrequested_tracks": 6547,
+      "requested_future_rows": 28291,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 10,
+      "games": 14,
+      "plays": 721,
+      "requested_tracks": 2365,
+      "unrequested_tracks": 6555,
+      "requested_future_rows": 29008,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 11,
+      "games": 14,
+      "plays": 707,
+      "requested_tracks": 2298,
+      "unrequested_tracks": 6414,
+      "requested_future_rows": 27623,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 12,
+      "games": 16,
+      "plays": 853,
+      "requested_tracks": 2704,
+      "unrequested_tracks": 7759,
+      "requested_future_rows": 32142,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 13,
+      "games": 13,
+      "plays": 666,
+      "requested_tracks": 2240,
+      "unrequested_tracks": 5908,
+      "requested_future_rows": 29568,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 14,
+      "games": 15,
+      "plays": 795,
+      "requested_tracks": 2608,
+      "unrequested_tracks": 7139,
+      "requested_future_rows": 32828,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 15,
+      "games": 16,
+      "plays": 791,
+      "requested_tracks": 2613,
+      "unrequested_tracks": 7091,
+      "requested_future_rows": 32715,
+      "unrequested_future_rows": 0
+    },
+    {
+      "week": 16,
+      "games": 16,
+      "plays": 895,
+      "requested_tracks": 2919,
+      "unrequested_tracks": 8002,
+      "requested_future_rows": 36068,
+      "unrequested_future_rows": 0
+    }
+  ],
+  "by_role": [
+    {
+      "player_role": "Defensive Coverage",
+      "player_to_predict": false,
+      "tracks": 55474,
+      "future_rows": 0
+    },
+    {
+      "player_role": "Defensive Coverage",
+      "player_to_predict": true,
+      "tracks": 28437,
+      "future_rows": 356646
+    },
+    {
+      "player_role": "Other Route Runner",
+      "player_to_predict": false,
+      "tracks": 45065,
+      "future_rows": 0
+    },
+    {
+      "player_role": "Passer",
+      "player_to_predict": false,
+      "tracks": 12544,
+      "future_rows": 0
+    },
+    {
+      "player_role": "Targeted Receiver",
+      "player_to_predict": true,
+      "tracks": 12544,
+      "future_rows": 142203
+    }
+  ],
+  "totals": {
+    "games": 240,
+    "plays": 12544,
+    "requested_tracks": 40981,
+    "unrequested_tracks": 113083,
+    "requested_future_rows": 498849,
+    "unrequested_future_rows": 0
+  },
+  "retained_future_keys_sha256": "c29648982510895d9b5e88508fe14cbb2cdd0dbf1872a420b5515a0a1d90872d",
+  "key_hash_recipe": "Per week ascending, then numeric game_id, play_id, nfl_id, frame_id; contiguous C-order little-endian int64",
+  "public_supplementary_file": {
+    "path": "data/supplementary_data.csv",
+    "size": 7763752,
+    "sha": "df9ecb4a99c464c279f42b4e67d770443e4f0e67"
+  }
+}
