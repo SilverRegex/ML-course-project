@@ -1,0 +1,48 @@
+{
+  "frozen_files": {
+    "protocol.md": "9deeb2cdb30438373c985e1d7552217222c4191b5bcd781ff7d1bc36551ef005",
+    "experiment.py": "a7e264a5a9dd0f2ad12c6d89eaaa57ef1d90f5ed1a8e58cfd0757093e747f87c",
+    "plan.json": "4512180a93b0d038b67e531413a902192ba68a046a66f88392566811d77a7029",
+    "model.py": "7c9855aa452a36e774ab1eab605c217188deceede0c5203827324414eefca1ed",
+    "accept.py": "5dba26101cd6ef4d5cb8bdce58d86593d56fec08540750f557a8618f4ce245a6",
+    "tests.log": "eee851c18b834f86589b03526d362797fca039ea7b7988dd82b108a690830abd",
+    "test_path_energy.py": "99615092f3e92ac2f08902d41ce7691a9cca6d73a4ce46b2bd7b30079eb79ede",
+    "README.md": "bba0c846e2a69671c807fbdad53ac201e7d9aed8ee27fcd403beb6cbbe81bb5e",
+    "acceptance.json": "cb9d6cc587b59600c8edc0dd65fa3d41afac11d8548efc56f7a17930413df25f",
+    "preflight.json": "73159565a3a51bf818b4d12405261c1718c2688bf1093c7f1fc32aa11c8e78dd"
+  },
+  "initial_checkpoint": "runtime/role_corridor/role_final.pt",
+  "initial_checkpoint_sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "normalization_contract_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "dependencies": {
+    "src/nfl_role_decomposition.py": "a5dfc0111829673e4b499900e99c1b394ec0f408f72c44ea3570a1c6d8de3c4e",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_champion_context.py": "ceea2a1e3033420c96378705d69c7547ada88256babb3c89c282eda105060b23",
+    "src/nfl_primary_path_scores.py": "6f6ab46094c9b805d71ac1cc51234bd336224ccca5abd46bc909f485ac92cea4",
+    "src/nfl_exploration_common.py": "26a7758d958b520090d866d926eb7b62b1ef192f008714ea563e997f1e9af950",
+    "src/nfl_leading_dataset.py": "5974eae40626a7d770cdb0cf5127c8a6222151a64afd7087aa5a8225253b3930",
+    "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+    "scripts/fit_leading_normalization.py": "228f3bb50940bb0a6f74829922a5ef7e6e8e5098451558ee0ab05b608f1f2cf9",
+    "scripts/evaluate_discovery_final.py": "1db7d8fb543a40ce1c74a0dc64bb918f3137ba9eca3663d504a8faa99bcf9727",
+    "scripts/analyze_leading.py": "a29b8b3486cfec61b9607869a66b9f4527f9176790bb1806a020b5fc5fbe8b9a",
+    "research/origin_innovation/extract.py": "0e7640bdcfcd5df5d8d9b446db8ed85db044a3ee93b7668b58beae74ae2c5f6f"
+  },
+  "preflight_verified": true,
+  "tests_passed": 7,
+  "production_stage": "Pinned plan; execution owned by coordinator",
+  "coordinator_interfaces": [
+    "resources(checkpoint)",
+    "create(checkpoint_payload)",
+    "fit_arm(arm,initial,dataset,plan,budget,output)",
+    "predict(arm,model,plays,encoder)",
+    "raw_energy(frame,truth)",
+    "run(mode,out,checkpoint)"
+  ],
+  "production_budget": {
+    "train_plays": 12544,
+    "development_plays": 1559,
+    "passes": 8,
+    "updates": 1568
+  }
+}

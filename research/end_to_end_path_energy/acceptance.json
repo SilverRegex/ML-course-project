@@ -1,0 +1,31 @@
+{
+  "mode": "preflight",
+  "raw_rows": 1205,
+  "games": 1,
+  "state_changes": {
+    "energy_frozen": {
+      "changed_native_tensors": 0,
+      "changed_distribution_tensors": 6
+    },
+    "energy_end_to_end": {
+      "changed_native_tensors": 105,
+      "changed_distribution_tensors": 6
+    },
+    "mean_mse": {
+      "changed_native_tensors": 105,
+      "changed_distribution_tensors": 0
+    }
+  },
+  "maximum_center_error_yards": 2.842170943040401e-14,
+  "maximum_rmse_difference_yards": 0.0,
+  "maximum_energy_difference_yards": 5.551115123125783e-17,
+  "maximum_ci_difference_yards": null,
+  "receipt_sha256": "73159565a3a51bf818b4d12405261c1718c2688bf1093c7f1fc32aa11c8e78dd",
+  "verifier_sha256": "5dba26101cd6ef4d5cb8bdce58d86593d56fec08540750f557a8618f4ce245a6",
+  "frozen_code": {
+    "experiment.py": "a7e264a5a9dd0f2ad12c6d89eaaa57ef1d90f5ed1a8e58cfd0757093e747f87c",
+    "model.py": "7c9855aa452a36e774ab1eab605c217188deceede0c5203827324414eefca1ed"
+  },
+  "plan_sha256": "4512180a93b0d038b67e531413a902192ba68a046a66f88392566811d77a7029",
+  "protocol_sha256": "9deeb2cdb30438373c985e1d7552217222c4191b5bcd781ff7d1bc36551ef005"
+}

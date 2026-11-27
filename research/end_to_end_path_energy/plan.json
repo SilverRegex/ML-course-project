@@ -1,0 +1,20 @@
+{
+  "protocol_sha256": "9deeb2cdb30438373c985e1d7552217222c4191b5bcd781ff7d1bc36551ef005",
+  "initial_checkpoint": "runtime/role_corridor/role_final.pt",
+  "initial_checkpoint_sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "split_file_sha256": "c0c979e0572556c80ade0f72bff93551b122d3b1900e326a132ab0989d6ea48a",
+  "normalization_contract_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "arms": ["energy_frozen", "energy_end_to_end", "mean_mse"],
+  "seed": 37,
+  "permutation_seed": 20261128,
+  "batch_size": 64,
+  "optimizer": "AdamW",
+  "role_learning_rate": 0.00005,
+  "head_learning_rate": 0.0005,
+  "weight_decay": 0.0001,
+  "clip_norm": 10.0,
+  "ema_decay": 0.99,
+  "preflight": {"train_plays": 128, "development_plays": 32, "passes": 2, "updates": 4},
+  "production": {"train_plays": 12544, "development_plays": 1559, "passes": 8, "updates": 1568}
+}
