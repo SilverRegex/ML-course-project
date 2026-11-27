@@ -1,0 +1,16 @@
+{
+  "result_sha256": "a3b331a1c2abd40927082b4bd52eece59078c0eebe4c035e511e8f5b0f42d5f6",
+  "raw_rows": 62758,
+  "point_intervals": 48,
+  "energy_intervals": 13,
+  "maximum_pooled_metric_or_interval_error_yards": 7.090682208055199e-16,
+  "exact_product_scoring_checks": 96,
+  "exact_scene_counts_by_active_players": {
+    "1": 8,
+    "2": 8,
+    "3": 8,
+    "4": 8
+  },
+  "max_exact_vs_quadrature_difference_yards": 1.04594111149936e-12,
+  "source_sha256": "bf63a2d3d6dcc656a342715d3b02f30573f780de7185915204b5a83e7e34a593"
+}
