@@ -37,10 +37,19 @@ def apply_update(base, x, c):
 
 def run(a):
     if a.output.exists() or not (a.extraction/'manifest.json').is_file():raise ValueError('Complete extraction and fresh result directory required')
+    manifest=json.loads((a.extraction/'manifest.json').read_bytes())
+    if (manifest['protocol_sha256']!=sha(Path(__file__).with_name('protocol.md'))
+            or manifest['checkpoint_sha256']!='940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c'
+            or manifest['shift']!=4 or manifest['epoch']!=120):raise ValueError('Extraction protocol or champion reference changed')
+    def verify_artifacts(name, hashes):
+        if any(manifest['artifacts'][f'{name}_{suffix}.parquet']!=hashes[suffix+'_sha256'] for suffix in ('features','labels')):
+            raise ValueError('An extracted table differs from its published manifest')
     ft,base,x,y,eligible,th=data(a.extraction,'train',498849)
+    verify_artifacts('train',th)
     if set(ft.week)!=set(range(1,17)) or ft.game_id.nunique()!=240:raise ValueError('Invalid training split')
     train_games=set(ft.game_id);nt=int(eligible.sum());coef={n:fit(x[eligible,:,:k],(y-base)[eligible]) for n,k in [('earlier_only',1),('observed_prefix_update',3)]}
     f,base,x,y,eligible,dh=data(a.extraction,'dev',62758)
+    verify_artifacts('dev',dh)
     if train_games & set(f.game_id) or set(f.week)!={17,18} or f.game_id.nunique()!=32:raise ValueError('Invalid development split')
     validation=f[['game_id','play_id','week']].drop_duplicates();m=json.loads((ROOT/'data/cache/leading_reference/manifest.json').read_bytes());raw,hashes=read_raw(ROOT/'data/raw/train',validation,m['dataset_files'],False)
     if not raw[KEYS].equals(f[KEYS]) or not np.array_equal(raw[['x','y']],y):raise ValueError('Development truth differs from original weekly CSVs')
