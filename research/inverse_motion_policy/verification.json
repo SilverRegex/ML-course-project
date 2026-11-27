@@ -1,0 +1,17 @@
+{
+  "rows": 62758,
+  "games": 32,
+  "unchanged_player_frames": 41865,
+  "held_last_actions": 1038,
+  "action_mean_separation_over_sigma": {
+    "0_1": 1.5021000077218705,
+    "0_2": 1.0467179249458556,
+    "1_2": 2.0463633766058504
+  },
+  "replayed_last_action_gain_ci95": [
+    0.49027297704535,
+    0.5245914159154249
+  ],
+  "result_sha256": "77dc9a7f2c1ff84e433c80537eadedfa1fc127db8808d997dc3cf90bd685423f",
+  "forecast_receipt_sha256": "64c89f4759746f54370080c8d48ed7ab6f772332511278c91502c5dff01be529"
+}
