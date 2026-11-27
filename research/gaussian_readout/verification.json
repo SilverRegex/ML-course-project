@@ -1,0 +1,9 @@
+{
+  "raw_rows": 62758,
+  "games": 32,
+  "all_scores_and_intervals_tolerance_yards": 1e-14,
+  "saved_folded_state_exact": true,
+  "full_key_and_label_equality": true,
+  "result_sha256": "c5059adf84d670eabf5fa6512f3dab64434279803b98e958d90694179eb73d5e",
+  "verifier_sha256": "a8d27b5a6352676445076faf27804e4cdc65048192bb0a15657a6ffeef5857be"
+}

@@ -1,0 +1,94 @@
+{
+  "protocol_sha256": "1a8ea34df34c849ab83a21ebca4d58faa156e0e0ecbb18b7e409e9bd41591a2c",
+  "script_sha256": "b67f321c32ea756feaaf4a6f7f5ed8123481b89830bce8fa48f3c625963d3d91",
+  "frozen_solve_source_sha256": "9ce31ae8195195b7f340e3c043e200e417ac26029b84581118e778cc3cd774b3",
+  "training_plays": 12544,
+  "training_player_frames": 498849,
+  "development_plays": 1559,
+  "development_games": 32,
+  "development_player_frames": 62758,
+  "training_seed": 0,
+  "ema_pass": 120,
+  "readout_input_channels": 32,
+  "ridge_fraction": 0.01,
+  "extraction_mode": "CPU float32 eval, true release, augmentation disabled",
+  "cpu_threads": 8,
+  "batch_size": 64,
+  "loader_workers": 2,
+  "parameter_count": 5005452,
+  "modified_tensors": [
+    "head.head_mu.0.weight",
+    "head.head_mu.0.bias"
+  ],
+  "input_hashes": {
+    "source_gaussian": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+    "source_folded_huber": "f8aef7215104ef974fff6cf42b16dfaf42308b2bed6723d88009943d2f6b1b09",
+    "cache": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+    "normalization": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+    "native_forecasts": {
+      "gaussian": "8702a217465b87b11c6af2e21cf60dd883b328b5e1b31cb30a2a016a1b61ce61",
+      "huber": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae"
+    },
+    "raw_labels": {
+      "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+    }
+  },
+  "artifact_hashes": {
+    "model.pt": "eeed4fe43765fb131f5aa8a2265baab8440ce33fe4bc1ed0714d65ffa63e8f7f",
+    "coefficients.json": "bb55eba6742817b0fb937f0b15cf66a6dfafa9d700bd71f821edb15020e76820",
+    "predictions.parquet": "2ee1149db2665d3fa8002f5f11bff5ce1115fa6e5ec86e4dd43bb454d071fa6d",
+    "games.csv": "5d31694530ec1ff61fc04bae4c9fb9fe3f940f703bbbe01f09c6aa288d9c38ba"
+  },
+  "max_coordinate_parity_difference_yards": {
+    "native_replay": 2.2068226073201913e-06,
+    "explicit": 9.755963006341517e-06
+  },
+  "scores_rmse_yards": {
+    "native_replay": 0.4798731278800343,
+    "explicit": 0.4804481655934345,
+    "folded_gaussian": 0.48044816767470616,
+    "folded_huber": 0.47846133223283727,
+    "gaussian": 0.4798731279591866,
+    "huber": 0.47903334227097266
+  },
+  "paired_gains_over_references": {
+    "gaussian": {
+      "improvement_yards": -0.0005750397155195874,
+      "ci95_low_yards": -0.001673694140447142,
+      "ci95_high_yards": 0.0005718138528488553,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "game_wins": 15,
+      "game_ties": 0
+    },
+    "huber": {
+      "improvement_yards": -0.0014148254037334995,
+      "ci95_low_yards": -0.009344563381547983,
+      "ci95_high_yards": 0.006432409952673507,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "game_wins": 16,
+      "game_ties": 0
+    },
+    "folded_huber": {
+      "improvement_yards": -0.001986835441868895,
+      "ci95_low_yards": -0.009744804410640582,
+      "ci95_high_yards": 0.005676429202191342,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "game_wins": 16,
+      "game_ties": 0
+    }
+  },
+  "gaussian_gain_minus_huber_gain_yards": -0.0011470497536549829,
+  "gaussian_gain_minus_huber_gain_ci95": [
+    -0.0025063618009486532,
+    0.00015137267125902733
+  ],
+  "screen_threshold_yards": 0.47403334227097266,
+  "elapsed_seconds": 94.35337420552969
+}
