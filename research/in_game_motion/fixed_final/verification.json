@@ -1,0 +1,8 @@
+{
+  "raw_rows": 498849,
+  "raw_games": 240,
+  "paired_intervals": 18,
+  "max_abs_statistic_difference_yards": 3.2742905609062234e-16,
+  "sealed_table_sha256": "89d5d80c71456b1f745f7d5b5aa0c78b6a6ff62ae3dd01b0b8e4afbbecda05ff",
+  "result_sha256": "524ac805c4500a59a7da9ab79c4562ea7ef22d36db39973190b08af78fad0a62"
+}
