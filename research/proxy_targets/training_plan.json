@@ -1,0 +1,62 @@
+{
+  "purpose": "Test single training-only supervision against matched champion temporal Huber at the fixed pass 120.",
+  "jobs": [
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "proxy_none",
+      "model": "discovery_champion_proxy",
+      "loss": "discovery",
+      "controls": {
+        "proxy": "none",
+        "proxy_weight": 0.1
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "proxy_brake",
+      "model": "discovery_champion_proxy",
+      "loss": "discovery",
+      "controls": {
+        "proxy": "brake",
+        "proxy_weight": 0.1
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "proxy_ball_gap",
+      "model": "discovery_champion_proxy",
+      "loss": "discovery",
+      "controls": {
+        "proxy": "ball_gap",
+        "proxy_weight": 0.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+complete brake fold 0
+complete turn fold 2
+complete turn fold 1
+complete turn fold 3
+complete turn fold 4
+complete turn fold 0
+complete receiver_gap fold 0
+complete receiver_gap fold 1
+complete receiver_gap fold 2
+complete receiver_gap fold 3
+complete receiver_gap fold 4
+complete ball_gap fold 0
+complete ball_gap fold 2
+complete ball_gap fold 1
+complete ball_gap fold 3
+complete ball_gap fold 4
+complete brake fold 1
+complete brake fold 2
+complete brake fold 4
+complete brake fold 3
+{
+  "results": {
+    "turn": {
+      "eligible_tracks": 13874,
+      "scored_rows": 165665,
+      "events": 7163,
+      "games": 240,
+      "loss": "negative log likelihood per at-risk frame",
+      "vs_basic": {
+        "baseline_loss": 0.15576878592689883,
+        "enriched_loss": 0.13373222168558282,
+        "fractional_gain": 0.14146970530833824,
+        "game_bootstrap_gain_interval": [
+          0.02114934467135636,
+          0.02296901851081748
+        ],
+        "fold_gains": [
+          0.022597470355863174,
+          0.021416570122339527,
+          0.020860323540516024,
+          0.021968848745969285,
+          0.02339515253741856
+        ],
+        "passes": true
+      },
+      "vs_inertia": null,
+      "qualifies": true
+    },
+    "brake": {
+      "eligible_tracks": 11936,
+      "scored_rows": 173017,
+      "events": 1862,
+      "games": 240,
+      "loss": "negative log likelihood per at-risk frame",
+      "vs_basic": {
+        "baseline_loss": 0.05531178751634405,
+        "enriched_loss": 0.043118753478791724,
+        "fractional_gain": 0.2204418729723644,
+        "game_bootstrap_gain_interval": [
+          0.011307290540750078,
+          0.01307032348520915
+        ],
+        "fold_gains": [
+          0.012221453755538772,
+          0.009841049937468403,
+          0.013140807321874861,
+          0.012679446294066405,
+          0.013255509876196234
+        ],
+        "passes": true
+      },
+      "vs_inertia": null,
+      "qualifies": true
+    },
+    "receiver_gap": {
+      "eligible_tracks": 15229,
+      "scored_rows": 15229,
+      "events": null,
+      "games": 240,
+      "loss": "squared yards",
+      "vs_basic": {
+        "baseline_loss": 2.7880772510522442,
+        "enriched_loss": 1.888559759494878,
+        "fractional_gain": 0.3226300459278453,
+        "game_bootstrap_gain_interval": [
+          0.8530296089879236,
+          0.948094550909239
+        ],
+        "fold_gains": [
+          0.9053414582946979,
+          0.8656324722469705,
+          0.9085387558004941,
+          0.9551442439893515,
+          0.866549789298598
+        ],
+        "passes": true
+      },
+      "vs_inertia": {
+        "baseline_loss": 5.095747785456278,
+        "enriched_loss": 1.888559759494878,
+        "fractional_gain": 0.6293851581734486,
+        "game_bootstrap_gain_interval": [
+          3.085062484121986,
+          3.334598780143654
+        ],
+        "fold_gains": [
+          3.2938766638226205,
+          3.129460466282656,
+          3.2500723660718323,
+          3.152735233173615,
+          3.2080239569079576
+        ],
+        "passes": true
+      },
+      "qualifies": true
+    },
+    "ball_gap": {
+      "eligible_tracks": 15229,
+      "scored_rows": 15229,
+      "events": null,
+      "games": 240,
+      "loss": "squared yards",
+      "vs_basic": {
+        "baseline_loss": 2.083691596546415,
+        "enriched_loss": 1.3834792778054235,
+        "fractional_gain": 0.336044124716704,
+        "game_bootstrap_gain_interval": [
+          0.6697734828858346,
+          0.7306031199503439
+        ],
+        "fold_gains": [
+          0.6909862991391222,
+          0.6954741045364328,
+          0.7276482096221151,
+          0.7101054819288353,
+          0.6778179321559235
+        ],
+        "passes": true
+      },
+      "vs_inertia": {
+        "baseline_loss": 4.573174762610025,
+        "enriched_loss": 1.3834792778054235,
+        "fractional_gain": 0.697479464568759,
+        "game_bootstrap_gain_interval": [
+          3.09638048764029,
+          3.2918392942911705
+        ],
+        "fold_gains": [
+          3.225192770302721,
+          3.073441346481948,
+          3.139472018262287,
+          3.1577077510915603,
+          3.3561986806631774
+        ],
+        "passes": true
+      },
+      "qualifies": true
+    }
+  },
+  "shortlist": [
+    "brake",
+    "ball_gap"
+  ]
+}
