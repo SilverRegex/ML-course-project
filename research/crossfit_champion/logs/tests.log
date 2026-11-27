@@ -1,0 +1,291 @@
+....EEEEEEE                                                              [100%]
+==================================== ERRORS ====================================
+_________ ERROR at setup of test_assembly_exact_coverage_and_raw_units _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion...e=<pluggy._tracing.TagTracerSub object at 0x7f608d702190>, _basetemp=None, _retention_count=3, _retention_policy='all')
+population = (          game_play_id     game_id play_id  week
+0      2023090700_1001  2023090700    1001     1
+1       2023090700_...   13   7.54  30.30    16
+498848  2023122502     4419   52627        14   7.49  29.98    16
+
+[498849 rows x 7 columns])
+
+    @pytest.fixture(scope='module')
+    def assembly_inputs(tmp_path_factory, population):
+        """Exercise production-scale merge/membership using explicitly artificial forecasts and checkpoints."""
+>       root = tmp_path_factory.mktemp('synthetic_assembly')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+research/crossfit_champion/test_crossfit.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:136: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:117: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:158: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests'
+
+../../../miniconda3/lib/python3.13/pathlib/_local.py:722: FileNotFoundError
+_ ERROR at setup of test_assembly_rejects_wrong_teacher_before_publish[duplicate_fold] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion...e=<pluggy._tracing.TagTracerSub object at 0x7f608d702190>, _basetemp=None, _retention_count=3, _retention_policy='all')
+population = (          game_play_id     game_id play_id  week
+0      2023090700_1001  2023090700    1001     1
+1       2023090700_...   13   7.54  30.30    16
+498848  2023122502     4419   52627        14   7.49  29.98    16
+
+[498849 rows x 7 columns])
+
+    @pytest.fixture(scope='module')
+    def assembly_inputs(tmp_path_factory, population):
+        """Exercise production-scale merge/membership using explicitly artificial forecasts and checkpoints."""
+>       root = tmp_path_factory.mktemp('synthetic_assembly')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+research/crossfit_champion/test_crossfit.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:136: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:117: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:158: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests'
+
+../../../miniconda3/lib/python3.13/pathlib/_local.py:722: FileNotFoundError
+_ ERROR at setup of test_assembly_rejects_wrong_teacher_before_publish[smoke] __
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion...e=<pluggy._tracing.TagTracerSub object at 0x7f608d702190>, _basetemp=None, _retention_count=3, _retention_policy='all')
+population = (          game_play_id     game_id play_id  week
+0      2023090700_1001  2023090700    1001     1
+1       2023090700_...   13   7.54  30.30    16
+498848  2023122502     4419   52627        14   7.49  29.98    16
+
+[498849 rows x 7 columns])
+
+    @pytest.fixture(scope='module')
+    def assembly_inputs(tmp_path_factory, population):
+        """Exercise production-scale merge/membership using explicitly artificial forecasts and checkpoints."""
+>       root = tmp_path_factory.mktemp('synthetic_assembly')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+research/crossfit_champion/test_crossfit.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:136: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:117: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:158: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests'
+
+../../../miniconda3/lib/python3.13/pathlib/_local.py:722: FileNotFoundError
+_ ERROR at setup of test_assembly_rejects_wrong_teacher_before_publish[in_sample] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion...e=<pluggy._tracing.TagTracerSub object at 0x7f608d702190>, _basetemp=None, _retention_count=3, _retention_policy='all')
+population = (          game_play_id     game_id play_id  week
+0      2023090700_1001  2023090700    1001     1
+1       2023090700_...   13   7.54  30.30    16
+498848  2023122502     4419   52627        14   7.49  29.98    16
+
+[498849 rows x 7 columns])
+
+    @pytest.fixture(scope='module')
+    def assembly_inputs(tmp_path_factory, population):
+        """Exercise production-scale merge/membership using explicitly artificial forecasts and checkpoints."""
+>       root = tmp_path_factory.mktemp('synthetic_assembly')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+research/crossfit_champion/test_crossfit.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:136: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:117: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:158: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests'
+
+../../../miniconda3/lib/python3.13/pathlib/_local.py:722: FileNotFoundError
+_ ERROR at setup of test_assembly_rejects_wrong_teacher_before_publish[pass_119] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion...e=<pluggy._tracing.TagTracerSub object at 0x7f608d702190>, _basetemp=None, _retention_count=3, _retention_policy='all')
+population = (          game_play_id     game_id play_id  week
+0      2023090700_1001  2023090700    1001     1
+1       2023090700_...   13   7.54  30.30    16
+498848  2023122502     4419   52627        14   7.49  29.98    16
+
+[498849 rows x 7 columns])
+
+    @pytest.fixture(scope='module')
+    def assembly_inputs(tmp_path_factory, population):
+        """Exercise production-scale merge/membership using explicitly artificial forecasts and checkpoints."""
+>       root = tmp_path_factory.mktemp('synthetic_assembly')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+research/crossfit_champion/test_crossfit.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:136: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:117: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:158: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests'
+
+../../../miniconda3/lib/python3.13/pathlib/_local.py:722: FileNotFoundError
+_ ERROR at setup of test_assembly_rejects_wrong_teacher_before_publish[corrupt_state] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion...e=<pluggy._tracing.TagTracerSub object at 0x7f608d702190>, _basetemp=None, _retention_count=3, _retention_policy='all')
+population = (          game_play_id     game_id play_id  week
+0      2023090700_1001  2023090700    1001     1
+1       2023090700_...   13   7.54  30.30    16
+498848  2023122502     4419   52627        14   7.49  29.98    16
+
+[498849 rows x 7 columns])
+
+    @pytest.fixture(scope='module')
+    def assembly_inputs(tmp_path_factory, population):
+        """Exercise production-scale merge/membership using explicitly artificial forecasts and checkpoints."""
+>       root = tmp_path_factory.mktemp('synthetic_assembly')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+research/crossfit_champion/test_crossfit.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:136: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:117: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:158: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests'
+
+../../../miniconda3/lib/python3.13/pathlib/_local.py:722: FileNotFoundError
+_ ERROR at setup of test_assembly_rejects_wrong_teacher_before_publish[swapped_keys] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion...e=<pluggy._tracing.TagTracerSub object at 0x7f608d702190>, _basetemp=None, _retention_count=3, _retention_policy='all')
+population = (          game_play_id     game_id play_id  week
+0      2023090700_1001  2023090700    1001     1
+1       2023090700_...   13   7.54  30.30    16
+498848  2023122502     4419   52627        14   7.49  29.98    16
+
+[498849 rows x 7 columns])
+
+    @pytest.fixture(scope='module')
+    def assembly_inputs(tmp_path_factory, population):
+        """Exercise production-scale merge/membership using explicitly artificial forecasts and checkpoints."""
+>       root = tmp_path_factory.mktemp('synthetic_assembly')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+research/crossfit_champion/test_crossfit.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:136: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:117: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv-neural/lib/python3.13/site-packages/_pytest/tmpdir.py:158: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/crossfit_champion/.tmp/tests'
+
+../../../miniconda3/lib/python3.13/pathlib/_local.py:722: FileNotFoundError
+=========================== short test summary info ============================
+ERROR research/crossfit_champion/test_crossfit.py::test_assembly_exact_coverage_and_raw_units
+ERROR research/crossfit_champion/test_crossfit.py::test_assembly_rejects_wrong_teacher_before_publish[duplicate_fold]
+ERROR research/crossfit_champion/test_crossfit.py::test_assembly_rejects_wrong_teacher_before_publish[smoke]
+ERROR research/crossfit_champion/test_crossfit.py::test_assembly_rejects_wrong_teacher_before_publish[in_sample]
+ERROR research/crossfit_champion/test_crossfit.py::test_assembly_rejects_wrong_teacher_before_publish[pass_119]
+ERROR research/crossfit_champion/test_crossfit.py::test_assembly_rejects_wrong_teacher_before_publish[corrupt_state]
+ERROR research/crossfit_champion/test_crossfit.py::test_assembly_rejects_wrong_teacher_before_publish[swapped_keys]
+4 passed, 7 errors in 6.81s
