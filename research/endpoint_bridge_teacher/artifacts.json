@@ -1,0 +1,72 @@
+{
+  "files_excluding_this_index": {
+    "research/endpoint_bridge_teacher/README.md": {
+      "bytes": 5013,
+      "sha256": "1b75d82ac755d48fea12f19bcb21494786c91f351ddb9aa091781c19588995d2"
+    },
+    "research/endpoint_bridge_teacher/bridge.py": {
+      "bytes": 5151,
+      "sha256": "11ec4bac68a1e13a1dc912a96d26ea83ac35428a758465355548448fc623fb06"
+    },
+    "research/endpoint_bridge_teacher/games.csv": {
+      "bytes": 2918,
+      "sha256": "cfeb04bd48aa3ede831e53fec41a1999e0332b47852acb4382534b2eff69f87b"
+    },
+    "research/endpoint_bridge_teacher/pilot.py": {
+      "bytes": 9954,
+      "sha256": "471611b2eb26cb87877feccbfaf0100a5085fc6024289792c5963a1e62c7c204"
+    },
+    "research/endpoint_bridge_teacher/protocol.md": {
+      "bytes": 6098,
+      "sha256": "d25c0017f7da6e3b29261776930d4dc8d122496fdb7465e132c162b1f374117c"
+    },
+    "research/endpoint_bridge_teacher/result.json": {
+      "bytes": 19760,
+      "sha256": "e496e0b3b4331eebb16f81ca9612d379febe3029d0d1114cc88b0eb2f58f50ce"
+    },
+    "research/endpoint_bridge_teacher/verification.json": {
+      "bytes": 474,
+      "sha256": "c5828d84036688fcd953937f499ca75977fac7955718d88762fa95cdac4e5a01"
+    },
+    "research/endpoint_bridge_teacher/verify.py": {
+      "bytes": 3767,
+      "sha256": "b037cc1ae23e420b492dcabc6a73b7aec79ef1fddbbda8e3c732a4dc4951c484"
+    },
+    "runtime/endpoint_bridge_teacher/endpoint.pt": {
+      "bytes": 5720,
+      "sha256": "4d746d74ffdb07955a0646f50d63861019ddf3c9a4b1a21a10336011985d7123"
+    },
+    "runtime/endpoint_bridge_teacher/endpoint_fold_0.pt": {
+      "bytes": 5776,
+      "sha256": "fbcfd0b2515d43985c2a274aa652da36afdfc82ea9abf966e4f0f35334ccbbaf"
+    },
+    "runtime/endpoint_bridge_teacher/endpoint_fold_1.pt": {
+      "bytes": 5776,
+      "sha256": "f452cec2e10ca96c36e2e21a11356933e153d733246a068dd8acfc7d0616b227"
+    },
+    "runtime/endpoint_bridge_teacher/endpoint_fold_2.pt": {
+      "bytes": 5776,
+      "sha256": "1767bf4d1c30912fb77018416669709cda93bd89740c673a15aa81476e001acb"
+    },
+    "runtime/endpoint_bridge_teacher/endpoint_fold_3.pt": {
+      "bytes": 5776,
+      "sha256": "82c896a1ad5644c754fc5a01a2cc904238278126f29b4841f581728c83318783"
+    },
+    "runtime/endpoint_bridge_teacher/point.pt": {
+      "bytes": 10868,
+      "sha256": "160f4623556cd6c1c8cb243d69cd6062728d38569237deb5c3969b7ef041458c"
+    },
+    "runtime/endpoint_bridge_teacher/predictions.parquet": {
+      "bytes": 5079797,
+      "sha256": "d285d204d8cb0925a63eac5d1e22053035374c7a2f442efa0d5639cefc49ed18"
+    },
+    "runtime/endpoint_bridge_teacher/run.log": {
+      "bytes": 2807,
+      "sha256": "b90cc7d1d45a1b942da8edb9ca4a128af50ad4f4e9e9b29379d87328300c5e29"
+    },
+    "runtime/endpoint_bridge_teacher/teacher.pt": {
+      "bytes": 10888,
+      "sha256": "5a67a2d3a3838644d4c85c76efeb67c7e5cc986b0b5b672d916a420f32206e3a"
+    }
+  }
+}

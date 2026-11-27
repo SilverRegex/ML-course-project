@@ -1,0 +1,14 @@
+{
+  "keys_replayed": 62758,
+  "games": 32,
+  "paired_intervals_recomputed": 6,
+  "strict_interior_rows": 57720,
+  "explicit_path_replay_max_abs_yards": {
+    "marginal": 2.123415470123291e-07,
+    "point": 0.0,
+    "teacher_mean": 0.0
+  },
+  "release_and_branch_terminal_anchors_exact": true,
+  "verification_sha256": "b037cc1ae23e420b492dcabc6a73b7aec79ef1fddbbda8e3c732a4dc4951c484",
+  "result_sha256": "e496e0b3b4331eebb16f81ca9612d379febe3029d0d1114cc88b0eb2f58f50ce"
+}
