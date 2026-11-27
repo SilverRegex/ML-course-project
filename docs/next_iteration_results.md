@@ -5,6 +5,53 @@ The objective is a valuable, stronger single forecasting architecture. All
 controls and pending geometry, generation, path and engineering families.
 See `research_iteration_protocol.md` for the research and confirmation protocol.
 
+## Update: 2026-11-27 06:04 UTC
+
+Actual artifacts now establish 33 complete jobs, one stopped Muon failure, one
+interrupted selective-softmax control and one unstarted engineered parity
+control. No matching trainer/controller process is live. The recovery state
+stopped updating at 2026-11-26 09:38 UTC when its command-identity check raised
+`Recovered process command changed`; its eight recorded running children
+subsequently completed independently. Do not present that stale state as live
+progress. The precise process-identity race/cause has not been established.
+The next research round has not launched.
+
+All 33 completed tables were CPU-rescored with exact keys/embedded labels
+against the previously audited champion artifact; all result/checkpoint/
+prediction hashes agree. This is not a new raw-label audit. Same development
+split and 120-pass budget apply. New completed best scores in yards:
+
+| Method | Best RMSE | Selected pass |
+|---|---:|---:|
+| Champion plus target-context softmax pooling, Gaussian objective | 0.476200435 | 101 |
+| Same engineering family without context gate | 0.478725944 | 120 |
+| Same engineering family with entmax pooling | 0.479833827 | 117 |
+| Geometric interaction, incremental decoder | 0.590515670 | 118 |
+| Geometric interaction, direct decoder | 0.600943722 | 120 |
+| Low-rank Gaussian | 0.539817212 | 120 |
+| Gaussian mixture | 0.520455232 | 120 |
+| Diagonal Gaussian likelihood only | 0.522758494 | 120 |
+| Direct path head | 0.555202180 | 116 |
+| Ten-control-point spline path | 0.544567769 | 120 |
+| Arrival-progress spline path | 0.562006664 | 114 |
+| Switching path | 0.579471268 | 120 |
+
+Softmax pooling is the first new completed single model with a lower selected
+development point estimate than the Huber champion reference (0.477875124):
+improvement 0.001674689 yards. A paired whole-game bootstrap (32 games, 2,000
+resamples, seed0) gives an unadjusted 95% improvement interval
+[-0.010190920, 0.011752935] yards. It spans zero, ignores seed/selection
+uncertainty, and the objectives differ (Gaussian versus Huber). The no-context
+Gaussian engineering control is still unstarted. Consequently this is a weak
+candidate signal, not a demonstrated architectural or generalization gain.
+
+Geometry improves with player interaction versus its no-player-interaction
+control (0.640103662); the spline improves over the compact direct path head.
+Neither approaches the champion's accuracy. Student-t, low-rank and mixture
+alternatives do not beat the matched diagonal-Gaussian mean-MSE setup in this
+seed. Sampling-budget diagnostics and new-round comparisons remain unexecuted.
+Evidence: `research/remote_a800/progress/20261127T0604Z.json`.
+
 ## Update: 2026-11-26 07:21 UTC
 
 The recovered original round has 21 complete, eight running, six pending and
