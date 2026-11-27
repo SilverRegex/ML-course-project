@@ -1,0 +1,39 @@
+Memory contains 2520 eligible donor trajectories for 5038 queries.
+Froze 62758 predictions before opening validation outputs or champion forecasts. SHA-256 d67a6241102975ad76cd89032b16748a01b7834a33f1a3b1ca7ab923821d61d4
+
+real	0m2.340s
+user	0m2.092s
+sys	0m0.232s
+{
+  "rmse_yards": {
+    "constant_velocity": 1.6453458110232688,
+    "retrieval": 1.0412135794673976,
+    "champion": 0.4778751235568051,
+    "diagnostic_blend": 0.4898644138991746
+  },
+  "comparisons": {
+    "retrieval_vs_constant_velocity": {
+      "improvement_yards": 0.6041322315558713,
+      "ci95_low_yards": 0.5228358088290883,
+      "ci95_high_yards": 0.6746501759727126,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 32
+    },
+    "diagnostic_blend_vs_champion": {
+      "improvement_yards": -0.011989290342369507,
+      "ci95_low_yards": -0.0198136605868868,
+      "ci95_high_yards": -0.005892386999166944,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 5
+    }
+  },
+  "pursue_learned_retrieval": false
+}
+
+real	0m0.869s
+user	0m0.749s
+sys	0m0.120s

@@ -1,0 +1,66 @@
+{
+  "forecast_sha256": "d67a6241102975ad76cd89032b16748a01b7834a33f1a3b1ca7ab923821d61d4",
+  "forecast_receipt_sha256": "fbd07dced3cd6c1167560372e207a52fd5896e32ccdd7b32bd087d7cc6a48d41",
+  "scoring_sources_sha256": {
+    "data/cache/leading_reference/manifest.json": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d",
+    "out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/result.json": "663c83ee069f1c13279affc59e66090cedd7cf3dbf7e76e9e6034df63adfd964",
+    "out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/split.json": "d15003dd4e0f0648ae03092247cff70a6dd62e38a3004abcfb47663e3fe488bd",
+    "out/neural/top_places_round_20261125/runs/champion_physical_huber_seed0/validation_predictions.parquet": "5590a5c7a13978b07e35a043d834beb163f72ea2292a30e65a5bb62066ae2e55"
+  },
+  "rows": 62758,
+  "game_clusters": 32,
+  "pooled_coordinate_rmse_yards": {
+    "constant_velocity": 1.6453458110232688,
+    "retrieval": 1.0412135794673976,
+    "champion": 0.4778751235568051,
+    "diagnostic_blend": 0.4898644138991746
+  },
+  "paired_game_bootstrap": {
+    "retrieval_vs_constant_velocity": {
+      "improvement_yards": 0.6041322315558713,
+      "ci95_low_yards": 0.5228358088290883,
+      "ci95_high_yards": 0.6746501759727126,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 32
+    },
+    "diagnostic_blend_vs_champion": {
+      "improvement_yards": -0.011989290342369507,
+      "ci95_low_yards": -0.0198136605868868,
+      "ci95_high_yards": -0.005892386999166944,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 5
+    }
+  },
+  "per_game_error_sums_sha256": "8c505e236edeed86e7912a8c24f501871d55f48fd4dcb9af458a70d244e9cc07",
+  "role_rmse_yards": {
+    "Defensive Coverage": {
+      "rows": 44792,
+      "constant_velocity": 1.753386967718433,
+      "retrieval": 1.1562658673687871,
+      "champion": 0.5267523967943615,
+      "diagnostic_blend": 0.5399712525628038
+    },
+    "Targeted Receiver": {
+      "rows": 17966,
+      "constant_velocity": 1.3385325006586068,
+      "retrieval": 0.6736423608869334,
+      "champion": 0.3254875949163867,
+      "diagnostic_blend": 0.3336403748090192
+    }
+  },
+  "champion_conditions": {
+    "model": "champion",
+    "loss": "temporal_huber",
+    "seed": 0,
+    "batch_size": 64,
+    "epochs": 120
+  },
+  "champion_development_selected_pass": 113,
+  "pursue_learned_retrieval_for_champion": false
+}

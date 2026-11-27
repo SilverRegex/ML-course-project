@@ -1,0 +1,70 @@
+{
+  "sources_sha256": {
+    "research/route_memory_probe/protocol.json": "72719c51c485af84640c95936b30336b0b4c5dc91288c3fc88f3a5200ba32358",
+    "data/cache/leading_reference/manifest.json": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+    "data/cache/leading_reference/split.json": "c0c979e0572556c80ade0f72bff93551b122d3b1900e326a132ab0989d6ea48a",
+    "data/cache/feats_train.parquet": "cabffc88aae0cc9cbd18f316d01c9ab3be1016351cbd1ac8fac20b8b6135fdbc",
+    "data/cache/feats_val.parquet": "02f06a7f73bdb75236fb24e11ea070caeb6eae3e59cee7d2f2fc21b0bfb964ea",
+    "data/raw/train/output_2023_w01.csv": "b900eaf750f3189ea78b7785f317529fdb8e020ded614b8fc35d3b1d85de2136",
+    "data/raw/train/output_2023_w02.csv": "2e8700a0f301cc640882a2df46e814575bb2cdc7df8972a91e4205e4b6e5dbf9",
+    "data/raw/train/output_2023_w03.csv": "28f059362c11ff7ea91de7dd9961e7d2e1b573a0ab8f50609c08e2083daa17d3",
+    "data/raw/train/output_2023_w04.csv": "0c2936db9933c99268b0b68a1aaec07b848652c831436b4f39e278eb1852b6b9",
+    "data/raw/train/output_2023_w05.csv": "0db0024b360b1d104a95cef5ab18f4f9d10b8f7a9a1db11617a64751428bcdca",
+    "data/raw/train/output_2023_w06.csv": "4d3cf3f8be1585dd7a45d4c4e746ae65da7eaf826c408ee746bc61548402fd9f",
+    "data/raw/train/output_2023_w07.csv": "16cd64258b6c31066ce98fa306232352e17cfd9cc523fc2ba0201f56a6c8c9ff",
+    "data/raw/train/output_2023_w08.csv": "81c67b0313a96e15a5e23d56e220c1fc2024c4f1d1188ef7eb4c3d06fe1ed73b",
+    "data/raw/train/output_2023_w09.csv": "a68b926f052251c66375f30bdc9893f8ed06664bea5197dc5d355d58793c10e7",
+    "data/raw/train/output_2023_w10.csv": "f682dac38f090e68c2b0a42f00e7f9235d54ce7743f4c1f6e8b3e4156055f7fc",
+    "data/raw/train/output_2023_w11.csv": "4191bc1b041500bce6b49ff142f36592df157275990e216d305cf601fb6121a8",
+    "data/raw/train/output_2023_w12.csv": "cf1a84fe1dc273fd694c37dc2bbfaa1e466736a2ab9fa3c75eeb64ccfabeddc7",
+    "data/raw/train/output_2023_w13.csv": "df96f6c895a685c667a8ace0009d8a415b95b312b2534219e8c7eba93c0b69a7",
+    "data/raw/train/output_2023_w14.csv": "460942e93c90ece6e91f2d1ee65e5ae05c6a127df8fcf43be0e3027b1b8dc2e3",
+    "data/raw/train/output_2023_w15.csv": "69fa778947a9502d595dc67b5570c514a28ddeee9bd2d4572c4918a762ca72e1",
+    "data/raw/train/output_2023_w16.csv": "f121c33addf6b45a5bd39e7c95968200eddebf05a0a818caa3724cff4a149c64",
+    "scripts/probe_route_memory.py": "c1b5cde4732ad21455d4651f25286315c6966392c1bd56404fa7e30a19dc5237",
+    "scripts/analyze_leading.py": "a29b8b3486cfec61b9607869a66b9f4527f9176790bb1806a020b5fc5fbe8b9a",
+    "scripts/build_cache.py": "c9be7a3c36e7460e5d9c8c0f29ec45654b1d147d6810d188116ca1e448025846",
+    "scripts/build_parquet.py": "96a8a657f080ac90b56d970b72805beabeecf85c18ba69020c5100c375abce25",
+    "src/nfl_feats.py": "55b2c89764f414f51adc4133a5e55974800a146d8062fbe4d84dadb7dc8d179a",
+    "src/nfl_data.py": "a6f2c78f0f48998fa83349d9b473183d169ca53d266e600bfff51d3c93f9af96"
+  },
+  "forecast_sha256": "d67a6241102975ad76cd89032b16748a01b7834a33f1a3b1ca7ab923821d61d4",
+  "split_fingerprints": {
+    "training": {
+      "plays": 12544,
+      "sha256": "780385921dc92691011e0fb1d1cdce8f3ec97a9551fe4f407f3a4d3b1a482038"
+    },
+    "validation": {
+      "plays": 1559,
+      "sha256": "6bd4833e77e33f9790c7a02624e1c5f0f88cc13932b5ffd2d062f0ec03f21075"
+    }
+  },
+  "versions": {
+    "python": "3.13.11",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  },
+  "training_games_before_exclusion": 240,
+  "training_requested_players_before_exclusion": 40981,
+  "donor_games": 204,
+  "donor_plays": 1770,
+  "donor_trajectories": 2520,
+  "donor_observed_future_rows": 29296,
+  "donor_forecast_or_receiver_athletes": 234,
+  "excluded_input_roster_athletes": 893,
+  "cross_split_context_athlete_overlap": 0,
+  "cross_split_game_overlap": 0,
+  "donors_by_role": {
+    "Targeted Receiver": 1770,
+    "Defensive Coverage": 750
+  },
+  "validation_games": 32,
+  "validation_plays": 1559,
+  "validation_athletes_requested": 714,
+  "query_trajectories": 5038,
+  "query_rows_from_input": 62758,
+  "ordered_donor_player_keys_sha256": "e4810458dde34a73713b5753f27f25cda2ef6ed0135bd239abea93d2f810cb49",
+  "neighbor_indices_sha256": "0b565032888d1299d74b252260d0dbae8684b868da3cddbc8b932637198b3b23"
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Train-only retrieval of player displacements in motion-aligned coordinates",
+  "version": 1,
+  "population": "Use the retained plays in the existing weeks 1-16 training split. Forecast every requested player and frame from the weeks 17-18 release inputs. Require exact agreement with all original raw validation target keys at scoring.",
+  "eligibility": "Exclude all validation games and, globally, every athlete appearing in the weeks 17-18 input rosters, from both the donor forecast-player and donor targeted-receiver context roles. Use only these two players in each donor. IDs are used only for split exclusion, grouping, alignment and auditing.",
+  "axis": "Origin is forecast player's release position. Forward follows the release velocity for speed above 0.5 yd/s, else points at the supplied landing spot; use the offense direction for a coincident spot. Reflect the lateral axis toward the landing spot, with receiver position then offense direction breaking collinear ties. Use the same basis to transform the donor displacements and invert query forecasts.",
+  "time_step_seconds": 0.1,
+  "k_distinct_plays": 24,
+  "metric": "Exact same-role nearest neighbors by squared Euclidean distance after dividing each component by its prespecified scale. Keep the nearest player per donor play. One set of neighbors supplies the whole forecast. No data-dependent scaling.",
+  "feature_scales": {
+    "horizon_seconds": 0.35,
+    "release_velocity_forward": 2.0,
+    "release_velocity_lateral": 2.0,
+    "recent_minus_release_velocity_forward": 2.0,
+    "recent_minus_release_velocity_lateral": 2.0,
+    "ball_endpoint_residual_velocity_forward": 3.0,
+    "ball_endpoint_residual_velocity_lateral": 3.0,
+    "receiver_offset_forward": 5.0,
+    "receiver_offset_lateral": 5.0,
+    "receiver_relative_velocity_forward": 3.0,
+    "receiver_relative_velocity_lateral": 3.0
+  },
+  "geometry_units": "All velocities in yd/s and offsets in yards. Recent velocity is the secant over the available last five pre-pass frames, with release velocity for a singleton. Ball endpoint residual velocity is (landing offset - release velocity * requested seconds) / max(requested seconds, 0.5). Receiver position and velocity are from release.",
+  "weights": "Normalize 1 / (0.25 + squared distance) across 24 plays. Break exact ties by stable input order.",
+  "transfer": "Subtract each donor's release-velocity extrapolation from its observed displacement. Interpolate this correction linearly at query frame / query horizon on the donor's normalized time grid including zero. Multiply by query horizon / donor horizon, take the weighted mean in aligned coordinates, invert the query basis and add the query's raw-coordinate constant-velocity path. No clipping.",
+  "controls": "Compare standalone retrieval with the same player's raw release position + velocity * elapsed seconds. As a diagnostic, evaluate fixed 0.90 * archived seed-0 physical-Huber champion + 0.10 * retrieval against the historical champion alone.",
+  "statistic": "Pooled coordinate RMSE in yards on all original requested rows. Paired percentile 95% interval for baseline minus candidate RMSE resamples all rows from each sampled game, 2000 draws with replacement, seed 0. Report game wins and per-game error sums.",
+  "decision": "A positive lower confidence bound versus constant velocity supports an identity-independent retrieval signal. Consider a bounded learned retrieval experiment for the champion only if that signal is present and the fixed blend's point estimate suggests complementarity. The blend is exploratory and cannot establish a better champion. Otherwise deprioritize learned retrieval for champion improvement."
+}
