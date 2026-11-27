@@ -197,6 +197,9 @@ def make_model(name, hidden_dim=128, **controls):
     if name == 'discovery_role_decomposition':
         from nfl_role_decomposition import RoleDecompositionModel
         return RoleDecompositionModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_scene_risk':
+        from nfl_scene_risk import SceneRiskModel
+        return SceneRiskModel(hidden_dim=hidden_dim, **controls)
     if name == 'discovery_pass_frame':
         from nfl_pass_frame import PassFrameModel
         return PassFrameModel(hidden_dim=hidden_dim, **controls)
@@ -335,7 +338,7 @@ def main():
                                           'discovery_relations', 'discovery_geometry', 'discovery_generative',
                                           'discovery_path', 'discovery_intent', 'discovery_history',
                                           'discovery_receiver_response', 'discovery_champion_proxy',
-                                          'discovery_role_decomposition', 'discovery_pass_frame'], required=True)
+                                          'discovery_role_decomposition', 'discovery_pass_frame', 'discovery_scene_risk'], required=True)
     parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
     parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
     parser.add_argument('--epochs', type=int, default=120)

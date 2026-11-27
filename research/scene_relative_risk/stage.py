@@ -1,0 +1,50 @@
+"""Install a self-contained incremental Git release on the authorized host; start once."""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import time
+
+import psutil
+
+BASE=Path('/AIRvePFS/dair/zcy-data/nfl-trajectory');PREVIOUS=BASE/'releases/role-replication-seeds12-5c817de';PARENT='5c817def2f9c008d4110490c97f64fb4fa903bc9';RAW=BASE/'releases/discovery-56f234f/out/neural/discovery_ops/final_scoring';SSH=['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10','t_a800']
+
+def sha(p):
+    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+
+def check(ok,msg):
+    if not ok:raise ValueError(msg)
+
+def run(cmd,**kw):return subprocess.run(cmd,check=True,**kw)
+
+def install():
+    import socket
+    d=Path(__file__).resolve().parent;r=json.loads((d/'delivery.json').read_bytes());commit=r['commit'];check(socket.gethostname()=='nb-1501429561391958784-bwprxfytpdz4' and d==BASE/'delivery'/('scene-relative-'+commit[:12]),'Wrong remote staging root');check(all(sha(d/k)==v for k,v in r['files'].items()),'Changed delivered bytes')
+    root=BASE/'releases'/('scene-relative-'+commit[:12]);check(shutil.disk_usage(BASE).free>20*2**30,'Insufficient space');root.mkdir(exist_ok=False)
+    run(['git','clone','-q','--shared','--no-checkout',str(PREVIOUS),str(root)]);run(['git','bundle','verify',str(d/'release.bundle')],cwd=root);run(['git','fetch','-q',str(d/'release.bundle'),'refs/heads/codex/leading-methods-study'],cwd=root);run(['git','checkout','-q','--detach',commit],cwd=root)
+    check(subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()==commit and sha(root/'research/scene_relative_risk/stage.py')==sha(Path(__file__)),'Stage differs from frozen commit');(root/'.venv-neural').symlink_to(BASE/'envs/neural',target_is_directory=True);cache=root/'data/cache/leading_reference';cache.mkdir(parents=True)
+    for n in ('data.pkl','manifest.json','split.json'):os.link(PREVIOUS/'data/cache/leading_reference'/n,cache/n)
+    ops=root/'out/neural/scene_relative_risk';ref=ops/'references';ref.mkdir(parents=True);shutil.copyfile(d/'cpu_receipt.json',ops/'cpu_receipt.json');g=RAW/'full/champion_gaussian/evaluation/final_predictions.parquet';check(sha(g)=='8702a217465b87b11c6af2e21cf60dd883b328b5e1b31cb30a2a016a1b61ce61','Changed Gaussian raw replay');os.link(g,ref/'gaussian.parquet')
+    for w in (17,18):n=f'output_2023_w{w}.csv';os.link(RAW/'raw'/n,ref/n)
+    env=dict(os.environ,CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',PYTHONPATH=str(root/'src'),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='2',MKL_NUM_THREADS='2');cmd=[str(root/'.venv-neural/bin/python'),'-u',str(root/'research/scene_relative_risk/campaign.py'),'--remote',commit]
+    with (ops/'controller.log').open('x') as f:proc=subprocess.Popen(cmd,cwd=root,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,env=env,start_new_session=True)
+    created=psutil.Process(proc.pid).create_time();record=dict(host=socket.gethostname(),pid=proc.pid,created=created,commit=commit,command=cmd,ops=str(ops),staged_utc=datetime.now(timezone.utc).isoformat(),delivery=r,cpu_receipt=sha(ops/'cpu_receipt.json'))
+    with (ops/'start.json').open('x') as f:json.dump(record,f,indent=2);f.write('\n')
+    for _ in range(40):
+        if proc.poll() is not None:raise RuntimeError(f'Controller exited {proc.returncode}; inspect {ops}/controller.log')
+        if (ops/'status.json').is_file():print(json.dumps(dict(start=record,status=json.loads((ops/'status.json').read_text()))));return
+        time.sleep(.5)
+    raise RuntimeError(f'No initial heartbeat; inspect existing PID {proc.pid} before recovery')
+
+
+def ship(cpu):
+    root=Path(__file__).resolve().parents[2];commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip();check(not subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=root,text=True).strip(),'Uncommitted tracked source');d=root/'runtime/delivery'/('scene-relative-'+commit[:12]);d.mkdir(exist_ok=False);remote=BASE/'delivery'/d.name
+    run(['git','bundle','create',str(d/'release.bundle'),'refs/heads/codex/leading-methods-study','^'+PARENT],cwd=root);shutil.copyfile(cpu,d/'cpu_receipt.json');shutil.copyfile(__file__,d/'stage.py');(d/'delivery.json').write_text(json.dumps(dict(commit=commit,parent=PARENT,files={n:sha(d/n) for n in ('release.bundle','cpu_receipt.json','stage.py')}),indent=2)+'\n')
+    run(SSH+['mkdir',str(remote)]);run(['scp','-q','-o','BatchMode=yes',*[str(p) for p in sorted(d.iterdir())],'t_a800:'+str(remote)+'/']);r=run(SSH+[str(BASE/'envs/neural/bin/python'),str(remote/'stage.py'),'--install'],capture_output=True,text=True);rec=json.loads(r.stdout);(d/'start.json').write_text(json.dumps(rec,indent=2)+'\n');print(json.dumps(rec))
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--install',action='store_true');g.add_argument('--ship',type=Path);a=p.parse_args();install() if a.install else ship(a.ship)
