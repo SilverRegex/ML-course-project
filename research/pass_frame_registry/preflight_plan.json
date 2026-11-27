@@ -1,0 +1,46 @@
+{
+  "purpose": "Exercise both production-width constructors, optimizer, EMA, final-pass export and raw-key replay on a bounded sample.",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "jobs": [
+    {
+      "name": "pass_frame_pass",
+      "model": "discovery_pass_frame",
+      "controls": {"frame": "pass"},
+      "hidden_dim": 256,
+      "seed": 0,
+      "epochs": 2,
+      "limit_train_plays": 128,
+      "limit_val_plays": 32,
+      "precision": "float32",
+      "loss": "discovery",
+      "optimizer": "radam",
+      "learning_rate": 0.0005,
+      "weight_decay": 0.0001,
+      "clip_norm": 200.0,
+      "scheduler": "constant",
+      "ema_start": 0,
+      "ema_decay": 0.9995,
+      "normalization": "research/discovery_20261127_normalization.json"
+    },
+    {
+      "name": "pass_frame_field",
+      "model": "discovery_pass_frame",
+      "controls": {"frame": "field"},
+      "hidden_dim": 256,
+      "seed": 0,
+      "epochs": 2,
+      "limit_train_plays": 128,
+      "limit_val_plays": 32,
+      "precision": "float32",
+      "loss": "discovery",
+      "optimizer": "radam",
+      "learning_rate": 0.0005,
+      "weight_decay": 0.0001,
+      "clip_norm": 200.0,
+      "scheduler": "constant",
+      "ema_start": 0,
+      "ema_decay": 0.9995,
+      "normalization": "research/discovery_20261127_normalization.json"
+    }
+  ]
+}

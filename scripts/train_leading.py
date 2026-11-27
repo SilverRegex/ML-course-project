@@ -197,6 +197,9 @@ def make_model(name, hidden_dim=128, **controls):
     if name == 'discovery_role_decomposition':
         from nfl_role_decomposition import RoleDecompositionModel
         return RoleDecompositionModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_pass_frame':
+        from nfl_pass_frame import PassFrameModel
+        return PassFrameModel(hidden_dim=hidden_dim, **controls)
     raise ValueError(f'Unknown model: {name}')
 
 
@@ -332,7 +335,7 @@ def main():
                                           'discovery_relations', 'discovery_geometry', 'discovery_generative',
                                           'discovery_path', 'discovery_intent', 'discovery_history',
                                           'discovery_receiver_response', 'discovery_champion_proxy',
-                                          'discovery_role_decomposition'], required=True)
+                                          'discovery_role_decomposition', 'discovery_pass_frame'], required=True)
     parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
     parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
     parser.add_argument('--epochs', type=int, default=120)
@@ -371,6 +374,8 @@ def main():
     parser.add_argument('--resume', action='store_true', help='Restore the complete committed end-of-pass state in --output')
     parser.add_argument('--stop-after-pass', type=int, help='Save complete state and stop at this pass; intended for controlled interruptions')
     args = parser.parse_args()
+    if args.model == 'discovery_pass_frame' and args.normalization is None:
+        raise ValueError('PassFrame requires a training-only --normalization contract')
     true_release_after_pass = getattr(args, 'true_release_after_pass', None)
     if true_release_after_pass is not None and true_release_after_pass < 0:
         raise ValueError('true_release_after_pass must be a nonnegative integer')
