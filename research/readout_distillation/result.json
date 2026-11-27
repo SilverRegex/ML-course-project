@@ -1,0 +1,317 @@
+{
+  "protocol_sha256": "2d5e651e277c0cdd07e2a3eddee3d03ad97a9fc6ad26696ee59246520b24e415",
+  "training": {
+    "protocol_sha256": "2d5e651e277c0cdd07e2a3eddee3d03ad97a9fc6ad26696ee59246520b24e415",
+    "fit_script_sha256": "6a476ebe391837579391a73c95bea3e5ca4a25007a7193250ff6cdae6e857593",
+    "solver_sha256": "9ce31ae8195195b7f340e3c043e200e417ac26029b84581118e778cc3cd774b3",
+    "source_checkpoint_sha256": {
+      "huber": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+      "gaussian": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c"
+    },
+    "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+    "normalization_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+    "plays": 12544,
+    "requested_rows": 498849,
+    "batches_per_model": 196,
+    "forward_play_exposures": 25088,
+    "epochs_over_training_roster": 1,
+    "backward_passes": 0,
+    "batch_size": 64,
+    "math_threads": 8,
+    "loader_workers": 2,
+    "target_std_yards": [
+      3.984703934205465,
+      3.7024339608975083
+    ],
+    "coefficients": 66,
+    "model_parameters": 5005452,
+    "changed_tensors": [
+      "head.head_mu.0.bias",
+      "head.head_mu.0.weight"
+    ],
+    "first_batch_max_fold_difference_yards": 3.6695769159850178e-06,
+    "forward_seconds": {
+      "huber": 53.673102129250765,
+      "gaussian": 55.11088552325964
+    },
+    "solve_seconds": 0.00038582831621170044,
+    "fit_pass_and_solve_seconds": 109.77639630809426,
+    "checkpoint_sha256": "caedc114803074ecddd802caa8846f2b087256d12b63da24d105b6d113ddfe49",
+    "checkpoint_bytes": 20123646,
+    "coefficients_sha256": "55ae63f2dd7ba2d3d8b73d37e01f5388780acd9ee3958fad2612dc74f3675df5",
+    "sufficient_statistics_sha256": "ea8890d5d5f2221119282dfc832f72eb095b946792a4129eb4dc4f91dcd6b0cb",
+    "training_teacher_disagreement_rmse_yards": {
+      "huber": 0.07396697463861039,
+      "unrounded_student": 0.07104762508907617
+    }
+  },
+  "dataset_sha256": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "scores": {
+    "all": {
+      "rows": 62758,
+      "rmse_yards": {
+        "huber": 0.47903334227097266,
+        "equal_prediction_teacher": 0.47518278875429026,
+        "distilled_student": 0.478360110884695,
+        "true_label_readout": 0.47846133223283727
+      },
+      "rmse_to_teacher_yards": {
+        "huber": 0.06385059313751035,
+        "equal_prediction_teacher": 0.0,
+        "distilled_student": 0.06094856286863368,
+        "true_label_readout": 0.06364634210766301
+      }
+    },
+    "defenders": {
+      "rows": 44792,
+      "rmse_yards": {
+        "huber": 0.5258316890491024,
+        "equal_prediction_teacher": 0.5226787253939414,
+        "distilled_student": 0.5252204465537839,
+        "true_label_readout": 0.525377950223415
+      },
+      "rmse_to_teacher_yards": {
+        "huber": 0.06933249427703138,
+        "equal_prediction_teacher": 0.0,
+        "distilled_student": 0.06618213330680267,
+        "true_label_readout": 0.06884117335627511
+      }
+    },
+    "receivers": {
+      "rows": 17966,
+      "rmse_yards": {
+        "huber": 0.335007223985884,
+        "equal_prediction_teacher": 0.3280811469836789,
+        "distilled_student": 0.3340360133225078,
+        "true_label_readout": 0.333924876122737
+      },
+      "rmse_to_teacher_yards": {
+        "huber": 0.04750426698434344,
+        "equal_prediction_teacher": 0.0,
+        "distilled_student": 0.04534218595994822,
+        "true_label_readout": 0.0483212488889043
+      }
+    },
+    "first_second": {
+      "rows": 46160,
+      "rmse_yards": {
+        "huber": 0.15699338810239327,
+        "equal_prediction_teacher": 0.15363923667445323,
+        "distilled_student": 0.1573275406392869,
+        "true_label_readout": 0.1568573374811502
+      },
+      "rmse_to_teacher_yards": {
+        "huber": 0.022180562320734988,
+        "equal_prediction_teacher": 0.0,
+        "distilled_student": 0.02199472958186407,
+        "true_label_readout": 0.024017362766376258
+      }
+    },
+    "after_one_second": {
+      "rows": 16598,
+      "rmse_yards": {
+        "huber": 0.893927275336806,
+        "equal_prediction_teacher": 0.8877561554015918,
+        "distilled_student": 0.8923994650013312,
+        "true_label_readout": 0.8928347277956662
+      },
+      "rmse_to_teacher_yards": {
+        "huber": 0.1185190745923223,
+        "equal_prediction_teacher": 0.0,
+        "distilled_student": 0.11269521762496977,
+        "true_label_readout": 0.11709960116260194
+      }
+    },
+    "defenders_first_second": {
+      "rows": 32260,
+      "rmse_yards": {
+        "huber": 0.1676291585781533,
+        "equal_prediction_teacher": 0.1645315516183221,
+        "distilled_student": 0.16783655323865304,
+        "true_label_readout": 0.167469590338192
+      },
+      "rmse_to_teacher_yards": {
+        "huber": 0.023194505497337002,
+        "equal_prediction_teacher": 0.0,
+        "distilled_student": 0.02284485371938436,
+        "true_label_readout": 0.024872144349227358
+      }
+    },
+    "defenders_after_one_second": {
+      "rows": 12532,
+      "rmse_yards": {
+        "huber": 0.9570429815295026,
+        "equal_prediction_teacher": 0.9522414853435305,
+        "distilled_student": 0.9557488832390139,
+        "true_label_readout": 0.9562238790620352
+      },
+      "rmse_to_teacher_yards": {
+        "huber": 0.1256834207830858,
+        "equal_prediction_teacher": 0.0,
+        "distilled_student": 0.11963218426991586,
+        "true_label_readout": 0.12387936587378214
+      }
+    },
+    "receivers_first_second": {
+      "rows": 13900,
+      "rmse_yards": {
+        "huber": 0.12897242322995942,
+        "equal_prediction_teacher": 0.12474691589187736,
+        "distilled_student": 0.12969660259665328,
+        "true_label_readout": 0.12890378434937635
+      },
+      "rmse_to_teacher_yards": {
+        "huber": 0.019626504228181327,
+        "equal_prediction_teacher": 0.0,
+        "distilled_student": 0.01988211881766384,
+        "true_label_readout": 0.02190536884054439
+      }
+    },
+    "receivers_after_one_second": {
+      "rows": 4066,
+      "rmse_yards": {
+        "huber": 0.6625960459732996,
+        "equal_prediction_teacher": 0.6499274833632194,
+        "distilled_student": 0.6599409199133132,
+        "true_label_readout": 0.6602233658147768
+      },
+      "rmse_to_teacher_yards": {
+        "huber": 0.09302903407246833,
+        "equal_prediction_teacher": 0.0,
+        "distilled_student": 0.08793680461627866,
+        "true_label_readout": 0.0931491718556736
+      }
+    }
+  },
+  "paired_gains": {
+    "distilled_student_vs_huber": {
+      "improvement_yards": 0.0006732313862776729,
+      "ci95_low_yards": -5.774712746542676e-05,
+      "ci95_high_yards": 0.0015042651376112291,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 18,
+      "ties": 0,
+      "losses": 14
+    },
+    "distilled_student_vs_true_label_readout": {
+      "improvement_yards": 0.00010122134814227746,
+      "ci95_low_yards": -0.0005684763052937843,
+      "ci95_high_yards": 0.0007665582719509394,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 14,
+      "ties": 0,
+      "losses": 18
+    },
+    "distilled_student_vs_equal_prediction_teacher": {
+      "improvement_yards": -0.003177322130404725,
+      "ci95_low_yards": -0.006995732381769977,
+      "ci95_high_yards": 0.0007085240627885511,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 9,
+      "ties": 0,
+      "losses": 23
+    },
+    "equal_prediction_teacher_vs_huber": {
+      "improvement_yards": 0.003850553516682398,
+      "ci95_low_yards": -3.47101898881513e-05,
+      "ci95_high_yards": 0.007816802812702313,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 23,
+      "ties": 0,
+      "losses": 9
+    }
+  },
+  "teacher_gain_fraction_transferred": 0.17484015826839436,
+  "fraction_definition": "(Huber RMSE - student RMSE) / (Huber RMSE - teacher RMSE)",
+  "source_prediction_sha256": {
+    "champion_temporal_huber": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+    "champion_gaussian": "8702a217465b87b11c6af2e21cf60dd883b328b5e1b31cb30a2a016a1b61ce61"
+  },
+  "true_label_readout_sha256": "f8aef7215104ef974fff6cf42b16dfaf42308b2bed6723d88009943d2f6b1b09",
+  "checkpoint_sha256": "caedc114803074ecddd802caa8846f2b087256d12b63da24d105b6d113ddfe49",
+  "software": {
+    "numpy": "2.5.5",
+    "torch": "2.6.0+cu124",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  },
+  "benchmark": {
+    "prepared_plays": 64,
+    "math_threads": 8,
+    "warmup_forwards_per_method": 2,
+    "milliseconds_per_batch": {
+      "huber": [
+        289.2764285206795,
+        299.7419759631157,
+        306.7321255803108,
+        311.9199424982071,
+        331.85214549303055,
+        321.99402526021004,
+        330.82399889826775,
+        308.6545541882515,
+        303.72314155101776
+      ],
+      "distilled_student": [
+        312.5788979232311,
+        303.8320317864418,
+        312.44535371661186,
+        310.8769617974758,
+        315.6232237815857,
+        320.000097155571,
+        326.3768404722214,
+        309.17349457740784,
+        306.61939457058907
+      ],
+      "equal_prediction_teacher": [
+        584.4734162092209,
+        587.4667018651962,
+        608.879279345274,
+        635.6537975370884,
+        622.1815496683121,
+        631.4866691827774,
+        642.2772482037544,
+        593.6864092946053,
+        610.9123714268208
+      ]
+    },
+    "median_milliseconds_per_batch": {
+      "huber": 308.6545541882515,
+      "distilled_student": 312.44535371661186,
+      "equal_prediction_teacher": 610.9123714268208
+    }
+  },
+  "full_replay_seconds": {
+    "distilled_student": 9.216362535953522,
+    "true_label_readout": 9.978668801486492
+  },
+  "games": 32,
+  "plays": 1559,
+  "rows": 62758,
+  "trainer_seed": 0,
+  "trainer_pass": 120,
+  "development_weeks": [
+    17,
+    18
+  ],
+  "source_training_weeks": [
+    1,
+    16
+  ],
+  "predictions_sha256": "b85882cd0e8b3cdcf3027bad8f38304abd84803e60652c9238565ce17ef35f39",
+  "games_sha256": "50e64fbba2159b85013695ec7be4c776ed35571aab6875e0ac3cb13f8bece0f6",
+  "scoring_script_sha256": "35381a29bc9ebe9f6e7a556dccbaa35dc40d3de9061520b1b9149d52dc46fee0",
+  "scoring_seconds": 37.72138498350978
+}
