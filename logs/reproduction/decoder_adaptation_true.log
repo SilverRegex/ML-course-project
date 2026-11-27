@@ -1,0 +1,16 @@
+true 121 1 of 196 seconds 0.8
+true 121 51 of 196 seconds 16.0
+true 121 101 of 196 seconds 29.8
+true 121 151 of 196 seconds 43.8
+{'pass_number': 121, 'order_sha256': 'fef34a33173167a6e5a5cb6df4a304313de5ea8b2f931f265fbdef466965c4d7', 'candidate_shift_sha256': '32df83e6c0ca33cb6331529b23cd17af372ce259c823e1b7ba724447bd158e5d', 'actual_shift_sha256': 'c7ed01f07cdc4b4dcc076f195492aa8e5c1807b4aaa7ed597c0ccb77981f9a04', 'field_axes_rounded_sha256': '59191d17cb15a145e2ef624dcfa6160da56709c3f145292a2960b6ad0605e8ed', 'candidate_positives': 7868, 'target_rows': 498849, 'train_coordinate_mse': 0.21742124029794907}
+true 122 1 of 196 seconds 56.9
+true 122 51 of 196 seconds 71.7
+true 122 101 of 196 seconds 86.7
+true 122 151 of 196 seconds 101.5
+{'pass_number': 122, 'order_sha256': 'ea1f9e5afb1a4e9d537e8e49eae5203cef6f880542afd8e303a5c40e62e7c054', 'candidate_shift_sha256': '2ebc449c1bc34b0db0505184e3ddbbd8fe9b83f33198440e279cfc14f77ec549', 'actual_shift_sha256': 'c7ed01f07cdc4b4dcc076f195492aa8e5c1807b4aaa7ed597c0ccb77981f9a04', 'field_axes_rounded_sha256': '501162952bb5abd23f8fb9ffac683347f8b688eea1467b811bbc1d1495ff817e', 'candidate_positives': 7837, 'target_rows': 498849, 'train_coordinate_mse': 0.21526683349631398}
+true 123 1 of 196 seconds 115.2
+true 123 51 of 196 seconds 129.7
+true 123 101 of 196 seconds 143.8
+true 123 151 of 196 seconds 157.7
+{'pass_number': 123, 'order_sha256': 'f3e5f02dde38c93a10eac7429dec82e6b941c15220d02612334a9fae26764ce3', 'candidate_shift_sha256': 'ed02e988e03244d6e66bba8c8fb7aa8e141622fc8447831533d3d2f166b0f112', 'actual_shift_sha256': 'c7ed01f07cdc4b4dcc076f195492aa8e5c1807b4aaa7ed597c0ccb77981f9a04', 'field_axes_rounded_sha256': '902043ac8817bda06bfff6cb2ab8bca3823c060432b3036613421d76437195b1', 'candidate_positives': 7888, 'target_rows': 498849, 'train_coordinate_mse': 0.21445518664287455}
+true 0.4776572827930312
