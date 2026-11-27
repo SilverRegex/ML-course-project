@@ -1,0 +1,26 @@
+{
+  "checked_utc": "2026-11-27T17:16:33.690437+00:00",
+  "producer_stage_at_handoff": "training",
+  "post_merge_command": "research/crossfit_correction/after_merge.sh",
+  "native_head_sha256": "688fb97f21744552c996449d56089aa7e14a9131b861032af0df05c47e11178d",
+  "repeat_native_checkpoint_byte_identical": true,
+  "native_receipt_sha256": "718a6ade3dd6c5eb1186b21d46f172fbd9adf0b0f455e2c34978bb2df2b8f195",
+  "native_receipt_source_hashes_verified": true,
+  "training_only": {
+    "rows": 498849,
+    "games": 240,
+    "native_base_in_sample_rmse_yards": 0.43970005863329065,
+    "native_corrected_in_sample_rmse_yards": 0.43801978528085694,
+    "scope": "weeks 1\u201316 training-only diagnostic, no development estimate"
+  },
+  "unit_tests": 23,
+  "unit_failures": 0,
+  "unit_errors": 0,
+  "unit_skipped": 0,
+  "unit_torch_threads": 1,
+  "fit_torch_threads": 2,
+  "tests_log_sha256": "6b80f63a39fe00f914629a542967bb2496f909b2025ba9c1e26719aaebf17cc1",
+  "final_scoring_performed": false,
+  "teacher_effect": "pending_real_production_merge",
+  "supervisor_watcher_started": false
+}

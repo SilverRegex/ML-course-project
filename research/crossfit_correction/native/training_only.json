@@ -1,0 +1,7 @@
+{
+  "rows": 498849,
+  "games": 240,
+  "native_base_in_sample_rmse_yards": 0.43970005863329065,
+  "native_corrected_in_sample_rmse_yards": 0.43801978528085694,
+  "scope": "weeks 1\u201316 training-only diagnostic, no development estimate"
+}

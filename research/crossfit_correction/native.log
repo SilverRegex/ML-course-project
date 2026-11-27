@@ -1,0 +1,20 @@
+native pass 1/12, updates 196, train MSE 0.1934195
+native pass 2/12, updates 392, train MSE 0.1933325
+native pass 3/12, updates 588, train MSE 0.1930364
+native pass 4/12, updates 784, train MSE 0.1927414
+native pass 5/12, updates 980, train MSE 0.1928186
+native pass 6/12, updates 1176, train MSE 0.1927552
+native pass 7/12, updates 1372, train MSE 0.1926732
+native pass 8/12, updates 1568, train MSE 0.1925663
+native pass 9/12, updates 1764, train MSE 0.1923824
+native pass 10/12, updates 1960, train MSE 0.1924926
+native pass 11/12, updates 2156, train MSE 0.1923240
+native pass 12/12, updates 2352, train MSE 0.1921522
+{
+  "rows": 498849,
+  "games": 240,
+  "native_base_in_sample_rmse_yards": 0.43970005863329065,
+  "native_corrected_in_sample_rmse_yards": 0.43801978528085694,
+  "scope": "weeks 1\u201316 training-only diagnostic, no development estimate"
+}
+
