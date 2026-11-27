@@ -1,0 +1,39 @@
+{
+  "edition": "nfl-player-contact-detection",
+  "utc": "2026-11-27T18:16:13.615871+00:00",
+  "sdk": "2.2.5",
+  "operation": "competition_list_pages",
+  "files_requested": 0,
+  "rules_url": "https://www.kaggle.com/competitions/nfl-player-contact-detection/rules",
+  "state": "metadata_received",
+  "pages": {
+    "rules": {
+      "utf8_bytes": 29590,
+      "sha256": "ee25adf68fea7cbce909e019e67f2337972c23508c08b8182ad8cccda23c26ad"
+    },
+    "Description": {
+      "utf8_bytes": 3295,
+      "sha256": "15da1b58a5e9634a7d8f73e6272b549a44a1f444f1530725a62c8b66be4a3637"
+    },
+    "Evaluation": {
+      "utf8_bytes": 805,
+      "sha256": "4ccb5c7798b47d15ae1b0907460ed8189d8d2adb5edc31db671ebaac7a877f0b"
+    },
+    "Timeline": {
+      "utf8_bytes": 500,
+      "sha256": "cb046295dcc3218105f0b0f37a07adc807b05de41c3c21c7af4eddbc62d4a474"
+    },
+    "data-description": {
+      "utf8_bytes": 6211,
+      "sha256": "5fdbdb10644a04636e5b23e6de9905e5ca0dbf1dd47b1bcad19435bac274102c"
+    },
+    "Prizes": {
+      "utf8_bytes": 97,
+      "sha256": "7b3350c94d2c557640e90a9c3022d9ae30a84f62c89fb4a3fadf87a085d22c79"
+    },
+    "Code Requirements": {
+      "utf8_bytes": 860,
+      "sha256": "d68094114f15e24cb6e562862a1c3847c05fa0f6a35c8afe1724c42372eabb48"
+    }
+  }
+}

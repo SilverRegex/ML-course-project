@@ -1,0 +1,39 @@
+{
+  "edition": "nfl-health-and-safety-helmet-assignment",
+  "utc": "2026-11-27T18:16:13.616106+00:00",
+  "sdk": "2.2.5",
+  "operation": "competition_list_pages",
+  "files_requested": 0,
+  "rules_url": "https://www.kaggle.com/competitions/nfl-health-and-safety-helmet-assignment/rules",
+  "state": "metadata_received",
+  "pages": {
+    "rules": {
+      "utf8_bytes": 54485,
+      "sha256": "441ca93aae6edbea4ab23e7fe98de63238040344806101a48ee7e5a49419b2d2"
+    },
+    "Description": {
+      "utf8_bytes": 2582,
+      "sha256": "b64894526c2b5d225354bb4c6e0e414fcbacbdac9c6955e3c6530719e3d95849"
+    },
+    "Evaluation": {
+      "utf8_bytes": 2531,
+      "sha256": "9093b9e1c5acc4310caaa79efa991b94bd176c5d793d6d673395b0bee8803af9"
+    },
+    "Timeline": {
+      "utf8_bytes": 500,
+      "sha256": "aa81a3245d06653b889f05824da90602967c3ff958e5b15ce5dac45a3bcd58ea"
+    },
+    "data-description": {
+      "utf8_bytes": 5323,
+      "sha256": "920437a9219c4ccf2ba96cc1369588e09912460078f2159c17c69673e30f718a"
+    },
+    "Prizes": {
+      "utf8_bytes": 109,
+      "sha256": "2ce92b1a3af7f732f9fa6a3b6b544ed5a6dae107843c6c8d16f11b65532ae2f3"
+    },
+    "Code Requirements": {
+      "utf8_bytes": 860,
+      "sha256": "d68094114f15e24cb6e562862a1c3847c05fa0f6a35c8afe1724c42372eabb48"
+    }
+  }
+}

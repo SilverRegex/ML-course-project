@@ -1,0 +1,61 @@
+{
+  "scope": "Official published competition pages only. Research cutoff 2026-11-28 Asia/Shanghai.",
+  "target": "Deployable 2026 trajectory model",
+  "comparison_training_plays": 12544,
+  "ranked_sources": [
+    {
+      "rank": 1,
+      "slug": "nfl-player-contact-detection",
+      "decision": "Research-only lead. No established deployment-compatible permission or pass-flight labels.",
+      "chronology": "Announced 2022-12-01; competition closed in March 2023.",
+      "season_ids_verified": false,
+      "documented_tracking_hz": 10,
+      "documented_hidden_evaluation_plays": 61,
+      "verified_count_of_eligible_unique_source_passes": null,
+      "admitted_plays": 0,
+      "official_rules_url": "https://www.kaggle.com/competitions/nfl-player-contact-detection/rules",
+      "official_schema_url": "https://www.kaggle.com/competitions/nfl-player-contact-detection/data",
+      "rules_line_numbers": [
+        44,
+        120,
+        122
+      ],
+      "metadata_content_bytes": 41358,
+      "competition_files_requested": 0,
+      "scale_bound": {
+        "all_files_on_official_data_page": 734,
+        "minimum_distinct_play_videos_per_play": 2,
+        "upper_bound_on_distinct_training_plays_represented_by_those_videos": 367,
+        "upper_bound_percent_of_retained_cohort": 2.925701530612245,
+        "exact_eligible_pass_count": null
+      }
+    },
+    {
+      "rank": 2,
+      "slug": "nfl-health-and-safety-helmet-assignment",
+      "decision": "Exclude from 2026 training under the published Competition-Use Only terms.",
+      "chronology": "2021 competition, launched 2021-08-10; NFL announced results 2022-01-14.",
+      "season_ids_verified": false,
+      "documented_tracking_hz": 10,
+      "documented_hidden_evaluation_plays": 15,
+      "verified_count_of_eligible_unique_source_passes": null,
+      "admitted_plays": 0,
+      "official_rules_url": "https://www.kaggle.com/competitions/nfl-health-and-safety-helmet-assignment/rules",
+      "official_schema_url": "https://www.kaggle.com/competitions/nfl-health-and-safety-helmet-assignment/data",
+      "rules_line_numbers": [
+        51,
+        183,
+        187,
+        188,
+        190
+      ],
+      "metadata_content_bytes": 66390,
+      "competition_files_requested": 0
+    }
+  ],
+  "stop_reason": "Source data-use terms: deployment-compatible permission not established for Contact Detection; Helmet Assignment is Competition-Use Only.",
+  "denial_status": "Both page-list requests succeeded; no competition-file permission was tested and no HTTP 403 was observed in those requests.",
+  "sdk_page_content_bytes": 107748,
+  "competition_payload_bytes": 0,
+  "actual_event_key_overlap_inventory_performed": false
+}
