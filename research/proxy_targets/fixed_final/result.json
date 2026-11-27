@@ -1,0 +1,184 @@
+{
+  "training_commit": "17c0eaa3db84a92bf6b9b0141403f9212e9c45fc",
+  "training_plan_sha256": "87827be366033269c1cc8e5d1f0e352d878ffe6eec32e97b5d0ceee11fcebe30",
+  "acceptance_sha256": "2cce31c1e45862b89c04aacd3cef58f228179127076da80577b4ce86b946c4f0",
+  "normalization_contract_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "split": {
+    "training_games": 240,
+    "training_keys_sha256": "9985321acc6f827dd6f5f2470b90d9aa2ae3a7c51b7b94fec58a4f2273dae581",
+    "training_plays": 12544,
+    "training_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "validation_keys_sha256": "10769b9a7aa00bebe098a73e888fe4b001ea4a3ace1d3a918561a0c975058ad6",
+    "validation_plays": 1559,
+    "validation_weeks": [
+      17,
+      18
+    ]
+  },
+  "raw_targets": [
+    {
+      "path": "data/raw/train/output_2023_w17.csv",
+      "sha256": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "bytes": 1183218
+    },
+    {
+      "path": "data/raw/train/output_2023_w18.csv",
+      "sha256": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d",
+      "bytes": 1061178
+    }
+  ],
+  "conditions": {
+    "pass": 120,
+    "seed": 0,
+    "batch": 64,
+    "estimator": "fixed final EMA",
+    "bootstrap": "paired whole games, percentile interval"
+  },
+  "rows": {
+    "all": 62758,
+    "week17": 33076,
+    "week18": 29682,
+    "defender": 44792,
+    "receiver": 17966,
+    "defender_after_1s": 12532
+  },
+  "scores": {
+    "proxy_none": {
+      "all": 0.47903334227097266,
+      "week17": 0.47709207717683966,
+      "week18": 0.48118735601101,
+      "defender": 0.5258316890491024,
+      "receiver": 0.335007223985884,
+      "defender_after_1s": 0.9570429815295026
+    },
+    "proxy_brake": {
+      "all": 0.4806409155448506,
+      "week17": 0.48092244028114706,
+      "week18": 0.48032700536694617,
+      "defender": 0.5260708637128483,
+      "receiver": 0.3420404110954326,
+      "defender_after_1s": 0.9576648421120737
+    },
+    "proxy_ball_gap": {
+      "all": 0.4925982741762862,
+      "week17": 0.48981560178132927,
+      "week18": 0.4956807297170673,
+      "defender": 0.5394212567643852,
+      "receiver": 0.34954013391783145,
+      "defender_after_1s": 0.9818995242492322
+    },
+    "champion_temporal_huber": {
+      "all": 0.47903334227097266,
+      "week17": 0.47709207717683966,
+      "week18": 0.48118735601101,
+      "defender": 0.5258316890491024,
+      "receiver": 0.335007223985884,
+      "defender_after_1s": 0.9570429815295026
+    },
+    "champion_gaussian": {
+      "all": 0.4798731279591866,
+      "week17": 0.4804936742580647,
+      "week18": 0.47918067834450967,
+      "defender": 0.528678658805127,
+      "receiver": 0.327960285176367,
+      "defender_after_1s": 0.963944536186135
+    }
+  },
+  "paired": {
+    "proxy_brake_vs_proxy_none": {
+      "improvement_yards": -0.0016075732738779491,
+      "ci95_low_yards": -0.0068064726877228605,
+      "ci95_high_yards": 0.0033704787650335093,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 17,
+      "games_tied": 0
+    },
+    "proxy_brake_vs_champion_gaussian": {
+      "improvement_yards": -0.000767787585664037,
+      "ci95_low_yards": -0.00890877360140763,
+      "ci95_high_yards": 0.006799625052556364,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 14,
+      "games_tied": 0
+    },
+    "proxy_ball_gap_vs_proxy_none": {
+      "improvement_yards": -0.013564931905313549,
+      "ci95_low_yards": -0.02708559323205527,
+      "ci95_high_yards": -0.0030141118751139274,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 8,
+      "games_tied": 0
+    },
+    "proxy_ball_gap_vs_champion_gaussian": {
+      "improvement_yards": -0.012725146217099637,
+      "ci95_low_yards": -0.028223949902764618,
+      "ci95_high_yards": 0.0003514125567675695,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 10,
+      "games_tied": 0
+    }
+  },
+  "no_proxy_vs_archived_huber": {
+    "coordinates_bitwise_equal": true,
+    "max_absolute_difference_yards": 0.0,
+    "coordinates": 125516
+  },
+  "replays": {
+    "proxy_none": {
+      "evaluation_sha256": "c869f0c79ef438d33f8b486b299c98e85fede10a53e4e8ef72a90aad4a2ca6f3",
+      "prediction_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+      "final_checkpoint_sha256": "c4436e248e19b307a59cc26a41e79ec00ad84860713302043a0356ef46206b68"
+    },
+    "proxy_brake": {
+      "evaluation_sha256": "255a90bd91df2e81ddea6dd10a0ee82559371399dc00b3d020fdc954fbfcd22d",
+      "prediction_sha256": "d2c25c412e8f74604df2591ea6692c243a1aaf2b71e3b9f0f3d6c686483c41fe",
+      "final_checkpoint_sha256": "877d10d3b7c6756e51d340e19f79f8178c91dc81973f2d291243d27cce8663b8"
+    },
+    "proxy_ball_gap": {
+      "evaluation_sha256": "45aa93e14a0119cb9ce69bf2ccf05ccba5e4f3006f4432eaafe892f298d8cd4b",
+      "prediction_sha256": "4511b00a74ac730a8d5fd3b9a36bb2054a13239f616af35015e070c033d8a1b3",
+      "final_checkpoint_sha256": "da9da695e036253ec5702986549889bbdc253f16b508568499a78187e9489c8c"
+    },
+    "champion_temporal_huber": {
+      "evaluation_sha256": "9ea4746ff679c3b5f2ede8e74fa3d96f223a64e3e35c20bdc92344ce78d0745c",
+      "prediction_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+      "final_checkpoint_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c"
+    },
+    "champion_gaussian": {
+      "evaluation_sha256": "11c55dbb1fef4a71768daaeb4da6cdf689d4e7317a8f822fbd9e2a29b87b6701",
+      "prediction_sha256": "8702a217465b87b11c6af2e21cf60dd883b328b5e1b31cb30a2a016a1b61ce61",
+      "final_checkpoint_sha256": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c"
+    }
+  },
+  "proxy_label_passes": {
+    "proxy_none": 0,
+    "proxy_brake": 120,
+    "proxy_ball_gap": 120
+  },
+  "games_sha256": "d0d61e6b6b9e143f72e1e31610f8b5868b79bdbe738e52224a4370c441c0e662"
+}

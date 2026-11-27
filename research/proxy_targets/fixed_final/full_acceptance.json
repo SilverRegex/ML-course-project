@@ -1,0 +1,35 @@
+[
+  {
+    "name": "proxy_none",
+    "budget_verified": 120,
+    "checkpoint_sha256": "ed1b0b24c513817fea2d2893345e4757f427e9e460d650709e5cf0e708d5f188",
+    "prediction_sha256": "5dce3ec885de9bbb7f33e490454128baaf6dbca5d3111b2e75854141bcbe59c7",
+    "passes_with_proxy_labels": 0,
+    "max_pass_mean_proxy_count_per_batch": 0.0,
+    "gpu_uuid": "GPU-9047ee6d-59a7-c6fe-af05-6ec70027fc7f",
+    "fixed_pass_score": 0.47903334227097266,
+    "final_report_sha256": "c869f0c79ef438d33f8b486b299c98e85fede10a53e4e8ef72a90aad4a2ca6f3"
+  },
+  {
+    "name": "proxy_brake",
+    "budget_verified": 120,
+    "checkpoint_sha256": "f6313e04ea6fc57b73a3b9f30153795abbc6e88a953489a26dd7f6866eb03b9c",
+    "prediction_sha256": "d2a9e0ce193654b7d818178932628b61140ab5c8a343a18f81bb8872c907ff93",
+    "passes_with_proxy_labels": 120,
+    "max_pass_mean_proxy_count_per_batch": 350.76020408163265,
+    "gpu_uuid": "GPU-84446106-909d-5648-1845-b928d77e0588",
+    "fixed_pass_score": 0.48064091554485056,
+    "final_report_sha256": "255a90bd91df2e81ddea6dd10a0ee82559371399dc00b3d020fdc954fbfcd22d"
+  },
+  {
+    "name": "proxy_ball_gap",
+    "budget_verified": 120,
+    "checkpoint_sha256": "16ca8e1c162de8ae80362b7160de9a53f0606adda326af449b77fef73fe62ab3",
+    "prediction_sha256": "971797e9b696ce5b3e3396e6a6cd341a3ed9ad4e5d9b399f552f14fa8bf225b1",
+    "passes_with_proxy_labels": 120,
+    "max_pass_mean_proxy_count_per_batch": 30.525510204081634,
+    "gpu_uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07",
+    "fixed_pass_score": 0.49259827417628615,
+    "final_report_sha256": "45aa93e14a0119cb9ce69bf2ccf05ccba5e4f3006f4432eaafe892f298d8cd4b"
+  }
+]

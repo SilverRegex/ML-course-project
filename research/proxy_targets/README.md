@@ -1,5 +1,15 @@
 # Can auxiliary events and distances teach a defender forecaster?
 
+**Both selected auxiliary tasks were predictable from release observations, but neither improved trajectory RMSE.** With the same champion, split, FP32 RAdam training and fixed pass-120 EMA (seed 0, batch 64), the braking target was inconclusive, and the landing-distance residual increased error in both development weeks. Keep the unmodified coordinate objective for this architecture. This does not rule out using the physical quantities as inputs or testing a different primary trajectory loss.
+
+| Training objective | All RMSE (yards) | Week 17 | Week 18 | Defenders after 1 s | Gain over no auxiliary, paired 95% interval | Games won |
+|---|---:|---:|---:|---:|---|---:|
+| Coordinates only | 0.479033 | 0.477092 | 0.481187 | 0.957043 | Reference | — |
+| Coordinates + brake timing | 0.480641 | 0.480922 | 0.480327 | 0.957665 | −0.001608 [−0.006806, +0.003370] | 17/32 |
+| Coordinates + landing-distance residual | 0.492598 | 0.489816 | 0.495681 | 0.981900 | −0.013565 [−0.027086, −0.003014] | 8/32 |
+
+The training set contained 12,544 plays in 240 games (weeks 1–16, 498,849 requested rows); each active auxiliary received labels in all 120 passes. The evaluator reread both original weekly output CSVs, checked every forecast key, and repooled both coordinate errors over all 62,758 requests from 1,559 plays. Each interval uses 2,000 paired whole-game resamples (seed 0); positive gain means lower RMSE. The no-auxiliary control and archived Huber champion forecasts matched bit-for-bit on all 125,516 coordinates. The separate archived Gaussian champion scored 0.479873. These are development scores on previously examined games. [Final scores, role slices and file digests](fixed_final/result.json) · [Per-game x/y squared-error sums](fixed_final/games.csv) · [Remote acceptance](fixed_final/full_acceptance.json)
+
 This screen uses **only training weeks 1–16**. We fixed four proxy definitions, fold construction and the resource decision below before running it. The development weeks are reserved for the already specified whole-trajectory comparison. Here, a target described as predictable means it can be predicted from information available at ball release on other games. It says nothing yet about the benefit of auxiliary supervision.
 
 * **Turn:** first of two consecutive future 0.3 s chord headings at least 35° from the release chord, at speeds of at least 2 yards/s throughout the pair and at release.
@@ -22,5 +32,14 @@ The [trajectory plan](training_plan.json) fixes the Huber champion control and t
 The [small CPU training check](cpu_training_check.json) ran 128 training and 32 development plays, 2 passes, batch 64, seed 0 and FP32 with EMA from the first pass. Each selected active objective received labels in both passes. The matched no-proxy version exactly reproduced the two training losses, both EMA development scores and the saved prediction hash of the unwrapped champion. This does not establish full-run or CUDA numerical identity. Reproduce with `CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2 .venv-neural/bin/python research/proxy_targets/cpu_training_check.py --root <fresh-directory> --report <new-json>`.
 
 ## Remote status and artifacts
+
+The full campaign and all three final CPU replays completed. To reproduce the paired analysis from the project root, use the mirrored remote `out/neural/proxy_handoff` directory and the two archived champion replays. The evaluator follows `final_report_sha256` from the acceptance receipt to each evaluation report, then follows that report's `prediction_sha256` to the fixed-pass predictions. The top-level training-completion checkpoint and prediction hashes in the acceptance receipt are not the fixed-pass replay identity.
+
+```bash
+CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv-neural/bin/python research/proxy_targets/compare_final.py \
+  runtime/proxy_final_replay/17c0eaa3db84a92bf6b9b0141403f9212e9c45fc \
+  runtime/proxy_score_reproduction
+```
 
 The immutable proxy release on `t_a800` is `/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/proxy-after-receiver-4e87786`, training/controller commit `17c0eaa3db84a92bf6b9b0141403f9212e9c45fc`. The [launch receipt and first heartbeat](remote_handoff.json) record the full UUID roster and exact command at 22:39 Beijing on 2026-11-27. Initial state was `waiting_for_completed_queues_and_scores`; this is a live scheduler, not evidence a GPU job or either full trajectory score exists. It waits for the original 18 runs and the separate receiver-response pair to finish and publish their fixed-pass scores, then runs real CUDA checks before admitting up to three simultaneous jobs. Source, cache, training-only normalization, physical GPU identity, positive proxy exposure, headroom and final raw-label CPU replay are checked. A failure stays visible and is not retried implicitly. From that remote release, inspect `out/neural/proxy_handoff/status.json` and `out/neural/proxy_handoff/controller.log`; post-launch trainer logs are under `out/neural/proxy_handoff/{preflight,full}/logs/`.
