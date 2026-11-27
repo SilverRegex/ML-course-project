@@ -1,0 +1,580 @@
+{
+  "protocol_sha256": "4c79b2163187ef29b95c842307bef528f3118cc43f0958c1ea065b7de4eb3764",
+  "proposal_sha256": "684ed0522b8ab53b1ecf12d08bdefa9c26fda470aaf145cb2f75cb54d9914640",
+  "champion_source_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "source": "in-sample pass-120 temporal-Huber EMA true-release direct predictions, seed 0; raw 2023 training weeks 1\u201316",
+  "train": {
+    "plays": 12544,
+    "tracks": 40981,
+    "games": 240,
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "rows": 498849,
+    "sse_yards2": 192891.08176424325,
+    "pooled_rmse_yards": 0.43970005863329065,
+    "needed_sse_for_005": 4361.936240983176
+  },
+  "measured_input": {
+    "window": "last 20 observed frames on every context and requested player",
+    "rows": 3026351,
+    "consecutive_steps": 2872287,
+    "angular_comparison_steps": 2072461,
+    "reported_vs_measured": {
+      "speed_err": {
+        "min": 0.0,
+        "p50": 0.0727495327591896,
+        "p90": 0.18676137924194336,
+        "p95": 0.22660920023918152,
+        "p99": 0.3205551207065582,
+        "p999": 0.6239413027763728,
+        "max": 31.18295669555664
+      },
+      "heading_err": {
+        "min": 0.0,
+        "p50": 0.7907569408416748,
+        "p90": 2.349126100540161,
+        "p95": 3.064450740814209,
+        "p99": 4.889999866485596,
+        "p999": 7.809050607681277,
+        "max": 64.48522186279297
+      },
+      "vector_err": {
+        "min": 0.0,
+        "p50": 0.11582602560520172,
+        "p90": 0.23154671490192413,
+        "p95": 0.27284345030784607,
+        "p99": 0.3700761699676514,
+        "p999": 0.6644511549472816,
+        "max": 31.18307113647461
+      },
+      "step_speed": {
+        "min": 0.0,
+        "p50": 3.401470184326172,
+        "p90": 6.640783309936523,
+        "p95": 7.333484649658203,
+        "p99": 8.405355453491211,
+        "p999": 9.304837226867676,
+        "max": 31.382957458496094
+      },
+      "alt_mathangle_err": {
+        "min": 0.0,
+        "p50": 90.98999786376953,
+        "p90": 156.9303436279297,
+        "p95": 168.25245666503906,
+        "p99": 177.6389678955078,
+        "p999": 179.76053833007813,
+        "max": 180.0
+      },
+      "body_facing_err": {
+        "min": 0.0,
+        "p50": 58.96760940551758,
+        "p90": 153.41004943847656,
+        "p95": 166.91497802734375,
+        "p99": 177.38637084960936,
+        "p999": 179.73488677978514,
+        "max": 180.0
+      }
+    },
+    "tracks": 154064,
+    "hard_tracks": 6,
+    "flags": {
+      "jump_history": 6,
+      "turnback_history": 0,
+      "restart_history": 0
+    }
+  },
+  "frame_integrity": {
+    "input_output_gaps_or_duplicate_keys": 0,
+    "nonfinite_xy": 0,
+    "release_coordinates_match_forecast_anchor": true,
+    "requested_horizons_verified": true,
+    "max_future_step_yards": 2.8924902765610128,
+    "max_future_flat_intervals": 3,
+    "max_future_equal_step_intervals": 6,
+    "jump_intervals": 5,
+    "two_step_returns": 0,
+    "restart_intervals": 0,
+    "release_to_first_frame_flags": 0,
+    "identifiable_common_clock_plays": 3584,
+    "flagged_common_clock_plays": 0,
+    "fast_tracks": 23507,
+    "effective_dt_seconds": {
+      "min": 0.043497680810857545,
+      "p50": 0.10209738982920104,
+      "p90": 0.11079925655860436,
+      "p95": 0.11370504183394363,
+      "p99": 0.11939755884273616,
+      "p999": 0.12525466302167704,
+      "max": 0.1332133711675552
+    },
+    "max_targets_hard_on_one_play": 2,
+    "max_hard_inputs_on_one_play": 1,
+    "max_future_horizon": 40,
+    "future_step_yards": {
+      "min": 0.0,
+      "p50": 0.5393514624064686,
+      "p90": 0.8209750300709522,
+      "p95": 0.8814193099768097,
+      "p99": 0.964209520799293,
+      "p999": 1.0259142264341554,
+      "max": 2.8924902765610128
+    },
+    "affected_play_ids": [
+      [
+        2023091011,
+        140
+      ],
+      [
+        2023091011,
+        849
+      ],
+      [
+        2023091011,
+        2643
+      ],
+      [
+        2023120300,
+        2794
+      ],
+      [
+        2023120304,
+        1371
+      ],
+      [
+        2023120304,
+        1626
+      ],
+      [
+        2023120304,
+        1905
+      ],
+      [
+        2023121007,
+        1277
+      ]
+    ]
+  },
+  "oracle_budgets": {
+    "direct_future_hard": {
+      "rows": 5,
+      "tracks": 3,
+      "plays": 2,
+      "games": 2,
+      "sse_yards2": 5.41165103249904,
+      "all_sse_share": 2.8055475572029336e-05,
+      "pooled_rmse_gain_if_perfect": 6.168040389109564e-06
+    },
+    "own_history": {
+      "rows": 21,
+      "tracks": 2,
+      "plays": 2,
+      "games": 1,
+      "sse_yards2": 8.945737653678382,
+      "all_sse_share": 4.637714492478251e-05,
+      "pooled_rmse_gain_if_perfect": 1.0196134889561836e-05
+    },
+    "future_hard_track": {
+      "rows": 64,
+      "tracks": 3,
+      "plays": 2,
+      "games": 2,
+      "sse_yards2": 89.73926115021757,
+      "all_sse_share": 0.00046523281599871656,
+      "pooled_rmse_gain_if_perfect": 0.0001022933471759857
+    },
+    "all_own_tracks": {
+      "rows": 85,
+      "tracks": 5,
+      "plays": 4,
+      "games": 2,
+      "sse_yards2": 98.68499880389594,
+      "all_sse_share": 0.000511609960923499,
+      "pooled_rmse_gain_if_perfect": 0.0001124918547367737
+    },
+    "all_affected_plays": {
+      "rows": 489,
+      "tracks": 30,
+      "plays": 8,
+      "games": 4,
+      "sse_yards2": 730.1710148342654,
+      "all_sse_share": 0.003785405774885437,
+      "pooled_rmse_gain_if_perfect": 0.0008330106388485525
+    },
+    "late_defender_own_tracks": {
+      "rows": 36,
+      "tracks": 4,
+      "plays": 3,
+      "games": 2,
+      "sse_yards2": 69.950677519892,
+      "all_sse_share": 0.00036264339895914746,
+      "pooled_rmse_gain_if_perfect": 7.973439133579507e-05
+    },
+    "late_defender_affected_plays": {
+      "rows": 158,
+      "tracks": 12,
+      "plays": 4,
+      "games": 3,
+      "sse_yards2": 468.4606502518536,
+      "all_sse_share": 0.0024286278347716407,
+      "pooled_rmse_gain_if_perfect": 0.0005342584766138692
+    },
+    "loose_12yds_track_sensitivity": {
+      "rows": 153,
+      "tracks": 9,
+      "plays": 8,
+      "games": 5,
+      "sse_yards2": 783.7945800640248,
+      "all_sse_share": 0.0040634049687273775,
+      "pooled_rmse_gain_if_perfect": 0.0008942490502119038
+    },
+    "late_defender_loose_sensitivity": {
+      "rows": 49,
+      "tracks": 5,
+      "plays": 4,
+      "games": 3,
+      "sse_yards2": 74.95354384767226,
+      "all_sse_share": 0.00038857962308118805,
+      "pooled_rmse_gain_if_perfect": 8.543754215462052e-05
+    },
+    "late_defender_all": {
+      "rows": 93563,
+      "tracks": 15229,
+      "plays": 5237,
+      "games": 240,
+      "sse_yards2": 146567.90649551502,
+      "all_sse_share": 0.759848019695666,
+      "pooled_rmse_gain_if_perfect": 0.22422370897852692
+    },
+    "late_defender_5yd": {
+      "rows": 549,
+      "tracks": 124,
+      "plays": 116,
+      "games": 89,
+      "sse_yards2": 24249.191947768788,
+      "all_sse_share": 0.12571442767585705,
+      "pooled_rmse_gain_if_perfect": 0.028566261461884512
+    },
+    "late_defender_5yd_smooth3": {
+      "rows": 547,
+      "tracks": 122,
+      "plays": 114,
+      "games": 88,
+      "sse_yards2": 24189.830885419284,
+      "all_sse_share": 0.12540668373141664,
+      "pooled_rmse_gain_if_perfect": 0.028493909356086644
+    },
+    "late_defender_oob": {
+      "rows": 0,
+      "tracks": 0,
+      "plays": 0,
+      "games": 0,
+      "sse_yards2": 0.0,
+      "all_sse_share": 0.0,
+      "pooled_rmse_gain_if_perfect": 0.0
+    }
+  },
+  "release_signatures_late_defender_tracks": {
+    "all": {
+      "tracks": 15229,
+      "share": 1.0,
+      "catastrophic": 124,
+      "fraction_catastrophic": 0.008142359971107755,
+      "recall_catastrophic": 1.0,
+      "hard_future": 3,
+      "hard_future_recall": 1.0,
+      "late_sse_share": 1.0
+    },
+    "own_hard_at_release": {
+      "tracks": 1,
+      "share": 6.566419331538512e-05,
+      "catastrophic": 0,
+      "fraction_catastrophic": 0.0,
+      "recall_catastrophic": 0.0,
+      "hard_future": 0,
+      "hard_future_recall": 0.0,
+      "late_sse_share": 8.94846931435599e-06
+    },
+    "scene_hard_at_release": {
+      "tracks": 5,
+      "share": 0.0003283209665769256,
+      "catastrophic": 0,
+      "fraction_catastrophic": 0.0,
+      "recall_catastrophic": 0.0,
+      "hard_future": 0,
+      "hard_future_recall": 0.0,
+      "late_sse_share": 0.00018814756294102135
+    },
+    "speed_difference_over_3": {
+      "tracks": 2,
+      "share": 0.00013132838663077023,
+      "catastrophic": 0,
+      "fraction_catastrophic": 0.0,
+      "recall_catastrophic": 0.0,
+      "hard_future": 1,
+      "hard_future_recall": 0.3333333333333333,
+      "late_sse_share": 0.0005033294042477667
+    },
+    "heading_difference_over_60": {
+      "tracks": 0,
+      "share": 0.0,
+      "catastrophic": 0,
+      "fraction_catastrophic": null,
+      "recall_catastrophic": 0.0,
+      "hard_future": 0,
+      "hard_future_recall": 0.0,
+      "late_sse_share": 0.0
+    },
+    "nearest_player_within_1yard": {
+      "tracks": 1349,
+      "share": 0.08858099678245453,
+      "catastrophic": 16,
+      "fraction_catastrophic": 0.011860637509266123,
+      "recall_catastrophic": 0.12903225806451613,
+      "hard_future": 0,
+      "hard_future_recall": 0.0,
+      "late_sse_share": 0.1114228780330598
+    },
+    "history_shorter_than_20": {
+      "tracks": 694,
+      "share": 0.045570950160877276,
+      "catastrophic": 1,
+      "fraction_catastrophic": 0.001440922190201729,
+      "recall_catastrophic": 0.008064516129032258,
+      "hard_future": 0,
+      "hard_future_recall": 0.0,
+      "late_sse_share": 0.019521153180369684
+    },
+    "requested_at_least_20": {
+      "tracks": 3462,
+      "share": 0.22732943725786328,
+      "catastrophic": 113,
+      "fraction_catastrophic": 0.03264009243212016,
+      "recall_catastrophic": 0.9112903225806451,
+      "hard_future": 1,
+      "hard_future_recall": 0.3333333333333333,
+      "late_sse_share": 0.7450972825696767
+    },
+    "requested_at_least_30": {
+      "tracks": 279,
+      "share": 0.018320309934992448,
+      "catastrophic": 18,
+      "fraction_catastrophic": 0.06451612903225806,
+      "recall_catastrophic": 0.14516129032258066,
+      "hard_future": 0,
+      "hard_future_recall": 0.0,
+      "late_sse_share": 0.1310503484042615
+    }
+  },
+  "late_error_distribution": {
+    "rows": 93563,
+    "tracks": 15229,
+    "radial_error_yards": {
+      "min": 0.0010919472960058947,
+      "p50": 0.6776817542250093,
+      "p90": 1.8338909842628492,
+      "p95": 2.4691867886027863,
+      "p99": 4.2941358529932545,
+      "p999": 7.650696621222618,
+      "max": 12.683191653762151
+    },
+    "track_max_error_yards": {
+      "min": 0.004661706153234161,
+      "p50": 0.7608119905844849,
+      "p90": 2.0262677896364436,
+      "p95": 2.7220280987938024,
+      "p99": 4.7009508082312585,
+      "p999": 8.30255611527537,
+      "max": 12.683191653762151
+    },
+    "track_late_sse_yards2": {
+      "min": 2.173150425910124e-05,
+      "p50": 1.5302239932257136,
+      "p90": 19.439422771319368,
+      "p95": 38.365885609021774,
+      "p99": 136.35436728214563,
+      "p999": 472.1042836453924,
+      "max": 1203.7524385624547
+    },
+    "horizon": {
+      "min": 11.0,
+      "p50": 14.0,
+      "p90": 24.0,
+      "p95": 27.0,
+      "p99": 31.0,
+      "p999": 34.0,
+      "max": 40.0
+    },
+    "horizon_bands": {
+      "11-15": {
+        "rows": 54916,
+        "tracks": 15229,
+        "rmse_yards": 0.5726164352543206,
+        "sse_share_in_late": 0.2457070543128013,
+        "peak_radial": 6.264527180976242,
+        "smooth3_share": 0.9976691674557506
+      },
+      "16-20": {
+        "rows": 23818,
+        "tracks": 6367,
+        "rmse_yards": 0.9753462846196739,
+        "sse_share_in_late": 0.3091819058024314,
+        "peak_radial": 9.714465388355991,
+        "smooth3_share": 0.9984465530271224
+      },
+      "21-30": {
+        "rows": 14363,
+        "tracks": 2927,
+        "rmse_yards": 1.4666884998419412,
+        "sse_share_in_late": 0.4216111084369935,
+        "peak_radial": 12.683191653762151,
+        "smooth3_share": 0.998189793218687
+      },
+      "31-48": {
+        "rows": 466,
+        "tracks": 200,
+        "rmse_yards": 1.9224045417647573,
+        "sse_share_in_late": 0.023499931447773768,
+        "peak_radial": 12.093159557898232,
+        "smooth3_share": 1.0
+      }
+    },
+    "row_sse_concentration": {
+      "0.001": {
+        "count": 94,
+        "sse_share": 0.05332235422336619
+      },
+      "0.01": {
+        "count": 936,
+        "sse_share": 0.22160560008665406
+      },
+      "0.05": {
+        "count": 4679,
+        "sse_share": 0.47491849116371887
+      },
+      "0.1": {
+        "count": 9357,
+        "sse_share": 0.6175881591004463
+      }
+    },
+    "track_sse_concentration": {
+      "0.001": {
+        "count": 16,
+        "sse_share": 0.08096709429531149
+      },
+      "0.01": {
+        "count": 153,
+        "sse_share": 0.29272957360311386
+      },
+      "0.05": {
+        "count": 762,
+        "sse_share": 0.5769409241220298
+      },
+      "0.1": {
+        "count": 1523,
+        "sse_share": 0.718781684712522
+      }
+    },
+    "radial_ge5": {
+      "rows": 549,
+      "tracks": 124,
+      "on_hard_own": 0,
+      "on_affected_play": 0,
+      "smooth_step_share": 0.9981785063752276,
+      "smooth3_share": 0.9963570127504554,
+      "smooth3_sse_share": 0.997552039569922,
+      "max_12_distinct_track_errors_smooth3": 12
+    },
+    "longest_track_horizon_sse": [
+      {
+        "h": 27,
+        "tracks": 230,
+        "late_sse": 11335.306106629972,
+        "peak_error": 9.74948490013032
+      },
+      {
+        "h": 28,
+        "tracks": 221,
+        "late_sse": 9564.338494848287,
+        "peak_error": 9.454543872388147
+      },
+      {
+        "h": 29,
+        "tracks": 200,
+        "late_sse": 12883.56490151572,
+        "peak_error": 12.683191653762151
+      },
+      {
+        "h": 30,
+        "tracks": 79,
+        "late_sse": 5491.16003224129,
+        "peak_error": 10.518521511906927
+      },
+      {
+        "h": 31,
+        "tracks": 93,
+        "late_sse": 5655.517884477663,
+        "peak_error": 12.093159557898232
+      },
+      {
+        "h": 32,
+        "tracks": 37,
+        "late_sse": 1775.8246499750403,
+        "peak_error": 6.919877532307022
+      },
+      {
+        "h": 33,
+        "tracks": 33,
+        "late_sse": 3523.830644243521,
+        "peak_error": 10.929756375856256
+      },
+      {
+        "h": 34,
+        "tracks": 23,
+        "late_sse": 1879.7892994508006,
+        "peak_error": 7.589825872349461
+      },
+      {
+        "h": 36,
+        "tracks": 8,
+        "late_sse": 273.41772470875316,
+        "peak_error": 2.814458485089187
+      },
+      {
+        "h": 40,
+        "tracks": 6,
+        "late_sse": 608.2349760233978,
+        "peak_error": 4.193030343083166
+      }
+    ]
+  },
+  "decision": {
+    "practical_threshold_yards": 0.005,
+    "track_ceiling_clears": false,
+    "play_ceiling_clears": false
+  },
+  "checked_files_sha256": {
+    "audit.py": "1c064f9defeb9ff6ee62a483a356766677882fe7fca98865477fb8743ed8fc15",
+    "summarize.py": "31e74076afcb033cf417f2c54e6c44eaf81ede3c26c9a91467c9e0fdfe9663d9",
+    "extraction.json": "33ecb754f7f1b8b8162c39cf7cbbffecb44a98ac969e655e6a16f3d46118dbe2",
+    "keyed_errors.parquet": "0197b00dc012ba684d853d0df9bbba326002fdcd9212953ea482a397b76832eb",
+    "late_defender_tracks.parquet": "c9776157494bb26eaaf394d73018b6f2b8cc83c7091165858021f66b694afe4b",
+    "hard_future_steps.csv": "c90f79f80a7f59bba4036cf3a8d72c61cf37d14638e6e6ecbe3015673330ab03",
+    "largest_late_errors.csv": "9ca0040f0052d10a6ee6948d346e758af6685c2b48dd9f4b9c9bd945bd5ec537"
+  }
+}

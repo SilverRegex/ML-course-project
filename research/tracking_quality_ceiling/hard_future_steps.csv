@@ -1,0 +1,6 @@
+game_id,play_id,nfl_id,frame_id,week,player_role,speed,change,turn,flat,radial_error,hard_history,smooth
+2023120300,2794,46086,12,13,Defensive Coverage,2.3048861,2.3048861,,0,0.46354258,False,False
+2023120300,2794,54701,12,13,Defensive Coverage,2.8924903,2.8924903,,0,0.93089734,False,False
+2023120304,1371,45004,13,13,Defensive Coverage,2.2585836,2.2022716,5.3893118,0,2.0077373,False,False
+2023120304,1371,45004,14,13,Defensive Coverage,2.2505555,0.15811388,4.0138206,0,0.48186931,False,False
+2023120304,1371,45004,16,13,Defensive Coverage,1.6278821,1.2946814,11.624741,0,0.25884801,False,False

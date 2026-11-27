@@ -1,0 +1,39 @@
+{
+  "baseline_rmse": 0.43970005863329065,
+  "verified_rows": 498849,
+  "verified_ceiling_gains": {
+    "own_hard_track": 0.00011249185473682921,
+    "affected_play": 0.000833010638848608,
+    "loose_track": 0.0008942490502119038
+  },
+  "five_hard_future_jumps_reproduced": true,
+  "max_simultaneous_jumps": 2,
+  "descriptive_proxies": {
+    "late_ge5_close_at_release": {
+      "rows": 58,
+      "tracks": 16,
+      "sse_yards2": 2259.910934714997
+    },
+    "late_ge5_exact_repeat_or_freeze_on_track": {
+      "rows": 0,
+      "tracks": 0,
+      "sse_yards2": 0.0
+    },
+    "late_all_exact_repeat_or_freeze_on_track": {
+      "rows": 81,
+      "tracks": 7,
+      "sse_yards2": 144.8535364007686
+    },
+    "late_ge5_four_repeated_steps_same_row": {
+      "rows": 0,
+      "tracks": 0,
+      "sse_yards2": 0.0
+    },
+    "late_ge5_three_frozen_steps_same_row": {
+      "rows": 0,
+      "tracks": 0,
+      "sse_yards2": 0.0
+    }
+  },
+  "artifact_sha256": "b8a89366bc70b5589cab5cb9bf16e5247e151a95281b11ff1f8ebb585fe0f752"
+}
