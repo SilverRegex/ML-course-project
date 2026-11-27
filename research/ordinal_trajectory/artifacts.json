@@ -1,0 +1,76 @@
+{
+  "files_excluding_this_index": {
+    "research/ordinal_trajectory/README.md": {
+      "bytes": 5838,
+      "sha256": "1d98a60262d6e98e30e160d4da81f4ee068bb8d3035adc64dcd3a69827a6a5c4"
+    },
+    "research/ordinal_trajectory/brier_fit.json": {
+      "bytes": 4384,
+      "sha256": "389a43227e789511c77bfb7781400ff57f5aab5af59d09d25c79be4ac8d0ce83"
+    },
+    "research/ordinal_trajectory/fit.py": {
+      "bytes": 3331,
+      "sha256": "3a7168bc48baa1edcc225f7c6ddc5fee0aaf30f24ed1861378cf829c9759b520"
+    },
+    "research/ordinal_trajectory/games.csv": {
+      "bytes": 2356,
+      "sha256": "d5d3b260ed8fbb333bd25961d5b3a0e830e98f7acf140b7d0c6cd89f033cae03"
+    },
+    "research/ordinal_trajectory/mse_fit.json": {
+      "bytes": 4370,
+      "sha256": "1d1a566321a4f160391bdd387e67047b6a5bb2bfe0b50fcb6d035d4579b006b1"
+    },
+    "research/ordinal_trajectory/ordinal.py": {
+      "bytes": 3594,
+      "sha256": "75abc9b4647b78dae08bd085c5e601f6dc3bf994481f9a6e93fa94319dd4048a"
+    },
+    "research/ordinal_trajectory/protocol.md": {
+      "bytes": 5330,
+      "sha256": "45138f46cc3abed0bc0eb519fc62ce399c8679d2826b88624fd502f02252f01b"
+    },
+    "research/ordinal_trajectory/result.json": {
+      "bytes": 8467,
+      "sha256": "2b786b12abbe1895eed9dfb05323c0da566f57e85c374c5fd602265b91b5b74c"
+    },
+    "research/ordinal_trajectory/score.py": {
+      "bytes": 11525,
+      "sha256": "fbda9fd769737a3ce6bc5a1e9181a171c02f40ebbb06bd8463e3434d4c7889ee"
+    },
+    "research/ordinal_trajectory/verification.json": {
+      "bytes": 569,
+      "sha256": "8359f8b5676d5dd18c7de93718f410cb8d70acf4b1b8a8bc28846c0410376e13"
+    },
+    "research/ordinal_trajectory/verify.py": {
+      "bytes": 4307,
+      "sha256": "9bde82a51ac9966b9d3997afef3d2594fcc3708397708981f8bcd593ee7f15e4"
+    },
+    "runtime/ordinal_trajectory/brier.log": {
+      "bytes": 824,
+      "sha256": "01f313ebc54c9bae887a81f81eb5273fa38f52607b875e2f538d7076c679cd18"
+    },
+    "runtime/ordinal_trajectory/brier.pt": {
+      "bytes": 109591,
+      "sha256": "2df1f1ad81fb1b0d402dd88cc5a8c432210bf7543a95ad7a184e3fdcf91d8c6f"
+    },
+    "runtime/ordinal_trajectory/mse.log": {
+      "bytes": 799,
+      "sha256": "1d481696d3766f1a66f2edbfe740b7346df5ec160cd152897c06732219940b0f"
+    },
+    "runtime/ordinal_trajectory/mse.pt": {
+      "bytes": 109497,
+      "sha256": "a591b1b1d1d94ac208c151a0b24658bc96dbf1f48b26d3979294b57154c9d64d"
+    },
+    "runtime/ordinal_trajectory/predictions.parquet": {
+      "bytes": 3820001,
+      "sha256": "2f1d6f4686941f52088b4ab8de81d0f3335b8becc10c297d4acddca4f3eb613c"
+    },
+    "runtime/ordinal_trajectory/probabilities.npz": {
+      "bytes": 29309766,
+      "sha256": "e42fb48fe6f33dbcb0d0786169b85559b0a642b964bd72bcb2b16e1500b60210"
+    },
+    "runtime/ordinal_trajectory/score.log": {
+      "bytes": 2359,
+      "sha256": "4fea72dc805f2a0c1aaa2fd7d75104cee58c3b5783d6d6a2458dba5b84976ad2"
+    }
+  }
+}

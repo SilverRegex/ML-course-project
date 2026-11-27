@@ -1,0 +1,205 @@
+{
+  "protocol_sha256": "45138f46cc3abed0bc0eb519fc62ce399c8679d2826b88624fd502f02252f01b",
+  "cache_sha256": "beed22c52fbb1d7240dfc89028db95c4b35c8323aae71f4dd09ccf25267a1f79",
+  "checkpoint_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "archived_prediction_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+  "normalization_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "extraction_sha256": "59e7a0dead3b0e07ebac49800ba50d0a80faebd5c41dc9ec474adbaa63c1ab20",
+  "origin_manifest_sha256": "827e5006dcfe18f3bbcf87be9d5400348dc351722a22762c1d5dee22f40364ef",
+  "training_audit": {
+    "rows": 498849,
+    "max_cached_vs_raw_residual_yards": 8.014469599970653e-06,
+    "raw_hashes": {
+      "output_2023_w01.csv": "b900eaf750f3189ea78b7785f317529fdb8e020ded614b8fc35d3b1d85de2136",
+      "output_2023_w02.csv": "2e8700a0f301cc640882a2df46e814575bb2cdc7df8972a91e4205e4b6e5dbf9",
+      "output_2023_w03.csv": "28f059362c11ff7ea91de7dd9961e7d2e1b573a0ab8f50609c08e2083daa17d3",
+      "output_2023_w04.csv": "0c2936db9933c99268b0b68a1aaec07b848652c831436b4f39e278eb1852b6b9",
+      "output_2023_w05.csv": "0db0024b360b1d104a95cef5ab18f4f9d10b8f7a9a1db11617a64751428bcdca",
+      "output_2023_w06.csv": "4d3cf3f8be1585dd7a45d4c4e746ae65da7eaf826c408ee746bc61548402fd9f",
+      "output_2023_w07.csv": "16cd64258b6c31066ce98fa306232352e17cfd9cc523fc2ba0201f56a6c8c9ff",
+      "output_2023_w08.csv": "81c67b0313a96e15a5e23d56e220c1fc2024c4f1d1188ef7eb4c3d06fe1ed73b",
+      "output_2023_w09.csv": "a68b926f052251c66375f30bdc9893f8ed06664bea5197dc5d355d58793c10e7",
+      "output_2023_w10.csv": "f682dac38f090e68c2b0a42f00e7f9235d54ce7743f4c1f6e8b3e4156055f7fc",
+      "output_2023_w11.csv": "4191bc1b041500bce6b49ff142f36592df157275990e216d305cf601fb6121a8",
+      "output_2023_w12.csv": "cf1a84fe1dc273fd694c37dc2bbfaa1e466736a2ab9fa3c75eeb64ccfabeddc7",
+      "output_2023_w13.csv": "df96f6c895a685c667a8ace0009d8a415b95b312b2534219e8c7eba93c0b69a7",
+      "output_2023_w14.csv": "460942e93c90ece6e91f2d1ee65e5ae05c6a127df8fcf43be0e3027b1b8dc2e3",
+      "output_2023_w15.csv": "69fa778947a9502d595dc67b5570c514a28ddeee9bd2d4572c4918a762ca72e1",
+      "output_2023_w16.csv": "f121c33addf6b45a5bd39e7c95968200eddebf05a0a818caa3724cff4a149c64"
+    }
+  },
+  "dev_raw_output_sha256": {
+    "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "dev_raw_input_sha256": {
+    "input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2"
+  },
+  "source_sha256": {
+    "research/ordinal_trajectory/fit.py": "3a7168bc48baa1edcc225f7c6ddc5fee0aaf30f24ed1861378cf829c9759b520",
+    "research/ordinal_trajectory/score.py": "fbda9fd769737a3ce6bc5a1e9181a171c02f40ebbb06bd8463e3434d4c7889ee",
+    "research/ordinal_trajectory/ordinal.py": "75abc9b4647b78dae08bd085c5e601f6dc3bf994481f9a6e93fa94319dd4048a",
+    "research/ordinal_trajectory/protocol.md": "45138f46cc3abed0bc0eb519fc62ce399c8679d2826b88624fd502f02252f01b",
+    "research/phase_decoder/model.py": "17f6ecfda7677a2f979d23a07dbe7471665629702eaea005ccd80e3575be9354",
+    "research/phase_decoder/data.py": "528141c2a02e34633cc95ef714a567995c34e6d4188137ce97d49933b70e1fa2",
+    "research/origin_innovation/extract.py": "0e7640bdcfcd5df5d8d9b446db8ed85db044a3ee93b7668b58beae74ae2c5f6f",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "scripts/evaluate_discovery_final.py": "1db7d8fb543a40ce1c74a0dc64bb918f3137ba9eca3663d504a8faa99bcf9727",
+    "scripts/analyze_leading.py": "a29b8b3486cfec61b9607869a66b9f4527f9176790bb1806a020b5fc5fbe8b9a",
+    "scripts/fit_leading_normalization.py": "228f3bb50940bb0a6f74829922a5ef7e6e8e5098451558ee0ab05b608f1f2cf9",
+    "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2"
+  },
+  "fit_receipt_sha256": {
+    "brier": "389a43227e789511c77bfb7781400ff57f5aab5af59d09d25c79be4ac8d0ce83",
+    "mse": "1d1a566321a4f160391bdd387e67047b6a5bb2bfe0b50fcb6d035d4579b006b1"
+  },
+  "predictions_sha256": "2f1d6f4686941f52088b4ab8de81d0f3335b8becc10c297d4acddca4f3eb613c",
+  "probabilities_sha256": "e42fb48fe6f33dbcb0d0786169b85559b0a642b964bd72bcb2b16e1500b60210",
+  "game_sse_sha256": "d5d3b260ed8fbb333bd25961d5b3a0e830e98f7acf140b7d0c6cd89f033cae03",
+  "scores_yards": {
+    "all": {
+      "champion": 0.47903334228046773,
+      "brier": 0.4780121702933335,
+      "mse": 0.48059674632985117
+    },
+    "week17": {
+      "champion": 0.4770920771937977,
+      "brier": 0.4750403279146582,
+      "mse": 0.48204638912497305
+    },
+    "week18": {
+      "champion": 0.4811873560122597,
+      "brier": 0.48130221244641025,
+      "mse": 0.4789761749742454
+    },
+    "horizon_1_8": {
+      "champion": 0.10311363518676137,
+      "brier": 0.10170337759512849,
+      "mse": 0.10351562936228101
+    },
+    "horizon_9_16": {
+      "champion": 0.2670632025164707,
+      "brier": 0.268549227162968,
+      "mse": 0.2682389808649821
+    },
+    "horizon_17_48": {
+      "champion": 0.7346519140829847,
+      "brier": 0.7321471119196308,
+      "mse": 0.7368962526126099
+    }
+  },
+  "slice_rows": {
+    "all": 62758,
+    "week17": 33076,
+    "week18": 29682,
+    "horizon_1_8": 9956,
+    "horizon_9_16": 30322,
+    "horizon_17_48": 22480
+  },
+  "paired_game_intervals": {
+    "brier_vs_mse": {
+      "improvement_yards": 0.002584576036517683,
+      "ci95_low_yards": -0.0011376437780761695,
+      "ci95_high_yards": 0.00694457064623037,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 15
+    },
+    "brier_vs_champion": {
+      "improvement_yards": 0.0010211719871342506,
+      "ci95_low_yards": -0.002428300519272934,
+      "ci95_high_yards": 0.004547817508973703,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 17
+    },
+    "mse_vs_champion": {
+      "improvement_yards": -0.0015634040493834322,
+      "ci95_low_yards": -0.006265421163077807,
+      "ci95_high_yards": 0.002960221230800465,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 16
+    }
+  },
+  "dev_normalized_ranked_probability_score": {
+    "brier": 0.021944819691786518,
+    "mse": 0.02523131411036122
+  },
+  "representation_train": {
+    "coordinates": 997698,
+    "rmse_yards": 0.09362760971601458,
+    "bias_yards": 0.0006143337467982299,
+    "tail_fraction": 0.0050005111767288295,
+    "tail_count": 4989,
+    "tail_mse_contribution": 0.008194962843539476,
+    "interior_mse_contribution": 0.0005711664575948716,
+    "tail_conditional_rmse": 1.2801660137908024
+  },
+  "representation_dev": {
+    "coordinates": 125516,
+    "rmse_yards": 0.11214665304913897,
+    "bias_yards": 0.001848204474679769,
+    "tail_fraction": 0.006517097421842633,
+    "tail_count": 818,
+    "tail_mse_contribution": 0.01197705942576552,
+    "interior_mse_contribution": 0.0005998123643584332,
+    "tail_conditional_rmse": 1.3556513022912247
+  },
+  "grid_radius_yards": 2.405630761384969,
+  "tail_atom_yards": 3.535502130269861,
+  "maximum_survival_increase": {
+    "brier": 0.0,
+    "mse": 0.0
+  },
+  "max_mass_vs_tail_mean_yards": {
+    "brier": 8.026431083385521e-07,
+    "mse": 8.178511496093055e-07
+  },
+  "archive_replay_max_abs_yards": 8.827290471913329e-07,
+  "practical_promotion": false,
+  "meets_045": false,
+  "latency": {
+    "torch_threads": 8,
+    "plays": 64,
+    "tracks": 199,
+    "rows": 2169,
+    "warmups": 2,
+    "repetitions": 15,
+    "median_p95_ms": {
+      "champion_only": [
+        282.9052545130253,
+        317.4480587244034
+      ],
+      "brier_head": [
+        1.2348741292953491,
+        1.4240775257349012
+      ],
+      "brier_combined": [
+        284.24445539712906,
+        306.51813969016075
+      ],
+      "mse_head": [
+        1.2275353074073792,
+        1.300068199634552
+      ],
+      "mse_combined": [
+        285.8223617076874,
+        321.7435669153928
+      ]
+    }
+  },
+  "score_wall_seconds": 37.167988408356905,
+  "score_cpu_seconds": 184.395876152,
+  "score_maxrss_kib": 1571404,
+  "dependencies": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  }
+}

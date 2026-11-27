@@ -1,0 +1,17 @@
+{
+  "keys": 62758,
+  "games": 32,
+  "game_intervals_replayed": 3,
+  "max_bin_mass_forecast_difference_yards": {
+    "brier": 8.026431075336404e-07,
+    "mse": 8.178511450296355e-07
+  },
+  "ranked_score_identity_verified": true,
+  "descriptive_probability_score_gain": 0.00328649441857471,
+  "descriptive_probability_score_gain_ci95": [
+    0.002969974667172779,
+    0.003611916658662826
+  ],
+  "verifier_sha256": "9bde82a51ac9966b9d3997afef3d2594fcc3708397708981f8bcd593ee7f15e4",
+  "result_sha256": "2b786b12abbe1895eed9dfb05323c0da566f57e85c374c5fd602265b91b5b74c"
+}
