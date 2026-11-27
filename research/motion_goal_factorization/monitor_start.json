@@ -1,0 +1,16 @@
+{
+  "pid": 272955,
+  "start_ticks": 2311844051,
+  "command": [
+    "taskset",
+    "-c",
+    "70",
+    ".venv-neural/bin/python",
+    "-u",
+    "research/scene_relative_risk/monitor.py",
+    "--campaign",
+    "motion_goal_factorization"
+  ],
+  "utc": "2026-11-27T23:33:01.039001+00:00",
+  "monitor_sha256": "a3882de6eabae4e2b24d0fbd762ecd7414e7d7ea42d35f0e9444f0b6fe50eeaf"
+}

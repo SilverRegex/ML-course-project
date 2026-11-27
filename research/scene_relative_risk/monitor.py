@@ -1,4 +1,5 @@
 """Read-only campaign monitor; mirror completed fixed-pass results with SHA checks."""
+import argparse
 import fcntl
 import hashlib
 import json
@@ -10,8 +11,9 @@ import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT = ROOT/'runtime/scene_relative_risk/monitor'
-START = json.loads((HERE/'verified_start.json').read_bytes())['start']
+CAMPAIGNS = {'scene_relative_risk':'scene-relative-', 'motion_goal_factorization':'motion-goal-'}
+OUT = None
+START = None
 SSH = ['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10','-o','ServerAliveInterval=10','-o','ServerAliveCountMax=2','t_a800']
 FILES = ('comparison/result.json','comparison/games.csv','comparison/seal.json','comparison/forecasts.parquet','full_acceptance.json','preflight_acceptance.json')
 
@@ -56,7 +58,14 @@ def mirror(files):
         (directory/'hashes.json').write_text(json.dumps(files,indent=2)+'\n');directory.rename(OUT/'final')
 
 
-def main():
+def main(campaign):
+    global OUT, START
+    OUT = ROOT/'runtime'/campaign/'monitor'
+    START = json.loads((ROOT/'research'/campaign/'verified_start.json').read_bytes())['start']
+    commit = START['commit']
+    expected = Path('/AIRvePFS/dair/zcy-data/nfl-trajectory/releases')/(CAMPAIGNS[campaign]+commit[:12])/'out/neural'/campaign
+    if len(commit)!=40 or any(c not in '0123456789abcdef' for c in commit) or START['ops']!=str(expected):
+        raise ValueError('Unexpected committed release or observation path')
     OUT.mkdir(parents=True,exist_ok=True)
     with (OUT/'lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -76,4 +85,5 @@ def main():
             publish('failed',attention_required=True,error=repr(exc));raise
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('--campaign',choices=tuple(CAMPAIGNS),default='scene_relative_risk');main(cli.parse_args().campaign)
