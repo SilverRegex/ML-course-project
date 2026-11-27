@@ -1,0 +1,91 @@
+{
+  "commit": "0ef19db20d768f34ad0e260c9c19b85c30ab8984",
+  "competition_use_permission_verified": false,
+  "earliest_filename_date": "20160911",
+  "event_payload_bytes_acquired": 0,
+  "inventory": {
+    "events": {
+      "compressed_or_serialized_bytes": 304957606,
+      "files": 6
+    },
+    "lft": {
+      "compressed_or_serialized_bytes": 830475419,
+      "files": 39
+    },
+    "plays": {
+      "compressed_or_serialized_bytes": 31606675,
+      "files": 6
+    },
+    "tracking": {
+      "compressed_or_serialized_bytes": 1256036192,
+      "files": 124
+    }
+  },
+  "latest_filename_date": "20230116",
+  "recursive_tree_url": "https://api.github.com/repos/hudl/amf-open-data/git/trees/8253c401a8b56e97151a2af1290911a6a548b8fe?recursive=1",
+  "repository": "https://github.com/hudl/amf-open-data",
+  "tracking_bytes_acquired": 0,
+  "tracking_files_by_calendar_year": {
+    "2016": 15,
+    "2017": 16,
+    "2018": 16,
+    "2019": 19,
+    "2020": 16,
+    "2021": 20,
+    "2022": 19,
+    "2023": 3
+  },
+  "training_weights_derived": false,
+  "tree": "8253c401a8b56e97151a2af1290911a6a548b8fe",
+  "usable_airborne_plays": null,
+  "verified_documents": {
+    "LICENSE.pdf": {
+      "bytes": 165130,
+      "git_blob": "66c0b4be6bf38b720d347bb140d70b9c47d9a676",
+      "sha256": "a5462e69aeb71a39268b760b110c5c2190a2e0cee3015ba976f66bd71f6c2bb4",
+      "url": "https://github.com/hudl/amf-open-data/blob/0ef19db20d768f34ad0e260c9c19b85c30ab8984/LICENSE.pdf"
+    },
+    "README.md": {
+      "bytes": 5029,
+      "git_blob": "a0d19958542a99baa16f5c8e0e0e8b76b881a8c6",
+      "sha256": "bd4721d6148c7b5ed230b77c55f47b11f2f5d5cb5e0f1d23bc1be4b25936d97a",
+      "url": "https://github.com/hudl/amf-open-data/blob/0ef19db20d768f34ad0e260c9c19b85c30ab8984/README.md"
+    },
+    "doc/coordinates_explainer.pdf": {
+      "bytes": 374586,
+      "git_blob": "f7c30785ef72959e907a7417a43237cd03e2891d",
+      "sha256": "aeae6b8935d926152d9301ae4a9c0506ce3ca831f16e3777e5d34efa662e8c9c",
+      "url": "https://github.com/hudl/amf-open-data/blob/0ef19db20d768f34ad0e260c9c19b85c30ab8984/doc/coordinates_explainer.pdf"
+    },
+    "doc/events_dictionary.pdf": {
+      "bytes": 162115,
+      "git_blob": "fa85e1a7d6c8a2db84012c6b1dd288ed1d4ec425",
+      "sha256": "bac423ff7c65bf2961ef298416b7747fb43a7cb5a61e50bffed475895d21570b",
+      "url": "https://github.com/hudl/amf-open-data/blob/0ef19db20d768f34ad0e260c9c19b85c30ab8984/doc/events_dictionary.pdf"
+    },
+    "doc/full_tracking_dictionary.pdf": {
+      "bytes": 151045,
+      "git_blob": "06004e971bcd22332129a2643c32b5761e892cf1",
+      "sha256": "7f100741ebf18a6c94a26437287012340577e05d2b3fa3b0245794a4f97fbb4b",
+      "url": "https://github.com/hudl/amf-open-data/blob/0ef19db20d768f34ad0e260c9c19b85c30ab8984/doc/full_tracking_dictionary.pdf"
+    },
+    "doc/lft_dictionary.pdf": {
+      "bytes": 38884,
+      "git_blob": "9374037fc4a11b18a63b4180bd286a272b7c5a88",
+      "sha256": "a18d168a6dd6c8218e6c3d2ce49d6209015e06ca5ae7308e9cf43afabfbbdd21",
+      "url": "https://github.com/hudl/amf-open-data/blob/0ef19db20d768f34ad0e260c9c19b85c30ab8984/doc/lft_dictionary.pdf"
+    },
+    "doc/plays_dictionary.pdf": {
+      "bytes": 178785,
+      "git_blob": "9a23f0ea972ab3d10d369cf931eecdda1a347c7f",
+      "sha256": "87538e55cc7dac67f4fb22f49e1297b57f75e345e4800feb062ea060c0520e24",
+      "url": "https://github.com/hudl/amf-open-data/blob/0ef19db20d768f34ad0e260c9c19b85c30ab8984/doc/plays_dictionary.pdf"
+    },
+    "examples/TB12DB_tracking_parsing.R": {
+      "bytes": 12389,
+      "git_blob": "bd91052183777fd18d3d04c805fddb27c8d11881",
+      "sha256": "86bca7513c1e2285a51e90daa69348bbc0af48b02e074141b23a77f8ec855b12",
+      "url": "https://github.com/hudl/amf-open-data/blob/0ef19db20d768f34ad0e260c9c19b85c30ab8984/examples/TB12DB_tracking_parsing.R"
+    }
+  }
+}
