@@ -1,6 +1,6 @@
 # Three out-of-game Champion teachers for the original training cohort
 
-Each training row gets a forecast from a Champion trained on the other 160 games. All observations and targets used for fitting and scaling come from weeks 1–16. The published teacher table uses the weighted-average model (EMA) after exactly 120 passes. The outputs available at implementation acceptance are three fold specifications, three fitted normalization contracts, and a **two-pass smoke forecast for one held-out game**. The full teacher table requires three accepted production receipts. [Frozen games and forecast-key hashes](game_folds.json) · [Implementation](crossfit.py)
+The three full teacher fits are complete. Each of the 498,849 retained weeks 1–16 target rows has exactly one forecast from a seed-0 Huber champion trained and normalized on the other 160 games. On their respective 80 held-out games, the fixed pass-120 EMA models scored 0.514653, 0.485487 and 0.497012 yards. Pooling coordinate squared errors across the three folds gives **0.499173 yards** (12,544 plays, 240 games). This is a training-cohort out-of-game score for the reduced-data champions, not a score for the integrated candidate or for weeks 17–18. The merged table SHA-256 is `cf565047c5d6b60c332be4ae6f29f76bbf07c3154c8bba41aed25e5d8f0eebb3`. [Production receipts](production_merge.json) · [Frozen game assignments](game_folds.json) · [Implementation](crossfit.py)
 
 | Fold | Fit games / plays | Fit target rows | Held games / plays | Held target rows | Full optimizer updates |
 |---|---:|---:|---:|---:|---:|

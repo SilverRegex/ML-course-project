@@ -1,0 +1,7 @@
+{
+  "games.csv": "b16b5708c0a7e20a9347a666d215bcd535ea3d61e5cb753d91fdd53e4c1c9985",
+  "result.json": "bbcadb81492ec5121b81828e4abc984cfac90c150fe4279ce9d635dc8565f060",
+  "predictions.parquet": "1d066d5aaac9af15f3e0622e6fc848a8914014bb66de606109292046e773851b",
+  "out_of_game/receipt.json": "dfc2da6e242bfb63f585c4f55ceb20dd1474764d32a2131c8f342b819cbd025b",
+  "out_of_game/head.pt": "5f054876ca80773068cdcb9d56f39f550f56bf9966b718b6362e96d1458ee76d"
+}

@@ -1,6 +1,8 @@
 # Averaging game-fold champions on the temporal development split
 
-**The study is ready and its one-shot local CPU callback is live.** At attachment, the three frozen producer folds had committed passes 49, 45 and 46 of 120. The callback waits for the supervisor's completed merge before loading any production EMA or generating any forecast on weeks 17–18. The live heartbeat and the eventual result are under `runtime/game_bagging/`. [Live status](../../runtime/game_bagging/status.json) · [Verified attachment](readiness.json) · [Frozen protocol](protocol.md)
+**Averaging models trained on subsets did not beat one model trained on all 240 games.** On all 62,758 raw development rows from weeks 17–18 (1,559 plays, 32 games), the equal mean of the three 160-game Huber models scored **0.490090 yards**. Including the full 240-game Huber as a fourth equally weighted member improved that to **0.485592**; the full Huber alone scored **0.479033**. Every member used seed 0 and its own training-only normalization and fixed pass-120 EMA. All three subset models were also individually worse than the full model on this split. Keep training on all available fitting games for the registered multi-seed comparison. [Scores and identities](fixed_final/result.json) · [Per-game coordinate-error sums](fixed_final/games.csv) · [Frozen protocol](protocol.md)
+
+Versus full Huber, the three-member mean gained **−0.011057 yards** (paired 95% interval **[−0.014630, −0.007516]**, 4/32 games won); the four-member mean gained **−0.006558** (**[−0.009221, −0.003972]**, 6/32). Giving each member equal weight recovered 0.004252 yd² of coordinate MSE relative to the average *member* MSE of the three folds, but this did not offset the smaller fitting population and lower number of updates per member. Nothing here tests averaging several full-data seeds. The callback completed and the frozen forecasts are under `runtime/game_bagging/final/`.
 
 ## Verified fitting population
 

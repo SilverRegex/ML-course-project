@@ -1,0 +1,39 @@
+{
+  "protocol": "29d5c9e9dad1a0f1379353f1573f0dd7374d49c90bea428f39c9438a0a19fa12",
+  "merge_receipt_sha256": "a9f686406eafc74c283803480114ba61e6ed07cec9746d14690dcf6d5a98428d",
+  "teacher_table_sha256": "cf565047c5d6b60c332be4ae6f29f76bbf07c3154c8bba41aed25e5d8f0eebb3",
+  "folds": [
+    {
+      "fold": 1,
+      "teacher_sha256": "84f71a1ccdf90c0b5ba272e5ac7d169831300cd6eddefc1a159f0bde257d0007",
+      "fold_receipt_sha256": "406b0f42f02232990ac3b1cf6b02ac90c821a6db87b95de8f6cab1af3ba5d429",
+      "identity_sha256": "521842eeef938415b76984e66865b49e50f4be6cb16a0f2267931050a2a648ce",
+      "normalization_sha256": "2675eaed90fe254adab2af84ab5a2a7493a4fdcb556b69223d318860f25c713d",
+      "fit_plays": 8373,
+      "held_plays": 4171,
+      "held_rows": 165642
+    },
+    {
+      "fold": 2,
+      "teacher_sha256": "faf45b830fbab15cb659280190836d2c45d52e44bb9c45969311a1a83613e57e",
+      "fold_receipt_sha256": "8c669df24a458e6e50c9a83a9e79c6ba86bd4d39b3b6ab2aa8faac9aeba8dbaa",
+      "identity_sha256": "ff0f4aded973d780d57c4fdb8dd248cece1111de2824a588b7068d2c9e125a59",
+      "normalization_sha256": "c1504c2d0880f95aadf3c9137f406f3f5e816fac1a6693efeb2259cdedcc1fb1",
+      "fit_plays": 8403,
+      "held_plays": 4141,
+      "held_rows": 166226
+    },
+    {
+      "fold": 3,
+      "teacher_sha256": "73be48bf4cb71024f8616dc14d5a61e62271a0022e37ba4566de87acecd095c1",
+      "fold_receipt_sha256": "cc2cfb3a16d70941c83a48a0d91c8accf112ea8a21d09b5b2001d1b5eea98893",
+      "identity_sha256": "a753f5281246f033d8420c6dd05df795a7bb9feec85bcd6f1006821a8ff35e66",
+      "normalization_sha256": "e46efe7fa8acdc34c92e05d8b9e8027cfe085c9df3830586bd44ddc791368afe",
+      "fit_plays": 8312,
+      "held_plays": 4232,
+      "held_rows": 166981
+    }
+  ],
+  "rows": 498849,
+  "games": 240
+}

@@ -1,0 +1,195 @@
+{
+  "pooled_rmse_yards": {
+    "all": {
+      "rows": 62758,
+      "champion": 0.47903334227097266,
+      "native": 0.47774925738032975,
+      "out_of_game": 0.47953478710056824
+    },
+    "week17": {
+      "rows": 33076,
+      "champion": 0.47709207717683966,
+      "native": 0.4755638482180097,
+      "out_of_game": 0.4775204592113281
+    },
+    "week18": {
+      "rows": 29682,
+      "champion": 0.48118735601101,
+      "native": 0.48017284069283755,
+      "out_of_game": 0.4817695224936408
+    },
+    "horizon_1_8": {
+      "rows": 9956,
+      "champion": 0.1031136350000937,
+      "native": 0.10297767414773447,
+      "out_of_game": 0.10381893050021355
+    },
+    "horizon_9_16": {
+      "rows": 30322,
+      "champion": 0.2670632025042972,
+      "native": 0.26719679212294944,
+      "out_of_game": 0.2678105341973175
+    },
+    "horizon_17_48": {
+      "rows": 22480,
+      "champion": 0.7346519140832729,
+      "native": 0.7322565729645439,
+      "out_of_game": 0.7351540807123947
+    }
+  },
+  "paired_game_bootstrap": {
+    "out_of_game_vs_native": {
+      "gain_yards": -0.0017855297202384879,
+      "ci95_yards": [
+        -0.0028602912546794312,
+        -0.0007059847419532945
+      ],
+      "games_won": 8,
+      "games_tied": 0
+    },
+    "out_of_game_vs_champion": {
+      "gain_yards": -0.0005014448295955765,
+      "ci95_yards": [
+        -0.0023127232403865076,
+        0.0014463925446290742
+      ],
+      "games_won": 11,
+      "games_tied": 0
+    },
+    "native_vs_champion": {
+      "gain_yards": 0.0012840848906429114,
+      "ci95_yards": [
+        -0.00030592106774255946,
+        0.002932578195710032
+      ],
+      "games_won": 19,
+      "games_tied": 0
+    }
+  },
+  "games": 32,
+  "resamples": 2000,
+  "bootstrap_seed": 0,
+  "teacher_conclusion": "native_training_favored_on_this_development_comparison",
+  "gain_over_champion_at_least_005": false,
+  "teacher_score_at_most_045": false,
+  "identity": {
+    "native_receipt_sha256": "718a6ade3dd6c5eb1186b21d46f172fbd9adf0b0f455e2c34978bb2df2b8f195",
+    "teacher_sha256": "cf565047c5d6b60c332be4ae6f29f76bbf07c3154c8bba41aed25e5d8f0eebb3",
+    "merge_receipt_sha256": "a9f686406eafc74c283803480114ba61e6ed07cec9746d14690dcf6d5a98428d",
+    "dev_observations_sha256": "8db609c3387b0ae8089b9337d5f16eee3275c81863670edb98da22a7958cbefb",
+    "native_dev_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae"
+  },
+  "teacher_provenance": {
+    "teacher_sha256": "cf565047c5d6b60c332be4ae6f29f76bbf07c3154c8bba41aed25e5d8f0eebb3",
+    "merge_receipt_sha256": "a9f686406eafc74c283803480114ba61e6ed07cec9746d14690dcf6d5a98428d",
+    "assignment_sha256": "f6aa0af6f61392ab54947e4b3f1f1dc22cafd9afdbae821743553fece7caf42d",
+    "fold_receipts": [
+      {
+        "assignment_sha256": "f6aa0af6f61392ab54947e4b3f1f1dc22cafd9afdbae821743553fece7caf42d",
+        "cached_rmse_yards": 0.5146526929463419,
+        "ema_updates": 11700,
+        "final_pass": 120,
+        "fold": 1,
+        "held_out_plays": 4171,
+        "identity_sha256": "521842eeef938415b76984e66865b49e50f4be6cb16a0f2267931050a2a648ce",
+        "model_kind": "ema",
+        "normalization_sha256": "2675eaed90fe254adab2af84ab5a2a7493a4fdcb556b69223d318860f25c713d",
+        "optimizer_updates": 15600,
+        "prediction_keys_sha256": "907a573d75840826765ab90fa2bb061d06cdde0e59e78a2534cdea52e27ae34a",
+        "predictions_sha256": "72328c4d646b5f2ad79cbf9e842559e2eb1dcbefc4828e023768315318b4987b",
+        "raw_rmse_yards": 0.5146526929463419,
+        "raw_verified": true,
+        "rows": 165642,
+        "schema": "crossfit-fold-predictions-v1",
+        "smoke": false,
+        "state_sha256": "84f71a1ccdf90c0b5ba272e5ac7d169831300cd6eddefc1a159f0bde257d0007",
+        "training_plays": 8373
+      },
+      {
+        "assignment_sha256": "f6aa0af6f61392ab54947e4b3f1f1dc22cafd9afdbae821743553fece7caf42d",
+        "cached_rmse_yards": 0.48548697226682946,
+        "ema_updates": 11790,
+        "final_pass": 120,
+        "fold": 2,
+        "held_out_plays": 4141,
+        "identity_sha256": "ff0f4aded973d780d57c4fdb8dd248cece1111de2824a588b7068d2c9e125a59",
+        "model_kind": "ema",
+        "normalization_sha256": "c1504c2d0880f95aadf3c9137f406f3f5e816fac1a6693efeb2259cdedcc1fb1",
+        "optimizer_updates": 15720,
+        "prediction_keys_sha256": "62d29e594b8a68c7187426268218f92d414e0b8a3c49f1e4ebe63163275d5d4e",
+        "predictions_sha256": "3992f14ad4b513e1ab401db13ca61f549d1955d30c6dfed4dc01d007a5cb49ae",
+        "raw_rmse_yards": 0.4854869722668295,
+        "raw_verified": true,
+        "rows": 166226,
+        "schema": "crossfit-fold-predictions-v1",
+        "smoke": false,
+        "state_sha256": "faf45b830fbab15cb659280190836d2c45d52e44bb9c45969311a1a83613e57e",
+        "training_plays": 8403
+      },
+      {
+        "assignment_sha256": "f6aa0af6f61392ab54947e4b3f1f1dc22cafd9afdbae821743553fece7caf42d",
+        "cached_rmse_yards": 0.4970115138323492,
+        "ema_updates": 11610,
+        "final_pass": 120,
+        "fold": 3,
+        "held_out_plays": 4232,
+        "identity_sha256": "a753f5281246f033d8420c6dd05df795a7bb9feec85bcd6f1006821a8ff35e66",
+        "model_kind": "ema",
+        "normalization_sha256": "e46efe7fa8acdc34c92e05d8b9e8027cfe085c9df3830586bd44ddc791368afe",
+        "optimizer_updates": 15480,
+        "prediction_keys_sha256": "d7d5762d55abe95c98413e3fc85ff49c6dc5e9f3da98e67fb15ed13a1e38d839",
+        "predictions_sha256": "a5b43a4df59b67839d32073e03c5925a588786bc307f826960bc40fe85358288",
+        "raw_rmse_yards": 0.4970115138323491,
+        "raw_verified": true,
+        "rows": 166981,
+        "schema": "crossfit-fold-predictions-v1",
+        "smoke": false,
+        "state_sha256": "73be48bf4cb71024f8616dc14d5a61e62271a0022e37ba4566de87acecd095c1",
+        "training_plays": 8312
+      }
+    ],
+    "verification": "frozen_supervisor_release_full_state_replay",
+    "producer_release": "fb16361988e0af7ea97ee9762605780b62ce3df5"
+  },
+  "raw_dev_truth_sha256": "a4738bca84b15cf282f201d62445f49736966e114661e9be0f6e2643b0973c6e",
+  "predictions_sha256": "1d066d5aaac9af15f3e0622e6fc848a8914014bb66de606109292046e773851b",
+  "raw_week_sha256": {
+    "input_2023_w01.csv": "68a13183084adf52eb8bba7980a4b57d4131b4178016fb0eb32d307cbd044dc5",
+    "input_2023_w02.csv": "140eedd3bedc846918c92c934d47a02a49c5c3984bf325ddb9a607b7b4410d4e",
+    "input_2023_w03.csv": "57c58758286b82f9a41d240d9bd09bce47417e9bc1a6f467b14d9c2c1ef04dc6",
+    "input_2023_w04.csv": "915ca6f1524316d8cac84a4a8914b14c1221badb81e0dd1731b4d27106d3cdb5",
+    "input_2023_w05.csv": "9c4c55b22caaa39657116c8029eba55096fe97b96263829d9e2caec6e9ee29a9",
+    "input_2023_w06.csv": "87dd1ec5c2def42a1994ba51ffd9292b8b342784d2e2323278d5fe6a0d904f84",
+    "input_2023_w07.csv": "e4e3f50735501114451c306744f7e0257f17b5b4ebe15b8405573084359ef38b",
+    "input_2023_w08.csv": "b672e029414ad956cbdf937c58f7d9a3780e451815fd0e34162fd6605118b685",
+    "input_2023_w09.csv": "bdf9d37757c0dd916abf18c4846c5c8f0642dad6f878ef202efacd96b9ae0044",
+    "input_2023_w10.csv": "f06e97b348815c7712d49d9a25d3b529096698a4127f0fa6797ef4f257b9f7d6",
+    "input_2023_w11.csv": "461f0f2cfb57eb58110f522a819c210db6441668a41476c430348d3fdfed8165",
+    "input_2023_w12.csv": "cc2a6bfc4874b257117cbb54b30fcefca230e74301010d09f639ed40df1f3774",
+    "input_2023_w13.csv": "494424cbb67da50cc126418fd8a76fc2db9c715f6ea1cd7f216eac02cc742b6a",
+    "input_2023_w14.csv": "00f0284711f8f3b8a83309ba36622af4b8fa52486f989c615098bd618820a744",
+    "input_2023_w15.csv": "28b50a8b52341296b58203767e392da33b6f3954c208e6194202f46443477f0e",
+    "input_2023_w16.csv": "474ded452014b53cf0076c63787977ef1c08e62f065f2b9653e5cb37e3fee1ba",
+    "input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "output_2023_w01.csv": "b900eaf750f3189ea78b7785f317529fdb8e020ded614b8fc35d3b1d85de2136",
+    "output_2023_w02.csv": "2e8700a0f301cc640882a2df46e814575bb2cdc7df8972a91e4205e4b6e5dbf9",
+    "output_2023_w03.csv": "28f059362c11ff7ea91de7dd9961e7d2e1b573a0ab8f50609c08e2083daa17d3",
+    "output_2023_w04.csv": "0c2936db9933c99268b0b68a1aaec07b848652c831436b4f39e278eb1852b6b9",
+    "output_2023_w05.csv": "0db0024b360b1d104a95cef5ab18f4f9d10b8f7a9a1db11617a64751428bcdca",
+    "output_2023_w06.csv": "4d3cf3f8be1585dd7a45d4c4e746ae65da7eaf826c408ee746bc61548402fd9f",
+    "output_2023_w07.csv": "16cd64258b6c31066ce98fa306232352e17cfd9cc523fc2ba0201f56a6c8c9ff",
+    "output_2023_w08.csv": "81c67b0313a96e15a5e23d56e220c1fc2024c4f1d1188ef7eb4c3d06fe1ed73b",
+    "output_2023_w09.csv": "a68b926f052251c66375f30bdc9893f8ed06664bea5197dc5d355d58793c10e7",
+    "output_2023_w10.csv": "f682dac38f090e68c2b0a42f00e7f9235d54ce7743f4c1f6e8b3e4156055f7fc",
+    "output_2023_w11.csv": "4191bc1b041500bce6b49ff142f36592df157275990e216d305cf601fb6121a8",
+    "output_2023_w12.csv": "cf1a84fe1dc273fd694c37dc2bbfaa1e466736a2ab9fa3c75eeb64ccfabeddc7",
+    "output_2023_w13.csv": "df96f6c895a685c667a8ace0009d8a415b95b312b2534219e8c7eba93c0b69a7",
+    "output_2023_w14.csv": "460942e93c90ece6e91f2d1ee65e5ae05c6a127df8fcf43be0e3027b1b8dc2e3",
+    "output_2023_w15.csv": "69fa778947a9502d595dc67b5570c514a28ddeee9bd2d4572c4918a762ca72e1",
+    "output_2023_w16.csv": "f121c33addf6b45a5bd39e7c95968200eddebf05a0a818caa3724cff4a149c64",
+    "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "baseline_archive_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae"
+}
