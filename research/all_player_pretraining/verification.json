@@ -1,0 +1,26 @@
+{
+  "exact_raw_rows": 62758,
+  "game_count": 32,
+  "rmse": {
+    "history": 0.4783449193641387,
+    "masked_native": 0.47956187798066163,
+    "ordinary_native": 0.47831673381328704,
+    "champion": 0.47903334227465766
+  },
+  "game_sums_verified": true,
+  "tests_log": "3 passed in 5.43s",
+  "dependencies_sha256": {
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_leading_dataset.py": "5974eae40626a7d770cdb0cf5127c8a6222151a64afd7087aa5a8225253b3930",
+    "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+    "scripts/fit_leading_normalization.py": "228f3bb50940bb0a6f74829922a5ef7e6e8e5098451558ee0ab05b608f1f2cf9",
+    "scripts/evaluate_discovery_final.py": "1db7d8fb543a40ce1c74a0dc64bb918f3137ba9eca3663d504a8faa99bcf9727",
+    "scripts/analyze_leading.py": "a29b8b3486cfec61b9607869a66b9f4527f9176790bb1806a020b5fc5fbe8b9a"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3"
+  },
+  "score_receipt_sha256": "b3d6906543f6154edca1ffdbeccffba7b951cd072b2c2ac12399a9a297b9d98d",
+  "source_sha256": "70843c0702504d153d26aad43f9f92dafd45f641c49abeb978a7fd36d62a4773"
+}
