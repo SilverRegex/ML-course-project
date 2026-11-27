@@ -1,0 +1,19 @@
+{
+  "pid": 143071,
+  "start_ticks": 2311377813,
+  "utc": "2026-11-27T22:15:18.659470+00:00",
+  "command": [
+    "taskset",
+    "-c",
+    "80-83",
+    ".venv-neural/bin/python",
+    "-u",
+    "research/seed_objective_ensemble/replay.py",
+    "watch"
+  ],
+  "code": {
+    "evaluate.py": "fb1538caca62d0d3c53b215d2341be62b4093ffbeeaadbf7a4704f98bb6952db",
+    "gateway.py": "aaa4e918d703fb7b8647b382811b187ec8b08af01fb9f1128dd3183cdcc05606",
+    "replay.py": "2819d483fdccca825603d2b8e26d157a5f6cd8e36dea46565847fd485f3c4d55"
+  }
+}
