@@ -1,0 +1,32 @@
+{
+  "raw_keys": 62758,
+  "endpoint_maps_per_arm": 5038,
+  "paired_intervals_replayed": 6,
+  "max_replay_abs_yards": {
+    "joint_log": 1.1038952820285886e-05,
+    "mean_mse": 8.410844603901069e-06
+  },
+  "anchor_and_fractional_smoothness_check": true,
+  "post_run_tail_attribution": {
+    "all": {
+      "rows": 62758,
+      "outside_rows": 1324,
+      "excess_sse_by_endpoint": {
+        "inside": 431.84609481644407,
+        "outside": 3696.200810406939
+      },
+      "outside_share": 0.8953873091243194
+    },
+    "long": {
+      "rows": 22480,
+      "outside_rows": 1324,
+      "excess_sse_by_endpoint": {
+        "inside": 104.70704833718008,
+        "outside": 3696.200810406939
+      },
+      "outside_share": 0.9724520950708401
+    }
+  },
+  "source_sha256": "851aad9e6ec8fcd348d6521981113bd15d3aedaeceda4d597e63bf3a8a94dd38",
+  "result_sha256": "98fbc65527cccc696733a33409f05d820fa5ee07e094b6f09d1138588b8ba6fc"
+}

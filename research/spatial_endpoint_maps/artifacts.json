@@ -1,0 +1,60 @@
+{
+  "files_excluding_this_index": {
+    "research/spatial_endpoint_maps/README.md": {
+      "bytes": 5718,
+      "sha256": "e4a60be23e8949876ac54b5e52e7164c0a741c77defbf512ccb928e9a8b5444f"
+    },
+    "research/spatial_endpoint_maps/games.csv": {
+      "bytes": 4381,
+      "sha256": "5d7ec583b3012f0946437ff6a330bc4b7db9a006994958ff1ffe630718bd5d5e"
+    },
+    "research/spatial_endpoint_maps/pilot.py": {
+      "bytes": 16429,
+      "sha256": "4e1e832617ad09a90f4bc46c18d46573ee01da46678595e93fe6849544ca14a8"
+    },
+    "research/spatial_endpoint_maps/protocol.md": {
+      "bytes": 6727,
+      "sha256": "8beea00fbf63fa0b201df8581906961bbee4ea1ef79cf1465b9746b0a2f55425"
+    },
+    "research/spatial_endpoint_maps/result.json": {
+      "bytes": 17392,
+      "sha256": "98fbc65527cccc696733a33409f05d820fa5ee07e094b6f09d1138588b8ba6fc"
+    },
+    "research/spatial_endpoint_maps/spatial.py": {
+      "bytes": 5231,
+      "sha256": "957b9c0c51a131fc3c815dfe78dc13599c1bc8371bb0911ee48d25e936ed6813"
+    },
+    "research/spatial_endpoint_maps/verification.json": {
+      "bytes": 923,
+      "sha256": "18f5afbe370dd4bc987276f9200a975c3f60164af912fcf879df95317db6bbd9"
+    },
+    "research/spatial_endpoint_maps/verify.py": {
+      "bytes": 5264,
+      "sha256": "851aad9e6ec8fcd348d6521981113bd15d3aedaeceda4d597e63bf3a8a94dd38"
+    },
+    "runtime/spatial_endpoint_maps/joint_log.pt": {
+      "bytes": 126806,
+      "sha256": "e15bbf390e933a69a65f2f06ac4a9612e081bb5bd8013d84f1ffe55d0d201f0f"
+    },
+    "runtime/spatial_endpoint_maps/map_keys.parquet": {
+      "bytes": 260087,
+      "sha256": "6a33e42b95ef7bbc2ff5e2613de7b15b05679abec40697b3f60f1ac9745da5b1"
+    },
+    "runtime/spatial_endpoint_maps/maps.npz": {
+      "bytes": 8215568,
+      "sha256": "c3e80ca3ff8b9a3c0e023d12dd377d700461c7c3c7713f603df0c5f008970a21"
+    },
+    "runtime/spatial_endpoint_maps/mean_mse.pt": {
+      "bytes": 126793,
+      "sha256": "e9d976f9db62649f0f262ff0235a1a1bb1fc0272f09bb37cb937df3658edc008"
+    },
+    "runtime/spatial_endpoint_maps/pilot.log": {
+      "bytes": 2850,
+      "sha256": "e04cd9b5e59efb7227a044d60b8eef76310efe0069f024f23b9a55008483b376"
+    },
+    "runtime/spatial_endpoint_maps/predictions.parquet": {
+      "bytes": 3901207,
+      "sha256": "fa3b543f20d3166d7d638a3c4cb4abec78f2f57da28884001b78b6a810db880a"
+    }
+  }
+}
