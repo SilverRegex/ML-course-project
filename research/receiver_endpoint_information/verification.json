@@ -1,0 +1,26 @@
+{
+  "verified_arms_and_slices": 72,
+  "raw_terminals_per_mode": 40981,
+  "defender_rows_per_mode": 356646,
+  "game_intervals": 24,
+  "weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "result_sha256": "13634af01c1fd1ab94472b84f744e643a2890e78c0d6fa484b03930769c2f551",
+  "verify_sha256": "594a38ece3c1f51aa44eb0111e8cf75bbfb87734ce9c46dc9b27c24e38284aa2"
+}

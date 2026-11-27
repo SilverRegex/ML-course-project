@@ -1,0 +1,41 @@
+{
+  "protocol_sha256": "0d48f4377c50d987ced2246538396a373e84db35706cccfa88f273ec027d125b",
+  "tracks": 7485,
+  "games": 240,
+  "plays": 2398,
+  "per_class": {
+    "maintain": {
+      "hard_tracks": 1979,
+      "hard_fraction": 0.2643954575818303,
+      "soft_mass": 0.27283584573238245,
+      "plays": 1336,
+      "games": 239
+    },
+    "receiver": {
+      "hard_tracks": 2045,
+      "hard_fraction": 0.2732130928523714,
+      "soft_mass": 0.2553015950152929,
+      "plays": 1736,
+      "games": 240
+    },
+    "runner": {
+      "hard_tracks": 1103,
+      "hard_fraction": 0.1473613894455578,
+      "soft_mass": 0.14670169446216716,
+      "plays": 919,
+      "games": 237
+    },
+    "ball": {
+      "hard_tracks": 2358,
+      "hard_fraction": 0.3150300601202405,
+      "soft_mass": 0.32516086479015743,
+      "plays": 1559,
+      "games": 240
+    }
+  },
+  "absent_runner": 0,
+  "mean_max_responsibility": 0.8587190150100005,
+  "multi_defender_plays": 2286,
+  "multi_plays_with_different_tags": 2117,
+  "supported": true
+}

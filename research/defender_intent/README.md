@@ -1,0 +1,32 @@
+# Defender intent on long passes
+
+The release-time gate learned to predict which movement pattern best described a defender's later trajectory. Supervising that choice produced essentially the same point forecast accuracy as fitting the identical mixture with coordinate MSE alone. The supervised arm missed both parts of the frozen promotion criterion. [Protocol](protocol.md) · [Scores and intervals](result.json)
+
+| Predictor | All 62,758 rows, RMSE yards | Eligible defenders, 20,893 rows | Second half of eligible paths, 11,194 rows |
+|---|---:|---:|---:|
+| Unchanged pass-120 Huber champion | 0.479033 | 0.731954 | 0.984539 |
+| Same experts trained with mean MSE only | 0.478631 | 0.731162 | 0.983442 |
+| Experts trained with defender-specific hindsight tags | 0.478641 | 0.731182 | 0.983477 |
+
+All scores use the original weekly coordinates from weeks 17–18, 1,559 plays and 32 games. Positive gain means lower RMSE. The supervised gain versus matched experts was −0.000010 yards, with a paired whole-game 95% interval of [−0.002049, +0.002048] and wins in 14/32 games. Its gain versus the champion was +0.000392 [−0.001750, +0.002432], with wins in 19/32 games. The practical criterion was +0.005 yards versus champion and a positive lower interval bound versus the matched arm. Game intervals use 2,000 draws, seed 0, and repool squared errors by coordinate count. The study used one fitting seed, an already inspected development split, and in-sample champion proposals on training weeks. [Per-game squared errors](games.csv) · [Independent verification](verification.json)
+
+**What the tags captured.** For each defender on a play with at least 15 forecast frames, the training label compares the observed second half of the path with four references: maintain velocity, follow the annotated receiver's displacement, follow another runner's release velocity, or advance toward the fixed landing point. The second reference uses the actual receiver future only for labels. The other runner is chosen at release and extrapolated from the release chord. Soft responsibilities downweight indistinguishable tags. The gate sees only release observations, the known clock, extrapolated landmarks, and the frozen champion's release-time proposals. These geometric proxies leave the defender's true tactical assignment unknown. Each defender gets its own distribution; 2,117 of 2,286 multi-defender training plays had differing hard tags. This differs from assigning a common unsupervised scene intent or retrieving the nearest play in a historical index. [Inputs and target construction](data.py)
+
+The support gate passed on 7,485 defender tracks from 2,398 plays and 240 training games. Hard winners were 1,979 maintain-course, 2,045 receiver, 1,103 other-runner, and 2,358 ball. Each appeared in at least 237 games. At release, the model computes the probability-weighted mean across all available trajectory experts. Every receiver and every shorter-play defender kept the champion coordinates bitwise, covering 41,865 development rows. [Training support](training_support.json) · [Sealed release-time forecasts](../../runtime/defender_intent/forecast_receipt.json)
+
+**Gate accuracy and calibration.** On 1,038 eligible development defenders in 329 plays, hard top-1 accuracy was 60.89% vs 32.76% for the training frequency prior. Soft cross entropy fell from 1.34993 to 0.91144, a 0.43849 reduction [0.41121, 0.46538] using paired resampling of games. The multiclass Brier loss against hard tags fell from 0.73331 to 0.50366. Ten-bin top-confidence calibration error was 0.04278 for the supervised gate and 0.00239 for the prior: the prior's almost constant confidence happened to match its aggregate accuracy. Complete reliability bins, class distributions, hard confusion tables, and soft-target Brier values are in the results. The mean-only arm's expert indices can freely permute because its loss never assigns class meanings. [Calibration evidence](result.json) · [Release probabilities](../../runtime/defender_intent/release_probabilities.parquet)
+
+**Hindsight diagnostics.** Replacing release probabilities with the realized geometric responsibilities gave 0.461587 yards overall. Choosing the single available expert that minimized each defender's realized trajectory MSE gave 0.422125 yards. Both calculations require future outcomes. They measure the range of trajectories the fitted experts contain. The scored deployable supervised predictor uses 0.478641 yards above. The remaining gap could reflect tag ambiguity, gate errors, or the relation between classification accuracy and squared coordinate error. The experiment does not distinguish these explanations.
+
+**Cost and reproduction.** Each fitted correction added 6,476 trainable parameters to the same frozen champion and used two CPU threads, FP32, seed 731, 20 passes of 30 batches (600 updates), batch size 256, AdamW at 0.001, and the fixed last weights. The first execution took about 14 seconds from log creation through report assembly on this server, excluding the earlier support check and existing champion extraction. The primary report initially stopped due to a missing `PLAY` import after both fit states, legal forecasts and probabilities had been sealed. The corrected reporter loaded the same states, matched all legal prediction bytes and diagnostic tags, and published the results without refitting. Exact per-arm wall times from the original fit were not recovered. The saved models and predictions occupy about 4.1 MB including the research files.
+
+A clean reproduction uses a fresh runtime/defender_intent directory and fresh report paths while retaining the existing frozen champion extraction. Run from the project root:
+
+```bash
+CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 \
+  .venv-neural/bin/python -u research/defender_intent/pilot.py
+CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 \
+  .venv-neural/bin/python research/defender_intent/verify.py
+```
+
+The verification command also works directly on the preserved artifacts. It checks source and forecast identities, joins every raw key, rescales paired game sums, and recomputes gate accuracy and cross entropy from the release probabilities and separately stored diagnostic tags. The `--replay` switch recovers an interrupted report from the sealed outputs when the result file is absent. [Fitting and inference](pilot.py) · [Verification script](verify.py)

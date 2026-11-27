@@ -1,0 +1,16 @@
+{
+  "legal_keys_verified": 62758,
+  "games": 32,
+  "unchanged_rows": 41865,
+  "gate_tracks_verified": 1038,
+  "soft_log_loss_reduction_vs_train_prior": 0.4384913906429172,
+  "paired_game_95pct_interval": [
+    0.4112094280460321,
+    0.4653778267224178
+  ],
+  "resamples": 2000,
+  "seed": 0,
+  "forecast_receipt_sha256": "adc3bd36eef445475cba5d55958d4af86fd90d81bec976d771428c5be7ef2378",
+  "results_sha256": "75e020c285b8ca1ce266e8a27bbe96e1c195b87f86a95ec0ad66138a58312f0e",
+  "owned_bytes_excluding_verification": 4056243
+}
