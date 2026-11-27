@@ -191,6 +191,9 @@ def make_model(name, hidden_dim=128, **controls):
     if name == 'discovery_receiver_response':
         from nfl_receiver_response import ReceiverResponseModel
         return ReceiverResponseModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_champion_proxy':
+        from nfl_proxy_champion import ChampionProxyModel
+        return ChampionProxyModel(hidden_dim=hidden_dim, **controls)
     raise ValueError(f'Unknown model: {name}')
 
 
@@ -317,7 +320,7 @@ def main():
                                           'engineered', 'parallel_relations', 'discovery_encoder',
                                           'discovery_relations', 'discovery_geometry', 'discovery_generative',
                                           'discovery_path', 'discovery_intent', 'discovery_history',
-                                          'discovery_receiver_response'], required=True)
+                                          'discovery_receiver_response', 'discovery_champion_proxy'], required=True)
     parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
     parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
     parser.add_argument('--epochs', type=int, default=120)

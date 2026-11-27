@@ -58,6 +58,7 @@ MODELS = {
     'discovery_intent': None,
     'discovery_history': None,
     'discovery_receiver_response': None,
+    'discovery_champion_proxy': None,
 }
 OPTIONAL_TRAINING_FIELDS = (
     'loss', 'ema_decay', 'optimizer', 'learning_rate', 'transformer_learning_rate',
@@ -256,6 +257,8 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
                 raise ValueError(f'{name}: mean_mse_weight must be finite and nonnegative')
         if values.get('loss') in ('probabilistic', 'generative') and model != values['loss']:
             raise ValueError(f'{name}: distribution objective requires its matching model')
+        if model == 'discovery_champion_proxy' and values.get('loss') != 'discovery':
+            raise ValueError(f'{name}: discovery_champion_proxy requires loss=discovery')
         if model == 'generative' and values.get('loss') != 'generative':
             raise ValueError(f'{name}: generative model requires its declared objective')
         if model == 'probabilistic' and values.get('loss') not in ('probabilistic', 'physical_mse'):

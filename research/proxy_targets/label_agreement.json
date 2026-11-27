@@ -1,0 +1,38 @@
+{
+  "training_split_sha256": "c0c979e0572556c80ade0f72bff93551b122d3b1900e326a132ab0989d6ea48a",
+  "source_cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "condition": "First 32 retained training plays of each week 1\u201316, no augmentation, fixed training-only normalization.",
+  "plays": 512,
+  "games": 16,
+  "plays_with_long_defenders": 180,
+  "directions": [
+    "left",
+    "right"
+  ],
+  "by_target": {
+    "turn": {
+      "labels": 472,
+      "at_risk_frames": 5858,
+      "max_abs_difference": 0.0,
+      "threshold_disagreements": 0
+    },
+    "brake": {
+      "labels": 402,
+      "at_risk_frames": 5917,
+      "max_abs_difference": 0.0,
+      "threshold_disagreements": 0
+    },
+    "ball_gap": {
+      "labels": 524,
+      "at_risk_frames": 0,
+      "max_abs_difference": 2.6096256438457033e-05,
+      "threshold_disagreements": 0
+    },
+    "receiver_gap": {
+      "labels": 524,
+      "at_risk_frames": 0,
+      "max_abs_difference": 3.814739304086601e-05,
+      "threshold_disagreements": 0
+    }
+  }
+}
