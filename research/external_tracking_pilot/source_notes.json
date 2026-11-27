@@ -1,0 +1,41 @@
+{
+  "as_of": "2026-11-27",
+  "competition_code_requirements_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-prediction/overview/timeline",
+  "competition_external_policy": "Freely & publicly available external data is allowed, including pre-trained models",
+  "competition_legal_page_readable": false,
+  "original_2019_sponsor_rules_archive": "https://web.archive.org/web/20190223171358id_/https://operations.nfl.com/the-game/big-data-bowl/official-rules/",
+  "original_2019_rules_raw_html_sha256": "0a1aed692c6fb39616053e888aec0f349e93048630a9d8f52b34d481a7b54596",
+  "original_2019_rules_sections": [
+    "Ownership and Use of Next Gen Stats (hereafter referred to as \u201cNGS\u201d) Data",
+    "Confidentiality"
+  ],
+  "original_rules_use_finding": "Entrant use outside the inaugural contest requires express written sponsor permission; later public README invites exploration of one game. No explicit cross-competition training permission located.",
+  "official_2017_repo_license": null,
+  "alternate_2018_highlights": {
+    "repo": "asonty/ngs_highlights",
+    "commit": "190df5caa12ec799b2c7579e16f62bdf1d203082",
+    "repository_license": null,
+    "index_blob_sha1": "d2664f322e1f92ae2e35347400862cce23c73ea4",
+    "index_sha256": "e15db886d8e671933789196a38df2062be58c7e3d2c1e1fcc801d46f6943fd61",
+    "readme_sha256": "ca3aa7d04a65d5e7644c76ec4e84d5104f5798d07299a739b1587652c2942a8a",
+    "recursive_tree_response_sha256": "b06e77c2a0fc7ee92215f2d4ac1641b69ac4259e7049466d414c8ce0d5251d61",
+    "file_count_2018": 219,
+    "distinct_keys_2018": 217,
+    "pass_metadata_by_season_type": {
+      "REG": 149,
+      "POST": 10
+    },
+    "trajectory_payloads_acquired": 0,
+    "permissions": "No express grant verified for competition training; metadata inventory only."
+  },
+  "official_2018_rules_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2021/rules",
+  "2018_kaggle_downloads_attempted_in_this_pilot": 0,
+  "verification": {
+    "example_key_and_xy_match_source_exactly": true,
+    "example_history_rows": 440,
+    "example_future_rows": 154,
+    "counts_checked_from_per_play_table": true,
+    "result_sha256": "dea4ad2975d25852cc31d51542bfec7a74fe276afed2efac0369a07564b249b5",
+    "script_sha256": "613612c2cf2d22af824e23755c407336ea8dd1b7f257e5786aef58cec5e23d78"
+  }
+}

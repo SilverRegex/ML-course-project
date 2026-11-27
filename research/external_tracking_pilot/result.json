@@ -1,0 +1,127 @@
+{
+  "repo": "nfl-football-ops/Big-Data-Bowl",
+  "commit": "9ad0b4b2ea36697e29e44e2399512cc1ce70358c",
+  "tree": "10feeb275b548581a3a93e0d0a186038f95f76b2",
+  "blobs": [
+    {
+      "path": "Data/games.csv",
+      "url": "https://raw.githubusercontent.com/nfl-football-ops/Big-Data-Bowl/9ad0b4b2ea36697e29e44e2399512cc1ce70358c/Data/games.csv",
+      "git_blob_sha1": "3835c453e8c37342394267c384948b7d88fe55f1",
+      "bytes": 15825,
+      "sha256": "f5bbd13d9c711c07e3d4a5b674eb25c1f5f9ced099729337bfd366b5229199ed"
+    },
+    {
+      "path": "Data/players.csv",
+      "url": "https://raw.githubusercontent.com/nfl-football-ops/Big-Data-Bowl/9ad0b4b2ea36697e29e44e2399512cc1ce70358c/Data/players.csv",
+      "git_blob_sha1": "a2851f4827a652576f3b22be6db871f6f0bd795b",
+      "bytes": 105229,
+      "sha256": "f83b569774d9511ab684a7569e3a7e277a85e5d317c8af96f05d5d0b7c637ca1"
+    },
+    {
+      "path": "Data/plays.csv",
+      "url": "https://raw.githubusercontent.com/nfl-football-ops/Big-Data-Bowl/9ad0b4b2ea36697e29e44e2399512cc1ce70358c/Data/plays.csv",
+      "git_blob_sha1": "08b1ad5f88efb89939c17a8793a55fcddf2511ca",
+      "bytes": 3038568,
+      "sha256": "0f4c57478d129065119a2a24e243e913cf3fce626b1307720675d1ef55b3623c"
+    },
+    {
+      "path": "Data/tracking_gameId_2017090700.csv",
+      "url": "https://raw.githubusercontent.com/nfl-football-ops/Big-Data-Bowl/9ad0b4b2ea36697e29e44e2399512cc1ce70358c/Data/tracking_gameId_2017090700.csv",
+      "git_blob_sha1": "2394ce60e8947eb7e73d36515c021a0699768ca1",
+      "bytes": 31659157,
+      "sha256": "30e0de5a213093011d16f7c0893fb6108284cb82be155b5e1bb14de754319f9b"
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/nfl-football-ops/Big-Data-Bowl/9ad0b4b2ea36697e29e44e2399512cc1ce70358c/README.md",
+      "git_blob_sha1": "0036fa5d3ddde54303218dff3765afbcf230ff99",
+      "bytes": 6225,
+      "sha256": "c8fa7443aa7cdbc4a17482c19b3df7fee91db7b6483428b061491e171c528690"
+    },
+    {
+      "path": "faqs.md",
+      "url": "https://raw.githubusercontent.com/nfl-football-ops/Big-Data-Bowl/9ad0b4b2ea36697e29e44e2399512cc1ce70358c/faqs.md",
+      "git_blob_sha1": "a33a7f59938a451b2a172b38445498a87f055618",
+      "bytes": 1666,
+      "sha256": "ca39441b67ac06f49e92d0dd4ebc3a8a877a1e0124e810d7e32de0a069014a20"
+    },
+    {
+      "path": "schema.md",
+      "url": "https://raw.githubusercontent.com/nfl-football-ops/Big-Data-Bowl/9ad0b4b2ea36697e29e44e2399512cc1ce70358c/schema.md",
+      "git_blob_sha1": "d50ff5358998266dca3ec3944fbd1b67b89ac7ef",
+      "bytes": 5816,
+      "sha256": "b65a93f6daf67c879d73f8563dc5a32878bb7aee91a606883160dc9f7c274394"
+    }
+  ],
+  "game_id": 2017090700,
+  "teams": [
+    "KC",
+    "NE"
+  ],
+  "counts": {
+    "tracked_plays": 177,
+    "plays_with_release": 68,
+    "plays_with_arrival": 53,
+    "unique_ordered_pair_horizon_1_to_48": 50,
+    "regular_pass_unique_ordered_events": 48,
+    "complete_player_tracks": 48,
+    "reconstructible": 46
+  },
+  "exclusive_status": {
+    "release_arrival_pair_missing_or_invalid": 127,
+    "reconstructible": 46,
+    "ball_landing_outside_field": 2,
+    "special_teams_penalty_or_nonpass_result": 2
+  },
+  "tracking_rows": 316025,
+  "ball_tracking_rows": 13743,
+  "all_metadata_games": 91,
+  "all_metadata_plays": 14193,
+  "all_metadata_regular_pass_plays": 6051,
+  "sample_metadata_regular_pass_plays": 69,
+  "reconstructed_by_pass_result": {
+    "C": 36,
+    "I": 10
+  },
+  "reconstructed_full_20": 43,
+  "reconstructed_with_out_of_field_player_xy": 0,
+  "horizon_min_med_max": [
+    3.0,
+    9.0,
+    28.0
+  ],
+  "inferred_receiver_nearest_within_3_yards": 44,
+  "passes_reaching_15": 7,
+  "passes_reaching_20": 4,
+  "uniquely_named_receiver": 46,
+  "nearest_matches_named": 44,
+  "target_like_named_receiver_at_least_5_frames_no_tagged_tip": 43,
+  "target_like_defender_and_named_receiver_frames": 5352,
+  "defender_player_frames": 5126,
+  "defender_and_receiver_proxy_player_frames": 5592,
+  "all_player_future_frames": 10252,
+  "sample": {
+    "play_id": 938,
+    "has_release": true,
+    "has_arrival": true,
+    "pass_result": "C",
+    "release_frame": 43,
+    "arrival_frame": 50,
+    "horizon": 7,
+    "history_frames": 20,
+    "uniquely_named_receiver": true,
+    "nearest_matches_named": true,
+    "target_like_filters": true,
+    "status": "reconstructible",
+    "receiver_distance_yards": 1.055461984156699,
+    "defender_tracks": 11,
+    "full_20_frame_history": true,
+    "out_of_field_player_xy": false,
+    "file": "example_938.parquet",
+    "rows": 594,
+    "sha256": "23f5bb0352186c3a059330c8514718cb34693681c79286b2e05ade04abe0aa09"
+  },
+  "per_play_csv_sha256": "2cfc75838f26c8049af66b0e913d21f2abf257f54c1d21c8ad25b8bad3ac8048",
+  "cpu_only": true,
+  "competition_clearance_verified_plays": 0
+}
