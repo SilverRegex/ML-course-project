@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-27T16:28:08.394699+00:00",
+  "manifest_sha256": "91cf40d6c7232a6e7851e8d4b3608875c2d1579ccf519ec07ed0bf63a526c140",
+  "archive_sha256": "1eb131d742d2699ae61c1b74c9a3955ee4232e6017e22a5e970c0d4fb2532b53",
+  "local_archive_retained": "runtime/remote_a800/neural-env.tar.gz",
+  "remote_verified_archive": "/AIRvePFS/dair/zcy-data/nfl-trajectory/delivery/neural-env.tar.gz",
+  "remote_verified_parts": "/AIRvePFS/dair/zcy-data/nfl-trajectory/delivery/env-parts",
+  "removed_local_duplicate_parts": 13,
+  "duplicate_bytes": 3413804073,
+  "local_free_bytes_before": 956358656,
+  "local_free_bytes_after": 4370219008,
+  "restore": "Split the retained local archive sequentially at the byte lengths in runtime/remote_a800/environment_archive_manifest.json and verify each SHA-256. The 13 exact parts are also retained on t_a800."
+}
