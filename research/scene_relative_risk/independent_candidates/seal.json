@@ -1,0 +1,10 @@
+{
+  "forecast_sha256": "8ad1fc298d2b5595ad0df44f301e2015098170bf21872d455b1a586e004025a2",
+  "protocol": "b2a18c69cf33d154fa0a0067d15a63b80dcdf57d55eb95fa4b5f5b429087bd84",
+  "scene_replay_hashes": {
+    "scene_split_seed0": "8d70bb5afde17c1112f653b9ec82f87f0bb35fce32dffe9284e02e52d70279ad",
+    "scene_split_seed1": "14f4a86424209eaab0d9ccf824b360a3b8b5fa15ac532ccdb736a07256d1f16f",
+    "scene_ordinary_seed1": "a77db4814f9c1e9de174eaccb6c5f16c6e564110ebea88e8cc49a78f5f458f41"
+  },
+  "comparator": "ff5ef90fe54a7e520085f23bb447b7a2ed10aa02929fae9beacf89316282667e"
+}

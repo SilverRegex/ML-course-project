@@ -1,0 +1,74 @@
+{
+  "model": "scene_split_seed1",
+  "open_labels_after_prediction": true,
+  "protocol": "b2a18c69cf33d154fa0a0067d15a63b80dcdf57d55eb95fa4b5f5b429087bd84",
+  "script": "184da040a17f44e0aada54a03f2242272fa08995b8a46ee927efe892ad326e9c",
+  "trained_checkpoint": {
+    "output": "/AIRvePFS/dair/zcy-data/nfl-trajectory/reviews/scene_risk_seed1_completed_20261128/scene_split_seed1/final.pt",
+    "sha256": "15ba15673de49705c3f649b9e26a78a744540d9f4000c81a176e447aaf9ad1ce",
+    "source_training_state_sha256": "abd6d12851a3980c05837825961acfe9d23330adc82f73db5226b75e01c2203f",
+    "epoch": 120,
+    "model_kind": "ema",
+    "rmse_yards": 0.4905662190930651
+  },
+  "raw_inputs": {
+    "17": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "18": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2"
+  },
+  "raw_targets": {
+    "17": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "18": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "seals": [
+    {
+      "weight": "15ba15673de49705c3f649b9e26a78a744540d9f4000c81a176e447aaf9ad1ce",
+      "raw": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "part": 0,
+      "week": 17,
+      "rows": 16751,
+      "plays": 405,
+      "table": "8565baa6f068ba813809f62b5dc66635edc7f8baf6e1a3b712063ade0fe1dffd",
+      "landlock": 1
+    },
+    {
+      "weight": "15ba15673de49705c3f649b9e26a78a744540d9f4000c81a176e447aaf9ad1ce",
+      "raw": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "part": 1,
+      "week": 17,
+      "rows": 16325,
+      "plays": 404,
+      "table": "e1b412baefe8c7f4215139ca3116ead092ae35658e2dfedee27d9eade0308ce9",
+      "landlock": 1
+    },
+    {
+      "weight": "15ba15673de49705c3f649b9e26a78a744540d9f4000c81a176e447aaf9ad1ce",
+      "raw": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "part": 0,
+      "week": 18,
+      "rows": 15024,
+      "plays": 375,
+      "table": "7743212e18167cfb73fc99282dbdf8af089702cbda5d19177b6aa422f74f6581",
+      "landlock": 1
+    },
+    {
+      "weight": "15ba15673de49705c3f649b9e26a78a744540d9f4000c81a176e447aaf9ad1ce",
+      "raw": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "part": 1,
+      "week": 18,
+      "rows": 14658,
+      "plays": 375,
+      "table": "b7edad737dc0a7232c63ba4b2fd7abbc898a6cd573962306856345564006a161",
+      "landlock": 1
+    }
+  ],
+  "rows": 62758,
+  "plays": 1559,
+  "games": 32,
+  "rmse_yards": 0.4905662184778162,
+  "recorded_difference": -6.152489073762979e-10,
+  "by_week": {
+    "17": 0.49092546447050084,
+    "18": 0.49016558418545403
+  },
+  "target_reached": false
+}
