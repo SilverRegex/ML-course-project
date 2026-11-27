@@ -1,0 +1,203 @@
+{
+  "candidate": "role backbone, native moving-corridor readout, player_energy four-path probability-weighted mean",
+  "callback": "research.role_energy_serving.gateway.predict(test, test_input)",
+  "device": "cpu",
+  "output": "original field yards, float64 x/y, incoming request order",
+  "verified_transfer": {
+    "research/role_corridor_energy/verification.json": "b82ab25f64f09e55e5f7001398b1d6075d295786fe87042908c74184acd287a1",
+    "runtime/role_corridor_energy/verification.json": "b82ab25f64f09e55e5f7001398b1d6075d295786fe87042908c74184acd287a1",
+    "research/role_corridor_energy/result.json": "2a4b35ff038abde23633c7f9c8201d28b6bd7e1d831e1547b29d60d24d922d48",
+    "runtime/role_corridor_energy/evaluation/result.json": "2a4b35ff038abde23633c7f9c8201d28b6bd7e1d831e1547b29d60d24d922d48",
+    "runtime/role_corridor_energy/release/sealed.json": "31d9a0f2e43989265f419a973ebc95994990ec257a06deb89782785b570a25ba",
+    "runtime/role_corridor_energy/fit/fit.json": "30cd08e64f34f06dda49e0bc2ec57dac5baf549ab7cd2fb61bac782d2f8c0387",
+    "research/role_corridor_serving/manifest.json": "466fc33c9eda07d7489a6f863f28504cf520ca7c642fcde9a1568391ae871996"
+  },
+  "weights": {
+    "runtime/role_corridor/role_final.pt": {
+      "bytes": 20192750,
+      "sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287"
+    },
+    "research/role_corridor/moving.pt": {
+      "bytes": 6088,
+      "sha256": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc"
+    },
+    "runtime/role_corridor_energy/fit/player_energy.pt": {
+      "bytes": 81798,
+      "sha256": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d"
+    }
+  },
+  "upstream_source_sha256": {
+    "src/nfl_role_decomposition.py": "a5dfc0111829673e4b499900e99c1b394ec0f408f72c44ea3570a1c6d8de3c4e",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_champion_context.py": "ceea2a1e3033420c96378705d69c7547ada88256babb3c89c282eda105060b23",
+    "src/nfl_exploration_common.py": "26a7758d958b520090d866d926eb7b62b1ef192f008714ea563e997f1e9af950",
+    "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+    "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+    "src/nfl_robust_losses.py": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f",
+    "research/flight_corridor/features.py": "274eeb13c8e563d7ac8d26fdfcfe0c75866395b1c932839067dc114afc03fe0c",
+    "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+    "research/role_corridor_serving/gateway.py": "532acf5881d26c34dad4b887b636be73581ed3da3e1fc08fc3ad34c3c55a7a89",
+    "research/role_corridor_energy/fit.py": "61d04ad96b60f63eeb4918777a4c445f72c51f5670185cabc4444551536c34ca",
+    "research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1",
+    "research/role_corridor_energy/forecast.py": "1d5faee55f905a3d765ef597da34927e9a613ac0e17d05c089fce6c90c5c4c9b",
+    "research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626",
+    "src/nfl_primary_path_scores.py": "6f6ab46094c9b805d71ac1cc51234bd336224ccca5abd46bc909f485ac92cea4"
+  },
+  "local_source_and_diagnostic_sha256": {
+    "research/role_energy_serving/mock.py": "070be076e6e22a2112f6863178af9784d59c6e9fe7d863fdfd23110202e84b39",
+    "research/role_energy_serving/replay.py": "e9d4d6784ec417575a180c16cbf9d7cb03158ab22a24adaf6bbf890767747467",
+    "research/role_energy_serving/gateway.py": "78e5f6e484403bd8942c103927beb67d66e0329994b5ad0f6dba427d65b36998",
+    "research/role_energy_serving/predictor.py": "9d12ccdda00b7eba28a8bc604c6aa995aa489368006fa5cc974e95fdde6b2bb9",
+    "research/role_energy_serving/evidence.py": "fea34c954eb909ac178ca167748f40ad48e043a28f6be8fb2fc5a544d280679a",
+    "research/role_energy_serving/README.md": "1b45fbf7903d004d5ebe35628a18a0a0995fd35c3079d5e7f4869514464461d4",
+    "tests/test_role_energy_serving.py": "d4eeb8e55a432ea25b6c17d7a9aa641020a7554bc90a28b4c515f108a131f115",
+    "runtime/role_energy_serving/development_replay/receipt.json": "05c5cdd7e218c35628d28409cf5e05eebe80a89010f041c85cd4720411d95693",
+    "runtime/role_energy_serving/mock/receipt.json": "541029dc8d3a54172fba9522e67b7d27e91673a48209acbe2df1c01077aab6b7",
+    "runtime/role_energy_serving/tests.log": "8c9927d9827ca836383fdf25d2414af8c66a56069bdf0cfdc916e9cec789a76b"
+  },
+  "upstream_sealed_forecast_sha256": {
+    "means.parquet": "30f8507cfcdc3ac2294c6a6881787efab5704d298e99d43146237f9f7adfe41b",
+    "probabilities.parquet": "44998f7b7598c27d9ea8cd9378ad67b8729e6270469e0b0a3e1fe0a5a0523a42",
+    "offsets.npz": "01b52bbf0bc7d91a3afa1e7aa12c7aed4194de736935649b8cd779f696419922"
+  },
+  "development": {
+    "cohort": "original weeks 17\u201318 raw requests",
+    "rows": 62758,
+    "games": 32,
+    "plays": 1559,
+    "encoder_calls": 1559,
+    "scores": {
+      "all": {
+        "rows": 62758,
+        "plays": 1559,
+        "rmse_yards": 0.47296020204673567,
+        "archive_rmse_yards": 0.47296020253367854,
+        "rmse_difference_yards": -4.869428749110227e-10,
+        "max_abs_coordinate_difference_yards": 1.0061562800700585e-06
+      },
+      "left": {
+        "rows": 33328,
+        "plays": 810,
+        "rmse_yards": 0.4851872039713384,
+        "archive_rmse_yards": 0.4851872039471769,
+        "rmse_difference_yards": 2.4161506129161126e-11,
+        "max_abs_coordinate_difference_yards": 9.598640531294222e-07
+      },
+      "right": {
+        "rows": 29430,
+        "plays": 749,
+        "rmse_yards": 0.4587203902170742,
+        "archive_rmse_yards": 0.45872039131662984,
+        "rmse_difference_yards": -1.0995556132264994e-09,
+        "max_abs_coordinate_difference_yards": 1.0061562800700585e-06
+      },
+      "week17": {
+        "rows": 33076,
+        "plays": 809,
+        "rmse_yards": 0.46113095570440255,
+        "archive_rmse_yards": 0.46113095564081114,
+        "rmse_difference_yards": 6.359140991563095e-11,
+        "max_abs_coordinate_difference_yards": 1.0061562800700585e-06
+      },
+      "week18": {
+        "rows": 29682,
+        "plays": 750,
+        "rmse_yards": 0.4858028585378103,
+        "archive_rmse_yards": 0.48580285960742225,
+        "rmse_difference_yards": -1.069611954562788e-09,
+        "max_abs_coordinate_difference_yards": 9.598640531294222e-07
+      }
+    },
+    "parity": {
+      "native_max_abs_difference_yards": 9.63065971859578e-07,
+      "path_offset_max_abs_difference_yards": 1.1920928955078125e-06,
+      "point_max_abs_difference_yards": 1.0061562800700585e-06,
+      "mean_abs_difference_yards": 1.5878783925906064e-08,
+      "point_coordinates_bitwise_equal": 0,
+      "coordinates": 125516,
+      "max_abs_weighted_mean_reconstruction_difference_yards": 0.0,
+      "max_abs_probability_difference": 3.149250166201156e-08
+    },
+    "coordinate_tolerance_yards": 0.0002,
+    "rmse_tolerance_yards": 2e-06,
+    "cpu_affinity": [
+      20,
+      21,
+      22
+    ],
+    "workers": 3,
+    "threads_per_worker": 1,
+    "wall_seconds": 26.225782126188278,
+    "cpu_seconds_including_workers": 78.71933091300001,
+    "latency_ms": {
+      "median": 36.983158,
+      "p95": 39.3120401
+    },
+    "peak_worker_rss_kib": 709740,
+    "parent_peak_rss_kib": 583620,
+    "raw_and_archive_keys_exact": true,
+    "forecasts_sha256": "a7c8db96e4d3dcbfb0fa40f47fe5504d7ad6d77ea1f8a198789f3647325e833d",
+    "probabilities_sha256": "32d772d1e40473543ee45517ea5e02d01426e47d3ba484855df2ce579c4d8f4d"
+  },
+  "public_local_mock": {
+    "rows": 5837,
+    "plays": 143,
+    "games": 3,
+    "history_rows": 49753,
+    "backbone_encoder_calls": 143,
+    "local_mock_has_no_ground_truth": true,
+    "gateway_accepted": true,
+    "ids_and_order_exact": true,
+    "fresh_shuffled_replay_bitwise_exact": true,
+    "input_hashes_unchanged": {
+      "test.csv": "6f45e50eb79442561cdb2cc6ba2d05b05f7967fad3964a98916c9a8ffecd44b2",
+      "test_input.csv": "f894c3380da3caba2f0dbc0618ccf8e2a256e4e0fec56760fab050b03d964fd7",
+      "kaggle_evaluation/nfl_gateway.py": "29335f26a9f4e8486c99c60072d824f11e4cf581591f588e6ecaf8cd15aa91bb",
+      "kaggle_evaluation/nfl_inference_server.py": "37ff289a1d2ab6f49fc4c0096c866b31dae1b7f98f0c9a7f361daff104b1da8e"
+    },
+    "schema": {
+      "id": "int64",
+      "x": "float64",
+      "y": "float64"
+    },
+    "gateway_artifact_sha256": "81c1bb9429de12306923614290fedadf74224a943c2649c5f73332cbf55a1076",
+    "keyed_sha256": "318220119ff5e3088f1f27db0fec686be58ebacbc6eafecff686d87e17e4bc75",
+    "official_gateway_seconds": 6.7757085636258125,
+    "model_load_seconds": 0.11483291164040565,
+    "overall_seconds": 12.61170981451869,
+    "fresh_call_latency_ms": {
+      "median": 36.963572,
+      "p95": 39.2529301
+    },
+    "peak_process_rss_kib": 691324,
+    "cpu_seconds": 14.543795204,
+    "cpu_affinity": [
+      23,
+      24
+    ],
+    "torch_threads": 1
+  },
+  "official_competition_score": null,
+  "tests": {
+    "passed": 23,
+    "focused": 8,
+    "original_contract": 15,
+    "seconds": 3.12
+  },
+  "software": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "polars": "1.36.1",
+    "pyarrow": "22.0.0",
+    "scipy": "1.18.1",
+    "grpcio": "1.76.0",
+    "protobuf": "6.33.2"
+  },
+  "python": "3.13.11",
+  "operations": {
+    "initial_development_attempt": "Thread setup failed on reuse. No forecast was published. Corrected driver initializes once per worker. Original log retained.",
+    "persisted_weights_copied": 0,
+    "additional_bytes_before_this_receipt": 5945564
+  }
+}
