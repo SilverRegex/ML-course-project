@@ -1,0 +1,23 @@
+{
+  "pid": 4160541,
+  "session": 4160541,
+  "utc": "2026-11-27T20:29:22.311442+00:00",
+  "cmd": [
+    "taskset",
+    "-c",
+    "66-67",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "-Bu",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/pass_frame_ops/paired_replay.py",
+    "watch"
+  ],
+  "cpu_only": true,
+  "status": {
+    "stage": "waiting_for_full_pair",
+    "utc": "2026-11-27T20:29:22.266854+00:00",
+    "pid": 4160541,
+    "remote_stage": "full_running"
+  },
+  "preflight_sha256": "041f0f7151b0da417cbefcbc8874b0d5d2256a8cbc880baa606cd068e96971b4",
+  "script_sha256": "a263000da097ddeb04f50f9c6de5e5f362ff40ebc700d5f8235b0405624b7ea9"
+}

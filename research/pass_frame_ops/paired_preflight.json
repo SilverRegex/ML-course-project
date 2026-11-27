@@ -1,0 +1,35 @@
+{
+  "stage": "preflight",
+  "execution_only": true,
+  "epoch": 2,
+  "seed": 0,
+  "batch_size": 64,
+  "training_commit": "5c817def2f9c008d4110490c97f64fb4fa903bc9",
+  "acceptance_sha256": "477fedc43f531dd6545ba0a4db159084b3b8f2bafad2f6b247acde4ed0b3cee3",
+  "champion_reference_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+  "forecast_receipts": {
+    "pass_frame_pass": {
+      "evaluation_sha256": "f65ef598a7cb9922bd7c5ad0320db2a1d0ad78a98f1a1f75dd9852855f914fd3",
+      "prediction_sha256": "ebe885b74c7a516c811e09d3227843b980bf27c721a771938e1757fa68055f1b",
+      "checkpoint_sha256": "175a7df202880c05df802bdf6af57a2ad56ba34e49e04aeb55c00e3785f4949b"
+    },
+    "pass_frame_field": {
+      "evaluation_sha256": "1258109ac19c60ff7bb90fb86c2dd2a41043d8c39edd552b23f34c4931cf25c8",
+      "prediction_sha256": "8ad3cf3f4ade6195954a17e912f5ec520a06be0928f1390038755b3325b91120",
+      "checkpoint_sha256": "386ddd452d4bfdc5011d68c965925fe9205fb823ce280d43c8494de7468193bb"
+    }
+  },
+  "scores": {
+    "all": {
+      "rows": 1205,
+      "rmse": {
+        "pass_frame_pass": 3.785271092233843,
+        "pass_frame_field": 3.7654776632867164,
+        "champion_huber": 0.324818379999034
+      },
+      "paired": {}
+    }
+  },
+  "games_sha256": "ad9da13e0807d8abceed8e3f7a14373141930848976b732c619b9ec828ebcd74",
+  "script_sha256": "a263000da097ddeb04f50f9c6de5e5f362ff40ebc700d5f8235b0405624b7ea9"
+}
