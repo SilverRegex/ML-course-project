@@ -1,0 +1,69 @@
+{
+  "source_sha": "fab4bc1e8b1e4e02acece9f172873ae7e649cdf8b74d74942466b72043f09f6b",
+  "energy_result": "73ea4a7af7396efd5301beb78db74e537a2a0dc6a1b1df23247c64760541ce22",
+  "rows": 62758,
+  "plays": 1559,
+  "games": 32,
+  "raw": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "estimators": {
+    "role_only": {
+      "observed_rmse": 0.4757709793844787,
+      "observed_mse": 0.22635802482446607,
+      "unbiased_per_coordinate_seed_variance": 0.007087132425768205,
+      "estimated_large_seed_limit_mse": 0.22399564734921004,
+      "estimated_large_seed_limit_rmse": 0.4732817842989629,
+      "paired_seed_cross_mse": {
+        "0,1": 0.22128056951557937,
+        "0,2": 0.2217996272974623,
+        "1,2": 0.22890674523458837
+      },
+      "conditional_game_interval_large_seed_rmse": [
+        0.4291979150499125,
+        0.5183863476455238
+      ],
+      "mse_needed_at_observed": 0.023858024824466056,
+      "estimated_mse_reducible_from_three": 0.002362377475256068,
+      "estimated_fraction_of_required_reduction": 0.09901814976877232,
+      "projected_root_expected_mse": {
+        "1": 0.4807107027880472,
+        "3": 0.47577097938447876,
+        "6": 0.47452801401691563,
+        "12": 0.4739053088097073,
+        "100": 0.4733566506065672
+      }
+    },
+    "three_quarters_role_one_quarter_fixed_gaussian": {
+      "observed_rmse": 0.4738148839268152,
+      "observed_mse": 0.22450054423058138,
+      "unbiased_per_coordinate_seed_variance": 0.0039865119894946155,
+      "estimated_large_seed_limit_mse": 0.22317170690074983,
+      "estimated_large_seed_limit_rmse": 0.4724105279317448,
+      "paired_seed_cross_mse": {
+        "0,1": 0.22110957714469998,
+        "0,2": 0.22160182333560013,
+        "1,2": 0.22680372022194942
+      },
+      "conditional_game_interval_large_seed_rmse": [
+        0.4275473035456665,
+        0.5189592258619252
+      ],
+      "mse_needed_at_observed": 0.02200054423058137,
+      "estimated_mse_reducible_from_three": 0.0013288373298315384,
+      "estimated_fraction_of_required_reduction": 0.06040020264518809,
+      "projected_root_expected_mse": {
+        "1": 0.476611182086871,
+        "3": 0.4738148839268152,
+        "6": 0.4731132270035003,
+        "12": 0.4727620080264569,
+        "100": 0.472452719349402
+      }
+    }
+  },
+  "game_sums": "ff57963cb658d93fa426745c9b765b59b13669e5d5547cadf3ccb1030e521f71",
+  "diagnostic_only": true
+}
