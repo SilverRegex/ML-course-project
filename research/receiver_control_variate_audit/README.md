@@ -1,0 +1,38 @@
+# Receiver forecast errors as a training-target control variate
+
+**The receiver error supports a matched squared-error training experiment.** After adjusting both players’ errors for release-time covariates, the distinct receiver’s same-frame error explained **2.24%** of the remaining defender variance across 356,646 defender frames. The reduction was **2.38%** after frame 10. Both reductions were positive in all five whole-game folds. Measuring the receiver error requires the realized future. The experiment evaluates a training-label construction; deployment gains require a separately trained model scored on original defender labels. [Frozen protocol](protocol.md) · [Full results](result.json)
+
+| Training-game defender rows | Rows | Games | Release-adjusted variance, yd² | With centered receiver control, yd² | Reduction | MSE gain and paired 95% interval, yd² |
+|---|---:|---:|---:|---:|---:|---:|
+| All frames | 356,646 | 240 | 0.22745 | 0.22236 | 2.24% | +0.00509 [+0.00319, +0.00715] |
+| Frames 11 onward | 93,563 | 240 | 0.78716 | 0.76841 | 2.38% | +0.01875 [+0.01168, +0.02653] |
+| Frames 21 onward | 14,829 | 229 | 2.21070 | 2.14575 | 2.94% | +0.06482 [+0.03073, +0.10088] |
+
+The population is retained 2023 weeks 1–16, using a single seed-0, pass-120 temporal-Huber EMA champion. All 11,539 plays containing requested defenders had a unique requested targeted receiver at the same frame. Rows weight each defender/frame equally. Variance is the average of x and y residual variances about their respective sample means. The comparison subtracts an estimated release-only conditional mean in both arms. MSE also includes residual mean offsets. Intervals use 3,000 paired whole-game draws, seed 427. The receiver control lowered MSE in 160 of 240 games overall and 158 of 240 games after frame 10. The original champion’s variance was 0.22624 yd²; nuisance mean estimation raised this marginally to 0.22745 yd². Accordingly, the table estimates linear predictability beyond the fixed release basis and does not identify the true conditional variance given all tracking. [Whole-game sums](game_sums.csv)
+
+On the 333,680 rows with another requested defender, the same release-adjusted baseline variance was 0.24010 yd². The receiver reduced it to **0.23491**, the closest co-defender alone yielded **0.24023**, and using both yielded **0.23512**. The peer-only paired MSE gain interval was [−0.00078, +0.00048] yd². Peer selection used observed release distance and a deterministic player-ID tie break. The corrected label for a defender uses only a distinct player’s privileged error. A label-poison check changed one defender’s entire future by 1,000 yards per axis and verified that this defender’s privileged inputs stayed identical. The verifier independently identified every receiver and nearest peer from the source artifacts. [Audit](audit.py) · [Verification](verification.json)
+
+## Training math and bias
+
+Let \(X\) denote release-available information, \(D=Y_D-\hat Y_D(X)\) the defender error, and \(R=Y_R-\hat Y_R(X)\) the receiver error, both in yards. Use \(Z=R-m_R(X)\) and the adjusted training target \(Y_D^*=Y_D-B(X)Z\). If \(m_R(X)=E[R\mid X]\) and the coefficient matrix depends only on \(X\), then \(E[Y_D^*\mid X]=E[Y_D\mid X]\). For squared loss this preserves the optimal conditional mean. With unpenalized coefficients and invertible receiver covariance, the population least-squares choice is \(B=\operatorname{Cov}(D,R\mid X)\operatorname{Var}(R\mid X)^{-1}\). Its covariance reduction is \(B\operatorname{Var}(R\mid X)B^\top\). The audit estimates one regularized 2-by-2 matrix per time band and training fold. To create raw-field labels, rotate the estimated correction back from attack-aligned axes before subtracting it. Gradients need flow only through the model predicting the adjusted target.
+
+If centering is approximate, the conditional target shift is \(-B(X)(E[R\mid X]-m_R(X))\). A richer deployed model can distinguish states pooled by the audit’s 120-column release basis. In that case even exact centering on the coarse basis can leave bias conditional on the model’s full input. A Huber objective depends on the distribution of clipped residuals; preserving a conditional mean alone does not preserve its optimum. A matched plain squared-error control is needed to attribute any training gain to the target change.
+
+The overall adjusted-label shift was **(+0.00003, −0.00056) yards** in attack-aligned x/y. Omitting receiver centering while retaining the same coefficients gave **(−0.00280, −0.00073)**. Variation by game was larger. The row-weighted root-mean-square norm of the centered game-mean shifts was **0.0206 yards** overall and **0.0716** for late rows. The largest game-mean shift was **0.1074** overall and **0.3618** after frame 10 (476 late rows in game `2023102909`). Across the five release-separation bins the largest late group-mean shift was **0.0084** yards. These are empirical shifts, which combine systematic bias and sampling variation. Applying the centered adjustment to the original defender error directly, before any defender nuisance subtraction, gave a secondary variance reduction of 2.18% overall, from 0.22624 to 0.22130 yd². [All bias diagnostics](result.json)
+
+## Cross-fitting and interpretation
+
+The five fixed folds each contain 48 training games. For each held-out fold, the other four supply the final release-only ridge models. Four inner leave-one-fold-out fits yield defender and receiver residuals used to estimate the time-band coefficients. Fold-specific statistics determine centering, penalties and fitted parameters. The release basis uses the two players’ observed release locations, direct forecast paths at the requested frame, the earlier-origin forecast and its already-observed prefix errors, peer release geometry, frame and supplied horizon. Common play and time keys identify the pairs. The target player’s realized coordinates serve only as the response for that row.
+
+The source champion trained on **all 240 games**, including each audit fold. Cross-fitting excludes those games from the audit regressions; the teacher’s predictions still reflect in-sample training, and that can change both the magnitude and dependence of the errors. For a decisive training comparison, generate teacher predictions on games excluded from each teacher fit, estimate and freeze the receiver-centering and coefficient functions using training games, train the student on the adjusted defender targets, and score the original trajectories on independent games using release inputs alone. The screen gives evidence to test this policy. It supplies neither an unbiased out-of-sample teacher effect nor a measured improvement for a trained student.
+
+## Reproduction
+
+Run from the repository root with the existing extraction and `.venv-neural`. The audit checks the parent manifest, training parquets, game-fold file and protocol hashes. It completed in 5.6 seconds using four CPU numerical threads. The 51,815,822-byte row-level artifact stays in `runtime/receiver_control_variate_audit/audit`. The durable study includes per-game sums, aggregate results and the verification receipt. For a repeat in the same workspace, pass a fresh destination to `--output` and the same path to `--directory`.
+
+```bash
+export CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 OMP_NUM_THREADS=4 PYTHONDONTWRITEBYTECODE=1
+mkdir -p runtime/receiver_control_variate_audit
+.venv-neural/bin/python -u research/receiver_control_variate_audit/audit.py > runtime/receiver_control_variate_audit/run.log
+.venv-neural/bin/python research/receiver_control_variate_audit/verify.py > runtime/receiver_control_variate_audit/verification.json
+```

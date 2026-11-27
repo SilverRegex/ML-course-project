@@ -1,0 +1,11 @@
+{
+  "checked_defender_rows": 356646,
+  "matched_receiver_rows": 356646,
+  "matched_peer_rows": 333680,
+  "verified_coefficient_matrices": 60,
+  "checked_game_folds": 5,
+  "bootstrap_and_variance_tolerance_yards2": 1e-12,
+  "game_sums_sha256": "60b3b9e3d24fac71d15ce06a47561bbe7ceba50cc6bfbaa3341e5df3ea5b3569",
+  "result_sha256": "98264422b446f440771e110ea50d29fbf7642e1717a40c1a10f4ab9552d6d081",
+  "held_out_residual_sha256": "cee8b9997ea3cfaac1fcaaafbb4a370c612314bb71ccc9848896e2e7741d7dc8"
+}

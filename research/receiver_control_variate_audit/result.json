@@ -1,0 +1,2123 @@
+{
+  "inputs_sha256": {
+    "manifest.json": "827e5006dcfe18f3bbcf87be9d5400348dc351722a22762c1d5dee22f40364ef",
+    "train_features.parquet": "684ed0522b8ab53b1ecf12d08bdefa9c26fda470aaf145cb2f75cb54d9914640",
+    "train_labels.parquet": "d8278292c600d18702150643f95f2d65adf4daca42ad0978352ff02259a73c84"
+  },
+  "protocol_sha256": "5d69d29df8de0eb86e75fc5c1b62e3a07da8894351fbe7c062bf552a08ca4f1c",
+  "folds_sha256": "98241cec96b2682331b1e08642dd6774e43dc30ef57987145dd2dc1afa6d4eb0",
+  "script_sha256": "0bfbb6e02dc432fc92283944c01304e0495669d594f8462c9921d431201363aa",
+  "checkpoint_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "release_basis": [
+    "intercept",
+    "t",
+    "horizon",
+    "fraction",
+    "t_squared",
+    "h_squared",
+    "right",
+    "defenders",
+    "has_peer",
+    "earlier_eligible",
+    "def_release_x",
+    "def_release_y",
+    "def_forecast_delta_x",
+    "def_forecast_delta_y",
+    "def_earlier_delta_x",
+    "def_earlier_delta_y",
+    "def_innov_1_x",
+    "def_innov_1_y",
+    "def_innov_2_x",
+    "def_innov_2_y",
+    "def_innov_3_x",
+    "def_innov_3_y",
+    "def_innov_4_x",
+    "def_innov_4_y",
+    "rx_release_x",
+    "rx_release_y",
+    "rx_forecast_delta_x",
+    "rx_forecast_delta_y",
+    "rx_earlier_delta_x",
+    "rx_earlier_delta_y",
+    "rx_innov_1_x",
+    "rx_innov_1_y",
+    "rx_innov_2_x",
+    "rx_innov_2_y",
+    "rx_innov_3_x",
+    "rx_innov_3_y",
+    "rx_innov_4_x",
+    "rx_innov_4_y",
+    "peer_release_x",
+    "peer_release_y",
+    "peer_forecast_delta_x",
+    "peer_forecast_delta_y",
+    "rx_gap_x",
+    "rx_gap_y",
+    "rx_predicted_gap_x",
+    "rx_predicted_gap_y",
+    "rx_distance",
+    "rx_predicted_distance",
+    "peer_gap_x",
+    "peer_gap_y",
+    "peer_predicted_gap_x",
+    "peer_predicted_gap_y",
+    "peer_distance",
+    "peer_predicted_distance",
+    "time_hinge_0.5",
+    "time_hinge_1.0",
+    "time_hinge_2.0",
+    "distance_hinge_2.0",
+    "distance_hinge_5.0",
+    "distance_hinge_10.0",
+    "distance_hinge_20.0",
+    "horizon_times_t",
+    "fraction_times_t",
+    "t_squared_times_t",
+    "h_squared_times_t",
+    "right_times_t",
+    "defenders_times_t",
+    "has_peer_times_t",
+    "earlier_eligible_times_t",
+    "def_release_x_times_t",
+    "def_release_y_times_t",
+    "def_forecast_delta_x_times_t",
+    "def_forecast_delta_y_times_t",
+    "def_earlier_delta_x_times_t",
+    "def_earlier_delta_y_times_t",
+    "def_innov_1_x_times_t",
+    "def_innov_1_y_times_t",
+    "def_innov_2_x_times_t",
+    "def_innov_2_y_times_t",
+    "def_innov_3_x_times_t",
+    "def_innov_3_y_times_t",
+    "def_innov_4_x_times_t",
+    "def_innov_4_y_times_t",
+    "rx_release_x_times_t",
+    "rx_release_y_times_t",
+    "rx_forecast_delta_x_times_t",
+    "rx_forecast_delta_y_times_t",
+    "rx_earlier_delta_x_times_t",
+    "rx_earlier_delta_y_times_t",
+    "rx_innov_1_x_times_t",
+    "rx_innov_1_y_times_t",
+    "rx_innov_2_x_times_t",
+    "rx_innov_2_y_times_t",
+    "rx_innov_3_x_times_t",
+    "rx_innov_3_y_times_t",
+    "rx_innov_4_x_times_t",
+    "rx_innov_4_y_times_t",
+    "peer_release_x_times_t",
+    "peer_release_y_times_t",
+    "peer_forecast_delta_x_times_t",
+    "peer_forecast_delta_y_times_t",
+    "rx_gap_x_times_t",
+    "rx_gap_y_times_t",
+    "rx_predicted_gap_x_times_t",
+    "rx_predicted_gap_y_times_t",
+    "rx_distance_times_t",
+    "rx_predicted_distance_times_t",
+    "peer_gap_x_times_t",
+    "peer_gap_y_times_t",
+    "peer_predicted_gap_x_times_t",
+    "peer_predicted_gap_y_times_t",
+    "peer_distance_times_t",
+    "peer_predicted_distance_times_t",
+    "time_hinge_0.5_times_t",
+    "time_hinge_1.0_times_t",
+    "time_hinge_2.0_times_t",
+    "distance_hinge_2.0_times_t",
+    "distance_hinge_5.0_times_t",
+    "distance_hinge_10.0_times_t",
+    "distance_hinge_20.0_times_t"
+  ],
+  "source_rows": 498849,
+  "defender_rows": 356646,
+  "peer_available_rows": 333680,
+  "release_residual_summary": {
+    "all": {
+      "rows": 356646,
+      "games": 240,
+      "plays": 11539,
+      "baseline": {
+        "mse_yards2": 0.22745332638163232,
+        "residual_variance_yards2": 0.22745324590046462,
+        "rmse_yards": 0.47692067095234225,
+        "mean_xy_yards": [
+          -0.0004004171902557218,
+          2.506798813914979e-05
+        ]
+      },
+      "arms": {
+        "receiver": {
+          "mse_yards2": 0.2223608362791216,
+          "residual_variance_yards2": 0.22236062842048432,
+          "rmse_yards": 0.4715515202807871,
+          "mean_xy_yards": [
+            -0.0003663495810568654,
+            -0.0005305706866655116
+          ],
+          "mse_reduction_yards2": 0.005092490102510687,
+          "mse_reduction_ci95_yards2": [
+            0.0031893167862946928,
+            0.007152132287349113
+          ],
+          "residual_variance_reduction_pct": 2.238973315073667,
+          "games_improved": 160,
+          "fold_gains_yards2": [
+            0.008573354058783381,
+            0.006289673333861174,
+            0.0037863827168322576,
+            0.004199964593358124,
+            0.00253488425150403
+          ]
+        },
+        "raw_receiver": {
+          "mse_yards2": 0.22253439255678734,
+          "residual_variance_yards2": 0.22252902149911424,
+          "rmse_yards": 0.47173551123143925,
+          "mean_xy_yards": [
+            -0.00320124339219473,
+            -0.0007029623693086046
+          ],
+          "mse_reduction_yards2": 0.004918933824844956,
+          "mse_reduction_ci95_yards2": [
+            0.0029884143748816036,
+            0.007059420495564001
+          ],
+          "residual_variance_reduction_pct": 2.164939164466906,
+          "games_improved": 162,
+          "fold_gains_yards2": [
+            0.008427399149855947,
+            0.005855036866029488,
+            0.0034967748556187957,
+            0.0038588788266468352,
+            0.0028801519774831323
+          ]
+        }
+      }
+    },
+    "all_peer_available": {
+      "rows": 333680,
+      "games": 240,
+      "plays": 9037,
+      "baseline": {
+        "mse_yards2": 0.2400983650627061,
+        "residual_variance_yards2": 0.2400982341552239,
+        "rmse_yards": 0.4899983316937988,
+        "mean_xy_yards": [
+          -0.0005073030230231756,
+          6.677288010759752e-05
+        ]
+      },
+      "arms": {
+        "receiver": {
+          "mse_yards2": 0.23491222371911974,
+          "residual_variance_yards2": 0.23491197307278663,
+          "rmse_yards": 0.48467744296502985,
+          "mean_xy_yards": [
+            -0.000474904760619407,
+            -0.0005251267795598297
+          ],
+          "mse_reduction_yards2": 0.0051861413435862844,
+          "mse_reduction_ci95_yards2": [
+            0.003160377556012087,
+            0.007411249378518259
+          ],
+          "residual_variance_reduction_pct": 2.1600579865507674,
+          "games_improved": 157,
+          "fold_gains_yards2": [
+            0.009072612302148201,
+            0.006626255872925775,
+            0.0038141932504904066,
+            0.004102266028737211,
+            0.002229599890742359
+          ]
+        },
+        "peer": {
+          "mse_yards2": 0.24022774726800913,
+          "residual_variance_yards2": 0.24022761664824316,
+          "rmse_yards": 0.49013033702068387,
+          "mean_xy_yards": [
+            -0.0005066340295668388,
+            6.753883087178896e-05
+          ],
+          "mse_reduction_yards2": -0.00012938220530309976,
+          "mse_reduction_ci95_yards2": [
+            -0.0007826642806932966,
+            0.0004811318356969791
+          ],
+          "residual_variance_reduction_pct": -0.053887315529199675,
+          "games_improved": 121,
+          "fold_gains_yards2": [
+            0.0009666945856344709,
+            7.545299766157394e-05,
+            -0.00034269620740316975,
+            0.0003428431050232294,
+            -0.0016808124605887538
+          ]
+        },
+        "joint": {
+          "mse_yards2": 0.23512215118030091,
+          "residual_variance_yards2": 0.23512192975256527,
+          "rmse_yards": 0.4848939586964359,
+          "mean_xy_yards": [
+            -0.0004480877426721603,
+            -0.000492008996188583
+          ],
+          "mse_reduction_yards2": 0.004976213882405148,
+          "mse_reduction_ci95_yards2": [
+            0.002988392714994599,
+            0.0072018614708211715
+          ],
+          "residual_variance_reduction_pct": 2.0726118291405027,
+          "games_improved": 157,
+          "fold_gains_yards2": [
+            0.009147102556170992,
+            0.006500030335609563,
+            0.0035879287363604975,
+            0.0040288680839262354,
+            0.001533237338225671
+          ]
+        }
+      }
+    },
+    "late_11plus": {
+      "rows": 93563,
+      "games": 240,
+      "plays": 5237,
+      "baseline": {
+        "mse_yards2": 0.7871622042749337,
+        "residual_variance_yards2": 0.7871601422993681,
+        "rmse_yards": 0.8872216207210765,
+        "mean_xy_yards": [
+          -0.002022104108769168,
+          -0.00018720603951499686
+        ]
+      },
+      "arms": {
+        "receiver": {
+          "mse_yards2": 0.7684159751950197,
+          "residual_variance_yards2": 0.7684116089814019,
+          "rmse_yards": 0.8765933921693796,
+          "mean_xy_yards": [
+            -0.0016052814608465036,
+            -0.0024810277434675052
+          ],
+          "mse_reduction_yards2": 0.018746229079914037,
+          "mse_reduction_ci95_yards2": [
+            0.011677917506036523,
+            0.026530039975078953
+          ],
+          "residual_variance_reduction_pct": 2.3817940353534683,
+          "games_improved": 158,
+          "fold_gains_yards2": [
+            0.03272572368507192,
+            0.022844253427983484,
+            0.013744029160584063,
+            0.015217281784390824,
+            0.009152708796461738
+          ]
+        },
+        "raw_receiver": {
+          "mse_yards2": 0.768981408292472,
+          "residual_variance_yards2": 0.768946857578902,
+          "rmse_yards": 0.8769158501774683,
+          "mean_xy_yards": [
+            -0.00808164833258775,
+            -0.001946378012059052
+          ],
+          "mse_reduction_yards2": 0.018180795982461632,
+          "mse_reduction_ci95_yards2": [
+            0.010849587693532371,
+            0.026277132306922378
+          ],
+          "residual_variance_reduction_pct": 2.3137966141506427,
+          "games_improved": 158,
+          "fold_gains_yards2": [
+            0.03221645469315966,
+            0.021385172187912714,
+            0.012744049433819479,
+            0.014004799053744892,
+            0.010601600970113766
+          ]
+        }
+      }
+    },
+    "late_11plus_peer_available": {
+      "rows": 91634,
+      "games": 240,
+      "plays": 4654,
+      "baseline": {
+        "mse_yards2": 0.7973018512501909,
+        "residual_variance_yards2": 0.7972999422813978,
+        "rmse_yards": 0.8929176060814296,
+        "mean_xy_yards": [
+          -0.0019413952899054235,
+          -0.0002211829361573039
+        ]
+      },
+      "arms": {
+        "receiver": {
+          "mse_yards2": 0.7789406508071066,
+          "residual_variance_yards2": 0.7789363477287714,
+          "rmse_yards": 0.8825761444810905,
+          "mean_xy_yards": [
+            -0.0015340633859913784,
+            -0.0025005611775648245
+          ],
+          "mse_reduction_yards2": 0.018361200443084303,
+          "mse_reduction_ci95_yards2": [
+            0.011122850205443438,
+            0.026437078139232656
+          ],
+          "residual_variance_reduction_pct": 2.3032228624124462,
+          "games_improved": 152,
+          "fold_gains_yards2": [
+            0.03316982825420139,
+            0.023148898497236906,
+            0.013375470751474001,
+            0.014300932413227876,
+            0.007709959504571376
+          ]
+        },
+        "peer": {
+          "mse_yards2": 0.7978180817643613,
+          "residual_variance_yards2": 0.7978161317568601,
+          "rmse_yards": 0.8932066288179692,
+          "mean_xy_yards": [
+            -0.0019652525110021306,
+            -0.0001944159792051508
+          ],
+          "mse_reduction_yards2": -0.0005162305141703539,
+          "mse_reduction_ci95_yards2": [
+            -0.002890832888063728,
+            0.0017106467038079608
+          ],
+          "residual_variance_reduction_pct": -0.06474219400860459,
+          "games_improved": 118,
+          "fold_gains_yards2": [
+            0.0035706719099589026,
+            0.00022471063308931907,
+            -0.0012550373226950834,
+            0.0012140254243648177,
+            -0.00634465550145519
+          ]
+        },
+        "joint": {
+          "mse_yards2": 0.7797348819866231,
+          "residual_variance_yards2": 0.7797309460321653,
+          "rmse_yards": 0.8830259803576693,
+          "mean_xy_yards": [
+            -0.0014962536402085998,
+            -0.002373422416642703
+          ],
+          "mse_reduction_yards2": 0.017566969263567853,
+          "mse_reduction_ci95_yards2": [
+            0.010327700931013496,
+            0.02557179823318363
+          ],
+          "residual_variance_reduction_pct": 2.203561710911517,
+          "games_improved": 152,
+          "fold_gains_yards2": [
+            0.03344510658998084,
+            0.022681497454020608,
+            0.012471879955988604,
+            0.01403116278533302,
+            0.005085776535060562
+          ]
+        }
+      }
+    },
+    "late_21plus": {
+      "rows": 14829,
+      "games": 229,
+      "plays": 911,
+      "baseline": {
+        "mse_yards2": 2.2107781313801382,
+        "residual_variance_yards2": 2.2107039075090382,
+        "rmse_yards": 1.4868685656036105,
+        "mean_xy_yards": [
+          -0.010599141297979774,
+          -0.0060088223432430395
+        ]
+      },
+      "arms": {
+        "receiver": {
+          "mse_yards2": 2.1459578698888198,
+          "residual_variance_yards2": 2.145747999499887,
+          "rmse_yards": 1.4649088264765215,
+          "mean_xy_yards": [
+            -0.00438756486644489,
+            -0.020012247559841503
+          ],
+          "mse_reduction_yards2": 0.06482026149131814,
+          "mse_reduction_ci95_yards2": [
+            0.030732320647968606,
+            0.10087907796414856
+          ],
+          "residual_variance_reduction_pct": 2.9382454967631477,
+          "games_improved": 142,
+          "fold_gains_yards2": [
+            0.1330564642078824,
+            0.09049530991165125,
+            0.0545099890705994,
+            0.044028741230093454,
+            0.007772915629215818
+          ]
+        },
+        "raw_receiver": {
+          "mse_yards2": 2.1475397597609023,
+          "residual_variance_yards2": 2.1472597432473925,
+          "rmse_yards": 1.4654486547678505,
+          "mean_xy_yards": [
+            0.00010579303619602709,
+            -0.023664780473404784
+          ],
+          "mse_reduction_yards2": 0.06323837161923591,
+          "mse_reduction_ci95_yards2": [
+            0.029090924168541223,
+            0.09966525674851265
+          ],
+          "residual_variance_reduction_pct": 2.869862582960414,
+          "games_improved": 147,
+          "fold_gains_yards2": [
+            0.1314814717357602,
+            0.08654731047679108,
+            0.04844842493280362,
+            0.040449964714864596,
+            0.015560036178402967
+          ]
+        }
+      }
+    },
+    "late_21plus_peer_available": {
+      "rows": 14676,
+      "games": 229,
+      "plays": 880,
+      "baseline": {
+        "mse_yards2": 2.2235204998380405,
+        "residual_variance_yards2": 2.223439558065456,
+        "rmse_yards": 1.4911473769678303,
+        "mean_xy_yards": [
+          -0.011648225639089642,
+          -0.005118826488654587
+        ]
+      },
+      "arms": {
+        "receiver": {
+          "mse_yards2": 2.1594244409136514,
+          "residual_variance_yards2": 2.1592252130901866,
+          "rmse_yards": 1.4694980234466637,
+          "mean_xy_yards": [
+            -0.005998485662524873,
+            -0.01903874514476988
+          ],
+          "mse_reduction_yards2": 0.06409605892438877,
+          "mse_reduction_ci95_yards2": [
+            0.030127122008015705,
+            0.10027766102905213
+          ],
+          "residual_variance_reduction_pct": 2.888063439473043,
+          "games_improved": 139,
+          "fold_gains_yards2": [
+            0.13338196635761743,
+            0.09206861338586497,
+            0.05421022480818523,
+            0.04249538426532165,
+            0.003977731906900707
+          ]
+        },
+        "peer": {
+          "mse_yards2": 2.2283598700148906,
+          "residual_variance_yards2": 2.2282815487611205,
+          "rmse_yards": 1.492769195158746,
+          "mean_xy_yards": [
+            -0.01196849164366144,
+            -0.003660288969100141
+          ],
+          "mse_reduction_yards2": -0.004839370176850404,
+          "mse_reduction_ci95_yards2": [
+            -0.017510468199624877,
+            0.006193337404279212
+          ],
+          "residual_variance_reduction_pct": -0.2177702864959885,
+          "games_improved": 116,
+          "fold_gains_yards2": [
+            0.01595990365135751,
+            -0.0007826843566740937,
+            -0.007152087761531005,
+            0.006865061261263082,
+            -0.037579454073136905
+          ]
+        },
+        "joint": {
+          "mse_yards2": 2.163799809327655,
+          "residual_variance_yards2": 2.1636317210531937,
+          "rmse_yards": 1.4709859990250265,
+          "mean_xy_yards": [
+            -0.006166535512322051,
+            -0.017267031843696386
+          ],
+          "mse_reduction_yards2": 0.05972069051038481,
+          "mse_reduction_ci95_yards2": [
+            0.024895746295682093,
+            0.09607490312924805
+          ],
+          "residual_variance_reduction_pct": 2.6898791467171335,
+          "games_improved": 137,
+          "fold_gains_yards2": [
+            0.1347128214724204,
+            0.08946723853628451,
+            0.04804129836576635,
+            0.04198792905497528,
+            -0.009561818198594975
+          ]
+        }
+      }
+    }
+  },
+  "training_label_mean_shifts": {
+    "all": {
+      "receiver": {
+        "mean_shift_xy_yards": [
+          3.40676091988486e-05,
+          -0.000555638674804786
+        ],
+        "groups": {
+          "week": {
+            "groups": 16,
+            "weighted_rms_vector_norm_yards": 0.006091936901920815,
+            "maximum_vector_norm_yards": 0.010715504407974138,
+            "largest_group": "4",
+            "largest_group_rows": 21450,
+            "largest_group_mean_xy_yards": [
+              -0.0091414901201512,
+              0.005590634409482628
+            ]
+          },
+          "game_id": {
+            "groups": 240,
+            "weighted_rms_vector_norm_yards": 0.02056215594353014,
+            "maximum_vector_norm_yards": 0.10741291416410649,
+            "largest_group": "2023102909",
+            "largest_group_rows": 1652,
+            "largest_group_mean_xy_yards": [
+              0.09579673957954947,
+              -0.04858517073298897
+            ]
+          },
+          "play_direction": {
+            "groups": 2,
+            "weighted_rms_vector_norm_yards": 0.0006074510185871989,
+            "maximum_vector_norm_yards": 0.0007950506080295065,
+            "largest_group": "right",
+            "largest_group_rows": 180878,
+            "largest_group_mean_xy_yards": [
+              1.9104211085412762e-05,
+              -0.0007948210480648408
+            ]
+          },
+          "band": {
+            "groups": 4,
+            "weighted_rms_vector_norm_yards": 0.003142279431658492,
+            "maximum_vector_norm_yards": 0.015319255842294283,
+            "largest_group": "21+",
+            "largest_group_rows": 14829,
+            "largest_group_mean_xy_yards": [
+              0.006211576431534829,
+              -0.014003425216598565
+            ]
+          },
+          "separation_bin": {
+            "groups": 5,
+            "weighted_rms_vector_norm_yards": 0.0010433631203928524,
+            "maximum_vector_norm_yards": 0.00426832072838591,
+            "largest_group": "[20.0, inf)",
+            "largest_group_rows": 12853,
+            "largest_group_mean_xy_yards": [
+              0.0010761304533948237,
+              -0.0041304364282294765
+            ]
+          }
+        }
+      },
+      "raw_receiver": {
+        "mean_shift_xy_yards": [
+          -0.002800826201938971,
+          -0.0007280303574478381
+        ],
+        "groups": {
+          "week": {
+            "groups": 16,
+            "weighted_rms_vector_norm_yards": 0.0066959106331904985,
+            "maximum_vector_norm_yards": 0.01350967547744939,
+            "largest_group": "4",
+            "largest_group_rows": 21450,
+            "largest_group_mean_xy_yards": [
+              -0.012409141152511904,
+              0.005340837702367759
+            ]
+          },
+          "game_id": {
+            "groups": 240,
+            "weighted_rms_vector_norm_yards": 0.02047800507554166,
+            "maximum_vector_norm_yards": 0.10696129446046035,
+            "largest_group": "2023102909",
+            "largest_group_rows": 1652,
+            "largest_group_mean_xy_yards": [
+              0.09751499458456467,
+              -0.04394933837760963
+            ]
+          },
+          "play_direction": {
+            "groups": 2,
+            "weighted_rms_vector_norm_yards": 0.0034832668811374686,
+            "maximum_vector_norm_yards": 0.004803148832854684,
+            "largest_group": "right",
+            "largest_group_rows": 180878,
+            "largest_group_mean_xy_yards": [
+              -0.00467475367268807,
+              -0.0011031395243769984
+            ]
+          },
+          "band": {
+            "groups": 4,
+            "weighted_rms_vector_norm_yards": 0.006344398898724289,
+            "maximum_vector_norm_yards": 0.020647723278682424,
+            "largest_group": "21+",
+            "largest_group_rows": 14829,
+            "largest_group_mean_xy_yards": [
+              0.010704934334175801,
+              -0.017655958130161846
+            ]
+          },
+          "separation_bin": {
+            "groups": 5,
+            "weighted_rms_vector_norm_yards": 0.0031668610451838614,
+            "maximum_vector_norm_yards": 0.00541812760188807,
+            "largest_group": "[20.0, inf)",
+            "largest_group_rows": 12853,
+            "largest_group_mean_xy_yards": [
+              -0.001881939635985954,
+              -0.005080788316476728
+            ]
+          }
+        }
+      }
+    },
+    "late_11plus": {
+      "receiver": {
+        "mean_shift_xy_yards": [
+          0.00041682264792269647,
+          -0.0022938217039526303
+        ],
+        "groups": {
+          "week": {
+            "groups": 16,
+            "weighted_rms_vector_norm_yards": 0.022623427957807238,
+            "maximum_vector_norm_yards": 0.04141975470937619,
+            "largest_group": "4",
+            "largest_group_rows": 5356,
+            "largest_group_mean_xy_yards": [
+              -0.03462945693883162,
+              0.022724365608449835
+            ]
+          },
+          "game_id": {
+            "groups": 240,
+            "weighted_rms_vector_norm_yards": 0.0716187476050388,
+            "maximum_vector_norm_yards": 0.36185048557438704,
+            "largest_group": "2023102909",
+            "largest_group_rows": 476,
+            "largest_group_mean_xy_yards": [
+              0.32330723014939455,
+              -0.162506027099139
+            ]
+          },
+          "play_direction": {
+            "groups": 2,
+            "weighted_rms_vector_norm_yards": 0.0025024450219268356,
+            "maximum_vector_norm_yards": 0.0032042610027835693,
+            "largest_group": "right",
+            "largest_group_rows": 47437,
+            "largest_group_mean_xy_yards": [
+              0.00033473969451106424,
+              -0.0031867284024337883
+            ]
+          },
+          "band": {
+            "groups": 2,
+            "weighted_rms_vector_norm_yards": 0.006130610194394376,
+            "maximum_vector_norm_yards": 0.015319255842294283,
+            "largest_group": "21+",
+            "largest_group_rows": 14829,
+            "largest_group_mean_xy_yards": [
+              0.006211576431534829,
+              -0.014003425216598565
+            ]
+          },
+          "separation_bin": {
+            "groups": 5,
+            "weighted_rms_vector_norm_yards": 0.003812199277467339,
+            "maximum_vector_norm_yards": 0.008394095543248348,
+            "largest_group": "[20.0, inf)",
+            "largest_group_rows": 6723,
+            "largest_group_mean_xy_yards": [
+              0.0022159489519726345,
+              -0.008096320783629634
+            ]
+          }
+        }
+      },
+      "raw_receiver": {
+        "mean_shift_xy_yards": [
+          -0.00605954422381861,
+          -0.0017591719725440747
+        ],
+        "groups": {
+          "week": {
+            "groups": 16,
+            "weighted_rms_vector_norm_yards": 0.023445351174079334,
+            "maximum_vector_norm_yards": 0.04892755539908271,
+            "largest_group": "4",
+            "largest_group_rows": 5356,
+            "largest_group_mean_xy_yards": [
+              -0.04305213311706498,
+              0.02324692477298501
+            ]
+          },
+          "game_id": {
+            "groups": 240,
+            "weighted_rms_vector_norm_yards": 0.07099566306711881,
+            "maximum_vector_norm_yards": 0.36456470139399283,
+            "largest_group": "2023102909",
+            "largest_group_rows": 476,
+            "largest_group_mean_xy_yards": [
+              0.3342223046884362,
+              -0.1456120618329445
+            ]
+          },
+          "play_direction": {
+            "groups": 2,
+            "weighted_rms_vector_norm_yards": 0.009232403620469544,
+            "maximum_vector_norm_yards": 0.012954953490228197,
+            "largest_group": "right",
+            "largest_group_rows": 47437,
+            "largest_group_mean_xy_yards": [
+              -0.01248085895702641,
+              -0.0034726041566509364
+            ]
+          },
+          "band": {
+            "groups": 2,
+            "weighted_rms_vector_norm_yards": 0.011846598635490415,
+            "maximum_vector_norm_yards": 0.020647723278682424,
+            "largest_group": "21+",
+            "largest_group_rows": 14829,
+            "largest_group_mean_xy_yards": [
+              0.010704934334175801,
+              -0.017655958130161846
+            ]
+          },
+          "separation_bin": {
+            "groups": 5,
+            "weighted_rms_vector_norm_yards": 0.0081358091008437,
+            "maximum_vector_norm_yards": 0.012545403294659693,
+            "largest_group": "[5.0, 10.0)",
+            "largest_group_rows": 25469,
+            "largest_group_mean_xy_yards": [
+              -0.01186254629993373,
+              -0.0040825407661879915
+            ]
+          }
+        }
+      }
+    },
+    "late_21plus": {
+      "receiver": {
+        "mean_shift_xy_yards": [
+          0.006211576431534825,
+          -0.014003425216598565
+        ],
+        "groups": {
+          "week": {
+            "groups": 16,
+            "weighted_rms_vector_norm_yards": 0.08869632872039575,
+            "maximum_vector_norm_yards": 0.1756299871093295,
+            "largest_group": "4",
+            "largest_group_rows": 773,
+            "largest_group_mean_xy_yards": [
+              -0.14922830994967515,
+              0.09261103542012114
+            ]
+          },
+          "game_id": {
+            "groups": 229,
+            "weighted_rms_vector_norm_yards": 0.25570994363917926,
+            "maximum_vector_norm_yards": 1.350064234082466,
+            "largest_group": "2023112602",
+            "largest_group_rows": 57,
+            "largest_group_mean_xy_yards": [
+              1.3236844812300381,
+              -0.2655801767817781
+            ]
+          },
+          "play_direction": {
+            "groups": 2,
+            "weighted_rms_vector_norm_yards": 0.018358910245951255,
+            "maximum_vector_norm_yards": 0.022929026572182654,
+            "largest_group": "right",
+            "largest_group_rows": 7560,
+            "largest_group_mean_xy_yards": [
+              0.0017454347863504686,
+              -0.02286249586012988
+            ]
+          },
+          "band": {
+            "groups": 1,
+            "weighted_rms_vector_norm_yards": 0.015319255842294283,
+            "maximum_vector_norm_yards": 0.015319255842294283,
+            "largest_group": "21+",
+            "largest_group_rows": 14829,
+            "largest_group_mean_xy_yards": [
+              0.006211576431534829,
+              -0.014003425216598565
+            ]
+          },
+          "separation_bin": {
+            "groups": 5,
+            "weighted_rms_vector_norm_yards": 0.02032649324811266,
+            "maximum_vector_norm_yards": 0.030377684617689808,
+            "largest_group": "[5.0, 10.0)",
+            "largest_group_rows": 3064,
+            "largest_group_mean_xy_yards": [
+              -0.0018328136808130253,
+              -0.030322343523270963
+            ]
+          }
+        }
+      },
+      "raw_receiver": {
+        "mean_shift_xy_yards": [
+          0.010704934334175801,
+          -0.017655958130161846
+        ],
+        "groups": {
+          "week": {
+            "groups": 16,
+            "weighted_rms_vector_norm_yards": 0.0900560286764742,
+            "maximum_vector_norm_yards": 0.17805938857007128,
+            "largest_group": "4",
+            "largest_group_rows": 773,
+            "largest_group_mean_xy_yards": [
+              -0.15330268852863035,
+              0.0905727969527351
+            ]
+          },
+          "game_id": {
+            "groups": 229,
+            "weighted_rms_vector_norm_yards": 0.25555910158757145,
+            "maximum_vector_norm_yards": 1.5607685738490162,
+            "largest_group": "2023112602",
+            "largest_group_rows": 57,
+            "largest_group_mean_xy_yards": [
+              1.5229552938269157,
+              -0.3414757884817963
+            ]
+          },
+          "play_direction": {
+            "groups": 2,
+            "weighted_rms_vector_norm_yards": 0.030307893630935934,
+            "maximum_vector_norm_yards": 0.032542495892850146,
+            "largest_group": "left",
+            "largest_group_rows": 7269,
+            "largest_group_mean_xy_yards": [
+              0.031406358489535824,
+              -0.008523771780317069
+            ]
+          },
+          "band": {
+            "groups": 1,
+            "weighted_rms_vector_norm_yards": 0.020647723278682424,
+            "maximum_vector_norm_yards": 0.020647723278682424,
+            "largest_group": "21+",
+            "largest_group_rows": 14829,
+            "largest_group_mean_xy_yards": [
+              0.010704934334175801,
+              -0.017655958130161846
+            ]
+          },
+          "separation_bin": {
+            "groups": 5,
+            "weighted_rms_vector_norm_yards": 0.025818441181521715,
+            "maximum_vector_norm_yards": 0.03449919088693124,
+            "largest_group": "[20.0, inf)",
+            "largest_group_rows": 1830,
+            "largest_group_mean_xy_yards": [
+              0.016408777435313902,
+              -0.03034709532939278
+            ]
+          }
+        }
+      }
+    }
+  },
+  "coefficients": [
+    {
+      "fold": 0,
+      "band": "1-5",
+      "arm": "receiver",
+      "rows": 113415,
+      "control_by_defender_xy": [
+        [
+          0.09822730031260049,
+          -0.015389425984713028
+        ],
+        [
+          0.023582161810424926,
+          0.07462991636926469
+        ]
+      ]
+    },
+    {
+      "fold": 0,
+      "band": "1-5",
+      "arm": "peer",
+      "rows": 103505,
+      "control_by_defender_xy": [
+        [
+          0.07750672783736466,
+          0.009838017633922686
+        ],
+        [
+          -0.002242083452627821,
+          0.052838835079166785
+        ]
+      ]
+    },
+    {
+      "fold": 0,
+      "band": "1-5",
+      "arm": "joint",
+      "rows": 103505,
+      "control_by_defender_xy": [
+        [
+          0.08830860030382666,
+          -0.014532714562341358
+        ],
+        [
+          0.0210115040459103,
+          0.06397585134458847
+        ],
+        [
+          0.06814557223435007,
+          0.010830612535579239
+        ],
+        [
+          -0.0030131979251954845,
+          0.04802429959525184
+        ]
+      ]
+    },
+    {
+      "fold": 0,
+      "band": "6-10",
+      "arm": "receiver",
+      "rows": 96476,
+      "control_by_defender_xy": [
+        [
+          0.10248820480916446,
+          -0.0012755645157248546
+        ],
+        [
+          0.010524503571779717,
+          0.10722754191846845
+        ]
+      ]
+    },
+    {
+      "fold": 0,
+      "band": "6-10",
+      "arm": "peer",
+      "rows": 89740,
+      "control_by_defender_xy": [
+        [
+          0.03193694395352215,
+          -0.004483187689568671
+        ],
+        [
+          -0.00559336734865912,
+          0.013796957266846694
+        ]
+      ]
+    },
+    {
+      "fold": 0,
+      "band": "6-10",
+      "arm": "joint",
+      "rows": 89740,
+      "control_by_defender_xy": [
+        [
+          0.09420072028118219,
+          -0.0023252821582508817
+        ],
+        [
+          0.009352112174150521,
+          0.09312314207992069
+        ],
+        [
+          0.025259093563146165,
+          -0.003759823347674507
+        ],
+        [
+          -0.006662102114394802,
+          0.008075376875880209
+        ]
+      ]
+    },
+    {
+      "fold": 0,
+      "band": "11-20",
+      "arm": "receiver",
+      "rows": 63156,
+      "control_by_defender_xy": [
+        [
+          0.19484104333999158,
+          -0.028568334900715486
+        ],
+        [
+          -0.002687692407138891,
+          0.11867684185010806
+        ]
+      ]
+    },
+    {
+      "fold": 0,
+      "band": "11-20",
+      "arm": "peer",
+      "rows": 61775,
+      "control_by_defender_xy": [
+        [
+          0.0330842879011549,
+          -0.016807613470204184
+        ],
+        [
+          -0.014239295765478631,
+          0.019180451752273106
+        ]
+      ]
+    },
+    {
+      "fold": 0,
+      "band": "11-20",
+      "arm": "joint",
+      "rows": 61775,
+      "control_by_defender_xy": [
+        [
+          0.1860663300260103,
+          -0.028323278382497347
+        ],
+        [
+          -0.004201976195969585,
+          0.11303665772066453
+        ],
+        [
+          0.014141050579176043,
+          -0.012945913561578643
+        ],
+        [
+          -0.011856410952191166,
+          0.011338410195247417
+        ]
+      ]
+    },
+    {
+      "fold": 0,
+      "band": "21+",
+      "arm": "receiver",
+      "rows": 12196,
+      "control_by_defender_xy": [
+        [
+          0.26276492477009195,
+          -0.07704383479564528
+        ],
+        [
+          -0.016737702506682068,
+          0.12310365339247016
+        ]
+      ]
+    },
+    {
+      "fold": 0,
+      "band": "21+",
+      "arm": "peer",
+      "rows": 12073,
+      "control_by_defender_xy": [
+        [
+          0.024444643277330726,
+          -0.012702580470026013
+        ],
+        [
+          -0.01955899724891398,
+          0.03009331362795336
+        ]
+      ]
+    },
+    {
+      "fold": 0,
+      "band": "21+",
+      "arm": "joint",
+      "rows": 12073,
+      "control_by_defender_xy": [
+        [
+          0.26323158327718305,
+          -0.07659803593161114
+        ],
+        [
+          -0.018140549049415425,
+          0.119059250177775
+        ],
+        [
+          -0.002635716624885168,
+          -0.006169263098772618
+        ],
+        [
+          -0.004910894636741672,
+          0.015791822397982738
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "1-5",
+      "arm": "receiver",
+      "rows": 112895,
+      "control_by_defender_xy": [
+        [
+          0.11799545788212892,
+          -0.022937204888200665
+        ],
+        [
+          0.027817228955288164,
+          0.08583405906591042
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "1-5",
+      "arm": "peer",
+      "rows": 102925,
+      "control_by_defender_xy": [
+        [
+          0.09097456782756899,
+          0.0077080659554388
+        ],
+        [
+          -0.01524030035200553,
+          0.05073630971536612
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "1-5",
+      "arm": "joint",
+      "rows": 102925,
+      "control_by_defender_xy": [
+        [
+          0.10502675970887512,
+          -0.02249018234572976
+        ],
+        [
+          0.024792161422608563,
+          0.0775582447428631
+        ],
+        [
+          0.07700518871719653,
+          0.009169574321957164
+        ],
+        [
+          -0.014968391993589219,
+          0.04238029492216621
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "6-10",
+      "arm": "receiver",
+      "rows": 96017,
+      "control_by_defender_xy": [
+        [
+          0.10835100797413896,
+          0.001636320836398602
+        ],
+        [
+          0.017004294823473716,
+          0.11195420236449737
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "6-10",
+      "arm": "peer",
+      "rows": 89195,
+      "control_by_defender_xy": [
+        [
+          0.034438142990632734,
+          0.0006624606388904734
+        ],
+        [
+          0.0011138711411089574,
+          -0.0051323214746325655
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "6-10",
+      "arm": "joint",
+      "rows": 89195,
+      "control_by_defender_xy": [
+        [
+          0.10053949065283892,
+          0.001057221571705593
+        ],
+        [
+          0.01568563046149303,
+          0.10068063428137558
+        ],
+        [
+          0.026658610905809496,
+          0.0007957822402464137
+        ],
+        [
+          5.093437516950221e-05,
+          -0.011499916521169587
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "11-20",
+      "arm": "receiver",
+      "rows": 62205,
+      "control_by_defender_xy": [
+        [
+          0.20831263743487,
+          -0.025661193893338416
+        ],
+        [
+          0.01740910349661035,
+          0.11537073655846247
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "11-20",
+      "arm": "peer",
+      "rows": 60740,
+      "control_by_defender_xy": [
+        [
+          0.04594231638561293,
+          -0.015249193487878197
+        ],
+        [
+          -0.011387903508766709,
+          0.005672143938511811
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "11-20",
+      "arm": "joint",
+      "rows": 60740,
+      "control_by_defender_xy": [
+        [
+          0.19908888458138785,
+          -0.02504592345363599
+        ],
+        [
+          0.01599381617236491,
+          0.11072745843539493
+        ],
+        [
+          0.02310286920414644,
+          -0.013369720069981375
+        ],
+        [
+          -0.00912871218251147,
+          -0.0012119151801292453
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "21+",
+      "arm": "receiver",
+      "rows": 11658,
+      "control_by_defender_xy": [
+        [
+          0.28154086081290186,
+          -0.06631377218851935
+        ],
+        [
+          0.0021164592896174236,
+          0.12686558235043116
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "21+",
+      "arm": "peer",
+      "rows": 11520,
+      "control_by_defender_xy": [
+        [
+          0.050675154660640945,
+          -0.009304343865063385
+        ],
+        [
+          -0.03683261371994917,
+          0.02717787847452215
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "band": "21+",
+      "arm": "joint",
+      "rows": 11520,
+      "control_by_defender_xy": [
+        [
+          0.2740677462410227,
+          -0.06626923624157777
+        ],
+        [
+          0.0026282404051546646,
+          0.1238641956855093
+        ],
+        [
+          0.016212066643408487,
+          -0.007875099307183733
+        ],
+        [
+          -0.025121391427562107,
+          0.014356385486387733
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "1-5",
+      "arm": "receiver",
+      "rows": 114485,
+      "control_by_defender_xy": [
+        [
+          0.15392603760057216,
+          -0.019019192563760723
+        ],
+        [
+          0.027289572155975425,
+          0.09814131964983626
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "1-5",
+      "arm": "peer",
+      "rows": 104395,
+      "control_by_defender_xy": [
+        [
+          0.08854205175723384,
+          0.019252606217495975
+        ],
+        [
+          -0.004469331456818002,
+          0.05581604880360585
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "1-5",
+      "arm": "joint",
+      "rows": 104395,
+      "control_by_defender_xy": [
+        [
+          0.1255630442248857,
+          -0.028577282284265725
+        ],
+        [
+          0.024880599908225356,
+          0.08869752898281402
+        ],
+        [
+          0.07171395615665901,
+          0.017326520509580088
+        ],
+        [
+          -0.00538012699376747,
+          0.04768899243722242
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "6-10",
+      "arm": "receiver",
+      "rows": 97179,
+      "control_by_defender_xy": [
+        [
+          0.12603900717774652,
+          -0.011104630560147181
+        ],
+        [
+          0.007421497011935505,
+          0.11924540248876557
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "6-10",
+      "arm": "peer",
+      "rows": 90355,
+      "control_by_defender_xy": [
+        [
+          0.03398166075375526,
+          0.0008221506167503931
+        ],
+        [
+          -0.00460825522746072,
+          0.004784327681822726
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "6-10",
+      "arm": "joint",
+      "rows": 90355,
+      "control_by_defender_xy": [
+        [
+          0.115988073933678,
+          -0.016014272972383687
+        ],
+        [
+          0.004610885162489383,
+          0.10673388026266596
+        ],
+        [
+          0.024971295383119402,
+          0.002323999050708007
+        ],
+        [
+          -0.003953812919740434,
+          -0.0023061364061074214
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "11-20",
+      "arm": "receiver",
+      "rows": 62540,
+      "control_by_defender_xy": [
+        [
+          0.22802269963575306,
+          -0.032662910296892014
+        ],
+        [
+          -0.002060036130041033,
+          0.1381662143107012
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "11-20",
+      "arm": "peer",
+      "rows": 61156,
+      "control_by_defender_xy": [
+        [
+          0.04867193449396587,
+          -0.015201617884354502
+        ],
+        [
+          -0.023527954190003277,
+          0.00992993274378549
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "11-20",
+      "arm": "joint",
+      "rows": 61156,
+      "control_by_defender_xy": [
+        [
+          0.2177713480364607,
+          -0.033493755970309035
+        ],
+        [
+          -0.0017292048708951833,
+          0.1333011111048694
+        ],
+        [
+          0.023156550766052792,
+          -0.011919730002918287
+        ],
+        [
+          -0.01776548576070143,
+          0.00011235535487996651
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "21+",
+      "arm": "receiver",
+      "rows": 11735,
+      "control_by_defender_xy": [
+        [
+          0.32723171505380866,
+          -0.08624113803946551
+        ],
+        [
+          0.021845913808608782,
+          0.1292725291547519
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "21+",
+      "arm": "peer",
+      "rows": 11640,
+      "control_by_defender_xy": [
+        [
+          0.05807116167421599,
+          -0.02550028857747397
+        ],
+        [
+          -0.038939161151673805,
+          0.01093193215916386
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "band": "21+",
+      "arm": "joint",
+      "rows": 11640,
+      "control_by_defender_xy": [
+        [
+          0.31825955142732065,
+          -0.08140610713635812
+        ],
+        [
+          0.022882778728325115,
+          0.13070259516067337
+        ],
+        [
+          0.020809009769531456,
+          -0.02188067726839463
+        ],
+        [
+          -0.018162261701686413,
+          -0.006727208452912678
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "1-5",
+      "arm": "receiver",
+      "rows": 114605,
+      "control_by_defender_xy": [
+        [
+          0.11477196606756325,
+          -0.018246252019670405
+        ],
+        [
+          0.03517136600903511,
+          0.07678185122708228
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "1-5",
+      "arm": "peer",
+      "rows": 104475,
+      "control_by_defender_xy": [
+        [
+          0.09913741060145113,
+          0.020475000939479692
+        ],
+        [
+          -0.00513024938649958,
+          0.040800246061897555
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "1-5",
+      "arm": "joint",
+      "rows": 104475,
+      "control_by_defender_xy": [
+        [
+          0.10337188339918153,
+          -0.019993580162064893
+        ],
+        [
+          0.029048210896635108,
+          0.07015184915835014
+        ],
+        [
+          0.08534718051041305,
+          0.02079456045276979
+        ],
+        [
+          -0.003704986121638761,
+          0.03366107057638794
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "6-10",
+      "arm": "receiver",
+      "rows": 97474,
+      "control_by_defender_xy": [
+        [
+          0.10030988341433118,
+          -0.0032759484789199695
+        ],
+        [
+          0.011710391186655048,
+          0.11111162002311865
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "6-10",
+      "arm": "peer",
+      "rows": 90548,
+      "control_by_defender_xy": [
+        [
+          0.03842954384802409,
+          -0.0012284601362228746
+        ],
+        [
+          -0.0032283768880740694,
+          0.0033936143554037968
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "6-10",
+      "arm": "joint",
+      "rows": 90548,
+      "control_by_defender_xy": [
+        [
+          0.09323199663612368,
+          -0.005644453441213655
+        ],
+        [
+          0.010455296795819247,
+          0.09964410780021124
+        ],
+        [
+          0.03196526139908193,
+          -0.0005011457634788583
+        ],
+        [
+          -0.003997769822620489,
+          -0.002791831183302732
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "11-20",
+      "arm": "receiver",
+      "rows": 63602,
+      "control_by_defender_xy": [
+        [
+          0.2111692328850408,
+          -0.019816672840533633
+        ],
+        [
+          0.0029331900284796757,
+          0.12231250138043953
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "11-20",
+      "arm": "peer",
+      "rows": 62138,
+      "control_by_defender_xy": [
+        [
+          0.04394786389929736,
+          -0.009923203121772958
+        ],
+        [
+          -0.008886084807395903,
+          0.028345253487132863
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "11-20",
+      "arm": "joint",
+      "rows": 62138,
+      "control_by_defender_xy": [
+        [
+          0.20401973061516537,
+          -0.020702166783315365
+        ],
+        [
+          0.0022699616666964437,
+          0.11632196076594147
+        ],
+        [
+          0.020309061399359115,
+          -0.007527107794241079
+        ],
+        [
+          -0.008334926780974472,
+          0.02078907061632562
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "21+",
+      "arm": "receiver",
+      "rows": 11818,
+      "control_by_defender_xy": [
+        [
+          0.28915316336691205,
+          -0.07116844694127145
+        ],
+        [
+          -0.0007422386957760975,
+          0.13912536699105932
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "21+",
+      "arm": "peer",
+      "rows": 11692,
+      "control_by_defender_xy": [
+        [
+          0.03937777928402548,
+          -0.005087919862114987
+        ],
+        [
+          -0.013221328454079128,
+          0.04473592350940967
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "band": "21+",
+      "arm": "joint",
+      "rows": 11692,
+      "control_by_defender_xy": [
+        [
+          0.28920881868153087,
+          -0.07146898418582855
+        ],
+        [
+          -0.0025756458468247953,
+          0.13307344602719018
+        ],
+        [
+          0.0025381752753436955,
+          -0.0007957814953930438
+        ],
+        [
+          0.0031996139486433054,
+          0.028750755693770908
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "1-5",
+      "arm": "receiver",
+      "rows": 113340,
+      "control_by_defender_xy": [
+        [
+          0.09529515515316157,
+          -0.02076433985956608
+        ],
+        [
+          0.038425906854598034,
+          0.07301020776344701
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "1-5",
+      "arm": "peer",
+      "rows": 103400,
+      "control_by_defender_xy": [
+        [
+          0.06709565575329239,
+          0.013551304409959743
+        ],
+        [
+          -0.02286204312506162,
+          0.04620300233313922
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "1-5",
+      "arm": "joint",
+      "rows": 103400,
+      "control_by_defender_xy": [
+        [
+          0.0861489979033569,
+          -0.01592616187122968
+        ],
+        [
+          0.036102391649782566,
+          0.0638625264737069
+        ],
+        [
+          0.06259540575182802,
+          0.012956544988892937
+        ],
+        [
+          -0.022497469970226457,
+          0.040793977200803584
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "6-10",
+      "arm": "receiver",
+      "rows": 96446,
+      "control_by_defender_xy": [
+        [
+          0.10587804118842122,
+          0.003478860816410792
+        ],
+        [
+          0.011551537913718582,
+          0.10649221818809712
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "6-10",
+      "arm": "peer",
+      "rows": 89646,
+      "control_by_defender_xy": [
+        [
+          0.03540102454078867,
+          0.00017795665675299655
+        ],
+        [
+          -0.004650975318777091,
+          -0.0004816938881980559
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "6-10",
+      "arm": "joint",
+      "rows": 89646,
+      "control_by_defender_xy": [
+        [
+          0.09823392742071123,
+          0.0019542068676279513
+        ],
+        [
+          0.010126983702067724,
+          0.09373380303741022
+        ],
+        [
+          0.02879444571906607,
+          0.0007995585644414154
+        ],
+        [
+          -0.005289742014789386,
+          -0.006065361308401706
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "11-20",
+      "arm": "receiver",
+      "rows": 63433,
+      "control_by_defender_xy": [
+        [
+          0.21082787603645442,
+          -0.031645461374440596
+        ],
+        [
+          0.011608358036101395,
+          0.13983569676110766
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "11-20",
+      "arm": "peer",
+      "rows": 62023,
+      "control_by_defender_xy": [
+        [
+          0.036233375817453756,
+          -0.022777522734970336
+        ],
+        [
+          -0.026117194042746907,
+          0.027114706122238715
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "11-20",
+      "arm": "joint",
+      "rows": 62023,
+      "control_by_defender_xy": [
+        [
+          0.20369670896447614,
+          -0.030002096554304174
+        ],
+        [
+          0.013430349904237852,
+          0.13523661376456647
+        ],
+        [
+          0.014308706193847854,
+          -0.01917503994232521
+        ],
+        [
+          -0.022437606236140464,
+          0.0171079685657642
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "21+",
+      "arm": "receiver",
+      "rows": 11909,
+      "control_by_defender_xy": [
+        [
+          0.29348681269428756,
+          -0.10485970739395227
+        ],
+        [
+          -0.02177623216196703,
+          0.25066391032791047
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "21+",
+      "arm": "peer",
+      "rows": 11779,
+      "control_by_defender_xy": [
+        [
+          0.030732443793865152,
+          -0.02624629091563744
+        ],
+        [
+          -0.043701343644449275,
+          0.0877503757700981
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "band": "21+",
+      "arm": "joint",
+      "rows": 11779,
+      "control_by_defender_xy": [
+        [
+          0.2927909030874449,
+          -0.0975078325029856
+        ],
+        [
+          -0.018750620885308038,
+          0.23903967122008515
+        ],
+        [
+          -0.0054863083116922125,
+          -0.01650189921938718
+        ],
+        [
+          -0.02158512327027149,
+          0.05110663260812361
+        ]
+      ]
+    }
+  ],
+  "original_champion_error": {
+    "all": {
+      "mse_yards2": 0.2262585420304807,
+      "residual_variance_yards2": 0.22623637124810791,
+      "rmse_yards": 0.47566641885935224,
+      "mean_xy_yards": [
+        0.003206863587917591,
+        0.005835888164637261
+      ]
+    },
+    "late_11plus": {
+      "mse_yards2": 0.7832578396134958,
+      "residual_variance_yards2": 0.7831244732267308,
+      "rmse_yards": 0.8850185532594759,
+      "mean_xy_yards": [
+        -0.008306786362412668,
+        0.014061652600594271
+      ]
+    },
+    "late_21plus": {
+      "mse_yards2": 2.199709800861556,
+      "residual_variance_yards2": 2.1935578666478457,
+      "rmse_yards": 1.4831418680832782,
+      "mean_xy_yards": [
+        -0.10593400441378503,
+        0.032891566339755283
+      ]
+    }
+  },
+  "own_label_poison_passed": true,
+  "held_out_residual_sha256": "cee8b9997ea3cfaac1fcaaafbb4a370c612314bb71ccc9848896e2e7741d7dc8",
+  "held_out_artifact_bytes": 51815822,
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "seconds": 5.565456535667181,
+  "supports_training_experiment": true
+}
