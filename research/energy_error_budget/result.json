@@ -1,0 +1,88 @@
+{
+  "target_yards": 0.45,
+  "rows": 62758,
+  "games": 32,
+  "coordinate_sse_reduction_needed": 2659.853885828521,
+  "fraction_total_sse_needed": 0.09473478916093746,
+  "slices": {
+    "all": {
+      "rows": 62758,
+      "candidate_rmse": 0.4729602025336786,
+      "champion_rmse": 0.47903334227097266,
+      "fraction_of_candidate_sse": 1.0,
+      "fraction_of_slice_sse_needed": 0.09473478916093746,
+      "required_slice_rmse_if_only_this_slice_changes": 0.45,
+      "pooled_floor_if_slice_perfect": 0.0
+    },
+    "receivers": {
+      "rows": 17966,
+      "candidate_rmse": 0.3168774629844907,
+      "champion_rmse": 0.33500722398588395,
+      "fraction_of_candidate_sse": 0.12850375206614306,
+      "fraction_of_slice_sse_needed": 0.7372141874283629,
+      "required_slice_rmse_if_only_this_slice_changes": 0.1624397489476558,
+      "pooled_floor_if_slice_perfect": 0.4415270942900625
+    },
+    "defenders": {
+      "rows": 44792,
+      "candidate_rmse": 0.5226268036573524,
+      "champion_rmse": 0.5258316890491025,
+      "fraction_of_candidate_sse": 0.8714962479338569,
+      "fraction_of_slice_sse_needed": 0.10870361104311656,
+      "required_slice_rmse_if_only_this_slice_changes": 0.49340409873120683,
+      "pooled_floor_if_slice_perfect": 0.1695440302354303
+    },
+    "early_defenders": {
+      "rows": 32260,
+      "candidate_rmse": 0.16728333535784065,
+      "champion_rmse": 0.1676291585781533,
+      "fraction_of_candidate_sse": 0.06430599013308982,
+      "fraction_of_slice_sse_needed": 1.4731876294085695,
+      "required_slice_rmse_if_only_this_slice_changes": null,
+      "pooled_floor_if_slice_perfect": 0.4575004472459046
+    },
+    "late_defenders": {
+      "rows": 12532,
+      "candidate_rmse": 0.9509045128363149,
+      "champion_rmse": 0.9570429815295027,
+      "fraction_of_candidate_sse": 0.807190257800767,
+      "fraction_of_slice_sse_needed": 0.11736364289015014,
+      "required_slice_rmse_if_only_this_slice_changes": 0.8933626982659061,
+      "pooled_floor_if_slice_perfect": 0.20767732697376476
+    },
+    "week17": {
+      "rows": 33076,
+      "candidate_rmse": 0.46113095564081114,
+      "champion_rmse": 0.4770920771768397,
+      "fraction_of_candidate_sse": 0.5010063684140702,
+      "fraction_of_slice_sse_needed": 0.18908899194399328,
+      "required_slice_rmse_if_only_this_slice_changes": 0.4152511800554908,
+      "pooled_floor_if_slice_perfect": 0.33409663374240606
+    },
+    "week18": {
+      "rows": 29682,
+      "candidate_rmse": 0.48580285960742225,
+      "champion_rmse": 0.48118735601101,
+      "fraction_of_candidate_sse": 0.49899363158592974,
+      "fraction_of_slice_sse_needed": 0.18985169983000785,
+      "required_slice_rmse_if_only_this_slice_changes": 0.4372625966185475,
+      "pooled_floor_if_slice_perfect": 0.33476976043646894
+    }
+  },
+  "source_sha256": {
+    "research/role_corridor_energy/means.parquet": "30f8507cfcdc3ac2294c6a6881787efab5704d298e99d43146237f9f7adfe41b",
+    "research/role_corridor/forecasts.parquet": "bd82a23d764fbefe7cc958518309128a4af44d2d381fea4412ba27f37c0ac1d0",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "candidate_vs_champion": {
+    "gain_yards": 0.006073139737294064,
+    "paired_game_ci95_yards": [
+      -0.005392766460433365,
+      0.022325665156001755
+    ],
+    "wins": 17,
+    "draws": 2000,
+    "seed": 0
+  }
+}
