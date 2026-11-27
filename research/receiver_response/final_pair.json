@@ -1,0 +1,71 @@
+{
+  "scores": {
+    "alternatives": {
+      "all": 0.5494083767623407,
+      "late_defender": 1.0120478352347662,
+      "receiver": 0.5285210871179765,
+      "week17": 0.5531679304831091,
+      "week18": 0.5451883946461769
+    },
+    "mean_only": {
+      "all": 0.5571091277123191,
+      "late_defender": 1.0184810432462927,
+      "receiver": 0.5471983261948459,
+      "week17": 0.558068571831694,
+      "week18": 0.5560380252835289
+    },
+    "champion": {
+      "all": 0.47903334227097266,
+      "late_defender": 0.9570429815295026,
+      "receiver": 0.335007223985884,
+      "week17": 0.47709207717683966,
+      "week18": 0.48118735601101
+    }
+  },
+  "comparisons": {
+    "alternatives_vs_mean_only": {
+      "improvement_yards": 0.007700750949978463,
+      "ci95_low_yards": 0.0005523521339398847,
+      "ci95_high_yards": 0.013400791671197806,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 25
+    },
+    "alternatives_vs_champion": {
+      "improvement_yards": -0.070375034491368,
+      "ci95_low_yards": -0.08124471707682569,
+      "ci95_high_yards": -0.05930076402921865,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 0
+    },
+    "mean_only_vs_champion": {
+      "improvement_yards": -0.07807578544134647,
+      "ci95_low_yards": -0.09182855214190981,
+      "ci95_high_yards": -0.06380604599339401,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_improved": 0
+    }
+  },
+  "raw_targets": [
+    {
+      "path": "data/raw/train/output_2023_w17.csv",
+      "sha256": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "bytes": 1183218
+    },
+    {
+      "path": "data/raw/train/output_2023_w18.csv",
+      "sha256": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d",
+      "bytes": 1061178
+    }
+  ],
+  "forecast_sha256": {
+    "alternatives": "0f89210a2e0465fe5b7e91dc50854664e0914509f61559fc12e9b036c47cc4c3",
+    "mean_only": "2b40e74c3a3a6cbdab36865270f572f790ca52c9f957f3e94b66ecf39885baef",
+    "champion": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae"
+  }
+}

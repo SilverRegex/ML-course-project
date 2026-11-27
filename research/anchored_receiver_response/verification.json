@@ -1,0 +1,9 @@
+{
+  "verified_rows": 62758,
+  "verified_games": 32,
+  "verified_receiver_rows": 17966,
+  "all_reloaded_scores_and_intervals_verified": true,
+  "tests": "14 passed in 2.48s",
+  "result_sha256": "a870d8e9b0286820119507649df2387e205fc9eae510fa92de91a7602fb61e21",
+  "verification_code_sha256": "5da45102f25385d57ca0d7f24ff45b1392c591ec7fb75c5d89aae783267821b5"
+}

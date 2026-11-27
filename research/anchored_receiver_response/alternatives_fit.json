@@ -1,0 +1,178 @@
+{
+  "mode": "alternatives",
+  "parameters": 1534,
+  "updates": 1960,
+  "epochs": [
+    {
+      "pass_number": 1,
+      "play_order_sha256": "106eb043b21fc5d6777e1568c1bfcbd066f0f491ff871735f7dce662edf5a51f",
+      "defender_yards2": 0.22667551003564262,
+      "receiver_nll_per_coordinate": 0.30776763078524283,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 2,
+      "play_order_sha256": "f14d690d05926791db0c8b1396e9525ddf2311916eba44e2f9aa8853ebc8eb85",
+      "defender_yards2": 0.226413986107218,
+      "receiver_nll_per_coordinate": -0.17041489036668508,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 3,
+      "play_order_sha256": "d0dfed146ea3b4a2fb6a5dc086b8f8390e0a78e280d0f0ccf77bb7e4f30f73d6",
+      "defender_yards2": 0.22638885197394432,
+      "receiver_nll_per_coordinate": -0.28994655200296016,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 4,
+      "play_order_sha256": "71fa51e20d21a2af15de0ac5eaceb8cdf433d6a746076104ce332dc9a26756c8",
+      "defender_yards2": 0.22614479338241752,
+      "receiver_nll_per_coordinate": -0.33887908540661615,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 5,
+      "play_order_sha256": "5b96dfbcf41839a745ef9a342ee779767ff81156ecc1dfe3e19eb6870801bdc0",
+      "defender_yards2": 0.22604797714029146,
+      "receiver_nll_per_coordinate": -0.36725263152649235,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 6,
+      "play_order_sha256": "404018304f0fc5c8faea7c8ffc063cab66b717d29c6243a7014fd6eb8b569b85",
+      "defender_yards2": 0.2259846663737198,
+      "receiver_nll_per_coordinate": -0.3812455606814608,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 7,
+      "play_order_sha256": "267a31ecc07cb86dc7c6f119f4e4f3f21c4ddff782d16b53061f715dc4cad6a1",
+      "defender_yards2": 0.2261437296627838,
+      "receiver_nll_per_coordinate": -0.3888387675680317,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 8,
+      "play_order_sha256": "aa71ea72b8bb77d1c55c283af0309387aa968334e19793a73c447ef55a9246be",
+      "defender_yards2": 0.22606069600214096,
+      "receiver_nll_per_coordinate": -0.39842158117123627,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 9,
+      "play_order_sha256": "82b84587322ae2c10a64111623301d0ac8327b72ac1e64b5eb395eab4a09f9b5",
+      "defender_yards2": 0.22595333448494354,
+      "receiver_nll_per_coordinate": -0.40302448253099066,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 10,
+      "play_order_sha256": "e8035921a28916f437594891c499c17f7a101f748aca7844172d72a96f7ef12d",
+      "defender_yards2": 0.2259799653303418,
+      "receiver_nll_per_coordinate": -0.40557322880457547,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 11,
+      "play_order_sha256": "077f086b65b894d7bce060cbc3678cc8c9e403dd87e004b99567b2932cc6f5d1",
+      "defender_yards2": 0.2259624250644135,
+      "receiver_nll_per_coordinate": -0.40877110983095966,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 12,
+      "play_order_sha256": "4771978764495eab4450e125f490029b46c431599dc1c52aee48568c75f7b953",
+      "defender_yards2": 0.22597790344085397,
+      "receiver_nll_per_coordinate": -0.4110009662716553,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 13,
+      "play_order_sha256": "d2b1735be25e804e82b2d2854703c86ab124fa8860aa3850797cce5419c8d4c2",
+      "defender_yards2": 0.22599714237385404,
+      "receiver_nll_per_coordinate": -0.4131612289420085,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 14,
+      "play_order_sha256": "cbe2f8be40ae871273ca3a235ec7660d2edb474c5673f7a54f73753d27e91054",
+      "defender_yards2": 0.22591804065155013,
+      "receiver_nll_per_coordinate": -0.4162383386098498,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 15,
+      "play_order_sha256": "0c340ccdf72c0cae666eafed9ec994324e0ab4bb308f449cc3d31535d710fc30",
+      "defender_yards2": 0.22590516871040003,
+      "receiver_nll_per_coordinate": -0.41649658388934874,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 16,
+      "play_order_sha256": "84ed31d91901586de1fd0216723d66d7024a36a8de8a123eadeb7545280e2e26",
+      "defender_yards2": 0.22589992196195335,
+      "receiver_nll_per_coordinate": -0.41790987613177016,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 17,
+      "play_order_sha256": "972ff9c77e084772c4cf4c3017a952a88964606146fe305de4e6478e7bb72044",
+      "defender_yards2": 0.22584163694733164,
+      "receiver_nll_per_coordinate": -0.4189020318925796,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 18,
+      "play_order_sha256": "3acb39bfa7e025ee93d20f54fca1fc17bbc2c06c557dfdc83a0bf14262904bea",
+      "defender_yards2": 0.22584572943027975,
+      "receiver_nll_per_coordinate": -0.418549422107713,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 19,
+      "play_order_sha256": "fbc3307603a754600d87032a7624e175034db3c559ff15e5544bb403973680ac",
+      "defender_yards2": 0.2258303746992457,
+      "receiver_nll_per_coordinate": -0.42054045707860116,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    },
+    {
+      "pass_number": 20,
+      "play_order_sha256": "adb6c10e5e6037926958476f49d682e9d5798f584f7b9a9d3c2b1b93b45659cb",
+      "defender_yards2": 0.2258323497496707,
+      "receiver_nll_per_coordinate": -0.42237629601294413,
+      "defender_rows": 356646,
+      "receiver_rows": 142203
+    }
+  ],
+  "initial_sha256": "cc9fe299c7a802bcbf3a0db30c4f902e86b41dee1240fab2ed039ddf56805a53",
+  "final_sha256": "0999ed783d202efd7eadd31d4f23a8b602e5474396d90510f236dc5d41f95f65",
+  "prior_sha256": "e6a8b552e6d7c5ae498fd8af0f906d81f0c90c8bc5728550c95a4bc684ba69b5",
+  "initial_max_correction_yards": 0.0,
+  "features_sha256": "c3bf35e64b450177615d903486766c5549270c0a1d9b17ddb6e03fa2411a514a",
+  "protocol_sha256": "79516a838f072bf5d163440b6d94e9e0be2ea7fd87392a8b99fc21caa1bbf606",
+  "weight_sha256": "91541ec94373534927d91fe7ff8bd09b8e59a5cdac5d72b4b6c12b9b6bbe706f",
+  "wall_seconds": 24.52552892640233,
+  "cpu_seconds": 97.249060366,
+  "rss_kib": 662256,
+  "torch_threads": 4
+}
