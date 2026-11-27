@@ -1,5 +1,7 @@
 # Predicting NFL Player Trajectories with Temporal and Interaction Modeling
 
+The current research target is **0.450000 yards** in pooled coordinate RMSE. A role-specific trajectory model followed by a correction using the estimated flight of the ball scored **0.474622** on the 32-game development split; the fixed-pass Huber champion scored **0.479033**. The gain has not been established across training seeds or on the official leaderboard. [Current evidence and open experiments](docs/trajectory_research_status.md) · [Candidate, predictions and reproduction commands](research/role_corridor/README.md) · [One-play inference and official local mock](research/role_corridor_serving/README.md) · [Previous official submission: 0.47854 private](research/kaggle_submission/20261125_final_seed0/official_result.json).
+
 Public solution sources are archived with versioned hashes in
 `research/public_solutions/manifest.json`. The ongoing neural comparison uses
 `docs/neural_reproduction_protocol.md`; results from these new experiments
