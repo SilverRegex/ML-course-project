@@ -1,0 +1,231 @@
+{
+  "training": {
+    "protocol_sha256": "6df1bfa656a05e814b0237d6d4e5c452851d196163ae8ac194ba02dd98dc4cb3",
+    "script_sha256": "0772d567b472b7bdfe65e156466a5643d8f09f03ac59e5f7ebbcc99b99d49f0d",
+    "reference_runner_sha256": "0646b5d0a0eeca2557f4a1e778d63e508486d030245fbe1e707fda82164a8b31",
+    "reference_training_runner_sha256": "9293faa8faf9c953775f5f95859298425b56f27d82caa356d392332ce588f807",
+    "control_receipt_sha256": "4e05cea96c87a80c3f874a988ff16b61d276fdd0f17136e4ff25d4e241e8e048",
+    "source_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+    "control_sha256": "4a992b1ca1f2840a241c3762ddebfcd111cfdfe7cfa873d6f23d933611386979",
+    "adjusted_sha256": "0714c5477c526659f875d2828dc8adc8e9088feb203b352de0af5e2e70c55ff5",
+    "exact_control": true,
+    "control_differing_tensors": [],
+    "control_max_tensor_delta": 0.0,
+    "packed_receiver_max_abs_difference_per_pass": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "updates": 588,
+    "parameters": 5005452,
+    "trainable_parameters": 407362,
+    "changed_tensors": [
+      "head.head_mu.0.bias",
+      "head.head_mu.0.weight",
+      "head.model.0.block.block.0.bias",
+      "head.model.0.block.block.0.weight",
+      "head.model.0.block.block.2.weight",
+      "head.model.0.block.block.3.bias",
+      "head.model.0.block.block.3.weight",
+      "head.model.0.block.block.5.weight",
+      "head.model.1.block.block.0.bias",
+      "head.model.1.block.block.0.weight",
+      "head.model.1.block.block.2.weight",
+      "head.model.1.block.block.3.bias",
+      "head.model.1.block.block.3.weight",
+      "head.model.1.block.block.5.weight",
+      "pred_sequence_layer.0.bias",
+      "pred_sequence_layer.0.weight"
+    ],
+    "training": [
+      {
+        "pass_number": 121,
+        "order_sha256": "fef34a33173167a6e5a5cb6df4a304313de5ea8b2f931f265fbdef466965c4d7",
+        "candidate_positives": 7868,
+        "target_rows": 498849,
+        "candidate_shift_sha256": "32df83e6c0ca33cb6331529b23cd17af372ce259c823e1b7ba724447bd158e5d",
+        "actual_shift_sha256": "c7ed01f07cdc4b4dcc076f195492aa8e5c1807b4aaa7ed597c0ccb77981f9a04",
+        "field_axes_rounded_sha256": "59191d17cb15a145e2ef624dcfa6160da56709c3f145292a2960b6ad0605e8ed",
+        "defender_rows": 356646,
+        "receiver_rows": 142203,
+        "physical_training_mse": {
+          "adjusted": 0.2148498354809451,
+          "control": 0.21742124029794907
+        },
+        "archived_mse": 0.21742124029794907
+      },
+      {
+        "pass_number": 122,
+        "order_sha256": "ea1f9e5afb1a4e9d537e8e49eae5203cef6f880542afd8e303a5c40e62e7c054",
+        "candidate_positives": 7837,
+        "target_rows": 498849,
+        "candidate_shift_sha256": "2ebc449c1bc34b0db0505184e3ddbbd8fe9b83f33198440e279cfc14f77ec549",
+        "actual_shift_sha256": "c7ed01f07cdc4b4dcc076f195492aa8e5c1807b4aaa7ed597c0ccb77981f9a04",
+        "field_axes_rounded_sha256": "501162952bb5abd23f8fb9ffac683347f8b688eea1467b811bbc1d1495ff817e",
+        "defender_rows": 356646,
+        "receiver_rows": 142203,
+        "physical_training_mse": {
+          "adjusted": 0.21263519067671122,
+          "control": 0.21526683349631398
+        },
+        "archived_mse": 0.21526683349631398
+      },
+      {
+        "pass_number": 123,
+        "order_sha256": "f3e5f02dde38c93a10eac7429dec82e6b941c15220d02612334a9fae26764ce3",
+        "candidate_positives": 7888,
+        "target_rows": 498849,
+        "candidate_shift_sha256": "ed02e988e03244d6e66bba8c8fb7aa8e141622fc8447831533d3d2f166b0f112",
+        "actual_shift_sha256": "c7ed01f07cdc4b4dcc076f195492aa8e5c1807b4aaa7ed597c0ccb77981f9a04",
+        "field_axes_rounded_sha256": "902043ac8817bda06bfff6cb2ab8bca3823c060432b3036613421d76437195b1",
+        "defender_rows": 356646,
+        "receiver_rows": 142203,
+        "physical_training_mse": {
+          "adjusted": 0.21152607162772688,
+          "control": 0.21445518664287455
+        },
+        "archived_mse": 0.21445518664287455
+      }
+    ],
+    "training_loop_seconds": 191.61028918251395,
+    "threads": 8,
+    "batch_size": 64
+  },
+  "scores": {
+    "all": {
+      "rows": 62758,
+      "rmse_yards": {
+        "champion": 0.47903334227097266,
+        "control": 0.4776572827930312,
+        "adjusted": 0.47789797986850363
+      }
+    },
+    "defenders": {
+      "rows": 44792,
+      "rmse_yards": {
+        "champion": 0.5258316890491024,
+        "control": 0.5244895401713986,
+        "adjusted": 0.5248551607601187
+      }
+    },
+    "receivers": {
+      "rows": 17966,
+      "rmse_yards": {
+        "champion": 0.335007223985884,
+        "control": 0.33338536159382043,
+        "adjusted": 0.33315566034847505
+      }
+    },
+    "first_second": {
+      "rows": 46160,
+      "rmse_yards": {
+        "champion": 0.15699338810239327,
+        "control": 0.15627223805046858,
+        "adjusted": 0.15640905634520227
+      }
+    },
+    "after_one_second": {
+      "rows": 16598,
+      "rmse_yards": {
+        "champion": 0.893927275336806,
+        "control": 0.8914912354932231,
+        "adjusted": 0.8919121530461469
+      }
+    },
+    "defenders_first_second": {
+      "rows": 32260,
+      "rmse_yards": {
+        "champion": 0.1676291585781533,
+        "control": 0.1667714523214525,
+        "adjusted": 0.1669702855354617
+      }
+    },
+    "defenders_after_one_second": {
+      "rows": 12532,
+      "rmse_yards": {
+        "champion": 0.9570429815295026,
+        "control": 0.9547937358004557,
+        "adjusted": 0.9554221814111721
+      }
+    },
+    "receivers_first_second": {
+      "rows": 13900,
+      "rmse_yards": {
+        "champion": 0.12897242322995942,
+        "control": 0.1286441948585269,
+        "adjusted": 0.12859777253261614
+      }
+    },
+    "receivers_after_one_second": {
+      "rows": 4066,
+      "rmse_yards": {
+        "champion": 0.6625960459732996,
+        "control": 0.6591909064142685,
+        "adjusted": 0.658708558546891
+      }
+    }
+  },
+  "paired_game_gains": {
+    "adjusted_vs_control": {
+      "improvement_yards": -0.00024069707547241803,
+      "ci95_low_yards": -0.0006437683393609658,
+      "ci95_high_yards": 0.00016847706132962765,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 13,
+      "ties": 0,
+      "losses": 19
+    },
+    "adjusted_vs_champion": {
+      "improvement_yards": 0.0011353624024690312,
+      "ci95_low_yards": -0.0005358925732251218,
+      "ci95_high_yards": 0.002721633754818283,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 18,
+      "ties": 0,
+      "losses": 14
+    },
+    "control_vs_champion": {
+      "improvement_yards": 0.0013760594779414492,
+      "ci95_low_yards": -0.000143624813205756,
+      "ci95_high_yards": 0.0028520873766319154,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 21,
+      "ties": 0,
+      "losses": 11
+    }
+  },
+  "raw_sha256": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "dev": {
+    "rows": 62758,
+    "games": 32,
+    "plays": 1559
+  },
+  "dev_release_only_replay_seconds_including_data_loading": 24.86423908546567,
+  "control_replay_max_delta_yards": 7.125205883085073e-07,
+  "control_forecasts_reused": true,
+  "target_yards": 0.45,
+  "forecast_sha256": "446b92d95bdc251017a72c4faf14261fa5ceadf41d78ebaa41e4f52035f31ef2",
+  "control_archive_prediction_sha256": "deb60f7957d11372e85a7181c46011eb26b2b56148959dc0fc98fee943324d50",
+  "champion_prediction_sha256": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+  "games_sha256": "1032d31f48d26e5a4344e3132d28f57cc72fe0e84ea66fe438d7c88e569fdecf",
+  "script_sha256": "b483d286a18e9bca9acf789b38d2cfe5440e089f271663dbd35c7c77eb2ec010",
+  "release_encoder_sha256": "0e7640bdcfcd5df5d8d9b446db8ed85db044a3ee93b7668b58beae74ae2c5f6f",
+  "software": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  },
+  "python": "3.13.11"
+}
