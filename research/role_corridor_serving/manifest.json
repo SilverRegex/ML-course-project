@@ -1,0 +1,58 @@
+{
+  "callback": "research.role_corridor_serving.gateway.predict(test, test_input)",
+  "device": "CPU",
+  "weights": {
+    "runtime/role_corridor/role_final.pt": {
+      "sha256": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+      "bytes": 20192750
+    },
+    "research/role_corridor/moving.pt": {
+      "sha256": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+      "bytes": 6088
+    }
+  },
+  "normalization_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "serving_source_sha256": {
+    "src/nfl_role_decomposition.py": "a5dfc0111829673e4b499900e99c1b394ec0f408f72c44ea3570a1c6d8de3c4e",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_champion_context.py": "ceea2a1e3033420c96378705d69c7547ada88256babb3c89c282eda105060b23",
+    "src/nfl_exploration_common.py": "26a7758d958b520090d866d926eb7b62b1ef192f008714ea563e997f1e9af950",
+    "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+    "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+    "src/nfl_robust_losses.py": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f",
+    "research/flight_corridor/features.py": "274eeb13c8e563d7ac8d26fdfcfe0c75866395b1c932839067dc114afc03fe0c",
+    "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+    "research/role_corridor_serving/gateway.py": "532acf5881d26c34dad4b887b636be73581ed3da3e1fc08fc3ad34c3c55a7a89"
+  },
+  "python_version": "3.13.11",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "polars": "1.36.1",
+    "pyarrow": "22.0.0",
+    "scipy": "1.18.1",
+    "grpcio": "1.76.0",
+    "protobuf": "6.33.2"
+  },
+  "verification_source_sha256": {
+    "research/role_corridor_serving/replay.py": "00f045a86e233d15adb3010db51c501bfde63af3060d82f160135b1d5290a8a8",
+    "research/role_corridor_serving/mock.py": "c06502029f750bd96ad06212477f41848843f46fc2a8b12520f9aee2d2e76e74",
+    "tests/test_role_corridor_serving.py": "f9357e76afadd7cfa13690a2a5414d5b291ea38e43f60e83a989655ec3160dd0"
+  },
+  "verification_receipts_sha256": {
+    "research/role_corridor_serving/development.json": "46996b847f5e1fcd2a3ef5b3f4e757cee48111fb84f08751adbc7906b6b0ca62",
+    "research/role_corridor_serving/mock.json": "4f4ea78bdf5f24713a15df091196acac0ae432f9efd3ead27b5081b604482899",
+    "runtime/role_corridor_serving/tests.log": "a41aefaaeab1c48a1ec9fd2bc5435c67b2e94f4ca8aab65db3d94a98cfbc4806"
+  },
+  "upstream_result_sha256": "82e43868d034d6a61986c94523ef88dff2ed59af3c811ecb20b6c0204059b88d",
+  "upstream_development_forecast_sha256": "bd82a23d764fbefe7cc958518309128a4af44d2d381fea4412ba27f37c0ac1d0",
+  "upstream_pooled_rmse_yards": {
+    "role": 0.47701660814980124,
+    "static": 0.47522149822806087,
+    "moving": 0.47462162481402564
+  },
+  "tests": "15 passed in 2.42s",
+  "development_coordinate_tolerance_yards": 0.0002,
+  "development_rmse_tolerance_yards": 2e-06
+}

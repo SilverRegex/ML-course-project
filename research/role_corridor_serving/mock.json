@@ -1,0 +1,32 @@
+{
+  "rows": 5837,
+  "plays": 143,
+  "history_rows": 49753,
+  "games": 3,
+  "schema": {
+    "id": "int64",
+    "x": "float64",
+    "y": "float64"
+  },
+  "finite": true,
+  "gateway_ids_and_order_exact": true,
+  "all_reordered_coordinates_bitwise_equal_after_fresh_load": true,
+  "shuffle_seed": 28419,
+  "torch_threads": 1,
+  "official_local_gateway_seconds": 6.204204127192497,
+  "repeat_latency_ms": {
+    "median": 34.595056,
+    "p95": 35.981924400000004
+  },
+  "overall_elapsed_seconds": 11.554399333894253,
+  "cpu_seconds": 13.435852901,
+  "peak_rss_kib": 703972,
+  "official_artifact_sha256": "30bee85eeb6149172c0850ca01649212d8682ea920c94f0958b53c692e1dace0",
+  "keyed_predictions_sha256": "dbb9503b17360af5b50a792867d85defb7cbad85a97358c82e6743dc236069ec",
+  "input_sha256": {
+    "test.csv": "6f45e50eb79442561cdb2cc6ba2d05b05f7967fad3964a98916c9a8ffecd44b2",
+    "test_input.csv": "f894c3380da3caba2f0dbc0618ccf8e2a256e4e0fec56760fab050b03d964fd7",
+    "kaggle_evaluation/nfl_gateway.py": "29335f26a9f4e8486c99c60072d824f11e4cf581591f588e6ecaf8cd15aa91bb",
+    "kaggle_evaluation/nfl_inference_server.py": "37ff289a1d2ab6f49fc4c0096c866b31dae1b7f98f0c9a7f361daff104b1da8e"
+  }
+}

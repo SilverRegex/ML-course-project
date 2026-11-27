@@ -1,0 +1,90 @@
+{
+  "rows": 62758,
+  "plays": 1559,
+  "games": 32,
+  "weeks": [
+    17,
+    18
+  ],
+  "scores": {
+    "all": {
+      "rows": 62758,
+      "rmse_yards": 0.4746216248217329,
+      "upstream_rmse_yards": 0.47462162481402564,
+      "score_difference_yards": 7.7072792592503e-12
+    },
+    "week17": {
+      "rows": 33076,
+      "rmse_yards": 0.46484504410687794,
+      "upstream_rmse_yards": 0.4648450441277478,
+      "score_difference_yards": -2.086986139460123e-11
+    },
+    "week18": {
+      "rows": 29682,
+      "rmse_yards": 0.485284138223897,
+      "upstream_rmse_yards": 0.48528413818568233,
+      "score_difference_yards": 3.8214653663715126e-11
+    }
+  },
+  "all_keys_match_raw_and_archive": true,
+  "max_abs_coordinate_difference_yards": 1.1920928955078125e-07,
+  "mean_abs_coordinate_difference_yards": 5.376060963063292e-10,
+  "request_and_observation_orders": "independently shuffled in every play; requests generated from observed flags and requested horizon",
+  "archive_sha256": "bd82a23d764fbefe7cc958518309128a4af44d2d381fea4412ba27f37c0ac1d0",
+  "upstream_result_sha256": "82e43868d034d6a61986c94523ef88dff2ed59af3c811ecb20b6c0204059b88d",
+  "forecast_sha256": "a3744eb622bb2479b3d931a49033787c8180d6647d540c0b00801ffa7a617271",
+  "elapsed_seconds": 18.41760392859578,
+  "workers": 4,
+  "torch_threads_per_worker": 1,
+  "latency_ms": {
+    "median": 34.453069,
+    "p95": 36.2110634
+  },
+  "worker_cost": [
+    {
+      "week": 17,
+      "shard": 0,
+      "load_seconds": 0.10647907853126526,
+      "peak_rss_kib": 647984,
+      "plays": 405,
+      "directions": {
+        "left": 209,
+        "right": 196
+      }
+    },
+    {
+      "week": 17,
+      "shard": 1,
+      "load_seconds": 0.09065907076001167,
+      "peak_rss_kib": 643004,
+      "plays": 404,
+      "directions": {
+        "left": 220,
+        "right": 184
+      }
+    },
+    {
+      "week": 18,
+      "shard": 0,
+      "load_seconds": 0.09214410558342934,
+      "peak_rss_kib": 633764,
+      "plays": 375,
+      "directions": {
+        "left": 188,
+        "right": 187
+      }
+    },
+    {
+      "week": 18,
+      "shard": 1,
+      "load_seconds": 0.09117834270000458,
+      "peak_rss_kib": 636892,
+      "plays": 375,
+      "directions": {
+        "left": 193,
+        "right": 182
+      }
+    }
+  ],
+  "cpu_seconds_including_workers": 71.46019092899999
+}
