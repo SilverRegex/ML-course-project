@@ -1,0 +1,77 @@
+{
+  "protocol_commit": "db9d8cc",
+  "same_training_rows_and_geometry": true,
+  "same_optimizer_updates": 588,
+  "scores": {
+    "source": {
+      "all": 0.47903334227097266,
+      "late_defender": 0.9570429815295026,
+      "receiver": 0.335007223985884,
+      "week17": 0.47709207717683966,
+      "week18": 0.48118735601101
+    },
+    "mse": {
+      "all": 0.4774194183420096,
+      "late_defender": 0.9545692489171168,
+      "receiver": 0.3326045959011433,
+      "week17": 0.47412384164214777,
+      "week18": 0.4810652332858855
+    },
+    "huber": {
+      "all": 0.48054636392160094,
+      "late_defender": 0.9607399567049208,
+      "receiver": 0.33583283665710983,
+      "week17": 0.47818939728645415,
+      "week18": 0.4831592939239645
+    }
+  },
+  "paired": {
+    "mse_vs_huber": {
+      "improvement_yards": 0.0031269455795913115,
+      "ci95_low_yards": 0.0007469845614025694,
+      "ci95_high_yards": 0.005633452161246814,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 25,
+      "games_tied": 0
+    },
+    "mse_vs_source": {
+      "improvement_yards": 0.0016139239289630347,
+      "ci95_low_yards": -3.9781548514365714e-05,
+      "ci95_high_yards": 0.003587788299209551,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 19,
+      "games_tied": 0
+    },
+    "huber_vs_source": {
+      "improvement_yards": -0.0015130216506282768,
+      "ci95_low_yards": -0.003131589067184651,
+      "ci95_high_yards": 0.0003440307157742099,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 11,
+      "games_tied": 0
+    }
+  },
+  "predictions_sha256": {
+    "source": "77b1aaec7ef4a8a741517faaf5acd4093fa3b0b7b38f5a4de244953bf6941bae",
+    "mse": "4718cb8c68bbceed5e2cea76eec74f80a7ff9a40a77b0e60e44e073cce042b4f",
+    "huber": "2ba60997a87648c2ab010b20604dce449e777daede94a89d024ce422397ebc54"
+  },
+  "raw_week_files": [
+    {
+      "path": "data/raw/train/output_2023_w17.csv",
+      "sha256": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "bytes": 1183218
+    },
+    {
+      "path": "data/raw/train/output_2023_w18.csv",
+      "sha256": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d",
+      "bytes": 1061178
+    }
+  ]
+}

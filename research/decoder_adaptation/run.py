@@ -15,6 +15,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'scripts'),str(ROOT/'research/role_priority')]
 from fold_shared_readout import sha
 from nfl_champion import ChampionModel
+from nfl_robust_losses import temporal_huber_loss
 from nfl_leading_dataset import LeadingPlayDataset,leading_collate
 from nfl_reference_predict import _load_reference
 from evaluate_discovery_final import load_inputs,read_raw
@@ -59,6 +60,7 @@ def packed_mean(model,state,selected):
 def run(a):
     if os.environ.get('CUDA_VISIBLE_DEVICES')!='' or a.output.exists() or sha(a.checkpoint)!=CK:raise ValueError('Require fresh CPU experiment and verified source')
     a.output.mkdir(parents=True);torch.set_num_threads(a.threads);torch.manual_seed(0);torch.use_deterministic_algorithms(True)
+    if a.loss=='huber' and a.arm!='mixed':raise ValueError('Only the matching mixed Huber arm is prespecified')
     ck=torch.load(a.checkpoint,map_location='cpu',weights_only=True);cond=ck['conditions'];c,n=load_inputs(ROOT/'data/cache/leading_reference',cond,norm);ref,cfg=_load_reference(norm.SOURCE);ref=norm.apply_normalization(ref,n)
     model=ChampionModel().eval();model.load_state_dict(ck['state_dict']);model.requires_grad_(False)
     for block in (model.pred_sequence_layer,model.head.model,model.head.head_mu):block.requires_grad_(True)
@@ -78,7 +80,8 @@ def run(a):
             if parity is None:
                 with torch.no_grad():full=model({k:b[k] for k in ('static','dynamic','player_mask')})['mean'];parity=float((pred.detach()-full[targets]).abs().max())
                 if parity>1e-5:raise ValueError(f'Packed head replay discrepancy {parity}')
-            mask=valid[targets];e=(pred[mask]-b['target'][targets][mask])*b['target_std'];loss=e.square().mean()
+            mask=valid[targets];e=(pred[mask]-b['target'][targets][mask])*b['target_std'];loss=e.square().mean() if a.loss=='mse' else temporal_huber_loss(
+                pred.unsqueeze(0),b['target'][targets].unsqueeze(0),mask.unsqueeze(0),b['target_mean'],b['target_std'],delta_yards=.5,time_decay=.03)
             if not torch.isfinite(loss):raise ValueError('Nonfinite MSE')
             loss.backward();torch.nn.utils.clip_grad_norm_(params.values(),10.,error_if_nonfinite=True);opt.step()
             with torch.no_grad():
@@ -92,15 +95,15 @@ def run(a):
         for k,v in params.items():v.copy_(ema[k])
     state=model.state_dict();changed={k for k,v in state.items() if not torch.equal(v,ck['state_dict'][k])}
     if updates!=588 or not changed<=params.keys() or not changed:raise ValueError('Changed frozen state or incomplete training')
-    dest=a.output/'model.pt';torch.save(dict(model='champion',state_dict=state,normalization=n,source_sha256=CK,adaptation=a.arm),dest)
+    dest=a.output/'model.pt';torch.save(dict(model='champion',state_dict=state,normalization=n,source_sha256=CK,adaptation=a.arm,loss=a.loss),dest)
     m=ChampionModel().eval();m.load_state_dict(torch.load(dest,weights_only=True,map_location='cpu')['state_dict']);vd=LeadingPlayDataset(ref,cfg,val,c['data']);score,frame=evaluate(m,torch.utils.data.DataLoader(vd,batch_size=64,num_workers=2,collate_fn=leading_collate),vd,torch.device('cpu'))
     for k in KEYS:frame[k]=frame[k].astype('int64')
     f=frame.sort_values(KEYS).reset_index(drop=True);raw,raw_hashes=read_raw(ROOT/'data/raw/train',val,cond['cache_manifest']['dataset_files'],False)
     if len(f)!=62758 or not raw[KEYS].equals(f[KEYS]) or not np.array_equal(raw[['x','y']],f[['x','y']]):raise ValueError('Incomplete raw request/label parity')
     err=squared_errors(f[['pred_x','pred_y']].to_numpy()-raw[['x','y']].to_numpy());rmse=pooled_rmse(err)
     if abs(rmse-score)>1e-12:raise ValueError('Raw replay mismatch')
-    predfile=a.output/'predictions.parquet';f.to_parquet(predfile,index=False);result=dict(arm=a.arm,protocol='e3b30e8',source_sha256=CK,script_sha256=sha(Path(__file__)),head_parity_max=parity,optimizer_updates=updates,changed_tensors=sorted(changed),total_parameters=sum(v.numel() for v in m.parameters()),trainable_parameters=sum(v.numel() for v in params.values()),training=h,validation_rows=len(f),games=int(f.game_id.nunique()),rmse_yards=rmse,model_sha256=sha(dest),prediction_sha256=sha(predfile),raw_sha256=raw_hashes,wall_seconds=time.monotonic()-started)
+    predfile=a.output/'predictions.parquet';f.to_parquet(predfile,index=False);result=dict(arm=a.arm,loss=a.loss,protocol='db9d8cc' if a.loss=='huber' else 'e3b30e8',source_sha256=CK,script_sha256=sha(Path(__file__)),head_parity_max=parity,optimizer_updates=updates,changed_tensors=sorted(changed),total_parameters=sum(v.numel() for v in m.parameters()),trainable_parameters=sum(v.numel() for v in params.values()),training=h,validation_rows=len(f),games=int(f.game_id.nunique()),rmse_yards=rmse,model_sha256=sha(dest),prediction_sha256=sha(predfile),raw_sha256=raw_hashes,wall_seconds=time.monotonic()-started)
     (a.output/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');print(a.arm,rmse,flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--arm',required=True,choices=['true','mixed']);p.add_argument('--checkpoint',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--threads',type=int,default=8);run(p.parse_args())
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--loss',choices=['mse','huber'],default='mse');p.add_argument('--arm',required=True,choices=['true','mixed']);p.add_argument('--checkpoint',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--threads',type=int,default=8);run(p.parse_args())

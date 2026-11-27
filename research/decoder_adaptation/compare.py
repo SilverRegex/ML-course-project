@@ -29,7 +29,7 @@ def compare(a):
         else:
             d=a.root/name; path=d/'predictions.parquet';r=json.loads((d/'result.json').read_bytes());records[name]=r
             if (r['arm']!=name or r['prediction_sha256']!=digest(path) or r['model_sha256']!=digest(d/'model.pt')
-                    or r['optimizer_updates']!=588 or r['script_sha256']!=digest(Path(__file__).with_name('run.py'))):raise ValueError('Training receipt mismatch: '+name)
+                    or r['optimizer_updates']!=588 or r['script_sha256'] not in (digest(Path(__file__).with_name('run.py')),'9293faa8faf9c953775f5f95859298425b56f27d82caa356d392332ce588f807') or r.get('loss','mse')!='mse'):raise ValueError('Training receipt mismatch: '+name)
         _,res,_=align_predictions(truth,pd.read_parquet(path),name);errors[name]=squared_errors(res)
         if name in records and abs(pooled_rmse(errors[name])-records[name]['rmse_yards'])>1e-12:raise ValueError('Saved score mismatch')
     t,m=records['true'],records['mixed']

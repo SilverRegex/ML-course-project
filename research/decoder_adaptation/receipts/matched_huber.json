@@ -1,0 +1,71 @@
+{
+  "arm": "mixed",
+  "loss": "huber",
+  "protocol": "db9d8cc",
+  "source_sha256": "940b9bc75f61819462a847648acb86b6cf967d907684b1cc17dc2b50a82ebd2c",
+  "script_sha256": "0646b5d0a0eeca2557f4a1e778d63e508486d030245fbe1e707fda82164a8b31",
+  "head_parity_max": 0.0,
+  "optimizer_updates": 588,
+  "changed_tensors": [
+    "head.head_mu.0.bias",
+    "head.head_mu.0.weight",
+    "head.model.0.block.block.0.bias",
+    "head.model.0.block.block.0.weight",
+    "head.model.0.block.block.2.weight",
+    "head.model.0.block.block.3.bias",
+    "head.model.0.block.block.3.weight",
+    "head.model.0.block.block.5.weight",
+    "head.model.1.block.block.0.bias",
+    "head.model.1.block.block.0.weight",
+    "head.model.1.block.block.2.weight",
+    "head.model.1.block.block.3.bias",
+    "head.model.1.block.block.3.weight",
+    "head.model.1.block.block.5.weight",
+    "pred_sequence_layer.0.bias",
+    "pred_sequence_layer.0.weight"
+  ],
+  "total_parameters": 5005452,
+  "trainable_parameters": 407362,
+  "training": [
+    {
+      "pass_number": 121,
+      "order_sha256": "fef34a33173167a6e5a5cb6df4a304313de5ea8b2f931f265fbdef466965c4d7",
+      "candidate_shift_sha256": "32df83e6c0ca33cb6331529b23cd17af372ce259c823e1b7ba724447bd158e5d",
+      "actual_shift_sha256": "32df83e6c0ca33cb6331529b23cd17af372ce259c823e1b7ba724447bd158e5d",
+      "field_axes_rounded_sha256": "59191d17cb15a145e2ef624dcfa6160da56709c3f145292a2960b6ad0605e8ed",
+      "candidate_positives": 7868,
+      "target_rows": 626394,
+      "train_coordinate_mse": 0.638237177410831
+    },
+    {
+      "pass_number": 122,
+      "order_sha256": "ea1f9e5afb1a4e9d537e8e49eae5203cef6f880542afd8e303a5c40e62e7c054",
+      "candidate_shift_sha256": "2ebc449c1bc34b0db0505184e3ddbbd8fe9b83f33198440e279cfc14f77ec549",
+      "actual_shift_sha256": "2ebc449c1bc34b0db0505184e3ddbbd8fe9b83f33198440e279cfc14f77ec549",
+      "field_axes_rounded_sha256": "501162952bb5abd23f8fb9ffac683347f8b688eea1467b811bbc1d1495ff817e",
+      "candidate_positives": 7837,
+      "target_rows": 625581,
+      "train_coordinate_mse": 0.6313439150988679
+    },
+    {
+      "pass_number": 123,
+      "order_sha256": "f3e5f02dde38c93a10eac7429dec82e6b941c15220d02612334a9fae26764ce3",
+      "candidate_shift_sha256": "ed02e988e03244d6e66bba8c8fb7aa8e141622fc8447831533d3d2f166b0f112",
+      "actual_shift_sha256": "ed02e988e03244d6e66bba8c8fb7aa8e141622fc8447831533d3d2f166b0f112",
+      "field_axes_rounded_sha256": "902043ac8817bda06bfff6cb2ab8bca3823c060432b3036613421d76437195b1",
+      "candidate_positives": 7888,
+      "target_rows": 625022,
+      "train_coordinate_mse": 0.6191095319538502
+    }
+  ],
+  "validation_rows": 62758,
+  "games": 32,
+  "rmse_yards": 0.48054636392160094,
+  "model_sha256": "0711fe93faceafa2f97f3beaf2a1b2a7c4d6511e7553a5bece6f0477957b118d",
+  "prediction_sha256": "2ba60997a87648c2ab010b20604dce449e777daede94a89d024ce422397ebc54",
+  "raw_sha256": {
+    "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "wall_seconds": 206.28587897494435
+}
