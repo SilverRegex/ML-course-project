@@ -59,3 +59,7 @@ A [release-time reliability gate](../research/member_reliability/README.md) scor
 [Fitting the error of the deployed two-model mean](../research/joint_mean_training/README.md) gave 0.478001 yards versus 0.471858 for the matched individual-member objective and 0.470690 untouched. Its loss against the original ensemble was largest for receivers. Neither correction is used.
 
 The [prespecified four-backbone comparison](../research/seed_objective_ensemble/README.md) will combine three independent role-model seeds with the untouched Gaussian and compare with three Huber seeds plus that same Gaussian. Scoring waits for all trained checkpoints and both upstream confirmations.
+
+A fresh [seed-1 four-path refit](../research/role_energy_confirmation/replications/seed_1.json) scored 0.483588 against 0.484018 for its own moving-corridor baseline (gain 0.000430, 95% interval −0.001549 to +0.002351), 0.485994 for the matched mean-MSE head and 0.483257 for the same-seed plain Huber backbone. The positive increment over the corridor repeated; superiority over a plain champion did not. These are fixed-pass full-roster results, not the registered multi-seed aggregate.
+
+The [robust common/relative player motion experiment](../research/scene_relative_risk/README.md) changes the training gradients without adding predictors at inference. Two seeds and matched ordinary Huber controls have passed real CPU admission. A separate verified remote controller waits for the preceding GPU campaign before CUDA admission and training.

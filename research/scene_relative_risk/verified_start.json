@@ -1,0 +1,38 @@
+{
+  "start": {
+    "host": "nb-1501429561391958784-bwprxfytpdz4",
+    "pid": 78918,
+    "created": 1795817427.55,
+    "commit": "0f62dc5c718ca17eb28c9a4e6a905dd1a1ca2518",
+    "command": [
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/scene-relative-0f62dc5c718c/.venv-neural/bin/python",
+      "-u",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/scene-relative-0f62dc5c718c/research/scene_relative_risk/campaign.py",
+      "--remote",
+      "0f62dc5c718ca17eb28c9a4e6a905dd1a1ca2518"
+    ],
+    "ops": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/scene-relative-0f62dc5c718c/out/neural/scene_relative_risk",
+    "staged_utc": "2026-11-27T22:10:27.905095+00:00",
+    "delivery": {
+      "commit": "0f62dc5c718ca17eb28c9a4e6a905dd1a1ca2518",
+      "parent": "5c817def2f9c008d4110490c97f64fb4fa903bc9",
+      "files": {
+        "release.bundle": "9ab2c598eb4f77a9dee663041fcc03de77f5cc966b26ae7c8e63cdac3e44c65f",
+        "cpu_receipt.json": "51769e9f01acb8abdae83d0f97a796b73ba8ff8c21653baeb12ee55f517b3064",
+        "stage.py": "35b719bb031c0120131b09fe7a9b3843e04a22ae71ed6d62cc112787e3c45669"
+      }
+    },
+    "cpu_receipt": "51769e9f01acb8abdae83d0f97a796b73ba8ff8c21653baeb12ee55f517b3064"
+  },
+  "status": {
+    "other_launchers": [
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-replication-seeds12-5c817de/out/neural/discovery_role_replication/full/runs/champion_huber_seed2",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-replication-seeds12-5c817de/out/neural/discovery_role_replication/full/runs/role_shared_seed2"
+    ],
+    "prior_stage": "full_running",
+    "stage": "waiting_for_predecessor",
+    "utc": "2026-11-27T22:11:31.572902+00:00"
+  },
+  "checked_create_time": 1795817427.55,
+  "detached": true
+}

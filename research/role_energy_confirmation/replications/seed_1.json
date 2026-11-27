@@ -1,0 +1,81 @@
+{
+  "result_sha256": "103ee7f0901972762bae00f5ba54cb861a950e95545c3428050c17f0b1523868",
+  "protocol_sha256": "d11db72ac90d236533f9fea7399bbf01d51150198dafd86d57405355c724262c",
+  "source_sha256": {
+    "protocol.md": "d11db72ac90d236533f9fea7399bbf01d51150198dafd86d57405355c724262c",
+    "stage.py": "cd330d0d5384e1995bffe88beec9e89b6675b7bca2ae176d0e446afc78aea88f",
+    "common.py": "3e83749da5e2239a46f80b8eeee9b895075951a718b299c1160a7f954ec27df6",
+    "score.py": "fb1f6a2c18bcdfb560caf0c746742782e0e86bdc77f3e6de50860f6340c4bf51",
+    "watch.py": "3b9849fbc30d3207c19f3d3f6eed41fd6e05a1f6f133ed2a051112616afd4faf",
+    "start.py": "2c0f9f4164daaeaf3886b2723c7c29adc1a704e19fb56facff5349f8a67ec764"
+  },
+  "inputs": {
+    "seed": 1,
+    "role": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/role_corridor_confirmation/inputs/seed_1/role_specialized_seed1/final.pt",
+    "role_sha256": "c689301d0c5b6d8dce004582ca7247c8a0fe0dfc681898a712f9fcc102773f70",
+    "moving": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/role_corridor_confirmation/seed_1/role_specialized/moving.pt",
+    "moving_sha256": "7822e862dd828eba3dfad12c9777fd3dc3141f51c2ff15c5e1d503cb84e91d62",
+    "archive": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/role_corridor_confirmation/seed_1/forecasts.parquet",
+    "archive_sha256": "7aa53255c07e3c8d58594cb334e466ad106292800951f31250108e97c62feef3",
+    "native_rmse": 0.4840179013846987,
+    "corridor_result_sha256": "6b8d5386c17d8a8bd286dabe6cbbb4d4085240a5f34c842f2673655172bea180",
+    "producer_ready_sha256": "a74b6eb36ebc7363171adad5a3dda008808eee0bb2b658a2028182b94dc64bf8",
+    "protocol_sha256": "d11db72ac90d236533f9fea7399bbf01d51150198dafd86d57405355c724262c",
+    "pilot_sha256": "2a4b35ff038abde23633c7f9c8201d28b6bd7e1d831e1547b29d60d24d922d48"
+  },
+  "rows": 62758,
+  "rmse_yards": {
+    "native": 0.48401790136818645,
+    "mean_mse": 0.48599370115858515,
+    "player_energy": 0.4835881725687425
+  },
+  "paired_gains": {
+    "player_energy_vs_native": {
+      "improvement_yards": 0.0004297287994439736,
+      "ci95_low_yards": -0.0015491436423384602,
+      "ci95_high_yards": 0.00235074972581382,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 19,
+      "ties": 0,
+      "losses": 13
+    },
+    "player_energy_vs_mean_mse": {
+      "improvement_yards": 0.002405528589842665,
+      "ci95_low_yards": -9.505250819472337e-05,
+      "ci95_high_yards": 0.004941150738707516,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 24,
+      "ties": 0,
+      "losses": 8
+    },
+    "mean_mse_vs_native": {
+      "improvement_yards": -0.0019757997903986912,
+      "ci95_low_yards": -0.005495107891316892,
+      "ci95_high_yards": 0.0013415510687540813,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 11,
+      "ties": 0,
+      "losses": 21
+    }
+  },
+  "positive_against_both": true,
+  "meets_absolute_goal": false,
+  "artifacts_sha256": {
+    "fit/fit.json": "78be45f770e7b8ed1d00a69f60f9e57230bffc77debf9e33c74908c37719f37c",
+    "fit/mean_mse.pt": "328d88e925ebe303c7ceaa55b8f4c474cec5ca1c613a63b03d992281bdfcb307",
+    "fit/player_energy.pt": "5eea5a076ca120f32788def4a47446e26d8df2dbe3951420a882909d80c3bba9",
+    "release/means.parquet": "1015a9961b84197b1d8e009eef6a0584ae3fa13bbcc8283eb5cb9935e628e59d",
+    "release/offsets.npz": "7ffda63115a332054db032c79e301fc5060d3e5da682427e013c6f3c930b6cff",
+    "release/probabilities.parquet": "6cbfb8f6b31d54db8e90c6999de1c5c80770b0272d5f71f48ea38b2e91237f43",
+    "release/sealed.json": "46cc0a66a685144bc03b7ed7adec391ae923a4f960d8d24deb38fc0da9f0a82c",
+    "evaluation/energy_games.csv": "62eebbff21527c085250cebeb29aa235eb8a523486b8f399a858e8a19c457680",
+    "evaluation/point_games.csv": "488dc51d12fc7983fb5d8bfcb0adae2c6a336240d4266f38b9ad51bb452d44b8",
+    "evaluation/result.json": "103ee7f0901972762bae00f5ba54cb861a950e95545c3428050c17f0b1523868"
+  }
+}
