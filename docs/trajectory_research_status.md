@@ -45,3 +45,5 @@ An [intermediate distance power of 1.5](../research/power_energy/README.md) test
 [Eight inference rotations](../research/angular_marginal/README.md) increased the integrated system's RMSE from 0.472960 to 0.475146 when weighted to match its training augmentation. Averaging recovered less error than the rotated views introduced; late-defender RMSE also increased. Keep the single native view.
 
 [The passer's orientation toward competing runners](../research/passer_reveal/README.md) added only 0.000009 yards over holding the last facing direction fixed (paired interval −0.001292 to +0.001108) on 240 game-excluded predictions. All three proposed corrections lost to leaving the teacher alone. No temporal development scores were examined for this mechanism.
+
+The [matched 120-pass encoder comparison](../research/pass_frame_ops/README.md) finished. Relative to a field-aligned chart, rotating the whole play into passer-to-landing coordinates worsened development RMSE by 0.061629 yards (0.545307 vs 0.483678, paired 95% interval for the increase +0.026472 to +0.105829). Neither beat the 0.479033 Huber reference. Both scores use the fixed final EMA, not the best epoch.

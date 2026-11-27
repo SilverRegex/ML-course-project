@@ -1,0 +1,30 @@
+[
+  {
+    "name": "pass_frame_pass",
+    "model": "discovery_pass_frame",
+    "peak_gpu_memory_bytes": 5298338816,
+    "parameter_count": 5006220,
+    "score": 0.5453068463290212,
+    "rows": 62758,
+    "split": "d15003dd4e0f0648ae03092247cff70a6dd62e38a3004abcfb47663e3fe488bd",
+    "raw_sha256": {
+      "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+    },
+    "report_sha256": "385d8ad50944dc478a26b61e0d36c5f5af21ec943954a231ae62fba995167a13"
+  },
+  {
+    "name": "pass_frame_field",
+    "model": "discovery_pass_frame",
+    "peak_gpu_memory_bytes": 5298338816,
+    "parameter_count": 5006220,
+    "score": 0.48367820821542645,
+    "rows": 62758,
+    "split": "d15003dd4e0f0648ae03092247cff70a6dd62e38a3004abcfb47663e3fe488bd",
+    "raw_sha256": {
+      "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+      "output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+    },
+    "report_sha256": "a07b7ddef183e133f4a28090bdde0fd4c65ed03f2678bf55526244e4648acfe3"
+  }
+]
