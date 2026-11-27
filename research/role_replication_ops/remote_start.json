@@ -1,0 +1,35 @@
+{
+  "receipt": {
+    "source_commit": "5c817def2f9c008d4110490c97f64fb4fa903bc9",
+    "payload_sha256": {
+      "campaign.py": "2172bf72caa733e162f908735ce16ce6c5a8e1dcc528cf3b836094b06c9ae942",
+      "deploy.py": "af9ccfaa8c915882f4cdbad49fc4b4f52c9a86ea0167d862083dd2d02c4700c9",
+      "training_plan.json": "80e1c8d7e1e51da283df7e5964d5476fcc7479579320420802b7677efb499644",
+      "pass_frame_owner.json": "a498f3bc474a64b8ef88320f927f893a11908a29cbab3d7f1e51e6136d5f701e",
+      "cpu_receipt.json": "6394fd6bebe57334bc0a79bb93033bbef5d88dbf12381c82ca6218378c805f80"
+    },
+    "manifest_sha256": "f356cde46734918ec2e6fcd983c401f4b66e9ac2b89dfa8f0deaf050b6ddf5cf",
+    "command": [
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-replication-seeds12-5c817de/.venv-neural/bin/python",
+      "-u",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-replication-seeds12-5c817de/out/neural/discovery_role_replication/payload/campaign.py"
+    ],
+    "release": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-replication-seeds12-5c817de",
+    "root": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-replication-seeds12-5c817de/out/neural/discovery_role_replication",
+    "host": "nb-1501429561391958784-bwprxfytpdz4",
+    "pid": 61921,
+    "created": 1795802013.52,
+    "utc": "2026-11-27T17:53:33.867723+00:00"
+  },
+  "status": {
+    "competing_paths": [
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/proxy-after-receiver-4e87786/out/neural/proxy_handoff/full/runs/proxy_ball_gap",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/proxy-after-receiver-4e87786/out/neural/proxy_handoff/full/runs/proxy_brake",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/proxy-after-receiver-4e87786/out/neural/proxy_handoff/full/runs/proxy_none"
+    ],
+    "predecessor_pid": 7280,
+    "predecessor_stage": "waiting_for_reservations",
+    "stage": "waiting_for_pass_frame",
+    "utc": "2026-11-27T17:53:36.850901+00:00"
+  }
+}

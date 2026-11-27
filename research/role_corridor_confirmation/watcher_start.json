@@ -1,0 +1,41 @@
+{
+  "pid": 3884961,
+  "started_utc": "2026-11-27T17:53:06.918964+00:00",
+  "host": "t_a800",
+  "producer_root": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-replication-seeds12-5c817de/out/neural/discovery_role_replication",
+  "interval_seconds": 60,
+  "consumer_sha256": {
+    "watch.py": "c4f508879c3857231d0eb54e546818783ed059710bbc205c3468ade1e644b799",
+    "callback.py": "511744dfa26fc07021adb3ec44a8d7093a3ec0d989cf2b70d82a31a447d0b11c",
+    "identity.py": "fab2cbf981a66e8889a8a0f48eb704a09de0b9483e41865fc6dd7c68c2e22e7b"
+  },
+  "seeds": {
+    "1": {
+      "state": "waiting_for_ready",
+      "checked_utc": "2026-11-27T17:54:07.308279+00:00"
+    },
+    "2": {
+      "state": "waiting_for_ready",
+      "checked_utc": "2026-11-27T17:54:07.443440+00:00"
+    }
+  },
+  "updated_utc": "2026-11-27T17:54:07.443460+00:00",
+  "local_launch_argv": [
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "-u",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/role_corridor_confirmation/watch.py",
+    "--poll-seconds",
+    "60"
+  ],
+  "session_id": 3884961,
+  "pid_verified": true,
+  "producer_owner_confirmation": {
+    "pid": 61921,
+    "host": "t_a800",
+    "stage_when_confirmed": "waiting_for_pass_frame",
+    "training_commit": "5c817def2f9c008d4110490c97f64fb4fa903bc9",
+    "payload_manifest_sha256": "f356cde46734918ec2e6fcd983c401f4b66e9ac2b89dfa8f0deaf050b6ddf5cf",
+    "consumer_count": 1
+  },
+  "seed0_fixture_receipt_sha256": "98f09bd3ba60841eb47ce2cc3f50224bf91e7dfc76641aa59fd8a5eeef47b1da"
+}

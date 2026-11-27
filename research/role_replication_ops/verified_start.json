@@ -1,0 +1,25 @@
+{
+  "checked_utc": "2026-11-27T17:54:01.784776+00:00",
+  "pid": 61921,
+  "created": 1795802013.52,
+  "detached_session": true,
+  "source_commit": "5c817def2f9c008d4110490c97f64fb4fa903bc9",
+  "verified_payload_sha256": "f356cde46734918ec2e6fcd983c401f4b66e9ac2b89dfa8f0deaf050b6ddf5cf",
+  "controller_visibility": "",
+  "state": {
+    "competing_paths": [
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/proxy-after-receiver-4e87786/out/neural/proxy_handoff/full/runs/proxy_ball_gap",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/proxy-after-receiver-4e87786/out/neural/proxy_handoff/full/runs/proxy_brake",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/proxy-after-receiver-4e87786/out/neural/proxy_handoff/full/runs/proxy_none"
+    ],
+    "predecessor_pid": 7280,
+    "predecessor_stage": "waiting_for_reservations",
+    "stage": "waiting_for_pass_frame",
+    "utc": "2026-11-27T17:53:36.850901+00:00"
+  },
+  "alerts_count": 0,
+  "preflight_intent_exists": false,
+  "full_intent_exists": false,
+  "ready_files": [],
+  "disk_free_gib": 2751.92
+}

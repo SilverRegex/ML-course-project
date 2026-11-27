@@ -1,0 +1,109 @@
+{
+  "source_commit": "5c817def2f9c008d4110490c97f64fb4fa903bc9",
+  "jobs": [
+    {
+      "epochs": 120,
+      "seed": 1,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "role_specialized_seed1",
+      "model": "discovery_role_decomposition",
+      "loss": "discovery",
+      "controls": {
+        "mode": "role"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 1,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "role_shared_seed1",
+      "model": "discovery_role_decomposition",
+      "loss": "discovery",
+      "controls": {
+        "mode": "shared"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 1,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "champion_huber_seed1",
+      "model": "champion",
+      "loss": "temporal_huber",
+      "controls": {}
+    },
+    {
+      "epochs": 120,
+      "seed": 2,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "role_specialized_seed2",
+      "model": "discovery_role_decomposition",
+      "loss": "discovery",
+      "controls": {
+        "mode": "role"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 2,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "role_shared_seed2",
+      "model": "discovery_role_decomposition",
+      "loss": "discovery",
+      "controls": {
+        "mode": "shared"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 2,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "champion_huber_seed2",
+      "model": "champion",
+      "loss": "temporal_huber",
+      "controls": {}
+    }
+  ]
+}

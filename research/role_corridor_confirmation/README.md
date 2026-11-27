@@ -1,0 +1,24 @@
+# CPU confirmation of the role-specialized flight corridor, seeds 1 and 2
+
+The local watcher consumes the seed producer's immutable ready receipt for each seed independently. The producer owns training, fixed-pass EMA export and raw-key CPU replay for `role_specialized_seedN`, `role_shared_seedN`, and `champion_huber_seedN`. The consumer performs read-only transfers from `t_a800` and runs the correction fits and scoring on local CPUs. The producer owner and coordinator have the watcher location and handoff contract. [Producer campaign](../role_replication_ops/campaign.py) · [Consumer](watch.py) · [Deployment receipt](watcher_start.json)
+
+**Seed-0 parity passed.** From the three original pass-120 checkpoint and replay identities, the callback regenerated release forecasts and retrained four correction heads. Each of the four state dictionaries matched its original tensors exactly. All 27 saved columns of the prior integrated forecast matched bit-for-bit on all 62,758 development rows, and all 15 pre-existing paired comparisons reproduced within 10⁻¹² yards. Role plus moving scored **0.47462162481402564 yards**, role plus static **0.47522149822806087**, and role alone **0.47701660814980124**. These numbers are the seed-0 fixture on weeks 17–18. [Fixture receipt](seed0_parity.json) · [Measured recipe](../role_corridor/protocol.md)
+
+## Handoff and outputs
+
+On `t_a800` the producer release is `/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/role-replication-seeds12-5c817de`. Relative to its `out/neural/discovery_role_replication` directory, `ready/seed_N.json` triggers the callback. The expected commit is `5c817def2f9c008d4110490c97f64fb4fa903bc9`. For each of the three jobs, the watcher copies `replay/full/J/final.pt` and `replay/full/J/evaluation/{final_predictions.parquet,final_evaluation.json}`. SHA-256 verification binds the three files to their respective `checkpoint_sha256`, `prediction_sha256`, and `evaluation_sha256` fields. The producer keeps those files available after publishing the ready receipt. The watcher fetches the receipt every 60 seconds. [Contract validation](identity.py)
+
+For each seed the local callback binds the checkpoint, replay, cache, normalization, chosen pass, model controls and split. It regenerates training and development proposals from the role-specialized and original Huber backbones. On each backbone, the two 1,026-parameter corrections fit the same 498,849 weeks 1–16 training rows, with the original seed 731, 12 track permutations and 1,932 updates. This also supplies the same-seed original Huber-plus-moving comparison. The shared-capacity backbone supplies a separate pass-120 comparator. After writing the candidate forecasts, the callback scores all 62,758 original weekly target rows from the 32 development games. It preserves the existing role-only diagnostics, pooled RMSE, slices, wins/ties/losses and 2,000-draw paired whole-game intervals (seed 0). The practical screen remains the one in the role-corridor protocol. [Callback](callback.py)
+
+All live products are under `runtime/role_corridor_confirmation` in the local repository. `watch_status.json` gives the PID, the last successful check or error, and per-seed state. `watch.log`, `events.jsonl`, and `seed_N.log` retain progress. Each completed `seed_N/` publishes `result.json`, `games.csv`, `forecasts.parquet`, keyed proposal tables, and both backbone-specific pairs of correction states. `confirmation.json` appears after both seed analyses complete. A local process lock prevents duplicate watchers; per-seed locks and directory rename prevent readers from seeing partial results. Reinvoking the one-shot callback verifies the hashes of a published result. Network and callback failures are recorded per seed and retried. [Runtime status](../../runtime/role_corridor_confirmation/watch_status.json)
+
+## Reproduction
+
+From the repository root, rerun or verify the seed-0 fixture with the existing measured role and Huber artifacts. The shared checkpoint is staged at `runtime/role_corridor_confirmation/fixture_inputs/shared.pt` from `t_a800:/AIRvePFS/dair/zcy-data/nfl-trajectory/replay_20261128/role_final_pair/role_shared/final.pt`. Using a fresh output directory inside this study's runtime repeats the full fit.
+
+```bash
+export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+.venv-neural/bin/python -u research/role_corridor_confirmation/callback.py --seed 0
+```
+
+The detached watcher runs `research/role_corridor_confirmation/watch.py --poll-seconds 60` using `.venv-neural/bin/python`. For a one-shot check on an idle installation use `watch.py --once`. After the local `inputs/seed_N` mirror exists, the equivalent manual scoring command is `research/role_corridor_confirmation/callback.py --seed N` with the same Python environment. Seed-specific outputs preserve the producer receipt digest and the exact script and artifact identities.

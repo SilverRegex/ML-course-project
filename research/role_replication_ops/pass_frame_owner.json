@@ -1,0 +1,17 @@
+{
+  "commit": "5c817def2f9c008d4110490c97f64fb4fa903bc9",
+  "bundle_sha256": "f1695d61207ef888e1f6dfe19aacc7fd5958e026c73c94d6472b5a494c958894",
+  "local_cpu_sha256": "d94d6e880d85165e7f0dccf18ef35496a8bc1a46a3b8ea5c53059cb16dca7d62",
+  "controller_sha256": "d1b08560c5c03374fef276eebc21a6818455d5ac1ee61d801ac0dcffabecf2f4",
+  "root": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/pass-frame-5c817def2f9c008d4110490c97f64fb4fa903bc9",
+  "command": [
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/pass-frame-5c817def2f9c008d4110490c97f64fb4fa903bc9/.venv-neural/bin/python",
+    "-u",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/pass-frame-5c817def2f9c008d4110490c97f64fb4fa903bc9/research/pass_frame_ops/controller.py",
+    "--commit",
+    "5c817def2f9c008d4110490c97f64fb4fa903bc9"
+  ],
+  "pid": 7280,
+  "created": 1795797493.78,
+  "host": "nb-1501429561391958784-bwprxfytpdz4"
+}
