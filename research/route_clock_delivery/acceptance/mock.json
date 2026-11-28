@@ -1,0 +1,18 @@
+{
+  "rows": 5837,
+  "plays": 143,
+  "games": 3,
+  "bitwise_equal": true,
+  "order_exact": true,
+  "max_coordinate_delta_yards": 0.0,
+  "gateway_seal": "4633772401be54ca9485e59c263f94f916084b3230fe78a2dac889deb66cfdc8",
+  "original_seal": "346c6d737052a96397f992b7e452b7602ee059578ef34c7306678184faa6cb09",
+  "latency_ms": {
+    "median": 92.6579013466835,
+    "p95": 98.23565818369389,
+    "max": 152.84107252955437
+  },
+  "loop_seconds": 14.349721621721983,
+  "load_seconds": 0.29549944028258324,
+  "archive": "de2ac682013c1e45fad3c8b4fdd04a5937804e3e07b1bec05485a9c1a95aea8a"
+}

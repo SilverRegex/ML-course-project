@@ -1,0 +1,122 @@
+{
+  "accepted": true,
+  "archive": {
+    "accepted": "73ec24cb5e9435307e274f72f8ff0ac794d7e703f1789edce0a9f96e3fceb7b3",
+    "archive_bytes": 55985643,
+    "archive_sha256": "de2ac682013c1e45fad3c8b4fdd04a5937804e3e07b1bec05485a9c1a95aea8a",
+    "build_source": "349805909c8bac5de07965575b36b549d0b3a452f6f96679d33cc15bf9b836af",
+    "command": [
+      "research/route_clock_delivery/build.py",
+      "runtime/route_clock_delivery"
+    ],
+    "files": 11,
+    "manifest_sha256": "387c518a56813d3274f204bd9fcea4c22ade9d96f7a3ea007722a26a7364c918",
+    "payload_bytes": 60505545,
+    "source_read_once": true,
+    "two_archives_identical": true
+  },
+  "manifest_sha256": "387c518a56813d3274f204bd9fcea4c22ade9d96f7a3ea007722a26a7364c918",
+  "dependencies": {
+    "grpcio": "1.76.0",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "polars": "1.36.1",
+    "protobuf": "6.33.2",
+    "pyarrow": "22.0.0",
+    "scipy": "1.18.1",
+    "torch": "2.6.0+cu124"
+  },
+  "python": "3.13.11",
+  "mock": {
+    "rows": 5837,
+    "plays": 143,
+    "games": 3,
+    "bitwise_equal": true,
+    "order_exact": true,
+    "max_coordinate_delta_yards": 0.0,
+    "gateway_seal": "4633772401be54ca9485e59c263f94f916084b3230fe78a2dac889deb66cfdc8",
+    "original_seal": "346c6d737052a96397f992b7e452b7602ee059578ef34c7306678184faa6cb09",
+    "latency_ms": {
+      "median": 92.6579013466835,
+      "p95": 98.23565818369389,
+      "max": 152.84107252955437
+    },
+    "loop_seconds": 14.349721621721983,
+    "load_seconds": 0.29549944028258324,
+    "archive": "de2ac682013c1e45fad3c8b4fdd04a5937804e3e07b1bec05485a9c1a95aea8a"
+  },
+  "raw": {
+    "keys": 62758,
+    "coordinates": 125516,
+    "plays": 1559,
+    "games": 32,
+    "max_coordinate_delta_yards": 0.0,
+    "bitwise_equal": true,
+    "original_seal": "4dd465b50f7a3f71aa992b4d3395224643cf7c702c01e351505c9199242e9718",
+    "delivery_seal": "239f7a2b6d8ba76dc55b33c6fe39eadd0965630b6a5cd5d3bbe6a168df451351",
+    "shards": {
+      "w17_0": {
+        "rows": 16751,
+        "plays": 405,
+        "callback_ms": {
+          "median": 87.39553391933441,
+          "p95": 91.35243520140645,
+          "max": 149.5065502822399
+        },
+        "loop_seconds": 37.0425066947937,
+        "load_seconds": 0.29654981940984726
+      },
+      "w17_1": {
+        "rows": 16325,
+        "plays": 404,
+        "callback_ms": {
+          "median": 88.49943988025188,
+          "p95": 94.98298317193985,
+          "max": 145.68592235445976
+        },
+        "loop_seconds": 37.50992549583316,
+        "load_seconds": 0.2964051812887192
+      },
+      "w18_0": {
+        "rows": 15024,
+        "plays": 375,
+        "callback_ms": {
+          "median": 88.08109164237976,
+          "p95": 93.00253577530384,
+          "max": 147.0065824687481
+        },
+        "loop_seconds": 34.60682578012347,
+        "load_seconds": 0.2942706011235714
+      },
+      "w18_1": {
+        "rows": 14658,
+        "plays": 375,
+        "callback_ms": {
+          "median": 88.03343400359154,
+          "p95": 92.58297570049763,
+          "max": 145.14096826314926
+        },
+        "loop_seconds": 34.58789324760437,
+        "load_seconds": 0.2919094152748585
+      }
+    }
+  },
+  "fit": false,
+  "submitted": false,
+  "weekly_labels_used": false,
+  "cpu_affinity": [
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+  ],
+  "worker_source": "2afc8a5bbb73f1a16ae6734a182d044181898f87c3a5f5e2de95030663cd43bf",
+  "audit_source": "c253c67f0b46a032fecd91ba9e4102a16e18599b1b638a81064e7cadfe3e4220",
+  "launcher_source": "46fb1e36fcd5008b68795bb1707464d140c33212116d5334a1a2a31e652bc1ee"
+}

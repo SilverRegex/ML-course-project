@@ -1,0 +1,15 @@
+{
+  "accepted": "73ec24cb5e9435307e274f72f8ff0ac794d7e703f1789edce0a9f96e3fceb7b3",
+  "archive_bytes": 55985643,
+  "archive_sha256": "de2ac682013c1e45fad3c8b4fdd04a5937804e3e07b1bec05485a9c1a95aea8a",
+  "build_source": "349805909c8bac5de07965575b36b549d0b3a452f6f96679d33cc15bf9b836af",
+  "command": [
+    "research/route_clock_delivery/build.py",
+    "runtime/route_clock_delivery"
+  ],
+  "files": 11,
+  "manifest_sha256": "387c518a56813d3274f204bd9fcea4c22ade9d96f7a3ea007722a26a7364c918",
+  "payload_bytes": 60505545,
+  "source_read_once": true,
+  "two_archives_identical": true
+}

@@ -6,6 +6,8 @@ Against the [previous 0.469353 three-backbone model](../research/landmark_contro
 
 The [history-length comparison](../research/route_history_exposure/README.md) found a 0.001579-yard gain for the longer-window forecast on 1,273 plays with more than 20 observed frames, and a 0.002847-yard loss on the other 286 plays. Both systems saw identical landmark times on the shorter plays at inference; training their weights on differently sampled histories still changed the forecasts. This helps motivate a model that preserves recent detail when encoding earlier motion. It does not validate selecting one forecast or the other from these development results.
 
+The [standalone inference package](../research/route_clock_delivery/README.md) matches the accepted 0.468095 predictor bit for bit: all 5,837 requests in the official local gateway fixture and all 125,516 x/y values in the complete two-week replay. The 55,985,643-byte archive contains inference code, normalization and weights only. [Verification receipt](../research/route_clock_delivery/acceptance/receipt.json). This verifies transport, request ordering and local serving, not a new competition score.
+
 | Single forecasting system | Development RMSE (yards) | What the comparison tests |
 |---|---:|---|
 | [Huber champion](../research/discovery_remote_20261127/final_comparison.json) | 0.479033 | Seed 0, fixed pass-120 EMA reference |

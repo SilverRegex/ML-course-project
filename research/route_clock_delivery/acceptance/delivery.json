@@ -1,0 +1,27 @@
+{
+  "bundle_bytes": 55985643,
+  "bundle_sha256": "de2ac682013c1e45fad3c8b4fdd04a5937804e3e07b1bec05485a9c1a95aea8a",
+  "provenance_script_sha256": "5067cc983f5f370d29e2b95e9409ffd4f280280265b284c2029ca63f49b0b66e",
+  "receipt_sha256": "2d27da23c0249eca2ca32d36ef130e1fea78e2896e286e4791bcd32f1d2464d0",
+  "scope": "Independent local inference delivery; not a new accuracy evaluation",
+  "source_archive_bytes": 40047,
+  "source_archive_sha256": "a3a9b7a0bb6ee16f62d4ca68c2268526a75002a865e66ffef877ebb512020e88",
+  "source_files": {
+    "research/flight_corridor/features.py": "274eeb13c8e563d7ac8d26fdfcfe0c75866395b1c932839067dc114afc03fe0c",
+    "research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626",
+    "research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1",
+    "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+    "research/role_energy_serving/predictor.py": "9d12ccdda00b7eba28a8bc604c6aa995aa489368006fa5cc974e95fdde6b2bb9",
+    "research/route_clock_delivery/adapter.py": "6b7509f9f1bc9addb3f0b9fe9428b75d18826a36668ed27195b99a312f4a27bd",
+    "research/route_clock_delivery/audit.py": "c253c67f0b46a032fecd91ba9e4102a16e18599b1b638a81064e7cadfe3e4220",
+    "research/route_clock_delivery/build.py": "349805909c8bac5de07965575b36b549d0b3a452f6f96679d33cc15bf9b836af",
+    "research/route_clock_delivery/validate.sh": "46fb1e36fcd5008b68795bb1707464d140c33212116d5334a1a2a31e652bc1ee",
+    "research/route_clock_delivery/worker.py": "2afc8a5bbb73f1a16ae6734a182d044181898f87c3a5f5e2de95030663cd43bf",
+    "research/route_clock_serving/predictor.py": "22c3fa0415619f2c7e30c5fd770a4d8fa98199a26fce7aa1799f01b6e8f4ab9f",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_champion_context.py": "ceea2a1e3033420c96378705d69c7547ada88256babb3c89c282eda105060b23",
+    "src/nfl_exploration_common.py": "6e20befc00a32fcfda60f14dd6da2435d3801e1c8c0e7f949651d0f751a41eb4",
+    "src/nfl_role_decomposition.py": "a5dfc0111829673e4b499900e99c1b394ec0f408f72c44ea3570a1c6d8de3c4e",
+    "src/nfl_route_clock.py": "b3045151a2a5ebe12faedc794e8168171d5bcf38c3b42f6d68c29688c61f8095"
+  }
+}
