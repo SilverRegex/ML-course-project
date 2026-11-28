@@ -22,7 +22,7 @@ sha,read,dump,check=stats.sha,stats.read,stats.dump,stats.check
 PROTO='6c32e9d04f0897ad0d94758716039dedf04877e258ced45ae7117a1c2df74171';ARMS=('persistent','independent','point');REF='a295a3b87514472cefb42855a58a21281d817b34a15865930f0cc1bf23731f60'
 
 
-def source():return {p.name:sha(p) for p in (HERE/'model.py',Path(__file__),ROOT/'research/tail_expectation/study.py')}
+def source():return {str(p.relative_to(ROOT)):sha(p) for p in (HERE/'model.py',Path(__file__),ROOT/'research/tail_expectation/study.py')}
 
 
 def fit(run,arm):
