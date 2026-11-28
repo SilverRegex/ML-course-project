@@ -1,0 +1,9 @@
+{
+  "result_sha256": "0e3a29b37ed1d7c1b222718296ec7bbc28c63f1692f10a84bf85032859d83593",
+  "rows": 62758,
+  "games": 32,
+  "plays": 1559,
+  "paired_intervals": 20,
+  "max_rmse_or_interval_delta_yards": 2.220446049250313e-16,
+  "max_game_sse_delta_yards2": 3.637978807091713e-12
+}
