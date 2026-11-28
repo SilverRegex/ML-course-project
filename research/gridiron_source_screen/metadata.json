@@ -1,0 +1,165 @@
+{
+  "folders": {
+    "game_data": [
+      {
+        "bytes": 1603631083,
+        "id": "1rvpa31BgYUce2mYAfEw5MU8Zn3gf0rmy",
+        "name": "EWS_2024_Game.snappy.parquet"
+      },
+      {
+        "bytes": 683173984,
+        "id": "1gspYPKPYWO55hcLmWxnEM9UD-Gnufp7N",
+        "name": "EWS_2025_Game.snappy.parquet"
+      }
+    ],
+    "practice_data": [
+      {
+        "bytes": 2171134474,
+        "id": "1ySkeBhxq1Vwf1176R2PqTELRXJUeq4kU",
+        "name": "2022_East_Practice_1.snappy.parquet"
+      },
+      {
+        "bytes": 2764037526,
+        "id": "1b_l5iCBFgwOEJ14JT5nqho8uf4km8-VE",
+        "name": "2022_West_Practice_1.snappy.parquet"
+      },
+      {
+        "bytes": 1126980073,
+        "id": "1D4yDsian5WJs_Z8Aiqg3S3onq5qfU9hM",
+        "name": "2022_West_Practice_2.snappy.parquet"
+      },
+      {
+        "bytes": 1582090913,
+        "id": "1oT4g7gCxaifKXmxd3RofJVgZzFnaTFhx",
+        "name": "2024_East_Practice_1.snappy.parquet"
+      },
+      {
+        "bytes": 2544081596,
+        "id": "1s5h7aFIBPREfjjbSN0Y7fVr3ugn1KvUs",
+        "name": "2024_East_Practice_2.snappy.parquet"
+      },
+      {
+        "bytes": 2479052925,
+        "id": "1QRKE0qhxEvhSvasNl5HZXpaPnqZJskK3",
+        "name": "2024_East_Practice_3.snappy.parquet"
+      },
+      {
+        "bytes": 2410996373,
+        "id": "1-Hew8L1fpcW8DKItAfgPHv5kcg44xT9H",
+        "name": "2024_West_Practice_1.snappy.parquet"
+      },
+      {
+        "bytes": 2319503816,
+        "id": "1-ff7CKjswXGhZ7m5yizdFCQUrzPe2XaD",
+        "name": "2024_West_Practice_2.snappy.parquet"
+      },
+      {
+        "bytes": 905427931,
+        "id": "18nhzzYw94FrPi-PC5QHox4V1d4vYRnoY",
+        "name": "2024_West_Practice_3.parquet"
+      }
+    ],
+    "root": [
+      {
+        "bytes": null,
+        "id": "1OuLoaLUNogqnaEhnxGIzDdCM4aEURZaW",
+        "name": "game_data"
+      },
+      {
+        "bytes": null,
+        "id": "1hLXe6tgKq4BUivAjnNzEvxlG7n13pGnC",
+        "name": "practice_data"
+      },
+      {
+        "bytes": 11909,
+        "id": "17sXEOAflAlOUoiXbd8RgAgx-jjYxijAT",
+        "name": "competition_data_dictionary.csv"
+      },
+      {
+        "bytes": 43638,
+        "id": "1zqCNnvIwIVrDugY4hDD7EpHxL677Fdw7",
+        "name": "session_timestamps.csv"
+      },
+      {
+        "bytes": 158126,
+        "id": "1eKLa_WIaMC3mByhnb-dwzQwsCWdPcaam",
+        "name": "shrine_bowl_players_college_stats.csv"
+      },
+      {
+        "bytes": 22940,
+        "id": "1IbnumGCBbo-jrz-c4wKg7S1xqWRI-2dc",
+        "name": "shrine_bowl_players_nfl_rookie_stats.csv"
+      },
+      {
+        "bytes": 53187,
+        "id": "1UPEvY3gvnbJW9P6m3NJOLZE7aksiHuqS",
+        "name": "shrine_bowl_players.parquet"
+      },
+      {
+        "bytes": 11681,
+        "id": "16Yyf5Uy5q5ynVYS1vRXfV__qFA4mvYzb",
+        "name": "shrine_visualization_starter_notebook.ipynb"
+      }
+    ]
+  },
+  "metadata_sha256": {
+    "competition_data_dictionary.csv": "192b0128be0c6af4ef3d460bd96a81a188f716e526534bfaeb7bc151ab99f49e",
+    "session_timestamps.csv": "b474e4022f94d0354cea9997aa8ff2bcc39d5aa40be4dd476069e9662436a26c"
+  },
+  "practice_2022": {
+    "distinct_session_intervals": 28,
+    "drill_labels": {
+      "1v1": 1,
+      "2 Minute Drill": 1,
+      "7v7": 2,
+      "9v7/1v1": 1,
+      "Cross Over": 1,
+      "Indy": 2,
+      "Indy/1v1": 1,
+      "Move The Ball": 1,
+      "Pre-Practice": 1,
+      "SY & GL": 1,
+      "Special Teams": 3,
+      "Specialists": 2,
+      "Stretch": 3,
+      "Team 1": 2,
+      "Team 2": 2,
+      "Team 3": 1,
+      "Team Up": 3
+    },
+    "listed_bytes": 6062152073,
+    "metadata_dataset_ids": 3,
+    "utc_dates": [
+      "2022-01-31",
+      "2022-02-01"
+    ]
+  },
+  "rush_linux_source": {
+    "file": "Rush2005-0.4.12.tar.bz2",
+    "listing_url": "https://sourceforge.net/projects/rush2005/files/Rush%202005%20Source%20%28Linux%29/Rush2005%200.4.12c/",
+    "publisher_sha256": "eaeea661a1a0020c039f4b12807f124c432ee2780101a4b722fbbc1c99548d5f"
+  },
+  "tracking_dictionary_fields": [
+    "dataset_id",
+    "dataset_name",
+    "dataset_intensity",
+    "dataset_game_id",
+    "session_id",
+    "drill_type",
+    "entity_type",
+    "zebra_id",
+    "gsis_id",
+    "a",
+    "dir",
+    "s",
+    "sa",
+    "dis",
+    "dir",
+    "x, y, z",
+    "ts",
+    "tid",
+    "id",
+    "play_id",
+    "jersey_number"
+  ]
+}
