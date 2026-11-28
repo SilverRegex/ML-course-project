@@ -1,0 +1,11 @@
+{
+  "raw_single_play_forecasts": {
+    "landmark_control_replay": "1bed1258139bd64de151a8f3d1e4c24da2aafc94940462d3cc2ed3d06c74f4c0",
+    "route_clock_serving": "67786c5bb18a5e7b3c3413ce263e45e5c71d94e96d12d812b02a67997e601502"
+  },
+  "rows": 62758,
+  "games": 32,
+  "paired_intervals": 16,
+  "raw_clock_support_matches": true,
+  "max_gain_or_interval_discrepancy_yards": 1.4948074895937413e-09
+}

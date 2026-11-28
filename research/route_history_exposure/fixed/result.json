@@ -1,0 +1,214 @@
+{
+  "protocol_sha256": "1cf8ad21903b3ed74588a4367f769de3a47b176cbc1ea890ec725f9c0cc93163",
+  "files": {
+    "research/landmark_control_replay/raw/points.parquet": "1bed1258139bd64de151a8f3d1e4c24da2aafc94940462d3cc2ed3d06c74f4c0",
+    "runtime/route_progress_clock/monitor/final/comparison/forecasts.parquet": "da4596d8da4b4a4756ee7b8a5cf8c44f930818e04ce1fe356b42f9a69bbed289",
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "scores": {
+    "all": {
+      "rows": 62758,
+      "plays": 1559,
+      "games": 32,
+      "plays_with_receptive_input_before_last_20": 763,
+      "oldest_sample_age_frames_across_plays": {
+        "min": 10.0,
+        "median": 18.42105263157895,
+        "max": 28.0
+      },
+      "oldest_native_age_frames_across_plays": {
+        "min": 10.0,
+        "median": 14.0,
+        "max": 14.0
+      },
+      "bootstrap_draws_without_rows": 0,
+      "models": {
+        "served": {
+          "native": 0.4693532645212786,
+          "long_clock": 0.46809457648805636,
+          "gain": 0.001258688033222266,
+          "ci95": [
+            -0.0014075432828604365,
+            0.005283883388459805
+          ]
+        },
+        "gaussian_average": {
+          "native": 0.47621926140029147,
+          "long_clock": 0.47291938713354215,
+          "gain": 0.0032998742667493253,
+          "ci95": [
+            -0.002641096362343899,
+            0.012265697953741203
+          ]
+        },
+        "gaussian_seed0": {
+          "native": 0.47987312795918663,
+          "long_clock": 0.4737995186871568,
+          "gain": 0.006073609272029823,
+          "ci95": [
+            -0.0024377259079838565,
+            0.017659496932710784
+          ]
+        },
+        "gaussian_seed1": {
+          "native": 0.4778856187551283,
+          "long_clock": 0.4771292424080544,
+          "gain": 0.0007563763470739282,
+          "ci95": [
+            -0.006398648060190461,
+            0.009031835206762326
+          ]
+        }
+      }
+    },
+    "short": {
+      "rows": 8022,
+      "plays": 286,
+      "games": 32,
+      "plays_with_receptive_input_before_last_20": 0,
+      "oldest_sample_age_frames_across_plays": {
+        "min": 10.0,
+        "median": 14.0,
+        "max": 14.0
+      },
+      "oldest_native_age_frames_across_plays": {
+        "min": 10.0,
+        "median": 14.0,
+        "max": 14.0
+      },
+      "bootstrap_draws_without_rows": 0,
+      "models": {
+        "served": {
+          "native": 0.24367525618904248,
+          "long_clock": 0.2465226110900783,
+          "gain": -0.0028473549010358257,
+          "ci95": [
+            -0.005150648420938419,
+            -0.000270333528698758
+          ]
+        },
+        "gaussian_average": {
+          "native": 0.23999635998869048,
+          "long_clock": 0.24539621979446324,
+          "gain": -0.005399859805772761,
+          "ci95": [
+            -0.010170966258226772,
+            -0.0001888024827223827
+          ]
+        },
+        "gaussian_seed0": {
+          "native": 0.24341365912079774,
+          "long_clock": 0.24962656410697082,
+          "gain": -0.006212904986173079,
+          "ci95": [
+            -0.010866169045721361,
+            -0.000744243077947439
+          ]
+        },
+        "gaussian_seed1": {
+          "native": 0.2391917039243572,
+          "long_clock": 0.24443555458883182,
+          "gain": -0.005243850664474609,
+          "ci95": [
+            -0.01082298444977953,
+            0.0010036585430421186
+          ]
+        }
+      }
+    },
+    "long": {
+      "rows": 54736,
+      "plays": 1273,
+      "games": 32,
+      "plays_with_receptive_input_before_last_20": 763,
+      "oldest_sample_age_frames_across_plays": {
+        "min": 14.736842105263158,
+        "median": 19.894736842105264,
+        "max": 28.0
+      },
+      "oldest_native_age_frames_across_plays": {
+        "min": 14.0,
+        "median": 14.0,
+        "max": 14.0
+      },
+      "bootstrap_draws_without_rows": 0,
+      "models": {
+        "served": {
+          "native": 0.493837878563081,
+          "long_clock": 0.4922584719889013,
+          "gain": 0.0015794065741796537,
+          "ci95": [
+            -0.0012699121245490247,
+            0.005876166356902442
+          ]
+        },
+        "gaussian_average": {
+          "native": 0.5015779388674659,
+          "long_clock": 0.49759946648113446,
+          "gain": 0.0039784723863314775,
+          "ci95": [
+            -0.0023889415166714945,
+            0.013667722290426749
+          ]
+        },
+        "gaussian_seed0": {
+          "native": 0.5053154916007953,
+          "long_clock": 0.49825061384373664,
+          "gain": 0.007064877757058607,
+          "ci95": [
+            -0.002165428322412577,
+            0.019630927182053583
+          ]
+        },
+        "gaussian_seed1": {
+          "native": 0.503447939853198,
+          "long_clock": 0.5022548455984741,
+          "gain": 0.0011930942547239143,
+          "ci95": [
+            -0.006579072145448563,
+            0.01026650072916297
+          ]
+        }
+      }
+    }
+  },
+  "long_minus_short_gain": {
+    "served": {
+      "gain_difference": 0.004426761475215479,
+      "ci95": [
+        0.0006239985560545309,
+        0.009109506303306028
+      ],
+      "missing_draws": 0
+    },
+    "gaussian_average": {
+      "gain_difference": 0.009378332192104238,
+      "ci95": [
+        0.0009559417605153802,
+        0.019848550966370063
+      ],
+      "missing_draws": 0
+    },
+    "gaussian_seed0": {
+      "gain_difference": 0.013277782743231686,
+      "ci95": [
+        0.002027441989747212,
+        0.025593959850861617
+      ],
+      "missing_draws": 0
+    },
+    "gaussian_seed1": {
+      "gain_difference": 0.006436944919198523,
+      "ci95": [
+        -0.003464378535893761,
+        0.01690869185102809
+      ],
+      "missing_draws": 0
+    }
+  },
+  "bootstrap_game_draws": 2000,
+  "seed": 0
+}
