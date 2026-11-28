@@ -1,0 +1,85 @@
+{
+  "scores": {
+    "single": {
+      "rmse_yards": {
+        "native": 0.4729602025336786,
+        "play": 0.3892365987432665,
+        "player": 0.2899427307584447
+      },
+      "fraction_of_oracle_mse_gain_needed": {
+        "play": 0.2935650625369143,
+        "player": 0.15177381587302372
+      },
+      "checks": {
+        "play": {
+          "groups": 1559,
+          "maximum_relative_kkt_violation": 2.774262455821859e-13,
+          "positive_components": [
+            139,
+            530,
+            844,
+            46
+          ]
+        },
+        "player": {
+          "groups": 5038,
+          "maximum_relative_kkt_violation": 5.110771831781658e-13,
+          "positive_components": [
+            921,
+            2397,
+            1658,
+            62
+          ]
+        }
+      }
+    },
+    "pair": {
+      "rmse_yards": {
+        "native": 0.4706903013433474,
+        "play": 0.41362413171446355,
+        "player": 0.36579645326762766
+      },
+      "fraction_of_oracle_mse_gain_needed": {
+        "play": 0.37748087057404445,
+        "player": 0.2171057359860097
+      },
+      "checks": {
+        "play": {
+          "groups": 1559,
+          "maximum_relative_kkt_violation": 1.5511430294555846e-14,
+          "positive_components": [
+            471,
+            780,
+            297,
+            11
+          ]
+        },
+        "player": {
+          "groups": 5038,
+          "maximum_relative_kkt_violation": 6.492549553538396e-14,
+          "positive_components": [
+            2382,
+            2082,
+            566,
+            8
+          ]
+        }
+      }
+    }
+  },
+  "protocol": "c5d77aeedadec2b16d3d5328afc21d7fd1851081460a81c61191b29c27322c58",
+  "source": "af8db75cac01bd282475104f41a6d95ae065ceabc1e301262234f1c25956e857",
+  "raw_keys": 62758,
+  "raw_truth_sha256": {
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "game_sums_sha256": "29d791c4b71e6669503a0786c913a9783d7617ac49c897bae82d3df8b3ec6d57",
+  "paths": {
+    "means.parquet": "30f8507cfcdc3ac2294c6a6881787efab5704d298e99d43146237f9f7adfe41b",
+    "probabilities.parquet": "44998f7b7598c27d9ea8cd9378ad67b8729e6270469e0b0a3e1fe0a5a0523a42",
+    "offsets.npz": "01b52bbf0bc7d91a3afa1e7aa12c7aed4194de736935649b8cd779f696419922"
+  },
+  "gaussian": "8702a217465b87b11c6af2e21cf60dd883b328b5e1b31cb30a2a016a1b61ce61",
+  "deployable": false
+}
