@@ -1,0 +1,252 @@
+{
+  "protocol": "3ae6393c75462d308877e8b0a496457947e2760d199867136758f4481c7231a7",
+  "fits": {
+    "supervised": "ab994d04402eecab821360a9f51bff3bbbc148cf002367af70e3b3373752b410",
+    "consistent": "b70b129a92aa9938087e50236cefb0b6af3e15fb36e68e3b1e7508180fa9b93f"
+  },
+  "parent": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+  "role": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+  "corridor": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+  "energy": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d",
+  "code": {
+    "research/paired_view_training/replay.py": "db999c2bebb297da7d652c0b60cc779310b0d0bb07f45ca70f740aea05655bcc",
+    "research/role_energy_serving/predictor.py": "9d12ccdda00b7eba28a8bc604c6aa995aa489368006fa5cc974e95fdde6b2bb9",
+    "research/seed_objective_ensemble/replay.py": "2819d483fdccca825603d2b8e26d157a5f6cd8e36dea46565847fd485f3c4d55",
+    "research/episodic_release_adapter/predict.py": "b7b0a5c7d6509f59ee640a353a7dcfaae6890c15f2ee0727ebac2b3e040840d5",
+    "research/objective_transport/gateway.py": "3247b063e7ce365225f5b94c221f243d4aba74a1c096134ad6c93ad73d70f2fd",
+    "research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626"
+  },
+  "shards": [
+    {
+      "protocol": "3ae6393c75462d308877e8b0a496457947e2760d199867136758f4481c7231a7",
+      "code": "db999c2bebb297da7d652c0b60cc779310b0d0bb07f45ca70f740aea05655bcc",
+      "week": 17,
+      "shard": 0,
+      "rows": 8573,
+      "plays": 203,
+      "forwards": {
+        "integrated": 203,
+        "original": 203,
+        "supervised": 203,
+        "consistent": 203
+      },
+      "input_sha256": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "fits": {
+        "supervised": "ab994d04402eecab821360a9f51bff3bbbc148cf002367af70e3b3373752b410",
+        "consistent": "b70b129a92aa9938087e50236cefb0b6af3e15fb36e68e3b1e7508180fa9b93f"
+      },
+      "points_sha256": "8f33ffe2980e10f9ca117388b65bfc9a7f445386282d3747e45a39db811c09bb",
+      "landlock_abi": 1,
+      "denied": [
+        "data/raw/train/output_2023_w17.csv",
+        "data/raw/train/output_2023_w18.csv",
+        "runtime/objective_transport/forecasts.parquet",
+        "research/role_corridor_energy/means.parquet"
+      ],
+      "seconds": 23.838500056415796
+    },
+    {
+      "protocol": "3ae6393c75462d308877e8b0a496457947e2760d199867136758f4481c7231a7",
+      "code": "db999c2bebb297da7d652c0b60cc779310b0d0bb07f45ca70f740aea05655bcc",
+      "week": 17,
+      "shard": 1,
+      "rows": 8403,
+      "plays": 202,
+      "forwards": {
+        "integrated": 202,
+        "original": 202,
+        "supervised": 202,
+        "consistent": 202
+      },
+      "input_sha256": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "fits": {
+        "supervised": "ab994d04402eecab821360a9f51bff3bbbc148cf002367af70e3b3373752b410",
+        "consistent": "b70b129a92aa9938087e50236cefb0b6af3e15fb36e68e3b1e7508180fa9b93f"
+      },
+      "points_sha256": "351024968972601f11683e1b2cbe77abd62123bfcd3d36c526b748b8d27eebe5",
+      "landlock_abi": 1,
+      "denied": [
+        "data/raw/train/output_2023_w17.csv",
+        "data/raw/train/output_2023_w18.csv",
+        "runtime/objective_transport/forecasts.parquet",
+        "research/role_corridor_energy/means.parquet"
+      ],
+      "seconds": 24.038669604808092
+    },
+    {
+      "protocol": "3ae6393c75462d308877e8b0a496457947e2760d199867136758f4481c7231a7",
+      "code": "db999c2bebb297da7d652c0b60cc779310b0d0bb07f45ca70f740aea05655bcc",
+      "week": 17,
+      "shard": 2,
+      "rows": 8178,
+      "plays": 202,
+      "forwards": {
+        "integrated": 202,
+        "original": 202,
+        "supervised": 202,
+        "consistent": 202
+      },
+      "input_sha256": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "fits": {
+        "supervised": "ab994d04402eecab821360a9f51bff3bbbc148cf002367af70e3b3373752b410",
+        "consistent": "b70b129a92aa9938087e50236cefb0b6af3e15fb36e68e3b1e7508180fa9b93f"
+      },
+      "points_sha256": "39125a021c0c157b3c91d7312a10455dded9fc1c68cac39c785e578ec438c314",
+      "landlock_abi": 1,
+      "denied": [
+        "data/raw/train/output_2023_w17.csv",
+        "data/raw/train/output_2023_w18.csv",
+        "runtime/objective_transport/forecasts.parquet",
+        "research/role_corridor_energy/means.parquet"
+      ],
+      "seconds": 23.809818226844072
+    },
+    {
+      "protocol": "3ae6393c75462d308877e8b0a496457947e2760d199867136758f4481c7231a7",
+      "code": "db999c2bebb297da7d652c0b60cc779310b0d0bb07f45ca70f740aea05655bcc",
+      "week": 17,
+      "shard": 3,
+      "rows": 7922,
+      "plays": 202,
+      "forwards": {
+        "integrated": 202,
+        "original": 202,
+        "supervised": 202,
+        "consistent": 202
+      },
+      "input_sha256": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "fits": {
+        "supervised": "ab994d04402eecab821360a9f51bff3bbbc148cf002367af70e3b3373752b410",
+        "consistent": "b70b129a92aa9938087e50236cefb0b6af3e15fb36e68e3b1e7508180fa9b93f"
+      },
+      "points_sha256": "236ed2db0602d5d71b4677b3940699d648bd2d225d0c14153b866b9d9d6ba8e4",
+      "landlock_abi": 1,
+      "denied": [
+        "data/raw/train/output_2023_w17.csv",
+        "data/raw/train/output_2023_w18.csv",
+        "runtime/objective_transport/forecasts.parquet",
+        "research/role_corridor_energy/means.parquet"
+      ],
+      "seconds": 23.635740723460913
+    },
+    {
+      "protocol": "3ae6393c75462d308877e8b0a496457947e2760d199867136758f4481c7231a7",
+      "code": "db999c2bebb297da7d652c0b60cc779310b0d0bb07f45ca70f740aea05655bcc",
+      "week": 18,
+      "shard": 0,
+      "rows": 7362,
+      "plays": 188,
+      "forwards": {
+        "integrated": 188,
+        "original": 188,
+        "supervised": 188,
+        "consistent": 188
+      },
+      "input_sha256": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "fits": {
+        "supervised": "ab994d04402eecab821360a9f51bff3bbbc148cf002367af70e3b3373752b410",
+        "consistent": "b70b129a92aa9938087e50236cefb0b6af3e15fb36e68e3b1e7508180fa9b93f"
+      },
+      "points_sha256": "470fb1c5aafeb704b4eebd08c630a1f4c84f980c4cf0f689d6d406ff5d96a103",
+      "landlock_abi": 1,
+      "denied": [
+        "data/raw/train/output_2023_w17.csv",
+        "data/raw/train/output_2023_w18.csv",
+        "runtime/objective_transport/forecasts.parquet",
+        "research/role_corridor_energy/means.parquet"
+      ],
+      "seconds": 22.468391317874193
+    },
+    {
+      "protocol": "3ae6393c75462d308877e8b0a496457947e2760d199867136758f4481c7231a7",
+      "code": "db999c2bebb297da7d652c0b60cc779310b0d0bb07f45ca70f740aea05655bcc",
+      "week": 18,
+      "shard": 1,
+      "rows": 7454,
+      "plays": 188,
+      "forwards": {
+        "integrated": 188,
+        "original": 188,
+        "supervised": 188,
+        "consistent": 188
+      },
+      "input_sha256": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "fits": {
+        "supervised": "ab994d04402eecab821360a9f51bff3bbbc148cf002367af70e3b3373752b410",
+        "consistent": "b70b129a92aa9938087e50236cefb0b6af3e15fb36e68e3b1e7508180fa9b93f"
+      },
+      "points_sha256": "b639c6e3fa630f7daa9bad83fbc4be8ec9539b986225e0ae8b25b9fc22d40abf",
+      "landlock_abi": 1,
+      "denied": [
+        "data/raw/train/output_2023_w17.csv",
+        "data/raw/train/output_2023_w18.csv",
+        "runtime/objective_transport/forecasts.parquet",
+        "research/role_corridor_energy/means.parquet"
+      ],
+      "seconds": 22.245247837156057
+    },
+    {
+      "protocol": "3ae6393c75462d308877e8b0a496457947e2760d199867136758f4481c7231a7",
+      "code": "db999c2bebb297da7d652c0b60cc779310b0d0bb07f45ca70f740aea05655bcc",
+      "week": 18,
+      "shard": 2,
+      "rows": 7662,
+      "plays": 187,
+      "forwards": {
+        "integrated": 187,
+        "original": 187,
+        "supervised": 187,
+        "consistent": 187
+      },
+      "input_sha256": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "fits": {
+        "supervised": "ab994d04402eecab821360a9f51bff3bbbc148cf002367af70e3b3373752b410",
+        "consistent": "b70b129a92aa9938087e50236cefb0b6af3e15fb36e68e3b1e7508180fa9b93f"
+      },
+      "points_sha256": "6d46d86427f4da0c4bfd1736c4ee33c68238aff6c0bf9c79cd0a454b5b46769c",
+      "landlock_abi": 1,
+      "denied": [
+        "data/raw/train/output_2023_w17.csv",
+        "data/raw/train/output_2023_w18.csv",
+        "runtime/objective_transport/forecasts.parquet",
+        "research/role_corridor_energy/means.parquet"
+      ],
+      "seconds": 22.114475429058075
+    },
+    {
+      "protocol": "3ae6393c75462d308877e8b0a496457947e2760d199867136758f4481c7231a7",
+      "code": "db999c2bebb297da7d652c0b60cc779310b0d0bb07f45ca70f740aea05655bcc",
+      "week": 18,
+      "shard": 3,
+      "rows": 7204,
+      "plays": 187,
+      "forwards": {
+        "integrated": 187,
+        "original": 187,
+        "supervised": 187,
+        "consistent": 187
+      },
+      "input_sha256": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "fits": {
+        "supervised": "ab994d04402eecab821360a9f51bff3bbbc148cf002367af70e3b3373752b410",
+        "consistent": "b70b129a92aa9938087e50236cefb0b6af3e15fb36e68e3b1e7508180fa9b93f"
+      },
+      "points_sha256": "4ad42bec5d5b1ef85270edfb68b635fc1d58c52f65a01fce191b14c7703e2cb0",
+      "landlock_abi": 1,
+      "denied": [
+        "data/raw/train/output_2023_w17.csv",
+        "data/raw/train/output_2023_w18.csv",
+        "runtime/objective_transport/forecasts.parquet",
+        "research/role_corridor_energy/means.parquet"
+      ],
+      "seconds": 22.396685115993023
+    }
+  ],
+  "trained": {
+    "supervised": "d4e3b69f4904cca21897932b7045fe2a61308fdc8de3d7c1f12c4c4fb6c5c2fb",
+    "consistent": "b02991d0cf87cb44813a4ddf8d405c5893acfee125c0a335b60d2af3b391d835"
+  },
+  "points_sha256": "354f2489efcfd4b3e13f260ae8e1f09a2bb642dbcc78036fda39d19bd3e05abe",
+  "rows": 62758,
+  "forwards_per_member": 1559
+}

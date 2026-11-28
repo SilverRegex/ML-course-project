@@ -1,0 +1,90 @@
+{
+  "launch_sha256": "b2f1d70c5af13bee272f093167cc42d71a4c05c658b5b99a0337bc34b7684b92",
+  "weights_sha256": "dc9c8ae898dbe08f64df5a3fde446701d69b3f100f44b36841af65bf42e44c17",
+  "parent_tensor_sha256": "7f22c2914dd55acb73f4148207cb385c767fb1df2781a115acf4f3595adb3250",
+  "audit": {
+    "normalized_head_error": 0.0,
+    "zero_initial_yards": 0.0,
+    "window_support": [
+      [
+        0,
+        14
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        17
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        5,
+        19
+      ]
+    ],
+    "earlier_token_intervention_yards": 0.03758981078863144,
+    "opened_projection_gradient_norms": {
+      "query": 0.0011124287266284227,
+      "key": 0.0009751946781761944,
+      "value": 0.0308592077344656
+    }
+  },
+  "elapsed_s": 12.582063648849726,
+  "ended": "2026-11-28T04:35:30.437405+00:00",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_rmse_yards": 0.4235987909025766,
+      "elapsed_s": 1.7907776460051537
+    },
+    {
+      "epoch": 2,
+      "train_rmse_yards": 0.422965799321959,
+      "elapsed_s": 2.5260145775973797
+    },
+    {
+      "epoch": 3,
+      "train_rmse_yards": 0.4225905996218925,
+      "elapsed_s": 3.2566861920058727
+    },
+    {
+      "epoch": 4,
+      "train_rmse_yards": 0.4218711457232426,
+      "elapsed_s": 3.9947068877518177
+    },
+    {
+      "epoch": 5,
+      "train_rmse_yards": 0.42124356529593393,
+      "elapsed_s": 4.723692685365677
+    },
+    {
+      "epoch": 6,
+      "train_rmse_yards": 0.4201882689146069,
+      "elapsed_s": 5.425319742411375
+    },
+    {
+      "epoch": 7,
+      "train_rmse_yards": 0.4190130666401292,
+      "elapsed_s": 6.180665303021669
+    },
+    {
+      "epoch": 8,
+      "train_rmse_yards": 0.4175391953488575,
+      "elapsed_s": 6.896525502204895
+    }
+  ],
+  "updates": 1288,
+  "shuffle_sha256": "e2cea525d482b8ac6cbdcda7bd8e5f852500b019aba447323af845d88e9b97f5",
+  "tracks": 40981,
+  "frames": 498849,
+  "parameters": 44226
+}

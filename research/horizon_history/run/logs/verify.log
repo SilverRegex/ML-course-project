@@ -1,0 +1,13 @@
+1/12 raw replay chunks, 4659 rows
+2/12 raw replay chunks, 9626 rows
+3/12 raw replay chunks, 15050 rows
+4/12 raw replay chunks, 19715 rows
+5/12 raw replay chunks, 24648 rows
+6/12 raw replay chunks, 29938 rows
+7/12 raw replay chunks, 35822 rows
+8/12 raw replay chunks, 41915 rows
+9/12 raw replay chunks, 46928 rows
+10/12 raw replay chunks, 52623 rows
+11/12 raw replay chunks, 57896 rows
+12/12 raw replay chunks, 62758 rows
+{'protocol_sha256': '33e6e5d8c102a33a53cc822cb0a4c55cbc2a45a589833a05265ebac10de86842', 'verifier_sha256': '7200fa170aa64b0f9deda6c4ff978f5579bcd4d25cb0ad9e7212188ca49d2b70', 'score_sha256': '11b318b09c99b760f670f2d498ef4a5e1077ffc2e3cfc7a64c18f1ddc3795a7c', 'weights': {'six_tokens': 'dc9c8ae898dbe08f64df5a3fde446701d69b3f100f44b36841af65bf42e44c17', 'repeat_final': 'e7a71791e56270af5f34cb555ac54cdce261f35a12a0d9a5def4e7aee13f4a39'}, 'rows': 62758, 'games': 32, 'plays': 1559, 'short_history_plays': 0, 'max_coordinate_delta_yards': {'role_energy': 1.0061562800700585e-06, 'parent': 9.500274501306194e-06, 'repeat_final': 9.470472178918499e-06, 'six_tokens': 9.39596637294926e-06, 'blend_parent': 4.765864403566411e-06, 'blend_repeat_final': 4.750963242372563e-06, 'blend_six_tokens': 4.713710339387944e-06}, 'max_game_rmse_delta_yards': 1.7376063465857072e-07, 'rmse_yards': {'role_energy': 0.47296020204673567, 'parent': 0.47987312770213014, 'repeat_final': 0.4822623160319236, 'six_tokens': 0.48320970889651554, 'blend_parent': 0.470690300712747, 'blend_repeat_final': 0.47175485282410373, 'blend_six_tokens': 0.471962816622057}, 'primary_paired': {'blend_six_tokens_vs_blend_parent': {'low': -0.0039029208269451996, 'high': 0.000935101825334944, 'wins': 13}, 'blend_six_tokens_vs_blend_repeat_final': {'low': -0.0011412776622849064, 'high': 0.0006797705560464604, 'wins': 18}}, 'elapsed_s': 11.14425428584218}

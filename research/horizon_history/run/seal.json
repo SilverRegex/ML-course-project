@@ -1,0 +1,51 @@
+{
+  "protocol_sha256": "33e6e5d8c102a33a53cc822cb0a4c55cbc2a45a589833a05265ebac10de86842",
+  "created": "2026-11-28T04:36:48.543863+00:00",
+  "models": {
+    "six_tokens": {
+      "seal_sha256": "cb096639240fad3541ac1aa8296f9b55f14691245c3fd60991f5e9e9296632da",
+      "fit_sha256": "0645b6c74d5860e31cf93a5cbcb43af91d3ed7e5a0ef5816f50d334ac61572cd",
+      "forecast_sha256": "73ea8def867267c330471f7d6fcc8108667f36c01a0aec7c28dbcb3a348f57f5",
+      "utc": "2026-11-28T04:35:31.150191+00:00",
+      "rows": 62758,
+      "games": 32,
+      "elapsed_s": 13.295401364564896,
+      "weights_sha256": "dc9c8ae898dbe08f64df5a3fde446701d69b3f100f44b36841af65bf42e44c17"
+    },
+    "repeat_final": {
+      "seal_sha256": "d9184c16c0e00205e8035045bdff3771c8a24ec71954419fa450da56743b597d",
+      "fit_sha256": "22bff9e715e69866d652e49ab151d72f1fd85e09a58a9e3111050a3d9a027dc1",
+      "forecast_sha256": "ae9685c69e7a1a61098be85bcc422d5f6b36fd7959d809e4ae6f9b00e538900b",
+      "utc": "2026-11-28T04:35:29.960652+00:00",
+      "rows": 62758,
+      "games": 32,
+      "elapsed_s": 12.261336632072926,
+      "weights_sha256": "e7a71791e56270af5f34cb555ac54cdce261f35a12a0d9a5def4e7aee13f4a39"
+    }
+  },
+  "matched": {
+    "parameters": 44226,
+    "updates": 1288,
+    "shuffle_sha256": "e2cea525d482b8ac6cbdcda7bd8e5f852500b019aba447323af845d88e9b97f5",
+    "parent_tensor_sha256": "7f22c2914dd55acb73f4148207cb385c767fb1df2781a115acf4f3595adb3250",
+    "frames": 498849,
+    "tracks": 40981,
+    "initial_sha256": "f1acbe98c40383571adf76f749bdc48750e947c239b92de51bc3db3f0ff56edf"
+  },
+  "previous_sha256": "a295a3b87514472cefb42855a58a21281d817b34a15865930f0cc1bf23731f60",
+  "energy_sha256": "30f8507cfcdc3ac2294c6a6881787efab5704d298e99d43146237f9f7adfe41b",
+  "source_weights": {
+    "runtime/weight_interpolation/champion_gaussian_final.pt": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+    "runtime/role_corridor/role_final.pt": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+    "research/role_corridor/moving.pt": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+    "runtime/role_corridor_energy/fit/player_energy.pt": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d"
+  },
+  "score_code_sha256": "ee895918070f00513c62e7827881822afe3cf9549888c6e567aeb59d5e9f496b",
+  "reference_max_abs_yards": {
+    "role_energy": 0.0,
+    "parent": 9.500274508411621e-06,
+    "blend_parent": 4.750137250653097e-06
+  },
+  "forecasts_sha256": "5266264734eda48b187f5a2a53ab06a34b42e2d1b8612cd8afa74ba36192ad19",
+  "rows": 62758
+}

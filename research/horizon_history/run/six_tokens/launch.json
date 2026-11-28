@@ -1,0 +1,28 @@
+{
+  "arm": "six_tokens",
+  "gpu": "2",
+  "device": "NVIDIA A800-SXM4-80GB",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "pid": 798563,
+  "utc": "2026-11-28T04:35:17.885838+00:00",
+  "command": [
+    "research/horizon_history/fit.py",
+    "six_tokens",
+    "research/horizon_history/run"
+  ],
+  "source_sha256": {
+    "research/horizon_history/protocol.md": "33e6e5d8c102a33a53cc822cb0a4c55cbc2a45a589833a05265ebac10de86842",
+    "research/horizon_history/fit.py": "5c8bdcde255255d6d243d695105d5c97da468723c6277b57d99276568281f063",
+    "research/horizon_history/model.py": "8af93ede8cd8374997ee0077779701f2f9129694a63d2988de56c93d227c2092",
+    "research/horizon_history/pack.py": "5c7a3eb83fa8d10649ae20ad8cd6f959911e16ea78b998d58979f9672ef84848",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+    "research/context_suffix/run.py": "d545953729d0afd200faf3c420c84ed8980539041c285d7045cff8bef5fb7c0e",
+    "research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1"
+  },
+  "parent_weights_sha256": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+  "packed_manifest_sha256": "e2b9cf264e8e865779a96393731a99d9efa4c955c2660b53e73d637c8ae7b19e",
+  "initial_sha256": "f1acbe98c40383571adf76f749bdc48750e947c239b92de51bc3db3f0ff56edf",
+  "protocol_sha256": "33e6e5d8c102a33a53cc822cb0a4c55cbc2a45a589833a05265ebac10de86842"
+}

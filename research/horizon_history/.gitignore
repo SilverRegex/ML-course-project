@@ -1,0 +1,5 @@
+# Regenerate intermediate packs and prediction tables using the frozen protocol.
+/run/packed/*
+!/run/packed/manifest.json
+/run/**/*.parquet
+/run/*.parquet

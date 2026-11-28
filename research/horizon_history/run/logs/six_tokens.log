@@ -1,0 +1,29 @@
+launch: six_tokens 2 2026-11-28T04:35:17.885838+00:00
+audit: {'normalized_head_error': 0.0, 'zero_initial_yards': 0.0, 'window_support': [[0, 14], [1, 15], [2, 16], [3, 17], [4, 18], [5, 19]], 'earlier_token_intervention_yards': 0.03758981078863144, 'opened_projection_gradient_norms': {'query': 0.0011124287266284227, 'key': 0.0009751946781761944, 'value': 0.0308592077344656}}
+frozen features week 1 plays 817
+frozen features week 2 plays 850
+frozen features week 3 plays 904
+frozen features week 4 plays 779
+frozen features week 5 plays 742
+frozen features week 6 plays 793
+frozen features week 7 plays 693
+frozen features week 8 plays 827
+frozen features week 9 plays 711
+frozen features week 10 plays 721
+frozen features week 11 plays 707
+frozen features week 12 plays 853
+frozen features week 13 plays 666
+frozen features week 14 plays 795
+frozen features week 15 plays 791
+frozen features week 16 plays 895
+{'epoch': 1, 'train_rmse_yards': 0.4235987909025766, 'elapsed_s': 1.7907776460051537}
+{'epoch': 2, 'train_rmse_yards': 0.422965799321959, 'elapsed_s': 2.5260145775973797}
+{'epoch': 3, 'train_rmse_yards': 0.4225905996218925, 'elapsed_s': 3.2566861920058727}
+{'epoch': 4, 'train_rmse_yards': 0.4218711457232426, 'elapsed_s': 3.9947068877518177}
+{'epoch': 5, 'train_rmse_yards': 0.42124356529593393, 'elapsed_s': 4.723692685365677}
+{'epoch': 6, 'train_rmse_yards': 0.4201882689146069, 'elapsed_s': 5.425319742411375}
+{'epoch': 7, 'train_rmse_yards': 0.4190130666401292, 'elapsed_s': 6.180665303021669}
+{'epoch': 8, 'train_rmse_yards': 0.4175391953488575, 'elapsed_s': 6.896525502204895}
+frozen features week 17 plays 809
+frozen features week 18 plays 750
+sealed 62758 forecasts; elapsed_s 13.295544900000095

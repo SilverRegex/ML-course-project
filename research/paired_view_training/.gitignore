@@ -1,0 +1,5 @@
+# Retain score receipts; frozen fits regenerate these work products.
+/run/shards/*/points.parquet
+/run/replay/points.parquet
+/run/*/ema.pt
+/run/tmp/

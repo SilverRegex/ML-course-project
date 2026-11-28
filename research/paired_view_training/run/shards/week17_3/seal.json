@@ -1,0 +1,28 @@
+{
+  "protocol": "3ae6393c75462d308877e8b0a496457947e2760d199867136758f4481c7231a7",
+  "code": "db999c2bebb297da7d652c0b60cc779310b0d0bb07f45ca70f740aea05655bcc",
+  "week": 17,
+  "shard": 3,
+  "rows": 7922,
+  "plays": 202,
+  "forwards": {
+    "integrated": 202,
+    "original": 202,
+    "supervised": 202,
+    "consistent": 202
+  },
+  "input_sha256": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+  "fits": {
+    "supervised": "ab994d04402eecab821360a9f51bff3bbbc148cf002367af70e3b3373752b410",
+    "consistent": "b70b129a92aa9938087e50236cefb0b6af3e15fb36e68e3b1e7508180fa9b93f"
+  },
+  "points_sha256": "236ed2db0602d5d71b4677b3940699d648bd2d225d0c14153b866b9d9d6ba8e4",
+  "landlock_abi": 1,
+  "denied": [
+    "data/raw/train/output_2023_w17.csv",
+    "data/raw/train/output_2023_w18.csv",
+    "runtime/objective_transport/forecasts.parquet",
+    "research/role_corridor_energy/means.parquet"
+  ],
+  "seconds": 23.635740723460913
+}

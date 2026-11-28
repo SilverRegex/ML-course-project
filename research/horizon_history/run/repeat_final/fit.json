@@ -1,0 +1,90 @@
+{
+  "launch_sha256": "e0aa1c56c7b8189f2f84527058a19605d0675c3dea4f5dd397272a2c5acc7b5d",
+  "weights_sha256": "e7a71791e56270af5f34cb555ac54cdce261f35a12a0d9a5def4e7aee13f4a39",
+  "parent_tensor_sha256": "7f22c2914dd55acb73f4148207cb385c767fb1df2781a115acf4f3595adb3250",
+  "audit": {
+    "normalized_head_error": 0.0,
+    "zero_initial_yards": 0.0,
+    "window_support": [
+      [
+        0,
+        14
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        17
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        5,
+        19
+      ]
+    ],
+    "earlier_token_intervention_yards": 0.0,
+    "opened_projection_gradient_norms": {
+      "query": 0.0011081390548497438,
+      "key": 0.0006051018717698753,
+      "value": 0.03327881917357445
+    }
+  },
+  "elapsed_s": 11.621476761996746,
+  "ended": "2026-11-28T04:35:29.321337+00:00",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_rmse_yards": 0.42360209141998395,
+      "elapsed_s": 1.4860619716346264
+    },
+    {
+      "epoch": 2,
+      "train_rmse_yards": 0.4229290331558111,
+      "elapsed_s": 2.2059882059693336
+    },
+    {
+      "epoch": 3,
+      "train_rmse_yards": 0.42258473107410033,
+      "elapsed_s": 2.9180260561406612
+    },
+    {
+      "epoch": 4,
+      "train_rmse_yards": 0.4219976529410147,
+      "elapsed_s": 3.6352915205061436
+    },
+    {
+      "epoch": 5,
+      "train_rmse_yards": 0.42154253489104193,
+      "elapsed_s": 4.350016795098782
+    },
+    {
+      "epoch": 6,
+      "train_rmse_yards": 0.42090093198974404,
+      "elapsed_s": 5.0660541243851185
+    },
+    {
+      "epoch": 7,
+      "train_rmse_yards": 0.4202271041619525,
+      "elapsed_s": 5.785993050783873
+    },
+    {
+      "epoch": 8,
+      "train_rmse_yards": 0.4193605404956036,
+      "elapsed_s": 6.550514791160822
+    }
+  ],
+  "updates": 1288,
+  "shuffle_sha256": "e2cea525d482b8ac6cbdcda7bd8e5f852500b019aba447323af845d88e9b97f5",
+  "tracks": 40981,
+  "frames": 498849,
+  "parameters": 44226
+}

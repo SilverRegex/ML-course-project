@@ -1,0 +1,26 @@
+supervised started on GPU 4 (NVIDIA A800-SXM4-80GB); protocol 3ae6393c75462d308877e8b0a496457947e2760d199867136758f4481c7231a7
+Packed week 1/16, 817/12544 plays in 4.2s
+Packed week 2/16, 1667/12544 plays in 7.7s
+Packed week 3/16, 2571/12544 plays in 11.3s
+Packed week 4/16, 3350/12544 plays in 14.5s
+Packed week 5/16, 4092/12544 plays in 17.5s
+Packed week 6/16, 4885/12544 plays in 20.8s
+Packed week 7/16, 5578/12544 plays in 23.6s
+Packed week 8/16, 6405/12544 plays in 26.9s
+Packed week 9/16, 7116/12544 plays in 29.8s
+Packed week 10/16, 7837/12544 plays in 32.8s
+Packed week 11/16, 8544/12544 plays in 35.7s
+Packed week 12/16, 9397/12544 plays in 39.2s
+Packed week 13/16, 10063/12544 plays in 42.0s
+Packed week 14/16, 10858/12544 plays in 45.3s
+Packed week 15/16, 11649/12544 plays in 48.5s
+Packed week 16/16, 12544/12544 plays in 52.2s
+supervised: 49/392 updates, elapsed 54.4s
+supervised: 98/392 updates, elapsed 55.1s
+supervised: 147/392 updates, elapsed 55.8s
+supervised: 196/392 updates, elapsed 56.4s
+supervised: 245/392 updates, elapsed 57.0s
+supervised: 294/392 updates, elapsed 57.7s
+supervised: 343/392 updates, elapsed 58.3s
+supervised: 392/392 updates, elapsed 58.9s
+supervised final EMA sealed: d4e3b69f4904cca21897932b7045fe2a61308fdc8de3d7c1f12c4c4fb6c5c2fb

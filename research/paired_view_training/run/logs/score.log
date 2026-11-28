@@ -1,0 +1,68 @@
+{
+  "rows": 62758,
+  "rmse": {
+    "integrated": 0.47296020204673567,
+    "original": 0.47987312795918663,
+    "supervised": 0.48064800739570335,
+    "consistent": 0.48053682320536595,
+    "pair_original": 0.4706903009891689,
+    "pair_supervised": 0.4714409620692464,
+    "pair_consistent": 0.471431073615202
+  },
+  "pairs": {
+    "consistent_vs_supervised": {
+      "improvement_yards": 0.0001111841903373989,
+      "ci95_low_yards": -9.860773826958075e-05,
+      "ci95_high_yards": 0.0003224350018724685,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 17
+    },
+    "consistent_vs_original": {
+      "improvement_yards": -0.0006636952461793189,
+      "ci95_low_yards": -0.002253145470419898,
+      "ci95_high_yards": 0.0008791805008550478,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 15
+    },
+    "supervised_vs_original": {
+      "improvement_yards": -0.0007748794365167178,
+      "ci95_low_yards": -0.002463109042018462,
+      "ci95_high_yards": 0.0008529488938691376,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 15
+    },
+    "pair_consistent_vs_pair_supervised": {
+      "improvement_yards": 9.88845404442662e-06,
+      "ci95_low_yards": -9.532915889982758e-05,
+      "ci95_high_yards": 0.0001170325137637304,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 15
+    },
+    "pair_consistent_vs_pair_original": {
+      "improvement_yards": -0.0007407726260330594,
+      "ci95_low_yards": -0.001525470438826143,
+      "ci95_high_yards": 4.5592077607377264e-05,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 13
+    },
+    "pair_supervised_vs_pair_original": {
+      "improvement_yards": -0.000750661080077486,
+      "ci95_low_yards": -0.001581432797850417,
+      "ci95_high_yards": 6.713974834580089e-05,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 13
+    }
+  }
+}

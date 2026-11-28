@@ -1,0 +1,16 @@
+Started 798563 on GPU 2 and 798564 on GPU 3 at 2026-11-28T12:35:15+08:00
+2026-11-28T12:35:15+08:00
+2, 0 MiB, 0 %
+3, 0 MiB, 0 %
+==> research/horizon_history/run/logs/six_tokens.log <==
+
+==> research/horizon_history/run/logs/repeat_final.log <==
+2026-11-28T12:35:25+08:00
+2, 2822 MiB, 22 %
+3, 2822 MiB, 23 %
+==> research/horizon_history/run/logs/six_tokens.log <==
+{'epoch': 1, 'train_rmse_yards': 0.4235987909025766, 'elapsed_s': 1.7907776460051537}
+
+==> research/horizon_history/run/logs/repeat_final.log <==
+{'epoch': 2, 'train_rmse_yards': 0.4229290331558111, 'elapsed_s': 2.2059882059693336}
+Both sealed at 2026-11-28T12:35:35+08:00

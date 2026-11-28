@@ -1,0 +1,75 @@
+{
+  "rows": 62758,
+  "games": 32,
+  "rmse_yards": {
+    "role_energy": 0.4729602025336786,
+    "parent": 0.47987313677870236,
+    "repeat_final": 0.48226232654857987,
+    "six_tokens": 0.48320972019472985,
+    "blend_parent": 0.47069030375791043,
+    "blend_repeat_final": 0.4717548561984204,
+    "blend_six_tokens": 0.47196282050052885
+  },
+  "paired": {
+    "six_tokens_vs_repeat_final": {
+      "improvement_yards": -0.0009473936461499854,
+      "ci95_low_yards": -0.0027382764242662033,
+      "ci95_high_yards": 0.0007843383657172661,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 16,
+      "ties": 0
+    },
+    "six_tokens_vs_parent": {
+      "improvement_yards": -0.0033365834160274943,
+      "ci95_low_yards": -0.009168554815010986,
+      "ci95_high_yards": 0.001386568888645452,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 13,
+      "ties": 0
+    },
+    "repeat_final_vs_parent": {
+      "improvement_yards": -0.002389189769877509,
+      "ci95_low_yards": -0.007131529558403065,
+      "ci95_high_yards": 0.001154284804861839,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 11,
+      "ties": 0
+    },
+    "blend_six_tokens_vs_blend_repeat_final": {
+      "improvement_yards": -0.0002079643021084543,
+      "ci95_low_yards": -0.0011412788946670166,
+      "ci95_high_yards": 0.0006797700948124498,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 18,
+      "ties": 0
+    },
+    "blend_six_tokens_vs_blend_parent": {
+      "improvement_yards": -0.0012725167426184125,
+      "ci95_low_yards": -0.0039029223926843994,
+      "ci95_high_yards": 0.0009351022377011103,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 13,
+      "ties": 0
+    },
+    "blend_repeat_final_vs_blend_parent": {
+      "improvement_yards": -0.0010645524405099582,
+      "ci95_low_yards": -0.0031624952399150834,
+      "ci95_high_yards": 0.0005281716861950359,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 12,
+      "ties": 0
+    }
+  }
+}
