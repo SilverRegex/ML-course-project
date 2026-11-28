@@ -1,0 +1,4 @@
+# Restored by hash using fetch.py, or regenerated from the release inputs.
+/seed1.pt
+/raw/**/*.parquet
+/raw/*.parquet

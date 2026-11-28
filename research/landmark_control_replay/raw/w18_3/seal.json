@@ -1,0 +1,47 @@
+{
+  "binding": {
+    "protocol": "30b336e8dbc1d58af4d2b34d84beaf9542facfabdc012d4b6698e58a4dc50ee7",
+    "fetch": "2a80885c9a3e9204cfaec0ba7f743dd6bed3352896b6f1b1c0f996e4b3e81dca",
+    "seed0": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+    "seed1": "a0bed3655d39607daf513aee1a4a1503e69a1c132592f66c343be809bbbcc850",
+    "role": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+    "corridor": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+    "energy": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d",
+    "code": {
+      "research/landmark_control_replay/replay.py": "dd7f9b6f0d74e50c1f230b9c1e288945531fb7917a0eb3d857bd242f840849f6",
+      "research/landmark_control_replay/predictor.py": "fa211d0fad821bf6bcd89e0279a70860861ef056c7cca018c4e8e347154a6531",
+      "research/role_energy_serving/predictor.py": "9d12ccdda00b7eba28a8bc604c6aa995aa489368006fa5cc974e95fdde6b2bb9",
+      "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+      "research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1",
+      "research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626",
+      "research/flight_corridor/features.py": "274eeb13c8e563d7ac8d26fdfcfe0c75866395b1c932839067dc114afc03fe0c",
+      "research/seed_objective_ensemble/replay.py": "2819d483fdccca825603d2b8e26d157a5f6cd8e36dea46565847fd485f3c4d55",
+      "research/episodic_release_adapter/predict.py": "b7b0a5c7d6509f59ee640a353a7dcfaae6890c15f2ee0727ebac2b3e040840d5",
+      "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+      "src/nfl_landmark_dropout.py": "5ac328d22495f3cae39aba577930a4d7dd15a47618b3fd79b1503bc8ca3d1b68",
+      "src/nfl_role_decomposition.py": "a5dfc0111829673e4b499900e99c1b394ec0f408f72c44ea3570a1c6d8de3c4e"
+    }
+  },
+  "week": 18,
+  "shard": 3,
+  "points": "12371f108126a59a0f1d180c87c95695df7dc9bd6119b006c59d5cdfda549223",
+  "input_sha256": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+  "landlock": 1,
+  "denied": [
+    "data/raw/train/output_2023_w17.csv",
+    "data/raw/train/output_2023_w18.csv",
+    "data/cache/sequences.pkl",
+    "runtime/landmark_dropout/monitor/final/comparison/forecasts.parquet",
+    "runtime/landmark_dropout/monitor/final/comparison/result.json",
+    "runtime/objective_transport/forecasts.parquet",
+    "research/role_corridor_energy/means.parquet",
+    "runtime/persistent_motion_modes/source_bound/points.parquet"
+  ],
+  "rows": 7204,
+  "plays": 187,
+  "calls": [
+    187,
+    187,
+    187
+  ]
+}

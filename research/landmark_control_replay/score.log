@@ -1,0 +1,72 @@
+{
+  "scores": {
+    "rows": 62758,
+    "rmse": {
+      "candidate": 0.4693532645212786,
+      "original": 0.4706903009891689,
+      "persistent": 0.4703180383599708,
+      "gaussian_pair": 0.47621926140029147,
+      "seed0": 0.47987312795918663,
+      "seed1": 0.4778856187551283,
+      "integrated": 0.47296020204673567
+    },
+    "pairs": {
+      "candidate_vs_original": {
+        "improvement_yards": 0.0013370364678902957,
+        "ci95_low_yards": -0.0007279033379739647,
+        "ci95_high_yards": 0.0035277204563527466,
+        "game_clusters": 32,
+        "resamples": 2000,
+        "seed": 0,
+        "wins": 20
+      },
+      "candidate_vs_persistent": {
+        "improvement_yards": 0.0009647738386922011,
+        "ci95_low_yards": -0.002482215044795846,
+        "ci95_high_yards": 0.004745861222851977,
+        "game_clusters": 32,
+        "resamples": 2000,
+        "seed": 0,
+        "wins": 15
+      }
+    }
+  },
+  "parity": {
+    "seed0": {
+      "max_coordinate_delta": 1.4210854715202004e-14,
+      "export_rmse": 0.4798731279591866,
+      "replay_rmse": 0.47987312795918663,
+      "pooled_rmse_delta": 5.551115123125783e-17
+    },
+    "seed1": {
+      "max_coordinate_delta": 1.4210854715202004e-14,
+      "export_rmse": 0.4778856187551283,
+      "replay_rmse": 0.4778856187551283,
+      "pooled_rmse_delta": 0.0
+    },
+    "integrated": {
+      "max_coordinate_delta": 1.0061562800700585e-06,
+      "export_rmse": 0.4729602025336786,
+      "replay_rmse": 0.47296020204673567,
+      "pooled_rmse_delta": 4.86942930422174e-10
+    },
+    "gaussian_pair": {
+      "max_coordinate_delta": 1.4210854715202004e-14,
+      "export_rmse": 0.47621926140029147,
+      "replay_rmse": 0.47621926140029147,
+      "pooled_rmse_delta": 0.0
+    },
+    "original": {
+      "max_coordinate_delta": 5.030781400350293e-07,
+      "export_rmse": 0.4706903013433474,
+      "replay_rmse": 0.4706903009891689,
+      "pooled_rmse_delta": 3.541784643346091e-10
+    },
+    "candidate": {
+      "max_coordinate_delta": 5.030781400350293e-07,
+      "export_rmse": 0.46935326486730256,
+      "replay_rmse": 0.4693532645212786,
+      "pooled_rmse_delta": 3.4602393172988855e-10
+    }
+  }
+}

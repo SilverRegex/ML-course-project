@@ -1,0 +1,29 @@
+{
+  "host": "nb-1501429561391958784-bwprxfytpdz4",
+  "release_commit": "ae79a5540dbbd76980c88cb85852282aaf52bb85",
+  "upstream_start": "ed40569f8237acbe809de7a23a8827321c0edf5763d9e4b72089b6b2423b21de",
+  "acceptance": "70e16029ef807089e956e4cd8f8545f49e680caaf2357e92f27e509e67cada12",
+  "remote_paths": [
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/landmark-dropout-ae79a5540dbb/out/neural/landmark_dropout/replay/full/landmark_continuous_seed0/final.pt",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/landmark-dropout-ae79a5540dbb/out/neural/landmark_dropout/replay/full/landmark_continuous_seed1/final.pt"
+  ],
+  "remote_checkpoint_sha256": [
+    "ac1c1f56d193d68c306802651b3dc22a1d8787ca5c16007b808c551648bef57a",
+    "a0bed3655d39607daf513aee1a4a1503e69a1c132592f66c343be809bbbcc850"
+  ],
+  "fetched": "seed1",
+  "downloaded_bytes": 20142142,
+  "local_seed1": "a0bed3655d39607daf513aee1a4a1503e69a1c132592f66c343be809bbbcc850",
+  "local_seed0": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+  "seed0_remote_state": {
+    "tensors": 154,
+    "state_sha256": "e555e37b05df0f4cd87084a1cf4a43baccfb10a169a31a065aeb446f0f0453a9",
+    "normalization": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf"
+  },
+  "seed0_local_state": {
+    "tensors": 154,
+    "state_sha256": "e555e37b05df0f4cd87084a1cf4a43baccfb10a169a31a065aeb446f0f0453a9",
+    "normalization": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf"
+  },
+  "fetch_code": "8064c30a3226e41b16697cfd2a2664e704070c28fb0b01e493d60d2bc1250493"
+}
