@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-28T05:05:33.975114+00:00",
+  "pid": 883597,
+  "training_launch": "20d47d06c14040b4e66000a185512a7b3e4109d6abab39db921c6032bd552604",
+  "sources": {
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/lagged_player_history/campaign.py": "e5e156b113dcfad27af9f01dd78ce8838a424cdd93a844074159f90e13f63dda",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/lagged_player_history/after_fit.py": "0f2188c496837f227480e7f0bf6731680168b9804754e09bf509632aa5953982",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/lagged_player_history/score.py": "138619dd7ece94937a68a6f4c5d7464d38f0e85e294d29db42ad0e1c6509888e",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/lagged_player_history/replay.py": "348f57a80b51cfeb71db32d2b0fe2302c6964c9e8432d5b94ceccd8ac74747fd",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/context_suffix/run.py": "d545953729d0afd200faf3c420c84ed8980539041c285d7045cff8bef5fb7c0e",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/path_responsibility/prepare.py": "88799adfe2ddaa7b3c8ab96ef7c0cdf763710b72f65d4981136dc068f84e92db",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/role_priority/diagnostics_routing.py": "cb7c671ce874d952082b7d6ff9f43e77ff526dc310bf656371d9b8144aeb53d8",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626"
+  },
+  "raw_input_audit": "c302a826a6db8c980dabf85f54bfe55a5003452156fa1dc5238f54a4d9a97ecb",
+  "cpu_affinity": "48-63",
+  "device": "CPU",
+  "actions": [
+    "replay.py seal",
+    "score.py"
+  ],
+  "retries": 0
+}
