@@ -197,6 +197,9 @@ def make_model(name, hidden_dim=128, **controls):
     if name == 'discovery_role_decomposition':
         from nfl_role_decomposition import RoleDecompositionModel
         return RoleDecompositionModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_motion_frame':
+        from nfl_motion_frame import MotionFrameModel
+        return MotionFrameModel(hidden_dim=hidden_dim, **controls)
     if name == 'discovery_route_clock':
         from nfl_route_clock import RouteClockModel
         return RouteClockModel(hidden_dim=hidden_dim, **controls)
@@ -353,7 +356,7 @@ def main():
                                           'discovery_relations', 'discovery_geometry', 'discovery_generative',
                                           'discovery_path', 'discovery_intent', 'discovery_history',
                                           'discovery_receiver_response', 'discovery_champion_proxy',
-                                          'discovery_role_decomposition', 'discovery_pass_frame', 'discovery_scene_risk', 'discovery_motion_goal', 'discovery_release_clock', 'discovery_temporal_sharing', 'discovery_landmark_dropout', 'discovery_route_clock'], required=True)
+                                          'discovery_role_decomposition', 'discovery_pass_frame', 'discovery_scene_risk', 'discovery_motion_goal', 'discovery_release_clock', 'discovery_temporal_sharing', 'discovery_landmark_dropout', 'discovery_route_clock', 'discovery_motion_frame'], required=True)
     parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
     parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
     parser.add_argument('--epochs', type=int, default=120)
@@ -611,6 +614,9 @@ def main():
             stream.write(json.dumps({'event': 'resume', 'completed_pass': completed_pass,
                                      'restored_rng': True, 'cuda_visible_devices': os.environ.get('CUDA_VISIBLE_DEVICES'),
                                      'at_utc': datetime.now(timezone.utc).isoformat()}) + '\n')
+    # Source dataset standardized its auxiliary labels using these four same values.
+    motion_frame_scales = (torch.tensor(train_data.auxiliary_std, dtype=torch.float32, device=device)
+                           if args.model == 'discovery_motion_frame' else None)
     started = time.monotonic()
     for epoch in range(completed_pass + 1, args.epochs + 1):
         set_training_pass(train_data, epoch, true_release_after_pass)
@@ -623,6 +629,8 @@ def main():
         scaler = pass_grad_scaler(args.optimizer, device, args.precision, muon_scaler)
         for batch in train_loader:
             data = {key: value.to(device, non_blocking=True) for key, value in batch.items()}
+            if motion_frame_scales is not None:
+                data['auxiliary_std'] = motion_frame_scales
             optimizer.zero_grad(set_to_none=True)
             # Local transport RNG is reproducible by experiment/pass/batch.
             noise_generator = (torch.Generator(device='cpu').manual_seed(
