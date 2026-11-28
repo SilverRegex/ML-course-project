@@ -18,7 +18,7 @@ from research.persistent_motion_modes.model import MotionLaw,mean_path,log_likel
 from research.tail_expectation.study import World,KEYS,INPUTS
 from research.energy_seed_mean import evaluate as stats
 from research.trajectory_verification import verify as audit
-sha,read,dump,check=stats.sha,stats.read,stats.dump
+sha,read,dump,check=stats.sha,stats.read,stats.dump,stats.check
 PROTO='6c32e9d04f0897ad0d94758716039dedf04877e258ced45ae7117a1c2df74171';ARMS=('persistent','independent','point');REF='a295a3b87514472cefb42855a58a21281d817b34a15865930f0cc1bf23731f60'
 
 
