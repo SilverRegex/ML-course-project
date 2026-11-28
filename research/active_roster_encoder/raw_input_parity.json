@@ -1,0 +1,17 @@
+{
+  "validation_plays": 1559,
+  "games": 32,
+  "real_rows": 19037,
+  "total_player_slots": 34298,
+  "minimum_active": 7,
+  "maximum_active": 14,
+  "maximum_absolute_normalized_feature_difference": {
+    "dynamic": 0.0,
+    "static": 0.0
+  },
+  "player_masks_equal": true,
+  "raw_inputs": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2"
+  }
+}

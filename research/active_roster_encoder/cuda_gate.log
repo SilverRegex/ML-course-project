@@ -1,0 +1,8 @@
+cuda_gate active_roster_padded_seed0 pid 794993 gpu 0
+cuda_gate active_roster_packed_seed0 pid 794994 gpu 1
+cuda_gate active_roster_packed_seed0 verified 3.389443961837927
+cuda_gate active_roster_packed_seed1 pid 795976 gpu 1
+cuda_gate active_roster_padded_seed0 verified 3.3898847835912225
+cuda_gate active_roster_padded_seed1 pid 795979 gpu 0
+cuda_gate active_roster_packed_seed1 verified 3.292897800433406
+cuda_gate active_roster_padded_seed1 verified 3.2934571033357622

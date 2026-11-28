@@ -1,0 +1,6 @@
+/local/
+# Live append-only monitor and launch logs stay in the workspace; fixed receipts are tracked.
+/full.log
+/monitor.log
+/monitor.jsonl
+/update_counts.log

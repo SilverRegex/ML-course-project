@@ -1,0 +1,232 @@
+{
+  "protocol_sha256": "d7397baca3b42f1eea2cde66916ce95632be7cf6e8f4cf7357f407186be7d77b",
+  "plan_sha256": "2c3ef9eb922b344b01605b91efccb267531fbfdc5a259bc570c3022b07c70b30",
+  "sources": {
+    "scripts/train_leading.py": "45bc8352c2009d4482f42a7536a6f64e19d920d76d8a7fe62738fcb41b92bf75",
+    "scripts/train_champion_reference.py": "4cf3abbf67c4d6160eb181136af6a03610ab7b2a9616c2e0289ecee083ddd642",
+    "scripts/evaluate_discovery_final.py": "38464a545cda1da623eba92a16dcd30d2fdd750209f514efedad8a8dd325630d",
+    "scripts/fit_leading_normalization.py": "228f3bb50940bb0a6f74829922a5ef7e6e8e5098451558ee0ab05b608f1f2cf9",
+    "src/nfl_leading_dataset.py": "48091f59d93f122db8189b39e7caa3e1bd290b54258b0b04b78c93fbba97cce2",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+    "research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1",
+    "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+    "research/active_roster_encoder/cpu_gate.py": "9fc355e83f0605bd82c15b4028e727f2b46a9033a48c448e69122249dc230305",
+    "research/active_roster_encoder/model.py": "4d2972580fbd7eb6cd8d64463ed0540d4b34bad912d073f5a6ee296231501d5b"
+  },
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "normalization_contract_sha256": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "raw_labels": {
+    "output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983"
+  },
+  "backend": "cpu",
+  "threads": 3,
+  "torch_version": "2.6.0+cu124",
+  "seconds": 31.134039275348186,
+  "jobs": [
+    {
+      "seed": 0,
+      "layout": "padded",
+      "parameters": 5005452,
+      "initial_state": "2771c0f18a2f94a26165bd06a3322c4caeaae92a6a32139411cbdbf37dc22b77",
+      "final_ema_state": "ba118f026c8e7b8f540dd63e38edd46e6e96a498f758591ce53e839a92b11646",
+      "augmentation_sha256": "cb4aec8098d1b5cfb237e033e3821a604ec6631143cfe430e1b82a4336a40870",
+      "real_player_rows_by_batch": [
+        791,
+        789,
+        782,
+        798
+      ],
+      "physical_slots_per_batch": 1408,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "fixed_pass": 2,
+      "optimizer_updates": 4,
+      "ema_updates": 4,
+      "losses": [
+        {
+          "loss": 1.0166051387786865,
+          "position_loss": 1.1678407192230225,
+          "motion_loss": 0.9787961840629578
+        },
+        {
+          "loss": 0.9814882278442383,
+          "position_loss": 0.9729565978050232,
+          "motion_loss": 0.9836211800575256
+        },
+        {
+          "loss": 0.9529449343681335,
+          "position_loss": 0.8123548626899719,
+          "motion_loss": 0.9880924820899963
+        },
+        {
+          "loss": 1.0453178882598877,
+          "position_loss": 1.8107776641845703,
+          "motion_loss": 0.853952944278717
+        }
+      ],
+      "pass_ema_rmse_yards": [
+        3.3909876803164942,
+        3.3898779100987846
+      ],
+      "raw_key_rows": 1205,
+      "raw_key_rmse_yards": 3.3898779100987846,
+      "raw_input_rmse_yards": 3.389877910098785,
+      "max_raw_input_coordinate_difference_yards": 1.4210854715202004e-14,
+      "predictions_sha256": "8272551f9d41da52d24a3a976a10503e0cd4c62e8f2899909b02a08ff0f20a2c"
+    },
+    {
+      "seed": 0,
+      "layout": "packed",
+      "parameters": 5005452,
+      "initial_state": "2771c0f18a2f94a26165bd06a3322c4caeaae92a6a32139411cbdbf37dc22b77",
+      "final_ema_state": "cda49df5fe43cad41dbf2631de07d1eb9f00951145185f9c321f04636016d237",
+      "augmentation_sha256": "cb4aec8098d1b5cfb237e033e3821a604ec6631143cfe430e1b82a4336a40870",
+      "real_player_rows_by_batch": [
+        791,
+        789,
+        782,
+        798
+      ],
+      "physical_slots_per_batch": 1408,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "fixed_pass": 2,
+      "optimizer_updates": 4,
+      "ema_updates": 4,
+      "losses": [
+        {
+          "loss": 0.8989454507827759,
+          "position_loss": 0.9407142400741577,
+          "motion_loss": 0.8885032534599304
+        },
+        {
+          "loss": 0.8796526789665222,
+          "position_loss": 0.7902290225028992,
+          "motion_loss": 0.902008593082428
+        },
+        {
+          "loss": 0.8716050982475281,
+          "position_loss": 0.6704140901565552,
+          "motion_loss": 0.9219028949737549
+        },
+        {
+          "loss": 0.9200359582901001,
+          "position_loss": 1.4907774925231934,
+          "motion_loss": 0.7773506045341492
+        }
+      ],
+      "pass_ema_rmse_yards": [
+        3.3908756758282372,
+        3.3894368175872867
+      ],
+      "raw_key_rows": 1205,
+      "raw_key_rmse_yards": 3.389436817587286,
+      "raw_input_rmse_yards": 3.389436817587286,
+      "max_raw_input_coordinate_difference_yards": 1.4210854715202004e-14,
+      "predictions_sha256": "79c7eee5cc54e4c6761ece18ddb659e519145fc7a84a383733d097a618649e0f"
+    },
+    {
+      "seed": 1,
+      "layout": "padded",
+      "parameters": 5005452,
+      "initial_state": "a466e8ddbb97e033da93d2c25334ff1703ce4a1b7015076760d3e1f3b4b5abc8",
+      "final_ema_state": "4a75c3f62518c8da2756ad301344f9bedb76c700f982e0b4cf6d9994f40d2096",
+      "augmentation_sha256": "fad6589a31c1d3b201f29183b2e95e5a718a2e96d8a5f49e10d4f715e6bf5eef",
+      "real_player_rows_by_batch": [
+        796,
+        784,
+        796,
+        784
+      ],
+      "physical_slots_per_batch": 1408,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "fixed_pass": 2,
+      "optimizer_updates": 4,
+      "ema_updates": 4,
+      "losses": [
+        {
+          "loss": 1.0096056461334229,
+          "position_loss": 1.0873340368270874,
+          "motion_loss": 0.9901735186576843
+        },
+        {
+          "loss": 0.8286826014518738,
+          "position_loss": 0.748601496219635,
+          "motion_loss": 0.8487029075622559
+        },
+        {
+          "loss": 0.7746016383171082,
+          "position_loss": 0.7574977278709412,
+          "motion_loss": 0.7788775563240051
+        },
+        {
+          "loss": 0.9435370564460754,
+          "position_loss": 0.9451258182525635,
+          "motion_loss": 0.9431398510932922
+        }
+      ],
+      "pass_ema_rmse_yards": [
+        3.290952671188269,
+        3.293468176764308
+      ],
+      "raw_key_rows": 1205,
+      "raw_key_rmse_yards": 3.2934681767643084,
+      "raw_input_rmse_yards": 3.293468176764308,
+      "max_raw_input_coordinate_difference_yards": 1.4210854715202004e-14,
+      "predictions_sha256": "217da5705e21154eb325f87493b96167fc9451ab7010068db477a8b433b3250c"
+    },
+    {
+      "seed": 1,
+      "layout": "packed",
+      "parameters": 5005452,
+      "initial_state": "a466e8ddbb97e033da93d2c25334ff1703ce4a1b7015076760d3e1f3b4b5abc8",
+      "final_ema_state": "c261f6e520dd2b44393d0da8f31726b8a63c8824fb628d16e9a20a1f9cc736d7",
+      "augmentation_sha256": "fad6589a31c1d3b201f29183b2e95e5a718a2e96d8a5f49e10d4f715e6bf5eef",
+      "real_player_rows_by_batch": [
+        796,
+        784,
+        796,
+        784
+      ],
+      "physical_slots_per_batch": 1408,
+      "training_plays": 128,
+      "validation_plays": 32,
+      "fixed_pass": 2,
+      "optimizer_updates": 4,
+      "ema_updates": 4,
+      "losses": [
+        {
+          "loss": 0.9619390368461609,
+          "position_loss": 0.9835450649261475,
+          "motion_loss": 0.9565375447273254
+        },
+        {
+          "loss": 0.7847777605056763,
+          "position_loss": 0.6630796194076538,
+          "motion_loss": 0.8152022957801819
+        },
+        {
+          "loss": 0.751297116279602,
+          "position_loss": 0.6915281414985657,
+          "motion_loss": 0.7662393450737
+        },
+        {
+          "loss": 0.9005370140075684,
+          "position_loss": 0.8497455716133118,
+          "motion_loss": 0.9132348299026489
+        }
+      ],
+      "pass_ema_rmse_yards": [
+        3.29070677277132,
+        3.292908705319097
+      ],
+      "raw_key_rows": 1205,
+      "raw_key_rmse_yards": 3.292908705319097,
+      "raw_input_rmse_yards": 3.2929087053190975,
+      "max_raw_input_coordinate_difference_yards": 1.4210854715202004e-14,
+      "predictions_sha256": "5c7ca9a08302888704ae3aeb337a8b71ed3c7e7bfbc634625148ee1798eeaef2"
+    }
+  ]
+}

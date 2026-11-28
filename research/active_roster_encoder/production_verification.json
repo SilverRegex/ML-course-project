@@ -1,0 +1,20 @@
+{
+  "source_ema_sha256": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+  "epoch": 120,
+  "seed": 0,
+  "dtype": "float32",
+  "backend": "cpu",
+  "plays": 32,
+  "real_player_rows": 394,
+  "total_slots": 704,
+  "output_frames_per_real_player": 48,
+  "max_normalized_active_difference": {
+    "mean": 1.9073486328125e-06,
+    "raw_variance": 1.1444091796875e-05,
+    "auxiliary_mean": 2.86102294921875e-06,
+    "auxiliary_raw_variance": 4.76837158203125e-06
+  },
+  "original_rows": 1205,
+  "max_rescored_rmse_difference_yards": 8.881784197001252e-16,
+  "gate_receipt_sha256": "872bc0a95a8f02feb21cf6a56fbe22465a3ef633d1abafb5e793fb987e818756"
+}
