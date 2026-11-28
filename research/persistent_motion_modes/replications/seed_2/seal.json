@@ -1,0 +1,85 @@
+{
+  "points": "0732b9ea5acee0c763c139c0c7c8b10649d4f97d33b8972c647c39869d354ba9",
+  "laws": "29015795a728cc335d01bf2e8d7550f6852634b3786c403a4628d613d5a36a5a",
+  "protocol": "6c32e9d04f0897ad0d94758716039dedf04877e258ced45ae7117a1c2df74171",
+  "sources": {
+    "research/persistent_motion_modes/model.py": "0e8666dfc07b71ccf8d4ac8a6e06109d341e2b1e9a0e5c48e3684a87800f4b6f",
+    "research/persistent_motion_modes/study.py": "547a4d8b54af58f447bad1aae55b12d42834f0024c4ff73e500b357a7f0ce7d6",
+    "research/tail_expectation/study.py": "9eb8042eed67fd99d57e3bf12c0311859b7ed37ad54d2f6897b10b57fb7dd711"
+  },
+  "fits": {
+    "persistent": {
+      "arm": "persistent",
+      "protocol": "6c32e9d04f0897ad0d94758716039dedf04877e258ced45ae7117a1c2df74171",
+      "source": {
+        "research/persistent_motion_modes/model.py": "0e8666dfc07b71ccf8d4ac8a6e06109d341e2b1e9a0e5c48e3684a87800f4b6f",
+        "research/persistent_motion_modes/study.py": "547a4d8b54af58f447bad1aae55b12d42834f0024c4ff73e500b357a7f0ce7d6",
+        "research/tail_expectation/study.py": "9eb8042eed67fd99d57e3bf12c0311859b7ed37ad54d2f6897b10b57fb7dd711"
+      },
+      "checkpoint": "cc7b92928133a7e8e6ced5ee0d77749ad2c81aac566089193fa67bf676dadc6d",
+      "train_inputs": "82d1ef01208ec147c3641b93101b9f3e51ba1c86a6d5a42635db0c483dbf3463",
+      "initial": "31e9c9f8ce61d60644273272a6c697eb0710c68526adb22356be350e2436beff",
+      "order_sha256": "7e099e9d20eae12f6f655bda0ce93de46533ea72f74326ee3b23d1bc2613e28c",
+      "updates": 1176,
+      "rows_per_pass": 498849,
+      "passes": [
+        -1.6341842274254494,
+        -1.6428262499389132,
+        -1.645566843343913,
+        -1.647175736196104,
+        -1.6484736111687204,
+        -1.6497563515492888
+      ],
+      "seconds": 14.699187688529491
+    },
+    "independent": {
+      "arm": "independent",
+      "protocol": "6c32e9d04f0897ad0d94758716039dedf04877e258ced45ae7117a1c2df74171",
+      "source": {
+        "research/persistent_motion_modes/model.py": "0e8666dfc07b71ccf8d4ac8a6e06109d341e2b1e9a0e5c48e3684a87800f4b6f",
+        "research/persistent_motion_modes/study.py": "547a4d8b54af58f447bad1aae55b12d42834f0024c4ff73e500b357a7f0ce7d6",
+        "research/tail_expectation/study.py": "9eb8042eed67fd99d57e3bf12c0311859b7ed37ad54d2f6897b10b57fb7dd711"
+      },
+      "checkpoint": "4a21ebfc34bb141cf03f4ec2d1d1e9b7b11c4a76aaca0c4d2be3236c5291aa0a",
+      "train_inputs": "82d1ef01208ec147c3641b93101b9f3e51ba1c86a6d5a42635db0c483dbf3463",
+      "initial": "31e9c9f8ce61d60644273272a6c697eb0710c68526adb22356be350e2436beff",
+      "order_sha256": "7e099e9d20eae12f6f655bda0ce93de46533ea72f74326ee3b23d1bc2613e28c",
+      "updates": 1176,
+      "rows_per_pass": 498849,
+      "passes": [
+        -1.5929307110462765,
+        -1.602933458809787,
+        -1.6035692630339928,
+        -1.6043923831771112,
+        -1.6051366519958616,
+        -1.6061098833249552
+      ],
+      "seconds": 5.12530193477869
+    },
+    "point": {
+      "arm": "point",
+      "protocol": "6c32e9d04f0897ad0d94758716039dedf04877e258ced45ae7117a1c2df74171",
+      "source": {
+        "research/persistent_motion_modes/model.py": "0e8666dfc07b71ccf8d4ac8a6e06109d341e2b1e9a0e5c48e3684a87800f4b6f",
+        "research/persistent_motion_modes/study.py": "547a4d8b54af58f447bad1aae55b12d42834f0024c4ff73e500b357a7f0ce7d6",
+        "research/tail_expectation/study.py": "9eb8042eed67fd99d57e3bf12c0311859b7ed37ad54d2f6897b10b57fb7dd711"
+      },
+      "checkpoint": "8eda32b8b1d34c61e4c3c949884fb40e1c0a8d7e789b5c78d8b87a7a2864b56a",
+      "train_inputs": "82d1ef01208ec147c3641b93101b9f3e51ba1c86a6d5a42635db0c483dbf3463",
+      "initial": "31e9c9f8ce61d60644273272a6c697eb0710c68526adb22356be350e2436beff",
+      "order_sha256": "7e099e9d20eae12f6f655bda0ce93de46533ea72f74326ee3b23d1bc2613e28c",
+      "updates": 1176,
+      "rows_per_pass": 498849,
+      "passes": [
+        0.18280214998469674,
+        0.18200847193545092,
+        0.1813465028525732,
+        0.1805489160480462,
+        0.17912723129244523,
+        0.17688583090568952
+      ],
+      "seconds": 4.4908534325659275
+    }
+  },
+  "dev_inputs": "cefc010d2da7bfc693f4c6964f64e90601a328eddc21e122610f63083fcced07"
+}

@@ -1,0 +1,19 @@
+{
+  "seed": 2,
+  "split": "validation",
+  "plays": 1559,
+  "tracks": 5038,
+  "rows": 62758,
+  "arrays": {
+    "keys": "f53693d20e7c405c7adf244de8e8d3fc097eaf0afe24d8bb7bbd4456c044bca3",
+    "features": "812e921c4d072749b439bc5fd4dcd7320577f21f57b251d579fc24efe0026f5c",
+    "h": "675384b7ca144d1c1d4c6e9b5fcc730fcb85679a22c9f61b6bafa632ca19c4ed",
+    "sign": "0f0c2533825eb565c3476d404d5c4872cd5e2a2c8141feff5cabce6395856ce7",
+    "pi": "179a790911917518326b666a6a1c5e1720a808328818ad18f7426f54cdb27848",
+    "values": "86c8f08af43be632d14d3d701e75568d27af51d4ac6f27988ac7eb19265df922"
+  },
+  "raw": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2"
+  }
+}

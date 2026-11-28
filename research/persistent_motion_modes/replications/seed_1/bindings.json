@@ -1,0 +1,18 @@
+{
+  "seed": 1,
+  "protocol": "dd5edd0839658a4f4209fce36f31507197b1e85464fe2b05f00d8cc645d244ea",
+  "source": "0e7a08418c0715dd93b909066434b06eb8022c6e96cacbd2ab37c914b2658acd",
+  "fit_code": {
+    "research/persistent_motion_modes/model.py": "0e8666dfc07b71ccf8d4ac8a6e06109d341e2b1e9a0e5c48e3684a87800f4b6f",
+    "research/persistent_motion_modes/study.py": "547a4d8b54af58f447bad1aae55b12d42834f0024c4ff73e500b357a7f0ce7d6",
+    "research/tail_expectation/study.py": "9eb8042eed67fd99d57e3bf12c0311859b7ed37ad54d2f6897b10b57fb7dd711"
+  },
+  "parent_coordinate_max_difference": 0.0,
+  "role": "c689301d0c5b6d8dce004582ca7247c8a0fe0dfc681898a712f9fcc102773f70",
+  "energy": "5eea5a076ca120f32788def4a47446e26d8df2dbe3951420a882909d80c3bba9",
+  "corridor": "7822e862dd828eba3dfad12c9777fd3dc3141f51c2ff15c5e1d503cb84e91d62",
+  "training": "d0f08777b943b66fd71adb71ecc65a3f756befe9725ff6582d92d35f25a5c5e8",
+  "validation": "14403a7187479b5330160954040b025cf264793f79a381b905e76020ec46313e",
+  "parent_forecast": "1015a9961b84197b1d8e009eef6a0584ae3fa13bbcc8283eb5cb9935e628e59d",
+  "seal": "f1761fde3fc1618a07c1deeb57a4f21434cb4360b298f19c6b6719b854fd8be5"
+}

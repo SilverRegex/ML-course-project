@@ -1,0 +1,10 @@
+{
+  "study": "persistent_motion_modes_seed_1",
+  "result_sha256": "8ee1dfea804b7bd6e9c44084a5c461a504fe2698e10429ac665753895b94046c",
+  "keys": 62758,
+  "plays": 1559,
+  "games": 32,
+  "paired_intervals": 30,
+  "max_score_difference_yards": 3.3046482217358175e-16,
+  "max_game_sse_difference_yards2": 4.547473508864641e-13
+}
