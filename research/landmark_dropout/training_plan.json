@@ -1,0 +1,76 @@
+{
+  "jobs": [
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "landmark_intermittent_seed0",
+      "model": "discovery_landmark_dropout",
+      "loss": "discovery",
+      "controls": {
+        "landmarks": "intermittent"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "landmark_continuous_seed0",
+      "model": "discovery_landmark_dropout",
+      "loss": "discovery",
+      "controls": {
+        "landmarks": "continuous"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 1,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "landmark_intermittent_seed1",
+      "model": "discovery_landmark_dropout",
+      "loss": "discovery",
+      "controls": {
+        "landmarks": "intermittent"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 1,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "landmark_continuous_seed1",
+      "model": "discovery_landmark_dropout",
+      "loss": "discovery",
+      "controls": {
+        "landmarks": "continuous"
+      }
+    }
+  ]
+}
