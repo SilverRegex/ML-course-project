@@ -1,0 +1,8 @@
+{
+  "comparison/result.json": "bae6eb7a40b79c8c189f0fdc6d4369edd9c9fb89faa27f2674f969b5157bfd72",
+  "comparison/games.csv": "98d29368fea1dfda71747f4f87c7ab27db8413c5c59490675c6f993faaa74f96",
+  "comparison/seal.json": "0e5e5f122892b4f43f009a936e51b928e6da35bcc9568c9b093f5ef6d2e296a6",
+  "comparison/forecasts.parquet": "59f1548e53e2fe3f726c6232b85e52a07df7fd5fee7d39ebc80f5192c92f9c00",
+  "full_acceptance.json": "f9e7a06a1005a744f5f6917015446c69712d92b67deee022b680943458e9d90c",
+  "preflight_acceptance.json": "e74f5801d6cf5705ae069c9fe899fe9735166854dd1ec17d3bf69aa241d58447"
+}
