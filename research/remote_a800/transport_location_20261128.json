@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-28T04:21:13.666643+00:00",
+  "local_duplicate": "runtime/remote_a800/neural-env.tar.gz",
+  "retained_host": "t_a800",
+  "retained_archive": "/AIRvePFS/dair/zcy-data/nfl-trajectory/delivery/neural-env.tar.gz",
+  "verified_bytes": 3413804073,
+  "local_sha256": "1eb131d742d2699ae61c1b74c9a3955ee4232e6017e22a5e970c0d4fb2532b53",
+  "remote_sha256": "1eb131d742d2699ae61c1b74c9a3955ee4232e6017e22a5e970c0d4fb2532b53",
+  "free_bytes_before": 328503296,
+  "free_bytes_after": 3741446144,
+  "restore": "Copy the retained archive back to the original ignored local path if needed; compare SHA-256 against research/remote_a800/environment_archive_manifest.json before use. Installed environments, training data, model weights, Git history and experiment artifacts were not moved."
+}
