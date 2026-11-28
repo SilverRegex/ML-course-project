@@ -12,6 +12,8 @@ KEY = ['game_id','play_id','nfl_id','frame_id']
 SCENE = 'scene_relative_risk'
 GOAL = 'motion_goal_factorization'
 PEER = 'defender_peer_distillation'
+CLOCK = 'release_clock_alignment'
+FAMILIES = {SCENE: ('scene', ('ordinary','split')), GOAL: ('goal', ('direct','residual')), CLOCK: ('clock', ('origin','release'))}
 
 def sha(path):
     with path.open('rb') as stream: return hashlib.file_digest(stream,'sha256').hexdigest()
@@ -24,11 +26,11 @@ def xy(frame,name): return frame[[name+'_x',name+'_y']].to_numpy(np.float64)
 
 def predictions(study):
     base=ROOT/'runtime'/study
-    if study in (SCENE,GOAL):
+    if study in FAMILIES:
         run=base/'monitor/final'; out=run/'comparison'; hashes=read(run/'hashes.json'); receipt=read(out/'seal.json'); status=read(base/'monitor/status.json')
         check(status['stage']=='complete' and status['files']==hashes and all(sha(run/k)==v for k,v in hashes.items()),'Incomplete or changed remote artifacts')
         check(receipt['acceptance']==sha(run/'full_acceptance.json') and receipt['forecasts']==sha(out/'forecasts.parquet'),'Prediction seal mismatch')
-        frame=pd.read_parquet(out/'forecasts.parquet'); r=read(out/'result.json'); ev=read(run/'full_acceptance.json'); start=read(ROOT/'research'/study/'verified_start.json')['start'];prefix,groups=('scene',('ordinary','split')) if study==SCENE else ('goal',('direct','residual'))
+        frame=pd.read_parquet(out/'forecasts.parquet'); r=read(out/'result.json'); ev=read(run/'full_acceptance.json'); start=read(ROOT/'research'/study/'verified_start.json')['start'];prefix,groups=FAMILIES[study]
         gp=ROOT/'runtime/discovery_final_bound/replays/champion_gaussian/final_predictions.parquet'; check(sha(gp)==receipt['gaussian'],'Wrong Gaussian reference');g=pd.read_parquet(gp).sort_values(KEY,ignore_index=True);check(frame[KEY].equals(g[KEY]),'Reference keys differ'); g=xy(g,'pred')
         for group in groups:
             seeds=[]
@@ -64,4 +66,4 @@ def verify(study):
     check(max(errs)<1e-11 and max_game<1e-8,'Score or interval differs');return dict(study=study,result_sha256=digest,keys=62758,plays=1559,games=32,paired_intervals=nci,max_score_difference_yards=float(max(errs)),max_game_sse_difference_yards2=max_game)
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('study',choices=(SCENE,GOAL,PEER));args=ap.parse_args();print(json.dumps(verify(args.study),indent=2))
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('study',choices=(*FAMILIES,PEER));args=ap.parse_args();print(json.dumps(verify(args.study),indent=2))

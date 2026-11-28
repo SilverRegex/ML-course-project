@@ -1,0 +1,14 @@
+{
+  "pid": 380440,
+  "start_ticks": 2312233392,
+  "command": [
+    "taskset",
+    "-c",
+    "71",
+    ".venv-neural/bin/python",
+    "-u",
+    "research/release_clock_alignment/monitor.py"
+  ],
+  "utc": "2026-11-28T00:37:54.448721+00:00",
+  "monitor_sha256": "c9e88b0fab37275d505ff3f32fb3ac8193fcb51086dc331845b6448e428a7786"
+}

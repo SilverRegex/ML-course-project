@@ -1,0 +1,34 @@
+{
+  "start": {
+    "host": "nb-1501429561391958784-bwprxfytpdz4",
+    "pid": 42590,
+    "created": 1795826259.76,
+    "commit": "69d61d17c324025724cd26a7561461580916e0f0",
+    "command": [
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/release-clock-69d61d17c324/.venv-neural/bin/python",
+      "-u",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/release-clock-69d61d17c324/research/release_clock_alignment/campaign.py",
+      "--remote",
+      "69d61d17c324025724cd26a7561461580916e0f0"
+    ],
+    "ops": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/release-clock-69d61d17c324/out/neural/release_clock_alignment",
+    "staged_utc": "2026-11-28T00:37:40.112560+00:00",
+    "delivery": {
+      "commit": "69d61d17c324025724cd26a7561461580916e0f0",
+      "parent": "779979301a98f8536b90c004fdc9e62e7dab5c38",
+      "files": {
+        "release.bundle": "05ef1a1c27818f2d4b269c03fb66f7f33e3f7da5144280bccb0b17288e56f6d6",
+        "cpu_receipt.json": "0079271e448e8fb9a9e0137ad260273f56ff214d5852df165e2de0adb0d2813e",
+        "stage.py": "44b9d533bb3eed1d4c31f59765ee6b759171ce2f769175818eea9f2f9892c9d2"
+      }
+    },
+    "cpu_receipt": "0079271e448e8fb9a9e0137ad260273f56ff214d5852df165e2de0adb0d2813e"
+  },
+  "status": {
+    "stage": "preflight_running",
+    "state": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/release-clock-69d61d17c324/out/neural/release_clock_alignment/preflight/state.json",
+    "utc": "2026-11-28T00:37:43.989121+00:00"
+  },
+  "checked_create_time": 1795826259.76,
+  "detached": true
+}
