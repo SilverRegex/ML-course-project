@@ -1,0 +1,12 @@
+{
+  "at_unix": 1795890275.8385437,
+  "pid": 2245433,
+  "creation_time": 1795888311.54,
+  "argv": [
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "-B",
+    "-u",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/final_ensemble/dispatch.py"
+  ],
+  "reason": "Protect local fit receipt bytes until migrated finals are mirrored: original bridge JSON serializer omits terminal newline, while remote collection would overwrite the local byte-hashed receipt. Trainers and head consumers continue unchanged."
+}

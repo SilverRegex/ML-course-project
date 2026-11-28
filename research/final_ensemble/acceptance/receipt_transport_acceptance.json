@@ -1,0 +1,56 @@
+{
+  "at_unix": 1795890681.2108324,
+  "local_sealed_receipts_unchanged": true,
+  "records": [
+    {
+      "files": {
+        "epochs.jsonl": "8a48b17dbd4a4d0bbdda03a9b4d2c2de73a0d47cb146c9e546c6035b83449ac4",
+        "final.pt": "f899c332cfb9f98c15c1a1248598a6bd99a70f2922da472ce4910632887cc29f",
+        "fit.json": "28529df3be98d891d43a5cba65669b1e1b266adeaa9f50ccc1eca1bf0dd8fe16",
+        "identity.json": "ca82e4ff04402c307bb8f28b3008c124d0b5b6bdfdff888d1fa9f6fbdae1d5e5",
+        "normalization.json": "451a6536336931390cb251fb1fcc1717801c4ae5c430f5fb7c183cdc746d5abc"
+      },
+      "name": "fold_1/native_seed0",
+      "old_sha256": "15a9e25c5255b4aa261f04d8f726c4dc78eb674fe7a987e27dda1426026a3668",
+      "semantic_receipt_unchanged": true
+    },
+    {
+      "files": {
+        "epochs.jsonl": "24be05234718aa3f53d1bffab38e0bb2b50ea2a67d2ed8d9700d605cf6a2e8a9",
+        "final.pt": "33d539f0adc649099d9c2be05591001649663e2b3162b18fc4da86c63eba1d82",
+        "fit.json": "cd884f411b14dc19138f158fca04264a85dc2d345c1bc3ab63ac34cd734255d7",
+        "identity.json": "86d8379356fae558dffa0f10b6aaec7bc3263e8f546cfed49007d5e4087551f7",
+        "normalization.json": "ba963e5b8f7592c5c1870a3caad563009cbaa70396ca3b79796b9386da4b37d3"
+      },
+      "name": "fold_2/long_seed0",
+      "old_sha256": "3db645c73a21cad44abd7dac31017c33a3a872ba6db9b363a4d28b45af60992e",
+      "semantic_receipt_unchanged": true
+    },
+    {
+      "files": {
+        "epochs.jsonl": "8c34fc9be3c27d7b067ee665c86d44271b9775fd905060c46c7ba89422ca25a7",
+        "final.pt": "5b11d976f438c28f6c16325b9847328f674ee0ad22daeadb616a2bd1c35ddf12",
+        "fit.json": "3286b9942ae0e55a4431637e22d49543f25eeab09d04de287be382941187f8a5",
+        "identity.json": "59a93e7eea454d01e88738b1bc53a75a19a54f39fbfb28d9495f06a851b2dd60",
+        "normalization.json": "451a6536336931390cb251fb1fcc1717801c4ae5c430f5fb7c183cdc746d5abc"
+      },
+      "name": "fold_1/role_seed0",
+      "old_sha256": "3426aea8ac8aafefcb84c38ccc3f58e5f4ae633974042d87e918f37ba9178b5b",
+      "semantic_receipt_unchanged": true
+    },
+    {
+      "files": {
+        "epochs.jsonl": "3ed0bcb1e15f7b18e8c3a502785474bb6ae32cb357de675a2ef65223c06f98ee",
+        "final.pt": "378ebc777d112720cf4b487cbc3959effee68082901211f84d9c5ace13d22a65",
+        "fit.json": "81995e3f795567894655b8ae2e92020df0cafcf4534d06bd36e154970e59a740",
+        "identity.json": "46f4c7436ed1b937b3a67f8f7f3eca6d1008a68c789f994275c0f31fc7eae21a",
+        "normalization.json": "ba963e5b8f7592c5c1870a3caad563009cbaa70396ca3b79796b9386da4b37d3"
+      },
+      "name": "fold_2/role_seed0",
+      "old_sha256": "4b95d886b68ee6b5277afa551081f6b39c78d5aa0e76b458a9538c06089532ed",
+      "semantic_receipt_unchanged": true
+    }
+  ],
+  "source_sha256": "58432de154793d7dbbe741cc07fa3b14774410020d62ea79732e8706886c9c05",
+  "training_recipe_unchanged": true
+}
