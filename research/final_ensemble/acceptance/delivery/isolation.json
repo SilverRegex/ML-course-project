@@ -1,0 +1,26 @@
+{
+  "acceptance_sha256": "1f5b18bffa7ea5e53a1ae224544ea421c2f88d1be510e88c200447eb410f62d9",
+  "denied": [
+    "data/cache/leading_reference/data.pkl",
+    "data/raw/train/output_2023_w01.csv",
+    "data/raw/train/output_2023_w02.csv",
+    "data/raw/train/output_2023_w03.csv",
+    "data/raw/train/output_2023_w04.csv",
+    "data/raw/train/output_2023_w05.csv",
+    "data/raw/train/output_2023_w06.csv",
+    "data/raw/train/output_2023_w07.csv",
+    "data/raw/train/output_2023_w08.csv",
+    "data/raw/train/output_2023_w09.csv",
+    "data/raw/train/output_2023_w10.csv",
+    "data/raw/train/output_2023_w11.csv",
+    "data/raw/train/output_2023_w12.csv",
+    "data/raw/train/output_2023_w13.csv",
+    "data/raw/train/output_2023_w14.csv",
+    "data/raw/train/output_2023_w15.csv",
+    "data/raw/train/output_2023_w16.csv",
+    "data/raw/train/output_2023_w17.csv",
+    "data/raw/train/output_2023_w18.csv"
+  ],
+  "installed_before_numerical_imports": true,
+  "landlock_abi": 1
+}

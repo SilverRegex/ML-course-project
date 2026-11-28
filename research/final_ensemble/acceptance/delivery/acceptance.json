@@ -1,0 +1,14 @@
+{
+  "accepted": true,
+  "all_plays": false,
+  "games": 272,
+  "label_reads": false,
+  "manifest_sha256": "83046e94274b7487a3404ce0f4b67d170a7f3b5143a8cbe9d239e7cde9ffa609",
+  "maximum_coordinate_delta_yards": 0.0,
+  "plays": 272,
+  "points_sha256": "233d19d1b23749546909e5a28dbe098d8171412fc41e5a93973f4ab989a271d2",
+  "raw_keys_unique": true,
+  "rows": 9551,
+  "scope": "Independent raw-observation single-play original-class vs standalone serving; not accuracy evaluation",
+  "seconds": 209.12306378781796
+}
