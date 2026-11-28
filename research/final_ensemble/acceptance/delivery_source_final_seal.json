@@ -1,0 +1,14 @@
+{
+  "previous_seal_sha256": "fbbdeee184448a2f91db08a1ed8824ab6b729b7783364d2e715a641488d058a3",
+  "files": {
+    "after.py": "3e59ed450b647652b6d8a6808ea8086cb1ab25ead984db90d87e58b9801eb4ce",
+    "finish.py": "380e1bace931fe9301166466fc856a8eade321520b200c55e8e5266a29fd7551",
+    "package.py": "e4906b3cbc82ef0b23c73cbd58935200dfd184ea838c4104338728ca3b88f7b5",
+    "adapter.py": "9be323d02e701b1aa8e394c08de059ccd8d2bf0065f1718eaf8d3f396029bbd4",
+    "verify_delivery.py": "1a2f7988d03fdd924b60cb683d4ab32b972e5e1417fcf442acb3a6f285741f95",
+    "isolate_delivery.py": "08cb9307ac8e5ac30f59eee4cd94ccfb7c88201023258e30a07e55313bc30ce9",
+    "official.py": "c5311fa7818d2a23dcd8df2dd84d52f2666db99303c8756846eddd67453d2ca9",
+    "inference.py": "3470bc22a948483bd6eb8bbe2656b9c0de6ceb52a3f86d0e1da80afa339aebc7"
+  },
+  "scope": "Delivery implementation fixes before any full-model score; training closure unchanged"
+}

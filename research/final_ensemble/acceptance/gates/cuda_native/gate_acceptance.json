@@ -1,0 +1,10 @@
+{
+  "final_sha256": "a208fd2b9e00a3ffcfb36b6b0e5ebd54677699329975f9cca29db81c6cdc53cb",
+  "held_plays": 4,
+  "max_coordinate_delta": 0.0,
+  "max_input_delta": 0.0,
+  "model": "native",
+  "passed": true,
+  "rows": 101,
+  "updates": 4
+}

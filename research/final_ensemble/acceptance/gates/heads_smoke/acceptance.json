@@ -1,0 +1,52 @@
+{
+  "batch_single_play_max_abs_yards": {
+    "energy": 1.2283454609018918e-06,
+    "moving": 1.2319286000206375e-06,
+    "reflected": 1.2284225618941491e-06,
+    "role": 1.2319286000206375e-06
+  },
+  "elapsed_seconds": 8.994297981262207,
+  "energy_passes": 8,
+  "energy_seed": 37,
+  "energy_updates": 16,
+  "exact_batched_replay": true,
+  "fit_game_ids": [
+    2023090700,
+    2023091001,
+    2023091002
+  ],
+  "fitting_games": 3,
+  "fitting_plays": 128,
+  "fitting_rows": 4998,
+  "held_game_ids": [
+    2023091000
+  ],
+  "held_plays": 4,
+  "held_rows": 101,
+  "label_free_replay_reads": [
+    "input"
+  ],
+  "moving_passes": 12,
+  "moving_seed": 731,
+  "moving_updates": 24,
+  "normalization_sha256": "6f02f2c02b1cbfc9d81631bae606430c39224a2f34dbdb72d5a54b5e583e3a42",
+  "points_sha256": "cb0c8cb950cdce420fea788da6eccd93b3597d354e42e1dc94f8b01e4a2b8986",
+  "receipt_sha256": "380875d8b2fa64986229cb1c096c12007735808f61c8f879d30fe0b25c87236d",
+  "role_sha256": "e6713fa2fd9a11ed2c3e38f7315fa1485576f5dd3af56888d2c13a618f92ab81",
+  "schema": "final-heads-real-cpu-smoke-v1",
+  "single_encoder_passes": 4,
+  "smoke": true,
+  "source_sha256": {
+    "research/final_ensemble/heads.py": "fa8253efe496dc133f104660c0ff97be1696417bc3760e1310f10d90c4d1c74b",
+    "research/flight_corridor/features.py": "274eeb13c8e563d7ac8d26fdfcfe0c75866395b1c932839067dc114afc03fe0c",
+    "research/flight_corridor/run.py": "739c801ae93ef9a922f1aaf163f08672e81332474a08021742db619f29a7d4ac",
+    "research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626",
+    "research/role_corridor_energy/fit.py": "61d04ad96b60f63eeb4918777a4c445f72c51f5670185cabc4444551536c34ca",
+    "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_champion_context.py": "ceea2a1e3033420c96378705d69c7547ada88256babb3c89c282eda105060b23",
+    "src/nfl_exploration_common.py": "6e20befc00a32fcfda60f14dd6da2435d3801e1c8c0e7f949651d0f751a41eb4",
+    "src/nfl_primary_path_scores.py": "6f6ab46094c9b805d71ac1cc51234bd336224ccca5abd46bc909f485ac92cea4",
+    "src/nfl_role_decomposition.py": "a5dfc0111829673e4b499900e99c1b394ec0f408f72c44ea3570a1c6d8de3c4e"
+  }
+}

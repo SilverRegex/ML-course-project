@@ -1,0 +1,10 @@
+{
+  "final_sha256": "2bc93936cd3b9f0d888be14f0b063396f5fd1b0b874a4da4ac2c0900c569f439",
+  "held_plays": 4,
+  "max_coordinate_delta": 0.0,
+  "max_input_delta": 0.0,
+  "model": "long",
+  "passed": true,
+  "rows": 101,
+  "updates": 4
+}

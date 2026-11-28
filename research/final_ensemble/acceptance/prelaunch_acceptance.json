@@ -1,0 +1,235 @@
+{
+  "assignment_sha256": "e6febd6ccb181e90c9e9fbbc0babaa261c4589a2db1478814e09192e12c265b1",
+  "cache_sha256": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "checks": [
+    {
+      "games": 272,
+      "name": "raw_all18_cohort_and_game_exclusion",
+      "plays": 14103,
+      "raw_keys_sha256": "f7dad08a2d0e94986c992ab61aaf0737052b73d7306204a1f64aa1e64dc0e759",
+      "rows": 561607
+    },
+    {
+      "fitting_plays": 128,
+      "held_plays": 4,
+      "name": "normalization_recomputed_from_fitting_entries_only",
+      "requested_rows": 4998
+    },
+    {
+      "both_directions": true,
+      "max_absolute_normalized_feature_error": {
+        "long": 0.0,
+        "native": 0.0,
+        "role": 0.0
+      },
+      "name": "raw_vs_cached_observation_features",
+      "plays": [
+        [
+          1,
+          2023090700,
+          101
+        ],
+        [
+          1,
+          2023090700,
+          194
+        ],
+        [
+          2,
+          2023091400,
+          293
+        ],
+        [
+          2,
+          2023091400,
+          56
+        ],
+        [
+          3,
+          2023092100,
+          423
+        ],
+        [
+          3,
+          2023092100,
+          78
+        ],
+        [
+          4,
+          2023092800,
+          188
+        ],
+        [
+          4,
+          2023092800,
+          78
+        ],
+        [
+          5,
+          2023100500,
+          266
+        ],
+        [
+          5,
+          2023100500,
+          56
+        ],
+        [
+          6,
+          2023101200,
+          100
+        ],
+        [
+          6,
+          2023101200,
+          332
+        ],
+        [
+          7,
+          2023101900,
+          340
+        ],
+        [
+          7,
+          2023101900,
+          78
+        ],
+        [
+          8,
+          2023102600,
+          109
+        ],
+        [
+          8,
+          2023102600,
+          253
+        ],
+        [
+          9,
+          2023110200,
+          108
+        ],
+        [
+          9,
+          2023110200,
+          446
+        ],
+        [
+          10,
+          2023110900,
+          282
+        ],
+        [
+          10,
+          2023110900,
+          93
+        ],
+        [
+          11,
+          2023111600,
+          364
+        ],
+        [
+          11,
+          2023111600,
+          56
+        ],
+        [
+          12,
+          2023112300,
+          266
+        ],
+        [
+          12,
+          2023112300,
+          55
+        ],
+        [
+          13,
+          2023113000,
+          501
+        ],
+        [
+          13,
+          2023113000,
+          87
+        ],
+        [
+          14,
+          2023120700,
+          416
+        ],
+        [
+          14,
+          2023120700,
+          82
+        ],
+        [
+          15,
+          2023121400,
+          110
+        ],
+        [
+          15,
+          2023121400,
+          192
+        ],
+        [
+          16,
+          2023122100,
+          300
+        ],
+        [
+          16,
+          2023122100,
+          78
+        ],
+        [
+          17,
+          2023122800,
+          138
+        ],
+        [
+          17,
+          2023122800,
+          320
+        ],
+        [
+          18,
+          2024010600,
+          250
+        ],
+        [
+          18,
+          2024010600,
+          77
+        ]
+      ],
+      "randomized_request_and_history_order": true,
+      "tolerance": 2e-05
+    },
+    {
+      "backbone_passes": 120,
+      "batch_size": 64,
+      "ema_updates": 19800,
+      "full_play_head_batches": 221,
+      "name": "fixed_final_update_budget",
+      "optimizer_updates": 26400,
+      "shuffled_tail_plays_per_pass": 23
+    }
+  ],
+  "passed": true,
+  "schema": "corrected-final-prelaunch-checks-v1",
+  "seconds": 18.568987280130386,
+  "smoke_normalization_sha256": "6f02f2c02b1cbfc9d81631bae606430c39224a2f34dbdb72d5a54b5e583e3a42",
+  "source_sha256": {
+    "research/final_ensemble/common.py": "5d482971f09da011de87907f8c7a7b4b9c6fc8fd393666a2315c895807319ec8",
+    "research/final_ensemble/game_folds.json": "1b352dce51f054c062921247be1c2ffdefcd35c694bdf97f203e9495095289fe",
+    "research/final_ensemble/test_final.py": "c785bd71fd018f65529a3704b7ad2d4c38d12decd61508653951ed6d01399e58",
+    "research/final_ensemble/train.py": "fa464be4d3a1919ff6321ecb62aba6f05728e3a2fea16cbccc8e1dc535ea7164",
+    "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+    "scripts/fit_leading_normalization.py": "228f3bb50940bb0a6f74829922a5ef7e6e8e5098451558ee0ab05b608f1f2cf9",
+    "src/nfl_leading_dataset.py": "48091f59d93f122db8189b39e7caa3e1bd290b54258b0b04b78c93fbba97cce2",
+    "src/nfl_route_history.py": "f7ce0ce7e730280473fe8e361039de1a077e52bce85ced1aedaf51386e8e280a"
+  }
+}

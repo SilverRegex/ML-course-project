@@ -1,0 +1,75 @@
+{
+  "scope": "Pre-production execution acceptance and immutable source bindings; no final campaign score or completion claim",
+  "files": [
+    {
+      "source": "runtime/final_ensemble/source_seal.json",
+      "file": "source_seal.json",
+      "sha256": "26563a9461d56afcfd4236174bbe2f4011a1bd6ee1d448993f37f960ce9a5296"
+    },
+    {
+      "source": "runtime/final_ensemble/prelaunch_acceptance.json",
+      "file": "prelaunch_acceptance.json",
+      "sha256": "997ccc78ae3c7769ec124bf3ae81b48825d96bf7fba5f85209c37486b2aa9ccb"
+    },
+    {
+      "source": "runtime/final_ensemble/delivery_source_final_seal.json",
+      "file": "delivery_source_final_seal.json",
+      "sha256": "1cfecfe0ae14a732a606270c764b0f2b861f81731f9571b0be093662ea496841"
+    },
+    {
+      "source": "runtime/final_ensemble/migration_source_seal.json",
+      "file": "migration_source_seal.json",
+      "sha256": "ed6f8255436c86c85e61949e1b6e1a0e7045aac01a8a1324a3c128bb42d872a2"
+    },
+    {
+      "source": "runtime/final_ensemble/gates/remote_long/gate_acceptance.json",
+      "file": "gates/remote_long/gate_acceptance.json",
+      "sha256": "cbbce6168b3b50881c62dc259999276cc60cf7f148a7c5f7b308870b4d88c442"
+    },
+    {
+      "source": "runtime/final_ensemble/gates/heads_smoke/acceptance.json",
+      "file": "gates/heads_smoke/acceptance.json",
+      "sha256": "14a560ecb666c275eef1d09e56c439e58c9dc51ba7b4095a659ad8b1d2c23bc5"
+    },
+    {
+      "source": "runtime/final_ensemble/gates/cpu_native/gate_acceptance.json",
+      "file": "gates/cpu_native/gate_acceptance.json",
+      "sha256": "12db695e99c09f4bf28e4cb0631aec85ec28791378f4311a5ef9ac3b5bc09cee"
+    },
+    {
+      "source": "runtime/final_ensemble/gates/cpu_long/gate_acceptance.json",
+      "file": "gates/cpu_long/gate_acceptance.json",
+      "sha256": "1b67b0865b6294b78ee4ac7120cde685a3127627c62459abc26c3eecb42a03c8"
+    },
+    {
+      "source": "runtime/final_ensemble/gates/cpu_role/gate_acceptance.json",
+      "file": "gates/cpu_role/gate_acceptance.json",
+      "sha256": "0ed64e82833eee2e6a94eb199015694ae736b6e3bab394c0a2419b3a68836d19"
+    },
+    {
+      "source": "runtime/final_ensemble/gates/cuda_native/gate_acceptance.json",
+      "file": "gates/cuda_native/gate_acceptance.json",
+      "sha256": "cbb809fa9dc1f15992b4f8b1a955d00f68f3a41668d106cca0e6f8c98c423906"
+    },
+    {
+      "source": "runtime/final_ensemble/gates/cuda_long/gate_acceptance.json",
+      "file": "gates/cuda_long/gate_acceptance.json",
+      "sha256": "2bcccd6fe71455a2b1973f2b501d571cf6132efc226c3e7bc9b36d5aba86f3ec"
+    },
+    {
+      "source": "runtime/final_ensemble/gates/cuda_role/gate_acceptance.json",
+      "file": "gates/cuda_role/gate_acceptance.json",
+      "sha256": "eeca7f165338ce648d27ef6a568ea4b71a88d8288a324721656205c3840e80ad"
+    },
+    {
+      "source": "runtime/final_ensemble/current_tests.log",
+      "file": "current_tests.log",
+      "sha256": "232049ff124b02fc920d5ece252b77d8f5ebb6c978c83db7aa006c83a59c1939"
+    },
+    {
+      "source": "runtime/final_ensemble/delivery_unit_tests.log",
+      "file": "delivery_unit_tests.log",
+      "sha256": "c8062b24e4d18be784708bc5601be051d9f0bc88dd72659d360f91273c8c4c78"
+    }
+  ]
+}
