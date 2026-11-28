@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/paired_roster_training/score.py", line 12, in <module>
+    from fit import ARMS, PROTO, Head, digest, load, now, rows, time_basis
+ImportError: cannot import name 'PROTO' from 'fit' (/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/joint_energy_decoder/fit.py)

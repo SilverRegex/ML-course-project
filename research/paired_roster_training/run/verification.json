@@ -1,0 +1,25 @@
+{
+  "protocol": "dfcdfbf462573b466a755fc54f7b63edec0ddfe591e37fcfa25e005290823cf4",
+  "source": "a0ef6b40e6768cd7560f542e1297d996a53ef8d7b71016421929ca9dce6ccd6c",
+  "score": "fd880718c3d17dabbf6468d30ba2ea4d0a0a6fcbba4a4214e14b1fc328ba70f3",
+  "rows": 62758,
+  "plays": 1559,
+  "games": 32,
+  "role_seed": 0,
+  "forecast_count": 7,
+  "intervals": 48,
+  "scope_game_groups": 223,
+  "max_xy_yards": {
+    "gaussian": 0.0,
+    "untouched": 4.948905854007535e-07,
+    "motion_norm": 7.054682527041223e-07,
+    "full_gram": 6.773794183345672e-07,
+    "pair_untouched": 2.4744529270037674e-07,
+    "pair_motion_norm": 3.5273412635206114e-07,
+    "pair_full_gram": 3.386897091672836e-07
+  },
+  "max_game_rmse_delta_yards": 5.573788530721657e-08,
+  "max_pooled_rmse_delta_yards": 2.9273894974757297e-09,
+  "max_interval_endpoint_delta_yards": 2.3861760232654627e-09,
+  "elapsed_s": 8.545725703239441
+}

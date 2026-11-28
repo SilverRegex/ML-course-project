@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-28T04:54:24.668968+00:00",
+  "protocol": "dfcdfbf462573b466a755fc54f7b63edec0ddfe591e37fcfa25e005290823cf4",
+  "code": "fd5702ae6dcb506beea38539305579a867373a606fbe3bc6dcfe324a875f5c1b",
+  "heads": {
+    "motion_norm": "86b5d09b71836970bd753186217640259bfb7a6624f07b988ed8eae61b95dd3b",
+    "full_gram": "358e93aad1e6c8b2d8fbd0113c6a6501d4dacc4117e090e2043d9448281fcc5e"
+  },
+  "forecasts": "5edd3c04269b853ca5cb5c0954d50938289d332bf490bfcfbf34f7918c282af0",
+  "pinned_parent": "a295a3b87514472cefb42855a58a21281d817b34a15865930f0cc1bf23731f60",
+  "max_parent_difference_yards": {
+    "gaussian": 1.4210854715202004e-14,
+    "untouched": 9.721118487959757e-07,
+    "pair_untouched": 4.860559386088426e-07
+  },
+  "rows": 62758,
+  "games": 32,
+  "plays": 1559,
+  "tracks": 5038
+}

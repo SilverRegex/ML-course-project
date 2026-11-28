@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-28T04:53:00.492218+00:00",
+  "arm": "motion_norm",
+  "physical_gpu": "2",
+  "torch": "2.6.0+cu124",
+  "device": "NVIDIA A800-SXM4-80GB",
+  "protocol": "dfcdfbf462573b466a755fc54f7b63edec0ddfe591e37fcfa25e005290823cf4",
+  "fit_source": "7b73f90d6340eb7a8414d015092e977ddb033039acae32226b8e8caacb0d41c7",
+  "manifest": "05ccb0945144c8f841817efe69d6b91cf882a8b359f2647b5f398d1e0a193c40",
+  "parameters": 9062,
+  "initial": "2666e113c5c51373da934b8e5441b187300757c7a596dcf01562217523f973b7",
+  "norm": "271c0a642eaf0b901bf1b1d60345fe5a6aac7dfdbdefd373478628111f39a29d",
+  "budget": {
+    "epochs": 4,
+    "batch_plays": 64,
+    "updates": 784,
+    "games": 240,
+    "scenes": 12544,
+    "tracks": 40981,
+    "frames": 498849,
+    "pair_cells": 1998651,
+    "max_slots": 9
+  },
+  "checks": {
+    "orthogonal_motion_norm": 0.0,
+    "orthogonal_full": 1.0624998807907104,
+    "singleton": "equal",
+    "reflection_rotation": "pass",
+    "mask": "NaN ignored",
+    "scene_isolation": "pass"
+  }
+}

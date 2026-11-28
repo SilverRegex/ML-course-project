@@ -1,0 +1,3 @@
+# Regenerate weekly packs and sealed forecasts with launch.sh; retain their hashes.
+/run/packed/*.npz
+/run/forecasts.parquet

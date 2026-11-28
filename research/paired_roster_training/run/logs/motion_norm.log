@@ -1,0 +1,5 @@
+2026-11-28T04:53:00.492586+00:00 motion_norm: launched on GPU 2; 12544 whole plays; 9062 parameters; 1998651 valid Gram cells/pass
+{'epoch': 1, 'updates': 196, 'coordinate_mse': 0.17415213472536828, 'auxiliary_mse': 0.11886093254108702, 'seconds': 1.301834512501955}
+{'epoch': 2, 'updates': 392, 'coordinate_mse': 0.17360857800736396, 'auxiliary_mse': 0.11800904257345037, 'seconds': 2.0383143946528435}
+{'epoch': 3, 'updates': 588, 'coordinate_mse': 0.17296492506891, 'auxiliary_mse': 0.11730765992418551, 'seconds': 2.77565885335207}
+{'epoch': 4, 'updates': 784, 'coordinate_mse': 0.17217503187515884, 'auxiliary_mse': 0.1167570429471172, 'seconds': 3.5096826925873756}
