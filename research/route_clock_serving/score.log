@@ -1,0 +1,33 @@
+{
+  "rows": 62758,
+  "games": 32,
+  "rmse": {
+    "seed0": 0.4737995186871568,
+    "seed1": 0.4771292424080544,
+    "role": 0.47296020204673567,
+    "seed_mean": 0.4729193871335422,
+    "candidate": 0.4680945762116238,
+    "prior_three": 0.4693532645212786,
+    "prior_two": 0.4706903009891689
+  },
+  "pairs": {
+    "candidate_vs_prior_three": {
+      "improvement_yards": 0.0012586883096548096,
+      "ci95_low_yards": -0.0014075437381127613,
+      "ci95_high_yards": 0.005283884478510522,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 17
+    },
+    "candidate_vs_prior_two": {
+      "improvement_yards": 0.0025957247775451053,
+      "ci95_low_yards": -0.0013044426562702175,
+      "ci95_high_yards": 0.007430706209474201,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 17
+    }
+  }
+}

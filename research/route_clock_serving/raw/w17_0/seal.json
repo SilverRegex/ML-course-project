@@ -1,0 +1,74 @@
+{
+  "binding": {
+    "fetch": "221197b2c4370f0d95d05e478c7a21840562589520dfad94e4bb91f141836702",
+    "weights": [
+      "561fb78bdc02cc941dbd1ef5898a0290a4f1310fa5b699eb3ea7e61d833e30f2",
+      "4627d1cf4c71317b5e14a78314c049b38283fe496b82628efdb1511255e53a4d",
+      "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+      "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+      "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d"
+    ],
+    "dependencies": {
+      "research/route_clock_serving/fetch.py": "5995c6d859466db6b1c299802c149d53ad048ff5638aaca6ebb0d1bd89168cff",
+      "research/route_clock_serving/predictor.py": "22c3fa0415619f2c7e30c5fd770a4d8fa98199a26fce7aa1799f01b6e8f4ab9f",
+      "research/route_clock_serving/replay.py": "3bfb8642cc6677e4dee2c5cf5e5d24e126acff8ab1b75f0d3089b554a94ac402",
+      "research/route_clock_serving/protocol.md": "432ba7ab31f59521bf5212c361ed1fc471a767886c26936407cff6adc898538a",
+      "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+      "src/nfl_route_clock.py": "b3045151a2a5ebe12faedc794e8168171d5bcf38c3b42f6d68c29688c61f8095",
+      "src/nfl_route_history.py": "f7ce0ce7e730280473fe8e361039de1a077e52bce85ced1aedaf51386e8e280a",
+      "src/nfl_leading_dataset.py": "48091f59d93f122db8189b39e7caa3e1bd290b54258b0b04b78c93fbba97cce2",
+      "research/role_energy_serving/predictor.py": "9d12ccdda00b7eba28a8bc604c6aa995aa489368006fa5cc974e95fdde6b2bb9",
+      "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+      "research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1",
+      "research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626",
+      "research/flight_corridor/features.py": "274eeb13c8e563d7ac8d26fdfcfe0c75866395b1c932839067dc114afc03fe0c",
+      "src/nfl_role_decomposition.py": "a5dfc0111829673e4b499900e99c1b394ec0f408f72c44ea3570a1c6d8de3c4e",
+      "research/seed_objective_ensemble/replay.py": "2819d483fdccca825603d2b8e26d157a5f6cd8e36dea46565847fd485f3c4d55",
+      "research/episodic_release_adapter/predict.py": "b7b0a5c7d6509f59ee640a353a7dcfaae6890c15f2ee0727ebac2b3e040840d5"
+    }
+  },
+  "week": 17,
+  "part": 0,
+  "input_sha256": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+  "points": "8e38023ed557c1dec4aa64dd04c362c1babec125c21e8c6ea35d2fac2f6ab93f",
+  "rows": 8573,
+  "plays": 203,
+  "calls": [
+    203,
+    203,
+    203
+  ],
+  "abi": 1,
+  "denied": [
+    "data/raw/train/output_2023_w17.csv",
+    "data/raw/train/output_2023_w18.csv",
+    "data/cache/leading_reference/data.pkl",
+    "data/cache/sequences.pkl",
+    "runtime/route_progress_clock/monitor/final/comparison/forecasts.parquet",
+    "runtime/route_progress_clock/monitor/final/comparison/result.json",
+    "research/landmark_control_replay/raw/points.parquet",
+    "research/role_corridor_energy/means.parquet",
+    "runtime/objective_transport/forecasts.parquet"
+  ],
+  "affinity": [
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79
+  ],
+  "max_history_difference": 0.0,
+  "history_bins": [
+    27,
+    154,
+    22
+  ],
+  "seconds": 20.343886218965054
+}

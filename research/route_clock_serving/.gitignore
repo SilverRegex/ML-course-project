@@ -1,0 +1,4 @@
+*.pt
+*.part
+*.parquet
+__pycache__/

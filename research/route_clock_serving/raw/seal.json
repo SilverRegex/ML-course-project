@@ -1,0 +1,51 @@
+{
+  "binding": {
+    "fetch": "221197b2c4370f0d95d05e478c7a21840562589520dfad94e4bb91f141836702",
+    "weights": [
+      "561fb78bdc02cc941dbd1ef5898a0290a4f1310fa5b699eb3ea7e61d833e30f2",
+      "4627d1cf4c71317b5e14a78314c049b38283fe496b82628efdb1511255e53a4d",
+      "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+      "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+      "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d"
+    ],
+    "dependencies": {
+      "research/route_clock_serving/fetch.py": "5995c6d859466db6b1c299802c149d53ad048ff5638aaca6ebb0d1bd89168cff",
+      "research/route_clock_serving/predictor.py": "22c3fa0415619f2c7e30c5fd770a4d8fa98199a26fce7aa1799f01b6e8f4ab9f",
+      "research/route_clock_serving/replay.py": "3bfb8642cc6677e4dee2c5cf5e5d24e126acff8ab1b75f0d3089b554a94ac402",
+      "research/route_clock_serving/protocol.md": "432ba7ab31f59521bf5212c361ed1fc471a767886c26936407cff6adc898538a",
+      "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+      "src/nfl_route_clock.py": "b3045151a2a5ebe12faedc794e8168171d5bcf38c3b42f6d68c29688c61f8095",
+      "src/nfl_route_history.py": "f7ce0ce7e730280473fe8e361039de1a077e52bce85ced1aedaf51386e8e280a",
+      "src/nfl_leading_dataset.py": "48091f59d93f122db8189b39e7caa3e1bd290b54258b0b04b78c93fbba97cce2",
+      "research/role_energy_serving/predictor.py": "9d12ccdda00b7eba28a8bc604c6aa995aa489368006fa5cc974e95fdde6b2bb9",
+      "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+      "research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1",
+      "research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626",
+      "research/flight_corridor/features.py": "274eeb13c8e563d7ac8d26fdfcfe0c75866395b1c932839067dc114afc03fe0c",
+      "src/nfl_role_decomposition.py": "a5dfc0111829673e4b499900e99c1b394ec0f408f72c44ea3570a1c6d8de3c4e",
+      "research/seed_objective_ensemble/replay.py": "2819d483fdccca825603d2b8e26d157a5f6cd8e36dea46565847fd485f3c4d55",
+      "research/episodic_release_adapter/predict.py": "b7b0a5c7d6509f59ee640a353a7dcfaae6890c15f2ee0727ebac2b3e040840d5"
+    }
+  },
+  "points": "67786c5bb18a5e7b3c3413ce263e45e5c71d94e96d12d812b02a67997e601502",
+  "shards": [
+    "1d4bc9c083d2ea98dbf13b04d9fd0eeb1fe427037597f57ac2f28edadfb2ee70",
+    "1ad8204e2efe1501b48bb5d554031f0f3bb003d19058f3fc913ecfb3688a0c6a",
+    "2fbd111d622554cd5302d4f8a571bf7963e1b07deaf8494680c87bbe09200fee",
+    "b0297a23502cd521dfdacc94edfb8582e220a5043d36e40a060ddd8d7cbfd33f",
+    "44d5ab18e55e84de4cb8a2650bf86babcc724107ab1f2da0f978b2dfda846f8c",
+    "1512aaa8aeb32932884240e8060fa2e4f994a526ded89398275ecda27a129cc7",
+    "a77e9e9e1f5ce4d71478f2df41d78ddac725585f9d7d90bcb7184887c06a0250",
+    "4812bcc4a440e3362d04beeaa7c2fbc9df9df7db99a267bea36c92b82d2138c0"
+  ],
+  "rows": 62758,
+  "plays": 1559,
+  "games": 32,
+  "forwards_per_member": 1559,
+  "history_bins": [
+    213,
+    1219,
+    127
+  ],
+  "max_history_difference": 0.0
+}
