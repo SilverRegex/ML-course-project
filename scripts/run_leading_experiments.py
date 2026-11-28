@@ -63,6 +63,7 @@ MODELS = {
     'discovery_pass_frame': None,
     'discovery_scene_risk': None,
     'discovery_motion_goal': None,
+    'discovery_release_clock': None,
 }
 OPTIONAL_TRAINING_FIELDS = (
     'loss', 'ema_decay', 'optimizer', 'learning_rate', 'transformer_learning_rate',
@@ -265,7 +266,7 @@ def validate_jobs(plan, hidden_dim=128, limit_train_plays=None, limit_val_plays=
                 raise ValueError(f'{name}: mean_mse_weight must be finite and nonnegative')
         if values.get('loss') in ('probabilistic', 'generative') and model != values['loss']:
             raise ValueError(f'{name}: distribution objective requires its matching model')
-        if model in ('discovery_champion_proxy', 'discovery_role_decomposition', 'discovery_pass_frame', 'discovery_scene_risk', 'discovery_motion_goal') and values.get('loss') != 'discovery':
+        if model in ('discovery_champion_proxy', 'discovery_role_decomposition', 'discovery_pass_frame', 'discovery_scene_risk', 'discovery_motion_goal', 'discovery_release_clock') and values.get('loss') != 'discovery':
             raise ValueError(f'{name}: {model} requires loss=discovery')
         if model == 'discovery_pass_frame' and normalization is None:
             raise ValueError(f'{name}: PassFrame requires a training-only normalization contract')
