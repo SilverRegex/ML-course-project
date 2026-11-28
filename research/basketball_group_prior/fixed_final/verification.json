@@ -1,0 +1,13 @@
+{
+  "keys": 498849,
+  "games": 240,
+  "tracks": 40981,
+  "eligible_tracks": 35964,
+  "eligible_frames": 431445,
+  "eligible_plays_with_passer_player_also_ball_proxy": 10777,
+  "independent_ridge_fits": 36,
+  "maximum_coordinate_disagreement_yards": 6.394884621840902e-14,
+  "paired_intervals": 15,
+  "max_score_disagreement_yards": 2.1640675362810669e-16,
+  "result": "b2fa18e416058fa1d49933d2b2eaa07a34e2eb8d3cde17920a7bfd38663ca28a"
+}

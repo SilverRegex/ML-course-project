@@ -1,0 +1,244 @@
+{
+  "protocol": "0346fc58859c2387e8ea2be5ea747df7ca44955132f48d92ab6e597340a83eb0",
+  "seal": {
+    "features": "bb6c8742d499e6201939208d3e30b6dce57e14f58b2f955830adb842c77c3283",
+    "source": {
+      "adapter": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "LICENSE": "4299a706642d160fa022e13224b9edacb4656b91ff91038cdc8c5e7a6fbe60d1",
+        "utils.py": "4b6b7f31822d382764e475045338469e380bcef29ddadb264613cb3a89882e2d",
+        "GroupNet_nba.py": "372c25709bf7ac3994e6838492a106f9726663bf82681544ad1430cdb537ad38",
+        "MS_HGNN_batch.py": "b8db4de77c3044a3620f6e2875caf9c3d093518ee1d60195e6a2435b945a44e9"
+      },
+      "source_commit": "ad3f20f50ed8cf05bad19189d29bf66223f1f642",
+      "checkpoint": "38258c3d5c7d66432d15dc7eadeac47e4185c889046345ae14bdc6a1f14474c5",
+      "source_epoch": 30,
+      "full_tensor_count": 452,
+      "encoder_tensor_count": 205,
+      "encoder_parameters": 812320
+    },
+    "protocol": "0346fc58859c2387e8ea2be5ea747df7ca44955132f48d92ab6e597340a83eb0",
+    "code": "f3258ae3759e3082ae7ca962573b0c51ba6aa332c834c6e9c0e6c1e46c703573",
+    "inputs": {
+      "1": "68a13183084adf52eb8bba7980a4b57d4131b4178016fb0eb32d307cbd044dc5",
+      "2": "140eedd3bedc846918c92c934d47a02a49c5c3984bf325ddb9a607b7b4410d4e",
+      "3": "57c58758286b82f9a41d240d9bd09bce47417e9bc1a6f467b14d9c2c1ef04dc6",
+      "4": "915ca6f1524316d8cac84a4a8914b14c1221badb81e0dd1731b4d27106d3cdb5",
+      "5": "9c4c55b22caaa39657116c8029eba55096fe97b96263829d9e2caec6e9ee29a9",
+      "6": "87dd1ec5c2def42a1994ba51ffd9292b8b342784d2e2323278d5fe6a0d904f84",
+      "7": "e4e3f50735501114451c306744f7e0257f17b5b4ebe15b8405573084359ef38b",
+      "8": "b672e029414ad956cbdf937c58f7d9a3780e451815fd0e34162fd6605118b685",
+      "9": "bdf9d37757c0dd916abf18c4846c5c8f0642dad6f878ef202efacd96b9ae0044",
+      "10": "f06e97b348815c7712d49d9a25d3b529096698a4127f0fa6797ef4f257b9f7d6",
+      "11": "461f0f2cfb57eb58110f522a819c210db6441668a41476c430348d3fdfed8165",
+      "12": "cc2a6bfc4874b257117cbb54b30fcefca230e74301010d09f639ed40df1f3774",
+      "13": "494424cbb67da50cc126418fd8a76fc2db9c715f6ea1cd7f216eac02cc742b6a",
+      "14": "00f0284711f8f3b8a83309ba36622af4b8fa52486f989c615098bd618820a744",
+      "15": "28b50a8b52341296b58203767e392da33b6f3954c208e6194202f46443477f0e",
+      "16": "474ded452014b53cf0076c63787977ef1c08e62f065f2b9653e5cb37e3fee1ba"
+    },
+    "tracks": 40981,
+    "eligible_tracks": 35964,
+    "plays": 12544,
+    "eligible_plays": 11216
+  },
+  "parents": "cf565047c5d6b60c332be4ae6f29f76bbf07c3154c8bba41aed25e5d8f0eebb3",
+  "halves": "524ac805c4500a59a7da9ab79c4562ea7ef22d36db39973190b08af78fad0a62",
+  "rows": 498849,
+  "games": 240,
+  "scores": {
+    "all": {
+      "rows": 498849,
+      "rmse": {
+        "teacher": 0.499172823474766,
+        "geometry": 0.501349415283159,
+        "random": 0.5020575761005182,
+        "basketball": 0.5032384248093361
+      },
+      "gains": {
+        "teacher": {
+          "improvement_yards": -0.004065601334570124,
+          "ci95_low_yards": -0.0054788393808965965,
+          "ci95_high_yards": -0.002638915244447604,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 72
+        },
+        "geometry": {
+          "improvement_yards": -0.001889009526177099,
+          "ci95_low_yards": -0.0025817707713051406,
+          "ci95_high_yards": -0.0011650343047550195,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 88
+        },
+        "random": {
+          "improvement_yards": -0.0011808487088179609,
+          "ci95_low_yards": -0.001828490485170639,
+          "ci95_high_yards": -0.000481185834981881,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 96
+        }
+      }
+    },
+    "eligible": {
+      "rows": 431445,
+      "rmse": {
+        "teacher": 0.4842287667500828,
+        "geometry": 0.4868217849372709,
+        "random": 0.4876648804563958,
+        "basketball": 0.489070135401324
+      },
+      "gains": {
+        "teacher": {
+          "improvement_yards": -0.004841368651241185,
+          "ci95_low_yards": -0.00648969857677493,
+          "ci95_high_yards": -0.0031395257703352073,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 72
+        },
+        "geometry": {
+          "improvement_yards": -0.002248350464053084,
+          "ci95_low_yards": -0.0030751995979914513,
+          "ci95_high_yards": -0.0013955487083863961,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 88
+        },
+        "random": {
+          "improvement_yards": -0.0014052549449282137,
+          "ci95_low_yards": -0.0021772666301944827,
+          "ci95_high_yards": -0.0005679692334125149,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 96
+        }
+      }
+    },
+    "receivers": {
+      "rows": 142203,
+      "rmse": {
+        "teacher": 0.36885153232710444,
+        "geometry": 0.3694962783309616,
+        "random": 0.3706102240585282,
+        "basketball": 0.37120684302301354
+      },
+      "gains": {
+        "teacher": {
+          "improvement_yards": -0.0023553106959091075,
+          "ci95_low_yards": -0.004090744669916875,
+          "ci95_high_yards": -0.0005135891323382905,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 119
+        },
+        "geometry": {
+          "improvement_yards": -0.0017105646920519413,
+          "ci95_low_yards": -0.0028397535318946663,
+          "ci95_high_yards": -0.000731311739330962,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 100
+        },
+        "random": {
+          "improvement_yards": -0.0005966189644853181,
+          "ci95_low_yards": -0.0016372212973355892,
+          "ci95_high_yards": 0.0003718230358065743,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 119
+        }
+      }
+    },
+    "defenders": {
+      "rows": 356646,
+      "rmse": {
+        "teacher": 0.5424738560220738,
+        "geometry": 0.5451000942841793,
+        "random": 0.5457098915294616,
+        "basketball": 0.5470678620281757
+      },
+      "gains": {
+        "teacher": {
+          "improvement_yards": -0.004594006006101936,
+          "ci95_low_yards": -0.006370334536844211,
+          "ci95_high_yards": -0.0028799209639565893,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 75
+        },
+        "geometry": {
+          "improvement_yards": -0.001967767743996429,
+          "ci95_low_yards": -0.002780028070966334,
+          "ci95_high_yards": -0.0011366508369952657,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 90
+        },
+        "random": {
+          "improvement_yards": -0.0013579704987141117,
+          "ci95_low_yards": -0.002116956329733302,
+          "ci95_high_yards": -0.0005684651023612905,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 94
+        }
+      }
+    },
+    "late_defenders": {
+      "rows": 93563,
+      "rmse": {
+        "teacher": 1.0154650164922432,
+        "geometry": 1.0205551252079286,
+        "random": 1.0217042974521178,
+        "basketball": 1.0241624051718867
+      },
+      "gains": {
+        "teacher": {
+          "improvement_yards": -0.008697388679643536,
+          "ci95_low_yards": -0.012261993440735645,
+          "ci95_high_yards": -0.0052658787280596055,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 78
+        },
+        "geometry": {
+          "improvement_yards": -0.0036072799639581543,
+          "ci95_low_yards": -0.005211620406960252,
+          "ci95_high_yards": -0.001970571508534231,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 93
+        },
+        "random": {
+          "improvement_yards": -0.002458107719768954,
+          "ci95_low_yards": -0.003997186354359097,
+          "ci95_high_yards": -0.0008957964570987785,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 95
+        }
+      }
+    }
+  },
+  "game_sums": "5b2510f3d1cdcd610d8c1e3b031f1b0588e4f3e2214e4927fe318919b239a496",
+  "predictions": "d8a1f99da9623a7fbc4b48e0b64fcc9f13d31e6f49440e503f1d6c28dfa6bc87",
+  "advance": false
+}
