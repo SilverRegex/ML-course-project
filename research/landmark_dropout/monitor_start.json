@@ -1,0 +1,14 @@
+{
+  "pid": 557586,
+  "start_ticks": "2312865875",
+  "argv": [
+    "taskset",
+    "-c",
+    "76",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "-Bu",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/landmark_dropout/monitor.py"
+  ],
+  "sha256": "f5aa670022c4f5aad2faefacb2ea16037306726ac5efcb969c59c73f554c356a",
+  "utc": "2026-11-28T02:23:19.280556+00:00"
+}

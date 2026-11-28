@@ -1,0 +1,34 @@
+{
+  "start": {
+    "host": "nb-1501429561391958784-bwprxfytpdz4",
+    "pid": 123405,
+    "created": 1795832584.42,
+    "commit": "ae79a5540dbbd76980c88cb85852282aaf52bb85",
+    "command": [
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/landmark-dropout-ae79a5540dbb/.venv-neural/bin/python",
+      "-u",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/landmark-dropout-ae79a5540dbb/research/landmark_dropout/campaign.py",
+      "--remote",
+      "ae79a5540dbbd76980c88cb85852282aaf52bb85"
+    ],
+    "ops": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/landmark-dropout-ae79a5540dbb/out/neural/landmark_dropout",
+    "staged_utc": "2026-11-28T02:23:04.768084+00:00",
+    "delivery": {
+      "commit": "ae79a5540dbbd76980c88cb85852282aaf52bb85",
+      "parent": "5c569f017e9758795f5b277b568d2e3eae7b55ee",
+      "files": {
+        "release.bundle": "cf66b6946521d819803abd834ff823453eb4ff53540052890ec59e8c7e8f2f5d",
+        "cpu_receipt.json": "05f5450ce3cb9889d3499b37ee6e8fb6c26669547248b0f7305c9654b8c4f3c6",
+        "stage.py": "2c898aa7f35cd256297877666dd4c7036e36dde48780a37c26de89e68ce8fef5"
+      }
+    },
+    "cpu_receipt": "05f5450ce3cb9889d3499b37ee6e8fb6c26669547248b0f7305c9654b8c4f3c6"
+  },
+  "status": {
+    "stage": "preflight_running",
+    "state": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/landmark-dropout-ae79a5540dbb/out/neural/landmark_dropout/preflight/state.json",
+    "utc": "2026-11-28T02:23:08.606880+00:00"
+  },
+  "checked_create_time": 1795832584.42,
+  "detached": true
+}
