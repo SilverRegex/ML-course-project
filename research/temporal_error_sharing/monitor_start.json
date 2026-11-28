@@ -1,0 +1,14 @@
+{
+  "pid": 508242,
+  "start_ticks": 2312690791,
+  "utc": "2026-11-28T01:54:08.438540+00:00",
+  "argv": [
+    "taskset",
+    "-c",
+    "73",
+    ".venv-neural/bin/python",
+    "-Bu",
+    "research/temporal_error_sharing/monitor.py"
+  ],
+  "script": "38e86600ebc5f1afd88a6ca820aa4f95e80819bd4aa14b88679587593cd3df9a"
+}
