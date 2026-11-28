@@ -1,0 +1,62 @@
+{
+  "repository": "MediaBrain-SJTU/GroupNet",
+  "commit": "ad3f20f50ed8cf05bad19189d29bf66223f1f642",
+  "tree": "3248cf98fb930a7e4e13c558857ba7e6dc31cc0e",
+  "source_commit_time": "2023-02-01T08:18:44Z",
+  "files": {
+    "LICENSE": {
+      "blob": "cc580aeb50cfa3b48d709a02d8dd5872577292f5",
+      "bytes": 1072,
+      "sha256": "4299a706642d160fa022e13224b9edacb4656b91ff91038cdc8c5e7a6fbe60d1"
+    },
+    "README.md": {
+      "blob": "0e610cf50845e3d7f9f7920e39c97f81d23f1716",
+      "bytes": 4477,
+      "sha256": "50753af8c835e5ebdd2b9833627ec465c5e2e4fa2e20009950be1b553ecf231e"
+    },
+    "data/dataloader_nba.py": {
+      "blob": "c0c2e9a4e8744a661e1d4de2633c36ab20b96a15",
+      "bytes": 1752,
+      "sha256": "cb175918fbac444db9ad1d2ecd01e940527f2f5389aea543ddcab2e8a76d249e"
+    },
+    "datasets/nba/Event.py": {
+      "blob": "318635e537f12b06793c9da7e544bbc0ab65d4b5",
+      "bytes": 8139,
+      "sha256": "108754756bf3a6a4584ab98eaa5ffd6d45cfb5a8e99064f6277686162b7fcd8f"
+    },
+    "model/GroupNet_nba.py": {
+      "blob": "fc8562da24bc249ec87cb3bcb6b424022e6dae76",
+      "bytes": 23283,
+      "sha256": "570ab024e98057b0621a6e749b9e932fac26884361c1356bc35ca9c226dd9284"
+    },
+    "model/MS_HGNN_batch.py": {
+      "blob": "5ffc422447ba58075493825eb36496d59a048418",
+      "bytes": 20587,
+      "sha256": "4b5314db4c6d91ae4a83aebc36d25f38372cae7c4142add9568283319ef61c04"
+    },
+    "model/utils.py": {
+      "blob": "3c2feb44272a6619f35b1bd6157dcb0c2d25718b",
+      "bytes": 674,
+      "sha256": "385830a8a7234360c1ac3364594b2d70a1de778e36ad7a344cfd7cee41d6e73a"
+    },
+    "test_nba.py": {
+      "blob": "dca1b3a975549d8ec05ac7ed2b4a8b72d9bff4b2",
+      "bytes": 11216,
+      "sha256": "ed8fc91b3473d0e3d56655ee23137f9e84c81fc591f1d87029b34e4b27a34b8d"
+    },
+    "train_hyper_nba.py": {
+      "blob": "cf06fa500c4f88a9183d7298ff863d93840685b8",
+      "bytes": 4459,
+      "sha256": "04c033410fa6d397fba59e97522bc91f075f81face1a6f256e22619ea47e32bc"
+    },
+    "saved_models/nba/pretrain.p": {
+      "blob": "acf22e86c69d4afa5f846979c2f59a41a18f1c50",
+      "bytes": 37164075,
+      "sha256": "38258c3d5c7d66432d15dc7eadeac47e4185c889046345ae14bdc6a1f14474c5"
+    }
+  },
+  "registry": "https://github.com/MediaBrain-SJTU/GroupNet/tree/ad3f20f50ed8cf05bad19189d29bf66223f1f642",
+  "source_code_license": "MIT",
+  "raw_nba_files_acquired": 0,
+  "inference_adaptation": "Basketball past encoder only; frozen deterministic soft edge categories; no author benchmark score claimed."
+}
