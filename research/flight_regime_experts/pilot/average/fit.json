@@ -1,0 +1,39 @@
+{
+  "arm": "average",
+  "updates": 392,
+  "passes": [
+    {
+      "pass_number": 121,
+      "updates": 196,
+      "original_rows": 498849,
+      "augmented_rows": 626394,
+      "shifted_plays": 7868,
+      "data_sha256": "e1d6448425813ba94b4492ea1f1e618bbc9781eb2119add6a432f300a7abf497",
+      "gaussian_loss": -1.165386196441087,
+      "seconds": 9.922404188662767
+    },
+    {
+      "pass_number": 122,
+      "updates": 196,
+      "original_rows": 498849,
+      "augmented_rows": 625581,
+      "shifted_plays": 7837,
+      "data_sha256": "19956387e960a4d4170fafae67fbf62f079b1798bd2fa2b0a1d07d61ea41b948",
+      "gaussian_loss": -1.167114387614798,
+      "seconds": 8.998783808201551
+    }
+  ],
+  "launch_sha256": "4a7bb6826320ca9a35e20363bac25028a91636c376caf3b693f0f9a2c6f7ba96",
+  "parameters": 16576,
+  "parent_parameters": 5005452,
+  "final_sha256": "448c257756e56ed1b6e1b4bccafecd3370dd9eabae0f435a1b7147ef955e2df3",
+  "unchanged_parent_sha256": "7f22c2914dd55acb73f4148207cb385c767fb1df2781a115acf4f3595adb3250",
+  "initial_native_max_error": {
+    "mean": 0.0,
+    "raw_variance": 0.0,
+    "auxiliary_mean": 0.0,
+    "auxiliary_raw_variance": 0.0
+  },
+  "ended_unix": 1795841153.188783,
+  "peak_cuda_mib": 4500.84326171875
+}

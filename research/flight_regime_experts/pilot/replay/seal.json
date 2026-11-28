@@ -1,0 +1,55 @@
+{
+  "launch": {
+    "local_gpu": "7",
+    "uuid": "GPU-8f6af6d3-6f9e-357c-9230-403e0ccc4532",
+    "name": "NVIDIA A800-SXM4-80GB",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "argv": [
+      "research/flight_regime_experts/replay.py",
+      "research/flight_regime_experts/pilot"
+    ],
+    "pid": 829764,
+    "started_unix": 1795841223.7578034
+  },
+  "protocol": "5e8e350e4e0edbc6a734a2c9c1841499c200b17fe96d8f22e2232ea4d43c8674",
+  "sources": {
+    "research/flight_regime_experts/replay.py": "b90b0066881b0e5a472c02bb6cfce6ed80122d404d9bbec36a07fd0bd7ec0589",
+    "research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1",
+    "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+    "research/role_energy_serving/predictor.py": "9d12ccdda00b7eba28a8bc604c6aa995aa489368006fa5cc974e95fdde6b2bb9",
+    "research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626",
+    "research/flight_corridor/features.py": "274eeb13c8e563d7ac8d26fdfcfe0c75866395b1c932839067dc114afc03fe0c",
+    "research/episodic_release_adapter/predict.py": "b7b0a5c7d6509f59ee640a353a7dcfaae6890c15f2ee0727ebac2b3e040840d5",
+    "src/nfl_role_decomposition.py": "a5dfc0111829673e4b499900e99c1b394ec0f408f72c44ea3570a1c6d8de3c4e"
+  },
+  "fits_sha256": {
+    "routed": "03edc8ce6d05c9f3b8f29a99d3cd3386afbef28bd7461ed412049a45ddb75b47",
+    "average": "25ff0ad8a5ad777ae3ccfa1db07fc0f5fc7bc6035e542810f1ab912c030c7a1a"
+  },
+  "raw_sha256": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2"
+  },
+  "weights": {
+    "gaussian": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+    "role": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+    "corridor": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+    "energy": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d",
+    "routed": "012ef487034de2a4f1f65c8787064e8bf3e6cd2e41dde20fdf79f8346d1f6a74",
+    "average": "448c257756e56ed1b6e1b4bccafecd3370dd9eabae0f435a1b7147ef955e2df3"
+  },
+  "landlock_abi": 1,
+  "denied": [
+    "data/raw/train/output_2023_w17.csv",
+    "data/raw/train/output_2023_w18.csv",
+    "runtime/objective_transport/forecasts.parquet",
+    "research/role_corridor/forecasts.parquet",
+    "data/cache/leading_reference/data.pkl"
+  ],
+  "rows": 62758,
+  "plays": 1559,
+  "games": 32,
+  "forecast_sha256": "e4f1a4211830d0541d705050eb5474387463abc74fe55837f3bdd1f93f2416b0",
+  "seconds": 21.025800611823797
+}

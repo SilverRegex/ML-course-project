@@ -1,6 +1,12 @@
 # Workspace checkpoint
 
-Remote GPU authorization now supersedes the CPU-only pause for SSH host
+As of November 28, 2026, the user authorizes all eight local GPUs and available GPUs on the separate `t_a800` host. Their physical device identities differ. Check current job ownership and available memory before assigning work. The current goal is a release-only forecast with pooled coordinate RMSE of at most 0.45 yards on all 62,758 weeks 17–18 requests. See the [research index](docs/trajectory_research_status.md) for verified results and their limits. GitHub synchronization is waiting for the user's credential notification; development commits and the offline delivery bundle remain local.
+
+The dated execution history below records earlier permissions and running processes. Use the current campaign receipts and monitors to determine what is running today.
+
+## November 25 remote deployment and earlier execution history
+
+Remote GPU authorization superseded the CPU-only pause for SSH host
 `t_a800`: all remote cards with enough remaining VRAM may be used. Local GPUs
 remain unused. Remote storage is `/AIRvePFS/dair/zcy-data/nfl-trajectory`, with
 the replicated Git checkout under `releases/research-9ac4b83`. Sources contain

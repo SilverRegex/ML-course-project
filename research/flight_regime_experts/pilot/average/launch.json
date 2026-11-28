@@ -1,0 +1,35 @@
+{
+  "local_gpu": "5",
+  "uuid": "GPU-a2e8bab2-699d-803f-dd8c-09780fa9fd6d",
+  "name": "NVIDIA A800-SXM4-80GB",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "argv": [
+    "research/flight_regime_experts/fit.py",
+    "average",
+    "research/flight_regime_experts/pilot"
+  ],
+  "pid": 825284,
+  "started_unix": 1795841127.00369,
+  "arm": "average",
+  "protocol": "5e8e350e4e0edbc6a734a2c9c1841499c200b17fe96d8f22e2232ea4d43c8674",
+  "sources": {
+    "research/flight_regime_experts/fit.py": "f07827feeaafa62efdd7d1e5ca2ed9f14c927bd92e5a6e19517c7ac50cbb98b9",
+    "research/flight_regime_experts/protocol.md": "5e8e350e4e0edbc6a734a2c9c1841499c200b17fe96d8f22e2232ea4d43c8674",
+    "research/public_solutions/code/chack3/nfl2026-1st-place-train/source.py": "6be46a4a8beccf14a65bbe3a18fd233cd00fc7d2281b1f396c08e5ba7e6f0fc2",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_flight_regime.py": "56d5449dd593353b501c055bb51f50606b39465bcda6ead0491d158167d8f88c",
+    "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+    "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+    "src/nfl_leading_dataset.py": "48091f59d93f122db8189b39e7caa3e1bd290b54258b0b04b78c93fbba97cce2",
+    "src/nfl_reference_predict.py": "0338619404da960f30e23ec17263ffb80ca5c781d405b332cd2236b8f0132ff6",
+    "scripts/fit_leading_normalization.py": "228f3bb50940bb0a6f74829922a5ef7e6e8e5098451558ee0ab05b608f1f2cf9",
+    "research/context_suffix/run.py": "d545953729d0afd200faf3c420c84ed8980539041c285d7045cff8bef5fb7c0e"
+  },
+  "initial_sha256": "29eda4d394a2cf1fafa1dab4c70df97cea6aafef40a4567c202482ec7b3aa103",
+  "parent": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+  "parent_tensor_sha256": "7f22c2914dd55acb73f4148207cb385c767fb1df2781a115acf4f3595adb3250",
+  "cache": "755699f90f1b62e38429cbd6e354b739fcdd47ce311af89062318cfce372b5dd",
+  "normalization": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "seed": 0
+}
