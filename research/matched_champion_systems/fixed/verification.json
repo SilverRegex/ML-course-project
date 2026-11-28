@@ -1,0 +1,11 @@
+{
+  "result_sha256": "efb7ca0006119365eef0efbbc75582c9b0a454325853e8396d651d9c32fe787f",
+  "verifier_sha256": "a53941db91bad381724e13f819bfe690fd09b7a0bf9e754b997d02e3fd81e150",
+  "rows": 62758,
+  "games": 32,
+  "scores": 24,
+  "paired_intervals": 28,
+  "max_game_sse_delta_yards2": 3.865352482534945e-12,
+  "max_score_or_point_gain_delta_yards": 3.3306690738754696e-16,
+  "max_interval_endpoint_delta_yards": 4.388850394221322e-16
+}

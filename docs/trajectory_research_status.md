@@ -8,6 +8,8 @@ The [history-length comparison](../research/route_history_exposure/README.md) fo
 
 The [standalone inference package](../research/route_clock_delivery/README.md) matches the accepted 0.468095 predictor bit for bit: all 5,837 requests in the official local gateway fixture and all 125,516 x/y values in the complete two-week replay. The 55,985,643-byte archive contains inference code, normalization and weights only. [Verification receipt](../research/route_clock_delivery/acceptance/receipt.json). This verifies transport, request ordering and local serving, not a new competition score.
 
+The [comparison at three backbone passes per play](../research/matched_champion_systems/README.md) scores three original champion members at **0.474015**: 50% Huber seed 0 and 25% each Gaussian seeds 0/1. Replacing only the Huber member with the complete role model gives 0.469353; extending only the Gaussian landmark histories gives 0.472431; changing both gives **0.468095**. The combined gain of 0.005920 yards (20/32 games, paired 95% interval −0.002527 to +0.019416) changed sign between weeks. These comparisons control the seed identities, ensemble weights and number of backbone evaluations without establishing private-leaderboard superiority.
+
 | Single forecasting system | Development RMSE (yards) | What the comparison tests |
 |---|---:|---|
 | [Huber champion](../research/discovery_remote_20261127/final_comparison.json) | 0.479033 | Seed 0, fixed pass-120 EMA reference |
