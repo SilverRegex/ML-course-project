@@ -1,0 +1,46 @@
+Raw replay, teacher 1 completed 1000 plays
+Raw replay, teacher 1 completed 2000 plays
+Raw replay, teacher 1 completed 3000 plays
+Raw replay, teacher 1 completed 4000 plays
+Raw replay, teacher 2 completed 1000 plays
+Raw replay, teacher 2 completed 2000 plays
+Raw replay, teacher 2 completed 3000 plays
+Raw replay, teacher 2 completed 4000 plays
+Raw replay, teacher 3 completed 1000 plays
+Raw replay, teacher 3 completed 2000 plays
+Raw replay, teacher 3 completed 3000 plays
+Raw replay, teacher 3 completed 4000 plays
+{
+  "result_sha256": "5a87a5127dd05fd7420ae333115762fcffdde24d02597bddb2149af169f25a10",
+  "scorer_sha256": "27c56c1607d81ac0f7c2de7d0e0c731dbe6c6206aebf9ecf48397701f67a89f5",
+  "rows": 498849,
+  "games": 240,
+  "plays": 12544,
+  "tracks": 40981,
+  "models_sha256": "b68381968b542387f82f704c97396e83498475000ce58031303e447b1e87c009",
+  "teacher_state_sha256": [
+    "84f71a1ccdf90c0b5ba272e5ac7d169831300cd6eddefc1a159f0bde257d0007",
+    "faf45b830fbab15cb659280190836d2c45d52e44bb9c45969311a1a83613e57e",
+    "73be48bf4cb71024f8616dc14d5a61e62271a0022e37ba4566de87acecd095c1"
+  ],
+  "landlock_abi": 1,
+  "denied": [
+    "weekly training output",
+    "future-containing cache",
+    "week 17 input",
+    "merged teacher table"
+  ],
+  "correction_coefficients_byte_identical": true,
+  "max_native_component_error_yards": 3.823864020091605e-06,
+  "max_game_rmse_discrepancy_yards": 8.064542167396382e-08,
+  "compared_intervals": 24,
+  "max_point_gain_or_interval_discrepancy_yards": 1.0574917053141064e-09,
+  "independently_replayed_primary": {
+    "gain_yards": 0.0005772201592851856,
+    "ci95_yards": [
+      -0.0006271679998072821,
+      0.0018285148144663499
+    ]
+  },
+  "seconds": 137.34727593511343
+}

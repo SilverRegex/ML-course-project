@@ -1,0 +1,65 @@
+Observed week 1 of 16; 2665 requested tracks
+Observed week 2 of 16; 5423 requested tracks
+Observed week 3 of 16; 8382 requested tracks
+Observed week 4 of 16; 10899 requested tracks
+Observed week 5 of 16; 13348 requested tracks
+Observed week 6 of 16; 15956 requested tracks
+Observed week 7 of 16; 18248 requested tracks
+Observed week 8 of 16; 20953 requested tracks
+Observed week 9 of 16; 23234 requested tracks
+Observed week 10 of 16; 25599 requested tracks
+Observed week 11 of 16; 27897 requested tracks
+Observed week 12 of 16; 30601 requested tracks
+Observed week 13 of 16; 32841 requested tracks
+Observed week 14 of 16; 35449 requested tracks
+Observed week 15 of 16; 38062 requested tracks
+Observed week 16 of 16; 40981 requested tracks
+Finished inner split 1 of 12
+Finished inner split 2 of 12
+Finished inner split 3 of 12
+Finished inner split 4 of 12
+Finished inner split 5 of 12
+Finished inner split 6 of 12
+Finished inner split 7 of 12
+Finished inner split 8 of 12
+Finished inner split 9 of 12
+Finished inner split 10 of 12
+Finished inner split 11 of 12
+Finished inner split 12 of 12
+{
+  "rows": 498849,
+  "rmse": {
+    "native": 0.499172823474766,
+    "control": 0.5018859020149022,
+    "path": 0.5013086818383887
+  },
+  "pairs": {
+    "path_vs_control": {
+      "improvement_yards": 0.0005772201765135154,
+      "ci95_low_yards": -0.000627167951878442,
+      "ci95_high_yards": 0.0018285148574872785,
+      "game_clusters": 240,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 122
+    },
+    "path_vs_native": {
+      "improvement_yards": -0.0021358583636227335,
+      "ci95_low_yards": -0.0038683243264962365,
+      "ci95_high_yards": -0.0005406375483382068,
+      "game_clusters": 240,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 105
+    },
+    "control_vs_native": {
+      "improvement_yards": -0.002713078540136249,
+      "ci95_low_yards": -0.004379005612772274,
+      "ci95_high_yards": -0.0011482461350579138,
+      "game_clusters": 240,
+      "resamples": 2000,
+      "seed": 0,
+      "games_won": 103
+    }
+  }
+}
