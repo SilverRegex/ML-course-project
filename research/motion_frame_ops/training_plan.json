@@ -1,0 +1,77 @@
+{
+  "jobs": [
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "motion_motion_seed0",
+      "model": "discovery_motion_frame",
+      "loss": "discovery",
+      "controls": {
+        "axes": "motion"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "motion_field_seed0",
+      "model": "discovery_motion_frame",
+      "loss": "discovery",
+      "controls": {
+        "axes": "field"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 1,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "motion_motion_seed1",
+      "model": "discovery_motion_frame",
+      "loss": "discovery",
+      "controls": {
+        "axes": "motion"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 1,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "motion_field_seed1",
+      "model": "discovery_motion_frame",
+      "loss": "discovery",
+      "controls": {
+        "axes": "field"
+      }
+    }
+  ],
+  "purpose": "Test motion-aligned versus field axes under the matched route-clock budget"
+}
