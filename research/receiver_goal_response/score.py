@@ -30,10 +30,15 @@ def triangle_dist2(y,a,b,c):
 
 def constrained_reference(y,a,b,c):
     E=np.column_stack((b-a,c-a));w=y-a
-    def fun(z):v=E@z-w;return v@v
-    r=minimize(fun,[1/3,1/3],jac=lambda z:2*E.T@(E@z-w),method='SLSQP',bounds=[(0.,1.)]*2,
+    # The original objective contains a constant ||w||². For near-coincident
+    # forecasts its changes can fall below SLSQP's absolute stopping threshold.
+    # Remove the constant and scale the quadratic; neither changes the minimizer.
+    gram=E.T@E; linear=2*E.T@w
+    scale=max(float(np.abs(gram).max()),float(np.abs(linear).max()),1e-30)
+    def fun(z):return (z@gram@z-linear@z)/scale
+    r=minimize(fun,[1/3,1/3],jac=lambda z:(2*gram@z-linear)/scale,method='SLSQP',bounds=[(0.,1.)]*2,
                constraints=[dict(type='ineq',fun=lambda z:1-z.sum(),jac=lambda z:np.array([-1.,-1.]))],options={'ftol':1e-13,'maxiter':200})
-    check(r.success,'Independent convex solve failed: '+r.message);return float(r.fun)
+    check(r.success,'Independent convex solve failed: '+r.message);return float(np.square(E@r.x-w).sum())
 
 
 def score(run):

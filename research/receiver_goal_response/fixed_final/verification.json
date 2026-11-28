@@ -1,0 +1,53 @@
+{
+  "seal": {
+    "raw": [
+      "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2"
+    ],
+    "code": "8c2491775823f358b7650cb764696186c02b8a4ba74fa89549d64ebb5809ec2a",
+    "points": "f9c5a9d4a3f7f2c58876431c04b4235e31a32c97eb624ed848b4ea610699cfb9",
+    "landlock": 1,
+    "rows": 62758
+  },
+  "raw": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "primary": "c7a53595d79c167af0fe5b7549ed55e9ceee6ee229c9d8bdb17c19e111e4971c",
+  "views": {
+    "native": {
+      "max_coordinate_delta": 4.749236239831589e-07,
+      "rmse": 0.47069030136392676,
+      "score_delta": 3.7475783587481715e-10
+    },
+    "plus": {
+      "max_coordinate_delta": 2.6165074444861602e-06,
+      "rmse": 0.4758627972496006,
+      "score_delta": 1.3175900370754334e-09
+    },
+    "minus": {
+      "max_coordinate_delta": 3.511777713072206e-06,
+      "rmse": 0.47779898155329953,
+      "score_delta": 7.622935616069526e-11
+    },
+    "symmetric": {
+      "max_coordinate_delta": 1.9650988605235398e-06,
+      "rmse": 0.47041528175104413,
+      "score_delta": 7.366781074047424e-10
+    }
+  },
+  "symmetric_vs_native_posthoc_interval": {
+    "improvement_yards": 0.000275019612882621,
+    "ci95_low_yards": -0.0003029904984195683,
+    "ci95_high_yards": 0.0009192781024463746,
+    "game_clusters": 32,
+    "resamples": 2000,
+    "seed": 0,
+    "wins": 18
+  },
+  "rows": 62758,
+  "games": 32,
+  "plays": 1559
+}

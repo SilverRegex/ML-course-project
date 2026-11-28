@@ -1,0 +1,35 @@
+{
+  "exploratory_hindsight_only": true,
+  "releases_unchanged": true,
+  "no_oracle_weights_published": true,
+  "source": "7d46ff31d8783578b26fda9a79e2ae26d70c75f3fc387d652687c0044992be65",
+  "input_result": "c7a53595d79c167af0fe5b7549ed55e9ceee6ee229c9d8bdb17c19e111e4971c",
+  "rows": 62758,
+  "games": 32,
+  "plays": 1559,
+  "floors": {
+    "all_plays": {
+      "groups": 1,
+      "rmse": 0.4703747398430643
+    },
+    "play": {
+      "groups": 1559,
+      "rmse": 0.4577174682605792
+    },
+    "player_trajectory": {
+      "groups": 5038,
+      "rmse": 0.4493181833265487
+    },
+    "player_trajectory_halves": {
+      "groups": 10076,
+      "rmse": 0.4492026692198223
+    },
+    "player_frame": {
+      "groups": 62758,
+      "rmse": 0.4487059512400196
+    }
+  },
+  "independent_solves": 145,
+  "max_total_sse_disagreement_yd2": 3.637978807091713e-12,
+  "fraction_of_frame_oracle_improvement_required": 0.942462378521952
+}
