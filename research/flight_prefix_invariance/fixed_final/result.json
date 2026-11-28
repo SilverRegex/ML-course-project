@@ -1,0 +1,425 @@
+{
+  "scores": {
+    "all": {
+      "rows": 498849,
+      "games": 240,
+      "rmse": {
+        "native": 0.49917282308920896,
+        "flight": 0.5337543537990277,
+        "deadline": 0.5048500465855016,
+        "half_flight": 0.5068279447314059,
+        "half_deadline": 0.5009034634875299
+      },
+      "gain_over": {
+        "native": {
+          "improvement_yards": -0.007655121642196949,
+          "ci95_low_yards": -0.010079309751815006,
+          "ci95_high_yards": -0.005378375954037259,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 54
+        },
+        "half_deadline": {
+          "improvement_yards": -0.005924481243876012,
+          "ci95_low_yards": -0.008434972923020544,
+          "ci95_high_yards": -0.003466089039405898,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 76
+        }
+      }
+    },
+    "eligible_defenders": {
+      "rows": 254560,
+      "games": 240,
+      "rmse": {
+        "native": 0.4604369150348181,
+        "flight": 0.5310379627830293,
+        "deadline": 0.47241114590507755,
+        "half_flight": 0.47654333122101894,
+        "half_deadline": 0.46410544521451186
+      },
+      "gain_over": {
+        "native": {
+          "improvement_yards": -0.016106416186200845,
+          "ci95_low_yards": -0.021193171898593644,
+          "ci95_high_yards": -0.011294545600516017,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 54
+        },
+        "half_deadline": {
+          "improvement_yards": -0.012437886006507082,
+          "ci95_low_yards": -0.01770323036182621,
+          "ci95_high_yards": -0.007210671424111379,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 76
+        }
+      }
+    },
+    "late_defenders": {
+      "rows": 93563,
+      "games": 240,
+      "rmse": {
+        "native": 1.0154650153692588,
+        "flight": 1.10051726338086,
+        "deadline": 1.029377842730137,
+        "half_flight": 1.0345701081800127,
+        "half_deadline": 1.019626775812678
+      },
+      "gain_over": {
+        "native": {
+          "improvement_yards": -0.0191050928107539,
+          "ci95_low_yards": -0.02527612488248326,
+          "ci95_high_yards": -0.013255157701811255,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 59
+        },
+        "half_deadline": {
+          "improvement_yards": -0.014943332367334694,
+          "ci95_low_yards": -0.021496901764149062,
+          "ci95_high_yards": -0.008564655734334393,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 77
+        }
+      }
+    },
+    "terminal_defenders": {
+      "rows": 28437,
+      "games": 240,
+      "rmse": {
+        "native": 0.8318185082747084,
+        "flight": 0.9238164436052119,
+        "deadline": 0.8448470266451859,
+        "half_flight": 0.8531642514874378,
+        "half_deadline": 0.8361241734118791
+      },
+      "gain_over": {
+        "native": {
+          "improvement_yards": -0.021345743212729418,
+          "ci95_low_yards": -0.025685915630028755,
+          "ci95_high_yards": -0.01717268944621324,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 43
+        },
+        "half_deadline": {
+          "improvement_yards": -0.01704007807555874,
+          "ci95_low_yards": -0.021660851042395252,
+          "ci95_high_yards": -0.012462023380031252,
+          "game_clusters": 240,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 65
+        }
+      }
+    },
+    "fold_1": {
+      "rows": 165642,
+      "games": 80,
+      "rmse": {
+        "native": 0.5146526926174879,
+        "flight": 0.5511619484497234,
+        "deadline": 0.5179877420917277,
+        "half_flight": 0.5228257684872814,
+        "half_deadline": 0.515324030978159
+      },
+      "gain_over": {
+        "native": {
+          "improvement_yards": -0.008173075869793434,
+          "ci95_low_yards": -0.011229736346265668,
+          "ci95_high_yards": -0.005295666255098444,
+          "game_clusters": 80,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 17
+        },
+        "half_deadline": {
+          "improvement_yards": -0.007501737509122308,
+          "ci95_low_yards": -0.010765503991733611,
+          "ci95_high_yards": -0.004339040067152154,
+          "game_clusters": 80,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 19
+        }
+      }
+    },
+    "fold_2": {
+      "rows": 166226,
+      "games": 80,
+      "rmse": {
+        "native": 0.4854869713369493,
+        "flight": 0.5211529504661323,
+        "deadline": 0.4940350172566068,
+        "half_flight": 0.4934318567997289,
+        "half_deadline": 0.48848275873784575
+      },
+      "gain_over": {
+        "native": {
+          "improvement_yards": -0.007944885462779605,
+          "ci95_low_yards": -0.0134778550294912,
+          "ci95_high_yards": -0.0028775805747701133,
+          "game_clusters": 80,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 20
+        },
+        "half_deadline": {
+          "improvement_yards": -0.00494909806188315,
+          "ci95_low_yards": -0.010898354219312649,
+          "ci95_high_yards": 0.00023284217782604225,
+          "game_clusters": 80,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 32
+        }
+      }
+    },
+    "fold_3": {
+      "rows": 166981,
+      "games": 80,
+      "rmse": {
+        "native": 0.4970115139175117,
+        "flight": 0.528575989631161,
+        "deadline": 0.5022924641570482,
+        "half_flight": 0.5038585298361654,
+        "half_deadline": 0.4985985621220156
+      },
+      "gain_over": {
+        "native": {
+          "improvement_yards": -0.0068470159186537205,
+          "ci95_low_yards": -0.010195526477945398,
+          "ci95_high_yards": -0.0036416376815080155,
+          "game_clusters": 80,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 17
+        },
+        "half_deadline": {
+          "improvement_yards": -0.005259967714149827,
+          "ci95_low_yards": -0.008628519445733732,
+          "ci95_high_yards": -0.0017035010263851923,
+          "game_clusters": 80,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 25
+        }
+      }
+    }
+  },
+  "seals": [
+    {
+      "points": "4b2520ba27a4dd2d9f8843b52156e50c8c2e64afd7465e13bd0c8f22dc844977",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "68a13183084adf52eb8bba7980a4b57d4131b4178016fb0eb32d307cbd044dc5",
+      "landlock": 1,
+      "week": 1,
+      "rows": 31258,
+      "plays": 817,
+      "views": 2031,
+      "elapsed": 28.99194275215268
+    },
+    {
+      "points": "8d0f2a449cdeb275162faa29b791a356153a64c5aef20d5aba28cd8e91e1e542",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "140eedd3bedc846918c92c934d47a02a49c5c3984bf325ddb9a607b7b4410d4e",
+      "landlock": 1,
+      "week": 2,
+      "rows": 32180,
+      "plays": 850,
+      "views": 2098,
+      "elapsed": 30.005094401538372
+    },
+    {
+      "points": "daf99432235c759effa90444429a1fa5afc655ede8f32a694c3c98487e4d44ba",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "57c58758286b82f9a41d240d9bd09bce47417e9bc1a6f467b14d9c2c1ef04dc6",
+      "landlock": 1,
+      "week": 3,
+      "rows": 36080,
+      "plays": 904,
+      "views": 2224,
+      "elapsed": 30.17601677402854
+    },
+    {
+      "points": "9ca64c0be951d1fc3077a58b30094ce2a3f100aa89fa615c444feb55b7f5635c",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "915ca6f1524316d8cac84a4a8914b14c1221badb81e0dd1731b4d27106d3cdb5",
+      "landlock": 1,
+      "week": 4,
+      "rows": 30147,
+      "plays": 779,
+      "views": 1905,
+      "elapsed": 26.93738801777363
+    },
+    {
+      "points": "fdb688ef3e9d7b04f6bf6f60d95ad167f12ba1ad5fea53f94b8058a390b47f05",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "9c4c55b22caaa39657116c8029eba55096fe97b96263829d9e2caec6e9ee29a9",
+      "landlock": 1,
+      "week": 5,
+      "rows": 29319,
+      "plays": 742,
+      "views": 1858,
+      "elapsed": 26.344320259988308
+    },
+    {
+      "points": "4504b8cad49f023ab3b925fccf1909ff5877fc5f0473a03c14b691ec78280269",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "87dd1ec5c2def42a1994ba51ffd9292b8b342784d2e2323278d5fe6a0d904f84",
+      "landlock": 1,
+      "week": 6,
+      "rows": 31162,
+      "plays": 793,
+      "views": 1995,
+      "elapsed": 28.006709162145853
+    },
+    {
+      "points": "0cb42cd0fbd0d79c48aecef13be2fbfd3f9a808bbee1ed4b776832f455f07197",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "e4e3f50735501114451c306744f7e0257f17b5b4ebe15b8405573084359ef38b",
+      "landlock": 1,
+      "week": 7,
+      "rows": 27443,
+      "plays": 693,
+      "views": 1731,
+      "elapsed": 24.476434111595154
+    },
+    {
+      "points": "bbf26d81dd547dfbab5c39bb988a53fb5b063b0a9203d3c44e359a5ea324372c",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "b672e029414ad956cbdf937c58f7d9a3780e451815fd0e34162fd6605118b685",
+      "landlock": 1,
+      "week": 8,
+      "rows": 33017,
+      "plays": 827,
+      "views": 2043,
+      "elapsed": 29.00074541941285
+    },
+    {
+      "points": "88f916885cd678346ab47812acab4786fed6437bc526c6364598a726556751a6",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "bdf9d37757c0dd916abf18c4846c5c8f0642dad6f878ef202efacd96b9ae0044",
+      "landlock": 1,
+      "week": 9,
+      "rows": 28291,
+      "plays": 711,
+      "views": 1709,
+      "elapsed": 23.94732977449894
+    },
+    {
+      "points": "7373e20316290ef4499df8854ba0cb5a56006e811d508cbef9a32bdfcbc2c863",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "f06e97b348815c7712d49d9a25d3b529096698a4127f0fa6797ef4f257b9f7d6",
+      "landlock": 1,
+      "week": 10,
+      "rows": 29008,
+      "plays": 721,
+      "views": 1815,
+      "elapsed": 25.79682643339038
+    },
+    {
+      "points": "002b1603cbf2a123d5ab8c201706cc62e7483f117e074f28cd5fa70bdbd0ec54",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "461f0f2cfb57eb58110f522a819c210db6441668a41476c430348d3fdfed8165",
+      "landlock": 1,
+      "week": 11,
+      "rows": 27623,
+      "plays": 707,
+      "views": 1767,
+      "elapsed": 24.640339020639658
+    },
+    {
+      "points": "a047d748686d292ccfa6eec04cfe35267fd7a98b4bf181790b3645ebf59b7357",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "cc2a6bfc4874b257117cbb54b30fcefca230e74301010d09f639ed40df1f3774",
+      "landlock": 1,
+      "week": 12,
+      "rows": 32142,
+      "plays": 853,
+      "views": 2101,
+      "elapsed": 29.013825595378876
+    },
+    {
+      "points": "1e97e0050cbf54ccf1b3e1e996a157519fb9e639f53e1b85d2dd4d3ce1848902",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "494424cbb67da50cc126418fd8a76fc2db9c715f6ea1cd7f216eac02cc742b6a",
+      "landlock": 1,
+      "week": 13,
+      "rows": 29568,
+      "plays": 666,
+      "views": 1628,
+      "elapsed": 23.02466182410717
+    },
+    {
+      "points": "ef55aaa86d617a3f7d6c3a0367db6914c6aedab80f1b91e5391ad4ef6cfe25a5",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "00f0284711f8f3b8a83309ba36622af4b8fa52486f989c615098bd618820a744",
+      "landlock": 1,
+      "week": 14,
+      "rows": 32828,
+      "plays": 795,
+      "views": 1951,
+      "elapsed": 26.485823657363653
+    },
+    {
+      "points": "e337a4a38e9a714744c5af1d27a7078b709dd30eba521d3ca8ef2cff054d5044",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "28b50a8b52341296b58203767e392da33b6f3954c208e6194202f46443477f0e",
+      "landlock": 1,
+      "week": 15,
+      "rows": 32715,
+      "plays": 791,
+      "views": 1939,
+      "elapsed": 27.16427670419216
+    },
+    {
+      "points": "e7492a30bd5d1fb513e8550dea5306ce5d528d573e74a7e3fcc871badc005ef8",
+      "protocol": "20164cf976eabeff9bae3bd912abb7ee6e9905de8767fc449b810f32a903bc09",
+      "source": "9257e1712356e0a6d342302948f051b41e0c903002a33d25e2efbd58cc1d50be",
+      "input": "474ded452014b53cf0076c63787977ef1c08e62f065f2b9653e5cb37e3fee1ba",
+      "landlock": 1,
+      "week": 16,
+      "rows": 36068,
+      "plays": 895,
+      "views": 2113,
+      "elapsed": 28.927661448717117
+    }
+  ],
+  "eligible_plays": 9182,
+  "eligible_rows": 254560,
+  "total_model_views": 30908,
+  "scorer": "89073b21a0a53f0334ce53adb970ec958d11a80d06a7caa91a8c608e5492afea",
+  "game_totals": "b2f7688d01c4451b1f86433680ba14659b70e0596c646a727a62058b717c4dab",
+  "source_folds": "a93ea6e07364c84bf9467e1031dcbca3880ec9779c293275068c5e4968d603d2",
+  "native_coordinate_max_difference": 3.823864020091605e-06,
+  "native_rmse_difference": 3.855570307464973e-10,
+  "advance_to_development": false,
+  "development_examined": false
+}
