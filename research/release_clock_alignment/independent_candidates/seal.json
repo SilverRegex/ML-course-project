@@ -1,0 +1,67 @@
+{
+  "points": "5abf9a4ea36f8e767891352494a847ad6d4d78b48471e4a5e5c219fdb87856f8",
+  "protocol": "90ea42b882465b18674a8c9d671658745a03b68d169e51e7d944174b989a9b2c",
+  "weights": [
+    "0eba24e3c6b53c3fb30d18e0c441f1b0af76797fcd2657b2ff8aacd4809766ee",
+    "9536259158ef0ab2d034079f543b49f775e1b553fccfdcc17e6047075bafa613"
+  ],
+  "shards": [
+    {
+      "week": 17,
+      "part": 0,
+      "plays": 405,
+      "rows": 16751,
+      "guard": 1,
+      "source": "3d500ba0294962e83a16aa21e91a35ea58a6458cbc66c26f05777a2489b4d2d0",
+      "raw": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "weights": [
+        "0eba24e3c6b53c3fb30d18e0c441f1b0af76797fcd2657b2ff8aacd4809766ee",
+        "9536259158ef0ab2d034079f543b49f775e1b553fccfdcc17e6047075bafa613"
+      ],
+      "table": "d56c9170f34f0d00fb1cf5cc2daa8523208d2f1e1e89a43c9a63a6055d9815c4"
+    },
+    {
+      "week": 17,
+      "part": 1,
+      "plays": 404,
+      "rows": 16325,
+      "guard": 1,
+      "source": "3d500ba0294962e83a16aa21e91a35ea58a6458cbc66c26f05777a2489b4d2d0",
+      "raw": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "weights": [
+        "0eba24e3c6b53c3fb30d18e0c441f1b0af76797fcd2657b2ff8aacd4809766ee",
+        "9536259158ef0ab2d034079f543b49f775e1b553fccfdcc17e6047075bafa613"
+      ],
+      "table": "fc06bcf32dcde1f33c876a0cd8cfecdc73d893aae50afc3f7e8b184d8d523f88"
+    },
+    {
+      "week": 18,
+      "part": 0,
+      "plays": 375,
+      "rows": 15024,
+      "guard": 1,
+      "source": "3d500ba0294962e83a16aa21e91a35ea58a6458cbc66c26f05777a2489b4d2d0",
+      "raw": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "weights": [
+        "0eba24e3c6b53c3fb30d18e0c441f1b0af76797fcd2657b2ff8aacd4809766ee",
+        "9536259158ef0ab2d034079f543b49f775e1b553fccfdcc17e6047075bafa613"
+      ],
+      "table": "11ff1454a5d6ca9df179a7d85dd8f8601cd3ee7c7c92b4562e1cbe5c3cf1ae48"
+    },
+    {
+      "week": 18,
+      "part": 1,
+      "plays": 375,
+      "rows": 14658,
+      "guard": 1,
+      "source": "3d500ba0294962e83a16aa21e91a35ea58a6458cbc66c26f05777a2489b4d2d0",
+      "raw": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "weights": [
+        "0eba24e3c6b53c3fb30d18e0c441f1b0af76797fcd2657b2ff8aacd4809766ee",
+        "9536259158ef0ab2d034079f543b49f775e1b553fccfdcc17e6047075bafa613"
+      ],
+      "table": "c3ee1d403cd629a123d532271d80eeb1a4c80ef6da6492293b53d73551954e14"
+    }
+  ],
+  "comparator": "a295a3b87514472cefb42855a58a21281d817b34a15865930f0cc1bf23731f60"
+}

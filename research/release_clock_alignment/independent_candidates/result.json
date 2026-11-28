@@ -1,0 +1,174 @@
+{
+  "raw": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "seal": "d39c127806b723757fd93b2975b3cb06a14dac16c5e5070cd9af46fd505df3c0",
+  "scores": {
+    "all": {
+      "rows": 62758,
+      "rmse": {
+        "seed0": 0.48715478544649216,
+        "seed1": 0.49008485935162577,
+        "release_pair": 0.48583076981563755,
+        "release_plus_gaussian": 0.47993039039160096,
+        "incumbent": 0.4706903013433474
+      },
+      "vs_incumbent": {
+        "release_pair": {
+          "improvement_yards": -0.01514046847229017,
+          "ci95_low_yards": -0.022964584380087975,
+          "ci95_high_yards": -0.007851765959467696,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 8
+        },
+        "release_plus_gaussian": {
+          "improvement_yards": -0.009240089048253575,
+          "ci95_low_yards": -0.01727640097477729,
+          "ci95_high_yards": -0.002777048184823794,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 8
+        }
+      }
+    },
+    "week17": {
+      "rows": 33076,
+      "rmse": {
+        "seed0": 0.4842603924542504,
+        "seed1": 0.48941291214731286,
+        "release_pair": 0.484043913844427,
+        "release_plus_gaussian": 0.4788570460553123,
+        "incumbent": 0.4646027557154937
+      },
+      "vs_incumbent": {
+        "release_pair": {
+          "improvement_yards": -0.019441158128933322,
+          "ci95_low_yards": -0.028866336924461045,
+          "ci95_high_yards": -0.010592447569759276,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 1
+        },
+        "release_plus_gaussian": {
+          "improvement_yards": -0.01425429033981862,
+          "ci95_low_yards": -0.02660087117889951,
+          "ci95_high_yards": -0.005089768241409501,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 1
+        }
+      }
+    },
+    "week18": {
+      "rows": 29682,
+      "rmse": {
+        "seed0": 0.49036001297843534,
+        "seed1": 0.49083255694120426,
+        "release_pair": 0.48781423395944645,
+        "release_plus_gaussian": 0.48112364582094913,
+        "incumbent": 0.47738248852985676
+      },
+      "vs_incumbent": {
+        "release_pair": {
+          "improvement_yards": -0.01043174542958969,
+          "ci95_low_yards": -0.023711565680725476,
+          "ci95_high_yards": 0.00013619377116409883,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 7
+        },
+        "release_plus_gaussian": {
+          "improvement_yards": -0.0037411572910923674,
+          "ci95_low_yards": -0.012809826448332905,
+          "ci95_high_yards": 0.003925950768938474,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 7
+        }
+      }
+    },
+    "late_defenders": {
+      "rows": 12532,
+      "rmse": {
+        "seed0": 0.9706491702905025,
+        "seed1": 0.9776632895974446,
+        "release_pair": 0.9685693713430088,
+        "release_plus_gaussian": 0.9596879005043746,
+        "incumbent": 0.947055544429926
+      },
+      "vs_incumbent": {
+        "release_pair": {
+          "improvement_yards": -0.02151382691308279,
+          "ci95_low_yards": -0.039422881967471346,
+          "ci95_high_yards": -0.0061628637917352305,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 10
+        },
+        "release_plus_gaussian": {
+          "improvement_yards": -0.01263235607444857,
+          "ci95_low_yards": -0.024326929720112602,
+          "ci95_high_yards": -0.0023555883290392785,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 10
+        }
+      }
+    }
+  },
+  "weights": [
+    {
+      "output": "/AIRvePFS/dair/zcy-data/nfl-trajectory/reviews/clock_candidate_clock_release_seed0_69d61d17c324/final.pt",
+      "sha256": "0eba24e3c6b53c3fb30d18e0c441f1b0af76797fcd2657b2ff8aacd4809766ee",
+      "source_training_state_sha256": "142110e665cfc922efbddb71ef9a3fd95c636083410c5a68d0a708c3c9390a96",
+      "epoch": 120,
+      "model_kind": "ema",
+      "rmse_yards": 0.48715480508350517,
+      "command": [
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/release-clock-69d61d17c324/.venv-neural/bin/python",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/release-clock-69d61d17c324/scripts/export_discovery_final.py",
+        "--run",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/release-clock-69d61d17c324/out/neural/release_clock_alignment/full/runs/clock_release_seed0",
+        "--output",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/reviews/clock_candidate_clock_release_seed0_69d61d17c324/final.pt",
+        "--expected-passes",
+        "120"
+      ]
+    },
+    {
+      "output": "/AIRvePFS/dair/zcy-data/nfl-trajectory/reviews/clock_candidate_clock_release_seed1_69d61d17c324/final.pt",
+      "sha256": "9536259158ef0ab2d034079f543b49f775e1b553fccfdcc17e6047075bafa613",
+      "source_training_state_sha256": "a9ff007d0ce1ede7b3ebda23be726974c7eba64ea1b114623bd6c4a0f2cc7207",
+      "epoch": 120,
+      "model_kind": "ema",
+      "rmse_yards": 0.4900848610529021,
+      "command": [
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/release-clock-69d61d17c324/.venv-neural/bin/python",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/release-clock-69d61d17c324/scripts/export_discovery_final.py",
+        "--run",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/release-clock-69d61d17c324/out/neural/release_clock_alignment/full/runs/clock_release_seed1",
+        "--output",
+        "/AIRvePFS/dair/zcy-data/nfl-trajectory/reviews/clock_candidate_clock_release_seed1_69d61d17c324/final.pt",
+        "--expected-passes",
+        "120"
+      ]
+    }
+  ],
+  "game_sums": "656db44434ce67d1fd7359f98ac81c0c82eae35beb7bd11e13b48b701455a408",
+  "target": 0.45,
+  "primary_target": false,
+  "secondary_target": false,
+  "matched_control_included": false
+}
