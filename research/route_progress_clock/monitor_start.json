@@ -1,0 +1,14 @@
+{
+  "pid": 597719,
+  "start_ticks": "2313006530",
+  "argv": [
+    "taskset",
+    "-c",
+    "78",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "-Bu",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/route_progress_clock/monitor.py"
+  ],
+  "source_sha256": "d72fd4d5643672508801e627c495ced5ccf96d3487683c51c87034418046227d",
+  "utc": "2026-11-28T02:46:45.832200+00:00"
+}

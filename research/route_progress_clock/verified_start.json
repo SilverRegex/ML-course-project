@@ -1,0 +1,34 @@
+{
+  "start": {
+    "host": "nb-1501429561391958784-bwprxfytpdz4",
+    "pid": 18774,
+    "created": 1795833959.65,
+    "commit": "c013e54edaeb6a099611e514f3c8ba7dfc8b9251",
+    "command": [
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/route-progress-c013e54edaeb/.venv-neural/bin/python",
+      "-u",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/route-progress-c013e54edaeb/research/route_progress_clock/campaign.py",
+      "--remote",
+      "c013e54edaeb6a099611e514f3c8ba7dfc8b9251"
+    ],
+    "ops": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/route-progress-c013e54edaeb/out/neural/route_progress_clock",
+    "staged_utc": "2026-11-28T02:46:00.003212+00:00",
+    "delivery": {
+      "commit": "c013e54edaeb6a099611e514f3c8ba7dfc8b9251",
+      "parent": "ae79a5540dbbd76980c88cb85852282aaf52bb85",
+      "files": {
+        "release.bundle": "959f35e4d0b4fd9b6bd93c3e79e37a218a8a47ac78d1f90e3bf31520569ff5dc",
+        "cpu_receipt.json": "c470e3552ec7874db6a8cc4030f00c00fee2990f4197865fbb09a5f393f63710",
+        "stage.py": "fc5d1bfa165fe32f9f7052525a570bcfe3aa815303744cfc54e970e356928e40"
+      }
+    },
+    "cpu_receipt": "c470e3552ec7874db6a8cc4030f00c00fee2990f4197865fbb09a5f393f63710"
+  },
+  "status": {
+    "stage": "preflight_running",
+    "state": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/route-progress-c013e54edaeb/out/neural/route_progress_clock/preflight/state.json",
+    "utc": "2026-11-28T02:46:04.099657+00:00"
+  },
+  "checked_create_time": 1795833959.65,
+  "detached": true
+}
