@@ -1,0 +1,446 @@
+{
+  "scores": {
+    "all": {
+      "rows": 62758,
+      "rmse": {
+        "parent": 0.4729602025336786,
+        "persistent": 0.47574243894331014,
+        "independent": 0.47582564951179124,
+        "point": 0.4768880357769655,
+        "pair_parent": 0.4706903013433474,
+        "pair_persistent": 0.47031803928440125,
+        "pair_independent": 0.4714589782105956,
+        "pair_point": 0.47152469592131685
+      },
+      "pairs": {
+        "persistent_vs_parent": {
+          "improvement_yards": -0.0027822364096315444,
+          "ci95_low_yards": -0.006560854188951105,
+          "ci95_high_yards": 0.0009623501714449801,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 13
+        },
+        "persistent_vs_point": {
+          "improvement_yards": 0.001145596833655338,
+          "ci95_low_yards": -0.005504631137340128,
+          "ci95_high_yards": 0.008128972663526027,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 18
+        },
+        "persistent_vs_independent": {
+          "improvement_yards": 8.321056848109576e-05,
+          "ci95_low_yards": -0.0038003850363163465,
+          "ci95_high_yards": 0.004376215024812259,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 15
+        },
+        "pair_persistent_vs_pair_parent": {
+          "improvement_yards": 0.00037226205894613784,
+          "ci95_low_yards": -0.0016738423592764188,
+          "ci95_high_yards": 0.002358663009184454,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 17
+        },
+        "pair_persistent_vs_pair_point": {
+          "improvement_yards": 0.001206656636915604,
+          "ci95_low_yards": -0.002179433622112806,
+          "ci95_high_yards": 0.0047415586951125195,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 18
+        },
+        "pair_persistent_vs_pair_independent": {
+          "improvement_yards": 0.0011409389261943792,
+          "ci95_low_yards": -0.0009907161887047849,
+          "ci95_high_yards": 0.003496939892059987,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 18
+        }
+      }
+    },
+    "week17": {
+      "rows": 33076,
+      "rmse": {
+        "parent": 0.46113095564081114,
+        "persistent": 0.4636519438104351,
+        "independent": 0.4639157940616947,
+        "point": 0.4664615721098979,
+        "pair_parent": 0.4646027557154937,
+        "pair_persistent": 0.4639159588920216,
+        "pair_independent": 0.46526003964214263,
+        "pair_point": 0.4661803880712248
+      },
+      "pairs": {
+        "persistent_vs_parent": {
+          "improvement_yards": -0.0025209881696239833,
+          "ci95_low_yards": -0.00819737224590667,
+          "ci95_high_yards": 0.003073992403868294,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 7
+        },
+        "persistent_vs_point": {
+          "improvement_yards": 0.0028096282994627964,
+          "ci95_low_yards": -0.008028027288685196,
+          "ci95_high_yards": 0.01345385301729199,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 7
+        },
+        "persistent_vs_independent": {
+          "improvement_yards": 0.0002638502512595786,
+          "ci95_low_yards": -0.006479080429173863,
+          "ci95_high_yards": 0.007221855556084165,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 7
+        },
+        "pair_persistent_vs_pair_parent": {
+          "improvement_yards": 0.0006867968234721133,
+          "ci95_low_yards": -0.0022829314117253905,
+          "ci95_high_yards": 0.0036708874544575023,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 8
+        },
+        "pair_persistent_vs_pair_point": {
+          "improvement_yards": 0.00226442917920322,
+          "ci95_low_yards": -0.003269586041022911,
+          "ci95_high_yards": 0.007593864116673881,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 7
+        },
+        "pair_persistent_vs_pair_independent": {
+          "improvement_yards": 0.001344080750121046,
+          "ci95_low_yards": -0.002299058465827257,
+          "ci95_high_yards": 0.005186386439549917,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 7
+        }
+      }
+    },
+    "week18": {
+      "rows": 29682,
+      "rmse": {
+        "parent": 0.48580285960742225,
+        "persistent": 0.4888632907600069,
+        "independent": 0.48875557108626455,
+        "point": 0.4882444854349786,
+        "pair_parent": 0.47738248852985676,
+        "pair_persistent": 0.47735102780781824,
+        "pair_independent": 0.4782720951807121,
+        "pair_point": 0.4774096273212734
+      },
+      "pairs": {
+        "persistent_vs_parent": {
+          "improvement_yards": -0.0030604311525846417,
+          "ci95_low_yards": -0.007584762349365015,
+          "ci95_high_yards": 0.0017836772793459093,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 6
+        },
+        "persistent_vs_point": {
+          "improvement_yards": -0.0006188053250282821,
+          "ci95_low_yards": -0.00797242749502168,
+          "ci95_high_yards": 0.0067691741075367904,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 11
+        },
+        "persistent_vs_independent": {
+          "improvement_yards": -0.00010771967374234581,
+          "ci95_low_yards": -0.004093434354213846,
+          "ci95_high_yards": 0.004807640744380852,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 8
+        },
+        "pair_persistent_vs_pair_parent": {
+          "improvement_yards": 3.146072203852324e-05,
+          "ci95_low_yards": -0.0023651368773472043,
+          "ci95_high_yards": 0.002511064255365592,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 9
+        },
+        "pair_persistent_vs_pair_point": {
+          "improvement_yards": 5.859951345515979e-05,
+          "ci95_low_yards": -0.003667134485033702,
+          "ci95_high_yards": 0.003984799870699361,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 11
+        },
+        "pair_persistent_vs_pair_independent": {
+          "improvement_yards": 0.0009210673728938801,
+          "ci95_low_yards": -0.001101587142150412,
+          "ci95_high_yards": 0.0033561116391699476,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 11
+        }
+      }
+    },
+    "receivers": {
+      "rows": 17966,
+      "rmse": {
+        "parent": 0.3168774629844907,
+        "persistent": 0.32175500322960116,
+        "independent": 0.3219057005174615,
+        "point": 0.3200178812077358,
+        "pair_parent": 0.3163784607453874,
+        "pair_persistent": 0.3174447260982785,
+        "pair_independent": 0.317939214924075,
+        "pair_point": 0.3178689868271675
+      },
+      "pairs": {
+        "persistent_vs_parent": {
+          "improvement_yards": -0.0048775402451104455,
+          "ci95_low_yards": -0.008473871445156917,
+          "ci95_high_yards": -0.0009063610588306515,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 9
+        },
+        "persistent_vs_point": {
+          "improvement_yards": -0.0017371220218653782,
+          "ci95_low_yards": -0.009110128322884697,
+          "ci95_high_yards": 0.006708924861101199,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 14
+        },
+        "persistent_vs_independent": {
+          "improvement_yards": 0.0001506972878603241,
+          "ci95_low_yards": -0.0040213634446946865,
+          "ci95_high_yards": 0.005105723986225794,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 16
+        },
+        "pair_persistent_vs_pair_parent": {
+          "improvement_yards": -0.001066265352891116,
+          "ci95_low_yards": -0.003222021553531712,
+          "ci95_high_yards": 0.0013022873712431235,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 12
+        },
+        "pair_persistent_vs_pair_point": {
+          "improvement_yards": 0.00042426072888901434,
+          "ci95_low_yards": -0.0038041292689373354,
+          "ci95_high_yards": 0.005422037291631398,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 16
+        },
+        "pair_persistent_vs_pair_independent": {
+          "improvement_yards": 0.0004944888257965019,
+          "ci95_low_yards": -0.0018914513555214312,
+          "ci95_high_yards": 0.003396854120410873,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 16
+        }
+      }
+    },
+    "late_defenders": {
+      "rows": 12532,
+      "rmse": {
+        "parent": 0.9509045128363149,
+        "persistent": 0.9548707604447844,
+        "independent": 0.9554287087337703,
+        "point": 0.9579501406458409,
+        "pair_parent": 0.947055544429926,
+        "pair_persistent": 0.9455707550660217,
+        "pair_independent": 0.9482301801761444,
+        "pair_point": 0.9481628652438012
+      },
+      "pairs": {
+        "persistent_vs_parent": {
+          "improvement_yards": -0.00396624760846942,
+          "ci95_low_yards": -0.012400278801696899,
+          "ci95_high_yards": 0.004814266562437505,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 13
+        },
+        "persistent_vs_point": {
+          "improvement_yards": 0.0030793802010565807,
+          "ci95_low_yards": -0.011784127026700394,
+          "ci95_high_yards": 0.019151861967546403,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 16
+        },
+        "persistent_vs_independent": {
+          "improvement_yards": 0.0005579482889859211,
+          "ci95_low_yards": -0.008126055339050777,
+          "ci95_high_yards": 0.009984990695253848,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 14
+        },
+        "pair_persistent_vs_pair_parent": {
+          "improvement_yards": 0.001484789363904282,
+          "ci95_low_yards": -0.002873429253608964,
+          "ci95_high_yards": 0.005984896611614472,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 18
+        },
+        "pair_persistent_vs_pair_point": {
+          "improvement_yards": 0.002592110177779494,
+          "ci95_low_yards": -0.0048313720239277465,
+          "ci95_high_yards": 0.010513842636016704,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 16
+        },
+        "pair_persistent_vs_pair_independent": {
+          "improvement_yards": 0.0026594251101226263,
+          "ci95_low_yards": -0.001874209836862256,
+          "ci95_high_yards": 0.007628064004707961,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "wins": 15
+        }
+      }
+    }
+  },
+  "nats_per_coordinate": {
+    "persistent": -1.6289467276787688,
+    "independent": -1.582278229681213
+  },
+  "raw": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "seal": {
+    "points": "184c2c45772c488982f8bfbf64e13e96b6eac15dda33ff9bbb0509b4bc75ffaa",
+    "laws": "94e9818d45aff8589abee6f80b4507f6c17ab5e902f0fab86335cd36170e6afd",
+    "protocol": "6c32e9d04f0897ad0d94758716039dedf04877e258ced45ae7117a1c2df74171",
+    "sources": {
+      "research/persistent_motion_modes/model.py": "0e8666dfc07b71ccf8d4ac8a6e06109d341e2b1e9a0e5c48e3684a87800f4b6f",
+      "research/persistent_motion_modes/study.py": "547a4d8b54af58f447bad1aae55b12d42834f0024c4ff73e500b357a7f0ce7d6",
+      "research/tail_expectation/study.py": "9eb8042eed67fd99d57e3bf12c0311859b7ed37ad54d2f6897b10b57fb7dd711"
+    },
+    "fits": {
+      "persistent": {
+        "arm": "persistent",
+        "protocol": "6c32e9d04f0897ad0d94758716039dedf04877e258ced45ae7117a1c2df74171",
+        "source": {
+          "research/persistent_motion_modes/model.py": "0e8666dfc07b71ccf8d4ac8a6e06109d341e2b1e9a0e5c48e3684a87800f4b6f",
+          "research/persistent_motion_modes/study.py": "547a4d8b54af58f447bad1aae55b12d42834f0024c4ff73e500b357a7f0ce7d6",
+          "research/tail_expectation/study.py": "9eb8042eed67fd99d57e3bf12c0311859b7ed37ad54d2f6897b10b57fb7dd711"
+        },
+        "checkpoint": "0080f820ce51fa3c09b40ef65a0758f07ca4bc8b126da5e3d80f7a754fca6f4c",
+        "train_inputs": "8d6a79c7efdb6d46d01f19b04c458ff9eff6ef13b1cb07d36941fc70f0d56048",
+        "initial": "c022941c3953365dbc9d61d8d08ffc803b601e19f3d58dbdfba5232286a9342f",
+        "order_sha256": "7e099e9d20eae12f6f655bda0ce93de46533ea72f74326ee3b23d1bc2613e28c",
+        "updates": 1176,
+        "rows_per_pass": 498849,
+        "passes": [
+          -1.6348046846030901,
+          -1.6434878746902917,
+          -1.6463766915247713,
+          -1.648078693345239,
+          -1.649525000241157,
+          -1.6507354286399878
+        ],
+        "seconds": 14.926566671580076
+      },
+      "independent": {
+        "arm": "independent",
+        "protocol": "6c32e9d04f0897ad0d94758716039dedf04877e258ced45ae7117a1c2df74171",
+        "source": {
+          "research/persistent_motion_modes/model.py": "0e8666dfc07b71ccf8d4ac8a6e06109d341e2b1e9a0e5c48e3684a87800f4b6f",
+          "research/persistent_motion_modes/study.py": "547a4d8b54af58f447bad1aae55b12d42834f0024c4ff73e500b357a7f0ce7d6",
+          "research/tail_expectation/study.py": "9eb8042eed67fd99d57e3bf12c0311859b7ed37ad54d2f6897b10b57fb7dd711"
+        },
+        "checkpoint": "d5178ab83faa5f3da92f9a1abeac9662d089ac8d83977f284d580eaf2037c011",
+        "train_inputs": "8d6a79c7efdb6d46d01f19b04c458ff9eff6ef13b1cb07d36941fc70f0d56048",
+        "initial": "c022941c3953365dbc9d61d8d08ffc803b601e19f3d58dbdfba5232286a9342f",
+        "order_sha256": "7e099e9d20eae12f6f655bda0ce93de46533ea72f74326ee3b23d1bc2613e28c",
+        "updates": 1176,
+        "rows_per_pass": 498849,
+        "passes": [
+          -1.594148708978403,
+          -1.604315891954262,
+          -1.605004601558384,
+          -1.6058500603587642,
+          -1.6066607037489262,
+          -1.6075323138154818
+        ],
+        "seconds": 6.323806665837765
+      },
+      "point": {
+        "arm": "point",
+        "protocol": "6c32e9d04f0897ad0d94758716039dedf04877e258ced45ae7117a1c2df74171",
+        "source": {
+          "research/persistent_motion_modes/model.py": "0e8666dfc07b71ccf8d4ac8a6e06109d341e2b1e9a0e5c48e3684a87800f4b6f",
+          "research/persistent_motion_modes/study.py": "547a4d8b54af58f447bad1aae55b12d42834f0024c4ff73e500b357a7f0ce7d6",
+          "research/tail_expectation/study.py": "9eb8042eed67fd99d57e3bf12c0311859b7ed37ad54d2f6897b10b57fb7dd711"
+        },
+        "checkpoint": "0507cb76797cabcb846aea63e4717fe6c57bdda07b6087cedf8ce3cba19af4d3",
+        "train_inputs": "8d6a79c7efdb6d46d01f19b04c458ff9eff6ef13b1cb07d36941fc70f0d56048",
+        "initial": "c022941c3953365dbc9d61d8d08ffc803b601e19f3d58dbdfba5232286a9342f",
+        "order_sha256": "7e099e9d20eae12f6f655bda0ce93de46533ea72f74326ee3b23d1bc2613e28c",
+        "updates": 1176,
+        "rows_per_pass": 498849,
+        "passes": [
+          0.18120025755040553,
+          0.18054171437257865,
+          0.18007157895011433,
+          0.17944450909033857,
+          0.17779786608308754,
+          0.17566150725006122
+        ],
+        "seconds": 5.786401875317097
+      }
+    },
+    "dev_inputs": "cbb6704128af35964e6f4f7037059bb8b5d402afeae9190d9615f85aab2cff3f"
+  },
+  "games": "6085b144ed86791281020090d8107f6eda00611bfe501c703ff057e1dc570f4c",
+  "meets_target": false
+}

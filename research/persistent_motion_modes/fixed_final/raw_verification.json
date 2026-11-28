@@ -1,0 +1,184 @@
+{
+  "scores": {
+    "parent": {
+      "rmse": 0.47296020204673567,
+      "max_component_difference": 1.0061562800700585e-06,
+      "pooled_difference": 4.86942930422174e-10
+    },
+    "gaussian": {
+      "rmse": 0.47987312795918663,
+      "max_component_difference": 1.4210854715202004e-14,
+      "pooled_difference": 5.551115123125783e-17
+    },
+    "persistent": {
+      "rmse": 0.47574243768004515,
+      "max_component_difference": 1.091248097218056e-06,
+      "pooled_difference": 1.2632649926125339e-09
+    },
+    "pair_persistent": {
+      "rmse": 0.4703180383599708,
+      "max_component_difference": 5.456240481649388e-07,
+      "pooled_difference": 9.244304766120592e-10
+    }
+  },
+  "prior_symmetric": {
+    "improvement_yards": 9.724339107330948e-05,
+    "ci95_low_yards": -0.0021971490911979587,
+    "ci95_high_yards": 0.0022317759244901993,
+    "game_clusters": 32,
+    "resamples": 2000,
+    "seed": 0,
+    "wins": 18,
+    "interpretation": "exploratory paired comparison with the prior numerical best"
+  },
+  "raw": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "keys": 62758,
+  "plays": 1559,
+  "games": 32,
+  "absolute_success": false,
+  "score_verification": {
+    "study": "persistent_motion_modes",
+    "result_sha256": "2beada5848541516c9da829a21946009a42c179fe294d6f13a4648a9950bb617",
+    "keys": 62758,
+    "plays": 1559,
+    "games": 32,
+    "paired_intervals": 30,
+    "max_score_difference_yards": 4.440892098500626e-16,
+    "max_game_sse_difference_yards2": 4.547473508864641e-13
+  },
+  "shards": [
+    {
+      "week": 17,
+      "part": 0,
+      "plays": 203,
+      "rows": 8573,
+      "calls": [
+        203,
+        203
+      ],
+      "source": "9e934ed70bd63149c27355116c0b4c53d7e39533a8379046a636b644bbf5c444",
+      "gateway": "50a5e5748165b15fd162b5a862e623471ea5faa088902727442b29f13cd06fac",
+      "points": "5d9fc49b2a7d19fc32ece864e145c5257228bb2393a44c72389a3cf62eea13a3",
+      "model": "0080f820ce51fa3c09b40ef65a0758f07ca4bc8b126da5e3d80f7a754fca6f4c",
+      "observations": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "landlock": 1
+    },
+    {
+      "week": 17,
+      "part": 1,
+      "plays": 202,
+      "rows": 8403,
+      "calls": [
+        202,
+        202
+      ],
+      "source": "9e934ed70bd63149c27355116c0b4c53d7e39533a8379046a636b644bbf5c444",
+      "gateway": "50a5e5748165b15fd162b5a862e623471ea5faa088902727442b29f13cd06fac",
+      "points": "649d687005029976ee070378dea16cca85aa019368930b2bf43449697af0e2dd",
+      "model": "0080f820ce51fa3c09b40ef65a0758f07ca4bc8b126da5e3d80f7a754fca6f4c",
+      "observations": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "landlock": 1
+    },
+    {
+      "week": 17,
+      "part": 2,
+      "plays": 202,
+      "rows": 8178,
+      "calls": [
+        202,
+        202
+      ],
+      "source": "9e934ed70bd63149c27355116c0b4c53d7e39533a8379046a636b644bbf5c444",
+      "gateway": "50a5e5748165b15fd162b5a862e623471ea5faa088902727442b29f13cd06fac",
+      "points": "d29ebbba0c093c21997228138eb12c6ade89faaab8bf3786ca715663f79cb4d3",
+      "model": "0080f820ce51fa3c09b40ef65a0758f07ca4bc8b126da5e3d80f7a754fca6f4c",
+      "observations": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "landlock": 1
+    },
+    {
+      "week": 17,
+      "part": 3,
+      "plays": 202,
+      "rows": 7922,
+      "calls": [
+        202,
+        202
+      ],
+      "source": "9e934ed70bd63149c27355116c0b4c53d7e39533a8379046a636b644bbf5c444",
+      "gateway": "50a5e5748165b15fd162b5a862e623471ea5faa088902727442b29f13cd06fac",
+      "points": "422a39cf1ee1b3de0fe54bf968a588b8665655ce1bfb873978faa75fed10cc50",
+      "model": "0080f820ce51fa3c09b40ef65a0758f07ca4bc8b126da5e3d80f7a754fca6f4c",
+      "observations": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+      "landlock": 1
+    },
+    {
+      "week": 18,
+      "part": 0,
+      "plays": 188,
+      "rows": 7362,
+      "calls": [
+        188,
+        188
+      ],
+      "source": "9e934ed70bd63149c27355116c0b4c53d7e39533a8379046a636b644bbf5c444",
+      "gateway": "50a5e5748165b15fd162b5a862e623471ea5faa088902727442b29f13cd06fac",
+      "points": "d37da2b045a388726c8f3df965cdb2a5b767157ff6ae9a9b940b49d0293060ee",
+      "model": "0080f820ce51fa3c09b40ef65a0758f07ca4bc8b126da5e3d80f7a754fca6f4c",
+      "observations": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "landlock": 1
+    },
+    {
+      "week": 18,
+      "part": 1,
+      "plays": 188,
+      "rows": 7454,
+      "calls": [
+        188,
+        188
+      ],
+      "source": "9e934ed70bd63149c27355116c0b4c53d7e39533a8379046a636b644bbf5c444",
+      "gateway": "50a5e5748165b15fd162b5a862e623471ea5faa088902727442b29f13cd06fac",
+      "points": "78472cdbf31bd07cb809a0e429046f36eef4ae0321f5c4d89bd8345d2264ddba",
+      "model": "0080f820ce51fa3c09b40ef65a0758f07ca4bc8b126da5e3d80f7a754fca6f4c",
+      "observations": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "landlock": 1
+    },
+    {
+      "week": 18,
+      "part": 2,
+      "plays": 187,
+      "rows": 7662,
+      "calls": [
+        187,
+        187
+      ],
+      "source": "9e934ed70bd63149c27355116c0b4c53d7e39533a8379046a636b644bbf5c444",
+      "gateway": "50a5e5748165b15fd162b5a862e623471ea5faa088902727442b29f13cd06fac",
+      "points": "5076ef4d572f3306d76e806db569d2991c4d2a7611a55f05e0719745411abe35",
+      "model": "0080f820ce51fa3c09b40ef65a0758f07ca4bc8b126da5e3d80f7a754fca6f4c",
+      "observations": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "landlock": 1
+    },
+    {
+      "week": 18,
+      "part": 3,
+      "plays": 187,
+      "rows": 7204,
+      "calls": [
+        187,
+        187
+      ],
+      "source": "9e934ed70bd63149c27355116c0b4c53d7e39533a8379046a636b644bbf5c444",
+      "gateway": "50a5e5748165b15fd162b5a862e623471ea5faa088902727442b29f13cd06fac",
+      "points": "8ee534a7634628e2c22e6796a334f0c5f9a66092af5b6ba72304bae6c05e5b93",
+      "model": "0080f820ce51fa3c09b40ef65a0758f07ca4bc8b126da5e3d80f7a754fca6f4c",
+      "observations": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+      "landlock": 1
+    }
+  ]
+}
