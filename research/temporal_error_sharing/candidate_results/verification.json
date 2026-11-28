@@ -1,0 +1,9 @@
+{
+  "campaign": "temporal_error_sharing",
+  "rows": 62758,
+  "games": 32,
+  "plays": 1559,
+  "intervals": 8,
+  "max_score_delta_yards": 4.388850394221322e-16,
+  "result_sha256": "3f74ce06bac0d16fcf9c7a39e61989fb574230b6aec8485ff1eb095f43d7aced"
+}

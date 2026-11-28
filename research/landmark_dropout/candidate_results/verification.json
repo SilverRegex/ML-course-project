@@ -1,0 +1,9 @@
+{
+  "campaign": "landmark_dropout",
+  "rows": 62758,
+  "games": 32,
+  "plays": 1559,
+  "intervals": 8,
+  "max_score_delta_yards": 2.7582103268031233e-16,
+  "result_sha256": "00efc2773f29e7255ea8f0bc312817112ca24ce9e4f873ea063fab6f5ccb2f02"
+}
