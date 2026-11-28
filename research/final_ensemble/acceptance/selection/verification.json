@@ -1,0 +1,13 @@
+{
+  "accepted": true,
+  "decision_sha256": "ba7f68164b69f58ac823865da6b1a84dfc7ff8df9240ed9a3db506ad5beea06e",
+  "games": 272,
+  "independent_simplex_fits": 84,
+  "maximum_score_or_interval_error_yards": 2.220446049250313e-16,
+  "maximum_weight_difference": 3.1679989742627868e-09,
+  "method": "Direct keyed residual sums, independent whole-game draws and SciPy constrained optimization",
+  "paired_comparisons": 9,
+  "rows": 561607,
+  "selection_changed": false,
+  "source_sha256": "a13091fc475f43e7496f52252984508e233c6530ea9034eab4d9fcb86b9028cd"
+}
