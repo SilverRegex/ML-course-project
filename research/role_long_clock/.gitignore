@@ -1,0 +1,11 @@
+# Immutable per-seed checkouts are reconstructed by freeze.py; keep their digest manifest.
+/release/
+/runs/
+/native_fixture/
+/logs/
+/monitor.json
+/failed_key_join/release/
+/failed_key_join/runs/
+*.pt
+*.parquet
+__pycache__/

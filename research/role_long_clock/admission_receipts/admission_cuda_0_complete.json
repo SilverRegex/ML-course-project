@@ -1,0 +1,14 @@
+{
+  "seed": 0,
+  "device": "cuda:0",
+  "physical_gpu": "4",
+  "pid": 895745,
+  "epoch": 2,
+  "cumulative_updates": 4,
+  "train_loss": 1.0924931764602661,
+  "skipped": 0,
+  "seconds": 0.4033079333603382,
+  "eta_seconds": 0.0,
+  "release": "0a2bfdb3f62d5b05c488c750b6d6235a565e676899e2d7b7e5772e0f1ccb7861",
+  "final_sha256": "34aeab0ab23871bf12876a125e85f2fde2558fdd6f5322db5ca01d4fa881c373"
+}

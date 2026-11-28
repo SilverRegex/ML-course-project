@@ -1,0 +1,9 @@
+{
+  "supervisor": 895743,
+  "local_time": "2026-11-28T13:09:46.240903+08:00",
+  "jobs": {
+    "admission_cpu_0": 895744,
+    "admission_cuda_0": 895745,
+    "admission_cuda_1": 895746
+  }
+}
