@@ -1,0 +1,15 @@
+{
+  "freeze": "ac4845e6447aacf89c26467185124eb7487ebb26747ecf0f45753a35da71ebba",
+  "observations_only": true,
+  "short_plays": 286,
+  "long_plays": 1273,
+  "short_requested_rows": 8022,
+  "long_requested_rows": 54736,
+  "long_description": "All active observed players, last 20 native frames, 4 physical relative-coordinate channels, including coarse knots",
+  "long_coordinate_count": 1245040,
+  "long_measured_rms_yards": 0.008650497392012,
+  "long_proxy_rms_yards": 0.006204855061306734,
+  "long_difference_rms_yards": 0.0037008302840373427,
+  "long_measured_proxy_correlation": 0.9279435712204681,
+  "long_max_abs_difference_yards": 0.07917449343949556
+}

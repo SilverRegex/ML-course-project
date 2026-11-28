@@ -1,0 +1,63 @@
+{
+  "freeze_sha256": "ac4845e6447aacf89c26467185124eb7487ebb26747ecf0f45753a35da71ebba",
+  "admission": [
+    {
+      "time": "2026-11-28T13:12:47.686251+08:00",
+      "event": "verified",
+      "stage": "cpu_gate",
+      "updates": 4,
+      "initial": "53a237148cf2862679eabc35fd0279755e07c24c0fb2711820e5097b9851f835",
+      "order": "d8f9186d9d2e7eb33ba096bdaf0d691a256894fbcfa51db44978f231d034eca8"
+    },
+    {
+      "time": "2026-11-28T13:13:07.800910+08:00",
+      "event": "verified",
+      "stage": "cuda_gate",
+      "updates": 4,
+      "initial": "53a237148cf2862679eabc35fd0279755e07c24c0fb2711820e5097b9851f835",
+      "order": "d8f9186d9d2e7eb33ba096bdaf0d691a256894fbcfa51db44978f231d034eca8"
+    }
+  ],
+  "launch": [
+    {
+      "time": "2026-11-28T13:13:07.802071+08:00",
+      "event": "spawn",
+      "stage": "full",
+      "name": "innovation",
+      "pid": 905872,
+      "log": "research/landmark_history_filterbank/run/full_innovation.log",
+      "argv": [
+        "taskset",
+        "-c",
+        "96-105",
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+        "-B",
+        "-u",
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/landmark_history_filterbank/run/release/research/landmark_history_filterbank/fit.py",
+        "full",
+        "innovation"
+      ],
+      "device": "6"
+    },
+    {
+      "time": "2026-11-28T13:13:07.803105+08:00",
+      "event": "spawn",
+      "stage": "full",
+      "name": "slow_proxy",
+      "pid": 905873,
+      "log": "research/landmark_history_filterbank/run/full_slow_proxy.log",
+      "argv": [
+        "taskset",
+        "-c",
+        "106-115",
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+        "-B",
+        "-u",
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/landmark_history_filterbank/run/release/research/landmark_history_filterbank/fit.py",
+        "full",
+        "slow_proxy"
+      ],
+      "device": "7"
+    }
+  ]
+}
