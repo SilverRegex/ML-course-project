@@ -1,0 +1,11 @@
+{
+  "seed": 2,
+  "plays": 32,
+  "rows": 1326,
+  "max_coordinate_difference_yards": 3.7744117662441568e-06,
+  "shuffled_seed": 7519,
+  "checkpoint": "cd6a65ce3e90d391c06294edd3c58ca9103bc59773bb67418b998b1904e5153b",
+  "sealed_forecast": "600cbc1c264b32cc3afc58ada58dbf20f63fd64c249fbe71043e18a58b8498ec",
+  "source": "d0a47697c3942e631c80e979ca2dd906ee7a2b1310f5b0bb70fb1cd916d50976",
+  "serving": "2a6f060ff474ba744717d0fdfe6d374df40057af74dba034f83528566dd193b7"
+}

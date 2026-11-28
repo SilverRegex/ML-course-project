@@ -1,0 +1,26 @@
+{
+  "forecast_tables": [
+    "74f856ffe41f530180bc47b6ac6536fdb66ffe8effb7253ee20f5e7be8761f49",
+    "a295a3b87514472cefb42855a58a21281d817b34a15865930f0cc1bf23731f60"
+  ],
+  "seed": 1,
+  "freeze": "788c6dc52a70aacbeb380d2d8187baecd1fb1516a0bdfdb5b6541e353d0e2366",
+  "raw_keys": "99c6965eb585a07ce401b2c4c56b20e6515c461172e60b9fd7147a7d9eb4d870",
+  "ordered_coordinates": {
+    "native": "a383318e7575051bf91ed6849996f12f10ae2cb68e1f8342c21e133f71c7b3b1",
+    "mean_only": "adef87056fcb42a298fbfd7e3bbd5be71b70694bb68edea6f5097933f44c3a0e",
+    "continuous": "6b4ae2e8bc2bdb9782cba6b434ef361cae2c9d30744f17a9e44297a6e5a5c045",
+    "mean_mse": "87d7c60b65efc8fd9ef7891b8d55dc8fd972c852ee09e8563e3efed05fd71d3e",
+    "player_energy": "ce08bdb28f7e06fff95bf85f000c51fe83ffb15a67544d0a3625b2343b0100e1",
+    "gaussian": "a559d410d91b4d96417f591673a566cbed2cc34fba376d0f84ae26f5bd881fc4",
+    "pair_native": "d5a47239820bef7f53d48996ae1174150b108f068f23c9eb952e33c4835d17be",
+    "pair_mean_only": "be042449e5f100a2f366c1877ba4147baeb7b2d698f0d20394632de821250881",
+    "pair_continuous": "ce5342edcde39b3c2b020162a3614594a57c44a0470b041cf0322c051397c00d",
+    "pair_mean_mse": "e76e3b2f3c4830b054d34bea7c33b6b3afe276300c994c0aaafd8dabaa3fc310",
+    "pair_player_energy": "4e14243d6c4bdf6bb66a6eb15b64e4245cfd1c8b4d1706858e26f66895dfb727"
+  },
+  "weights": [
+    0.5,
+    0.5
+  ]
+}

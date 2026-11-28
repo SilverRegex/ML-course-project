@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-11-28T04:33:50.791097+00:00",
+  "members": {
+    "0": {
+      "inputs.json": "1f09da4bcd91fb98866989b97287a6b7d7d15714ba37ae9722b99ea41d43ea9f",
+      "fit/fit.json": "82abfbebe54c73f7c25108cdfb1b13010b434fc75451a2023e0009f92ac8de20",
+      "release/sealed.json": "5e135214a582b50ed2b5cbd776303efed2c97323966915b45fc37610ef770a8b",
+      "evaluation/energy_games.csv": "9dbfcb6360545a5090f021734077c4019dc35605811277fd7d34264941482a41"
+    },
+    "1": {
+      "inputs.json": "8dbabd92acf0cbcb25552ad87bb15ff25bff67d35e38512eca05eb83de0e37f9",
+      "fit/fit.json": "78be45f770e7b8ed1d00a69f60f9e57230bffc77debf9e33c74908c37719f37c",
+      "release/sealed.json": "46cc0a66a685144bc03b7ed7adec391ae923a4f960d8d24deb38fc0da9f0a82c",
+      "evaluation/energy_games.csv": "62eebbff21527c085250cebeb29aa235eb8a523486b8f399a858e8a19c457680"
+    },
+    "2": {
+      "inputs.json": "6379dc6b06ce31dc23aefb4db636cc2230d539411290292100497ad2e4c5132f",
+      "fit/fit.json": "db20cbe6b0be665db78e3cb2afd2a76eaccd51222222b59844936e0c92846692",
+      "release/sealed.json": "d5f1547aff3a63922dc788df83267568d70cc410562274562bd373048f87003d",
+      "evaluation/energy_games.csv": "a6c3fe1f0e5851b61811b32701ab5ef3c00794ac0e4ab4a114f86c7f975411ba"
+    }
+  },
+  "gaussian": "a295a3b87514472cefb42855a58a21281d817b34a15865930f0cc1bf23731f60",
+  "sources": {
+    "data/cache/leading_reference/manifest.json": "cd12c663f1a9205544bf151e216eb9c0fd4829ac033c6c1fcf2d9ddb7e4c1d45",
+    "data/cache/leading_reference/split.json": "c0c979e0572556c80ade0f72bff93551b122d3b1900e326a132ab0989d6ea48a",
+    "research/continuous_path_law/common.py": "ea804cd240f5b91396b03ec91cba1665278de57c4a948f2e588ba51d6a57f55d",
+    "research/continuous_path_law/fit.py": "a040e0650c2bda79f904f9bac9789509c968856c095abd5df722957a1f696c7c",
+    "research/continuous_path_law/model.py": "7789c33f0513a472f9bad5f3b8da23edf6b8e4103fd3ee5c3f13e6a07229b6bf",
+    "research/continuous_path_law/protocol.md": "200a26d882a3267a6dbbe31ff75d925350d8b827dc82f325a899aec1e0d1b371",
+    "research/continuous_path_law/test_law.py": "87bf5509c49bbadfd8313bfcbeeb8638187462b192b99e8c7bf6a210af6914af",
+    "research/flight_corridor/features.py": "274eeb13c8e563d7ac8d26fdfcfe0c75866395b1c932839067dc114afc03fe0c",
+    "research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626",
+    "research/role_corridor_energy/fit.py": "61d04ad96b60f63eeb4918777a4c445f72c51f5670185cabc4444551536c34ca",
+    "research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1",
+    "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_champion_context.py": "ceea2a1e3033420c96378705d69c7547ada88256babb3c89c282eda105060b23",
+    "src/nfl_primary_path_scores.py": "6f6ab46094c9b805d71ac1cc51234bd336224ccca5abd46bc909f485ac92cea4",
+    "src/nfl_role_decomposition.py": "a5dfc0111829673e4b499900e99c1b394ec0f408f72c44ea3570a1c6d8de3c4e"
+  }
+}

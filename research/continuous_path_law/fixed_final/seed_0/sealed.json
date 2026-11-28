@@ -1,0 +1,25 @@
+{
+  "rows": 62758,
+  "plays": 1559,
+  "fit": "0b949cffcfae66dee4ab2ff560cb4190b01b561abbf8bc9f9495124d702e6bb1",
+  "seed": 0,
+  "freeze": "788c6dc52a70aacbeb380d2d8187baecd1fb1516a0bdfdb5b6541e353d0e2366",
+  "inputs": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2"
+  },
+  "source": "c8ba81894f20c5d4f221cdba1e61e6ac4bd6c7f67b02becda24e2173efe86547",
+  "artifacts": {
+    "means.parquet": "1fd67fe846dad5382a18472aae725ef5353033dd0a4d9840f6ff119dffb24537",
+    "loadings.npy": "c98cb3e23bed5485f0f0d98e15b538fa6a44c4990a004883729da22806a43528"
+  },
+  "landlock_abi": 1,
+  "denied": [
+    "data/raw/train/output_2023_w17.csv",
+    "data/raw/train/output_2023_w18.csv",
+    "runtime/objective_transport/forecasts.parquet",
+    "runtime/role_energy_confirmation/seed_0/release/means.parquet",
+    "data/cache/leading_reference/data.pkl"
+  ],
+  "point_estimator": "analytic; zero draws"
+}

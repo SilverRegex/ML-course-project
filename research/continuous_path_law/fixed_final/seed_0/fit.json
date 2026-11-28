@@ -1,0 +1,196 @@
+{
+  "freeze": "788c6dc52a70aacbeb380d2d8187baecd1fb1516a0bdfdb5b6541e353d0e2366",
+  "seed": 0,
+  "training": {
+    "plays": 12544,
+    "games": 240,
+    "tracks": 40981,
+    "rows": 498849,
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "files_sha256": {
+      "data/raw/train/input_2023_w01.csv": "68a13183084adf52eb8bba7980a4b57d4131b4178016fb0eb32d307cbd044dc5",
+      "data/raw/train/output_2023_w01.csv": "b900eaf750f3189ea78b7785f317529fdb8e020ded614b8fc35d3b1d85de2136",
+      "data/raw/train/input_2023_w02.csv": "140eedd3bedc846918c92c934d47a02a49c5c3984bf325ddb9a607b7b4410d4e",
+      "data/raw/train/output_2023_w02.csv": "2e8700a0f301cc640882a2df46e814575bb2cdc7df8972a91e4205e4b6e5dbf9",
+      "data/raw/train/input_2023_w03.csv": "57c58758286b82f9a41d240d9bd09bce47417e9bc1a6f467b14d9c2c1ef04dc6",
+      "data/raw/train/output_2023_w03.csv": "28f059362c11ff7ea91de7dd9961e7d2e1b573a0ab8f50609c08e2083daa17d3",
+      "data/raw/train/input_2023_w04.csv": "915ca6f1524316d8cac84a4a8914b14c1221badb81e0dd1731b4d27106d3cdb5",
+      "data/raw/train/output_2023_w04.csv": "0c2936db9933c99268b0b68a1aaec07b848652c831436b4f39e278eb1852b6b9",
+      "data/raw/train/input_2023_w05.csv": "9c4c55b22caaa39657116c8029eba55096fe97b96263829d9e2caec6e9ee29a9",
+      "data/raw/train/output_2023_w05.csv": "0db0024b360b1d104a95cef5ab18f4f9d10b8f7a9a1db11617a64751428bcdca",
+      "data/raw/train/input_2023_w06.csv": "87dd1ec5c2def42a1994ba51ffd9292b8b342784d2e2323278d5fe6a0d904f84",
+      "data/raw/train/output_2023_w06.csv": "4d3cf3f8be1585dd7a45d4c4e746ae65da7eaf826c408ee746bc61548402fd9f",
+      "data/raw/train/input_2023_w07.csv": "e4e3f50735501114451c306744f7e0257f17b5b4ebe15b8405573084359ef38b",
+      "data/raw/train/output_2023_w07.csv": "16cd64258b6c31066ce98fa306232352e17cfd9cc523fc2ba0201f56a6c8c9ff",
+      "data/raw/train/input_2023_w08.csv": "b672e029414ad956cbdf937c58f7d9a3780e451815fd0e34162fd6605118b685",
+      "data/raw/train/output_2023_w08.csv": "81c67b0313a96e15a5e23d56e220c1fc2024c4f1d1188ef7eb4c3d06fe1ed73b",
+      "data/raw/train/input_2023_w09.csv": "bdf9d37757c0dd916abf18c4846c5c8f0642dad6f878ef202efacd96b9ae0044",
+      "data/raw/train/output_2023_w09.csv": "a68b926f052251c66375f30bdc9893f8ed06664bea5197dc5d355d58793c10e7",
+      "data/raw/train/input_2023_w10.csv": "f06e97b348815c7712d49d9a25d3b529096698a4127f0fa6797ef4f257b9f7d6",
+      "data/raw/train/output_2023_w10.csv": "f682dac38f090e68c2b0a42f00e7f9235d54ce7743f4c1f6e8b3e4156055f7fc",
+      "data/raw/train/input_2023_w11.csv": "461f0f2cfb57eb58110f522a819c210db6441668a41476c430348d3fdfed8165",
+      "data/raw/train/output_2023_w11.csv": "4191bc1b041500bce6b49ff142f36592df157275990e216d305cf601fb6121a8",
+      "data/raw/train/input_2023_w12.csv": "cc2a6bfc4874b257117cbb54b30fcefca230e74301010d09f639ed40df1f3774",
+      "data/raw/train/output_2023_w12.csv": "cf1a84fe1dc273fd694c37dc2bbfaa1e466736a2ab9fa3c75eeb64ccfabeddc7",
+      "data/raw/train/input_2023_w13.csv": "494424cbb67da50cc126418fd8a76fc2db9c715f6ea1cd7f216eac02cc742b6a",
+      "data/raw/train/output_2023_w13.csv": "df96f6c895a685c667a8ace0009d8a415b95b312b2534219e8c7eba93c0b69a7",
+      "data/raw/train/input_2023_w14.csv": "00f0284711f8f3b8a83309ba36622af4b8fa52486f989c615098bd618820a744",
+      "data/raw/train/output_2023_w14.csv": "460942e93c90ece6e91f2d1ee65e5ae05c6a127df8fcf43be0e3027b1b8dc2e3",
+      "data/raw/train/input_2023_w15.csv": "28b50a8b52341296b58203767e392da33b6f3954c208e6194202f46443477f0e",
+      "data/raw/train/output_2023_w15.csv": "69fa778947a9502d595dc67b5570c514a28ddeee9bd2d4572c4918a762ca72e1",
+      "data/raw/train/input_2023_w16.csv": "474ded452014b53cf0076c63787977ef1c08e62f065f2b9653e5cb37e3fee1ba",
+      "data/raw/train/output_2023_w16.csv": "f121c33addf6b45a5bd39e7c95968200eddebf05a0a818caa3724cff4a149c64"
+    },
+    "seconds": 122.20202001556754
+  },
+  "arms": {
+    "mean_only": {
+      "initial": {
+        "velocity": "cd1207eca1a912b045ba39d8b81213d4fa33e175b4b12664ca99378cd32dae03",
+        "embed.0.weight": "22b687b8cf6d85595e142bb25af3ae47ff97dd2e583736dcc85b1b8f539eb4e0",
+        "embed.0.bias": "6befbe3dd0bdaac3355e8bee71d5353e59f30fe70ee3d43d1d237159ad663274",
+        "controls.weight": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+        "controls.bias": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+      },
+      "parameters": 19360,
+      "updates": 1568,
+      "passes": [
+        {
+          "epoch": 1,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.1874250863411727
+        },
+        {
+          "epoch": 2,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.18622948084219043
+        },
+        {
+          "epoch": 3,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.185254042034068
+        },
+        {
+          "epoch": 4,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.1841339311958184
+        },
+        {
+          "epoch": 5,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.18303977419323592
+        },
+        {
+          "epoch": 6,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.1820240621380737
+        },
+        {
+          "epoch": 7,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.18120700108522525
+        },
+        {
+          "epoch": 8,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.180076471084274
+        }
+      ],
+      "shuffle": "102fd114591e5cd1aa62d940555b51b7263fbfcdf2df6cc3c75258997b74a432",
+      "checkpoint": "42b8b6b10496f5e908c95f5c956437a2c54a04ec9b73e3d6c92035ba722fd87f",
+      "seconds": 7.3460220992565155
+    },
+    "continuous": {
+      "initial": {
+        "velocity": "cd1207eca1a912b045ba39d8b81213d4fa33e175b4b12664ca99378cd32dae03",
+        "embed.0.weight": "22b687b8cf6d85595e142bb25af3ae47ff97dd2e583736dcc85b1b8f539eb4e0",
+        "embed.0.bias": "6befbe3dd0bdaac3355e8bee71d5353e59f30fe70ee3d43d1d237159ad663274",
+        "controls.weight": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+        "controls.bias": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+      },
+      "parameters": 19360,
+      "updates": 1568,
+      "passes": [
+        {
+          "epoch": 1,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.2140599284221336
+        },
+        {
+          "epoch": 2,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.21111916767484182
+        },
+        {
+          "epoch": 3,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.21071956422333032
+        },
+        {
+          "epoch": 4,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.2096147278446322
+        },
+        {
+          "epoch": 5,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.2088721052578672
+        },
+        {
+          "epoch": 6,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.20769077668715033
+        },
+        {
+          "epoch": 7,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.20807164327936212
+        },
+        {
+          "epoch": 8,
+          "rows": 498849,
+          "updates": 196,
+          "objective": 0.20791860216944202
+        }
+      ],
+      "shuffle": "102fd114591e5cd1aa62d940555b51b7263fbfcdf2df6cc3c75258997b74a432",
+      "checkpoint": "6bd16cf3a0c4f00d842cc0d1d3cabd1d894f804f47fd89aaa8e6d31cec91b9f4",
+      "seconds": 9.326088562607765
+    }
+  },
+  "torch": "2.6.0+cu124",
+  "device": "NVIDIA A800-SXM4-80GB",
+  "control_fit": "82abfbebe54c73f7c25108cdfb1b13010b434fc75451a2023e0009f92ac8de20"
+}
