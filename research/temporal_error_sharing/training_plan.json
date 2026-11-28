@@ -1,0 +1,76 @@
+{
+  "jobs": [
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "share_cumulative_seed0",
+      "model": "discovery_temporal_sharing",
+      "loss": "discovery",
+      "controls": {
+        "basis": "cumulative"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 0,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "share_direct_seed0",
+      "model": "discovery_temporal_sharing",
+      "loss": "discovery",
+      "controls": {
+        "basis": "direct"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 1,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "share_cumulative_seed1",
+      "model": "discovery_temporal_sharing",
+      "loss": "discovery",
+      "controls": {
+        "basis": "cumulative"
+      }
+    },
+    {
+      "epochs": 120,
+      "seed": 1,
+      "hidden_dim": 256,
+      "precision": "float32",
+      "learning_rate": 0.0005,
+      "optimizer": "radam",
+      "ema_start": 30,
+      "ema_decay": 0.9995,
+      "weight_decay": 0.0001,
+      "normalization": "research/discovery_20261127_normalization.json",
+      "name": "share_direct_seed1",
+      "model": "discovery_temporal_sharing",
+      "loss": "discovery",
+      "controls": {
+        "basis": "direct"
+      }
+    }
+  ]
+}
