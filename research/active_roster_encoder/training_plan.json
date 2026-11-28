@@ -1,0 +1,8 @@
+{
+  "jobs": [
+    {"name":"active_roster_padded_seed0", "model":"discovery_active_roster", "controls":{"layout":"padded"}, "seed":0, "hidden_dim":256, "loss":"discovery", "epochs":120, "ema_start":30, "ema_decay":0.9995, "precision":"float32", "optimizer":"radam", "learning_rate":0.0005, "weight_decay":0.0001, "normalization":"research/discovery_20261127_normalization.json"},
+    {"name":"active_roster_packed_seed0", "model":"discovery_active_roster", "controls":{"layout":"packed"}, "seed":0, "hidden_dim":256, "loss":"discovery", "epochs":120, "ema_start":30, "ema_decay":0.9995, "precision":"float32", "optimizer":"radam", "learning_rate":0.0005, "weight_decay":0.0001, "normalization":"research/discovery_20261127_normalization.json"},
+    {"name":"active_roster_padded_seed1", "model":"discovery_active_roster", "controls":{"layout":"padded"}, "seed":1, "hidden_dim":256, "loss":"discovery", "epochs":120, "ema_start":30, "ema_decay":0.9995, "precision":"float32", "optimizer":"radam", "learning_rate":0.0005, "weight_decay":0.0001, "normalization":"research/discovery_20261127_normalization.json"},
+    {"name":"active_roster_packed_seed1", "model":"discovery_active_roster", "controls":{"layout":"packed"}, "seed":1, "hidden_dim":256, "loss":"discovery", "epochs":120, "ema_start":30, "ema_decay":0.9995, "precision":"float32", "optimizer":"radam", "learning_rate":0.0005, "weight_decay":0.0001, "normalization":"research/discovery_20261127_normalization.json"}
+  ]
+}

@@ -197,6 +197,9 @@ def make_model(name, hidden_dim=128, **controls):
     if name == 'discovery_role_decomposition':
         from nfl_role_decomposition import RoleDecompositionModel
         return RoleDecompositionModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_active_roster':
+        from nfl_active_roster import ActiveRosterChampion
+        return ActiveRosterChampion(hidden_dim=hidden_dim, **controls)
     if name == 'discovery_motion_frame':
         from nfl_motion_frame import MotionFrameModel
         return MotionFrameModel(hidden_dim=hidden_dim, **controls)
@@ -356,7 +359,7 @@ def main():
                                           'discovery_relations', 'discovery_geometry', 'discovery_generative',
                                           'discovery_path', 'discovery_intent', 'discovery_history',
                                           'discovery_receiver_response', 'discovery_champion_proxy',
-                                          'discovery_role_decomposition', 'discovery_pass_frame', 'discovery_scene_risk', 'discovery_motion_goal', 'discovery_release_clock', 'discovery_temporal_sharing', 'discovery_landmark_dropout', 'discovery_route_clock', 'discovery_motion_frame'], required=True)
+                                          'discovery_role_decomposition', 'discovery_pass_frame', 'discovery_scene_risk', 'discovery_motion_goal', 'discovery_release_clock', 'discovery_temporal_sharing', 'discovery_landmark_dropout', 'discovery_route_clock', 'discovery_motion_frame', 'discovery_active_roster'], required=True)
     parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
     parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
     parser.add_argument('--epochs', type=int, default=120)
