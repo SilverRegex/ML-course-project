@@ -505,3 +505,32 @@ def test_source_gaussian_loss_and_gradients_equal_leading_weighted_loss(pinned_r
     for actual, expected in zip(leading_gradients, source_gradients, strict=True):
         torch.testing.assert_close(actual, expected, rtol=2e-6, atol=2e-7)
         assert torch.count_nonzero(actual[~mask]) == 0
+
+
+def test_route_landmarks_never_see_past_the_shifted_origin(synthetic):
+    reference, config, frame, data = synthetic
+    force_augmentations(config)
+    data_set = LeadingPlayDataset(reference,config,frame,data,train=True,seed=71,include_route_history=True)
+    for epoch in range(24):
+        data_set.epoch=epoch
+        first=data_set[2]
+        k=int(first['forecast_shift'])
+        if k>0:break
+    assert k>0
+    item=data[frame.iloc[2].game_play_id]
+    h=item['i_data']; assert data_set.source.last_geometry[0].shape[1]==h.shape[1]-k
+    save=h.copy(); labels=item['o_data'].copy()
+    try:
+        h[:,-k:,:2]+=420.;item['o_data'][:,:,:2]-=700.
+        second=data_set[2]
+        assert int(second['forecast_shift'])==k
+        torch.testing.assert_close(first['route_landmarks'],second['route_landmarks'],rtol=0,atol=0)
+        assert not torch.equal(first['target'],second['target'])
+    finally:
+        h[:]=save;item['o_data'][:]=labels
+    base=LeadingPlayDataset(reference,config,frame,data,train=False)
+    extended=LeadingPlayDataset(reference,config,frame,data,train=False,include_route_history=True)
+    for index in range(len(base)):
+        short=base[index];wide=extended[index];assert 'route_landmarks' not in short
+        for key in short: torch.testing.assert_close(wide[key],short[key],atol=0,rtol=0)
+        for start in (0,4):torch.testing.assert_close(wide['route_landmarks'][:,-1,start:start+4],short['dynamic'][:,-1,4:8],atol=2e-6,rtol=1e-6)

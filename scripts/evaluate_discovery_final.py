@@ -255,8 +255,9 @@ def replay(args):
     reference, config = trainer._load_reference(normalization.SOURCE)
     if json.loads(json.dumps(dict(config))) != cache['source_configuration']:
         raise ValueError('Archived reference configuration disagrees with the cache')
+    history_options = {'include_route_history': True} if arguments['model'] == 'discovery_route_clock' else {}
     dataset = trainer.LeadingPlayDataset(normalization.apply_normalization(reference, contract), config,
-                                       validation, cache['data'])
+                                       validation, cache['data'], **history_options)
     loader = trainer.DataLoader(dataset, batch_size=arguments['batch_size'], shuffle=False,
                                 drop_last=False, num_workers=0, collate_fn=trainer.leading_collate)
     model = trainer.make_model(arguments['model'], hidden_dim=arguments['hidden_dim'], **arguments['controls'])

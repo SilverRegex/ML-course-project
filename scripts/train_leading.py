@@ -197,6 +197,9 @@ def make_model(name, hidden_dim=128, **controls):
     if name == 'discovery_role_decomposition':
         from nfl_role_decomposition import RoleDecompositionModel
         return RoleDecompositionModel(hidden_dim=hidden_dim, **controls)
+    if name == 'discovery_route_clock':
+        from nfl_route_clock import RouteClockModel
+        return RouteClockModel(hidden_dim=hidden_dim, **controls)
     if name == 'discovery_landmark_dropout':
         from nfl_landmark_dropout import LandmarkDropoutModel
         return LandmarkDropoutModel(hidden_dim=hidden_dim, **controls)
@@ -350,7 +353,7 @@ def main():
                                           'discovery_relations', 'discovery_geometry', 'discovery_generative',
                                           'discovery_path', 'discovery_intent', 'discovery_history',
                                           'discovery_receiver_response', 'discovery_champion_proxy',
-                                          'discovery_role_decomposition', 'discovery_pass_frame', 'discovery_scene_risk', 'discovery_motion_goal', 'discovery_release_clock', 'discovery_temporal_sharing', 'discovery_landmark_dropout'], required=True)
+                                          'discovery_role_decomposition', 'discovery_pass_frame', 'discovery_scene_risk', 'discovery_motion_goal', 'discovery_release_clock', 'discovery_temporal_sharing', 'discovery_landmark_dropout', 'discovery_route_clock'], required=True)
     parser.add_argument('--cache', type=Path, default=Path('data/cache/leading_reference'))
     parser.add_argument('--normalization', type=Path, help='Verified training-only normalization contract')
     parser.add_argument('--epochs', type=int, default=120)
@@ -452,8 +455,9 @@ def main():
         train = train.head(args.limit_train_plays)
     if args.limit_val_plays:
         validation = validation.head(args.limit_val_plays)
-    train_data = LeadingPlayDataset(reference, config, train, cache['data'], train=True, seed=args.seed)
-    val_data = LeadingPlayDataset(reference, config, validation, cache['data'])
+    history_options = {'include_route_history': True} if args.model == 'discovery_route_clock' else {}
+    train_data = LeadingPlayDataset(reference, config, train, cache['data'], train=True, seed=args.seed, **history_options)
+    val_data = LeadingPlayDataset(reference, config, validation, cache['data'], **history_options)
     generator = torch.Generator().manual_seed(args.seed)
     options = {'batch_size': args.batch_size, 'num_workers': args.workers,
                'collate_fn': leading_collate, 'pin_memory': device.type == 'cuda'}

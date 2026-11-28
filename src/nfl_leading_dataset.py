@@ -12,9 +12,11 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset, default_collate
 
+from nfl_route_history import FEATURES, landmark_histories
+
 
 class LeadingPlayDataset(Dataset):
-    def __init__(self, reference, configuration, frame, data, train=False, seed=0):
+    def __init__(self, reference, configuration, frame, data, train=False, seed=0, *, include_route_history=False):
         source_class = reference['TrainDataset']
 
         class GeometryDataset(source_class):
@@ -61,6 +63,9 @@ class LeadingPlayDataset(Dataset):
                 return history, future, ball
 
         self.source = GeometryDataset(frame, data, configuration, is_train=train)
+        self.include_route_history = include_route_history
+        if include_route_history and tuple(self.source.ext_feat_names[4:8]) != FEATURES:
+            raise ValueError('Unexpected relative feature channels')
         self.reference, self.configuration = reference, configuration
         self.frame, self.data = frame.reset_index(drop=True), data
         self.train, self.seed, self.epoch = train, seed, 0
@@ -110,7 +115,12 @@ class LeadingPlayDataset(Dataset):
         corners = self.source.last_field_corners
         axes = np.stack(((corners[1] - corners[0]) / 120.,
                          (corners[3] - corners[0]) / 53.3))
-        return {'dynamic': sample['dynamic_feat'].permute(1, 2, 0).contiguous(),
+        extra = {}
+        if self.include_route_history:
+            receiver, = np.flatnonzero(sample['static_feat'][:players,1].numpy() == 1)
+            extra['route_landmarks'] = torch.from_numpy(landmark_histories(
+                history[..., :2], ball, receiver, self.source.feat_mean[4:8], self.source.feat_std[4:8]))
+        return {**extra, 'dynamic': sample['dynamic_feat'].permute(1, 2, 0).contiguous(),
                 'field_corners': torch.tensor(corners, dtype=torch.float32),
                 'field_axes': torch.tensor(axes, dtype=torch.float32),
                 'static': sample['static_feat'], 'player_mask': torch.arange(22) < players,

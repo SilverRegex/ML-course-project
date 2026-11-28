@@ -16,7 +16,7 @@ OBSERVATION_FIELDS = ('dynamic', 'static', 'player_mask', 'history_mask',
                       'positions', 'velocities', 'orientation', 'ball',
                       'raw_motion', 'target_mean', 'target_std',
                       'forecast_horizon', 'requested_player_mask', 'forecast_shift',
-                      'field_corners', 'field_axes')
+                      'field_corners', 'field_axes', 'route_landmarks')
 
 
 def observation_inputs(batch):
