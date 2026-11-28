@@ -1,0 +1,14 @@
+{
+  "result_sha256": "89f59e4613d553aa3990d5147e34abff11f09dfd55859850b0e49d6a119c4b09",
+  "rows": 498849,
+  "games": 240,
+  "paired_intervals": 14,
+  "max_score_discrepancy_yards": 4.440892098500626e-16,
+  "geometry_tracks": 191,
+  "geometry_tracks_with_moving_support": 151,
+  "geometry_rows_per_arm": [
+    2583,
+    2583
+  ],
+  "max_geometry_discrepancy_yards": 1.4210854715202004e-14
+}
