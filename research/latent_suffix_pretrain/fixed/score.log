@@ -1,0 +1,108 @@
+{
+  "rows": 62758,
+  "games": 32,
+  "rmse": {
+    "role_energy": 0.4729602021074549,
+    "original": 0.47987312766710605,
+    "latent": 0.4785446403093238,
+    "coordinate": 0.479531184582501,
+    "native": 0.4799334928390607,
+    "pair_original": 0.4706903009563917,
+    "pair_latent": 0.47043160138847995,
+    "pair_coordinate": 0.47082780533296453,
+    "pair_native": 0.4708653080254132
+  },
+  "pairs": {
+    "latent_vs_coordinate": {
+      "improvement_yards": 0.0009865442731771812,
+      "ci95_low_yards": -0.00031313537549670646,
+      "ci95_high_yards": 0.0025791133839977963,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 18
+    },
+    "latent_vs_native": {
+      "improvement_yards": 0.001388852529736917,
+      "ci95_low_yards": -0.0006723423238535655,
+      "ci95_high_yards": 0.0035277018153971698,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 21
+    },
+    "latent_vs_original": {
+      "improvement_yards": 0.0013284873577822376,
+      "ci95_low_yards": -0.0013040224911036514,
+      "ci95_high_yards": 0.004162695584117018,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 13
+    },
+    "coordinate_vs_original": {
+      "improvement_yards": 0.0003419430846050564,
+      "ci95_low_yards": -0.001866627090261999,
+      "ci95_high_yards": 0.0025459090128233186,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 16
+    },
+    "native_vs_original": {
+      "improvement_yards": -6.0365171954679386e-05,
+      "ci95_low_yards": -0.0028560306947219448,
+      "ci95_high_yards": 0.0026779260164306188,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 14
+    },
+    "pair_latent_vs_pair_coordinate": {
+      "improvement_yards": 0.0003962039444845855,
+      "ci95_low_yards": -0.0001848250287707423,
+      "ci95_high_yards": 0.0010959610118142081,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 16
+    },
+    "pair_latent_vs_pair_native": {
+      "improvement_yards": 0.00043370663693326206,
+      "ci95_low_yards": -0.0004585003604567095,
+      "ci95_high_yards": 0.001379526346974904,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 21
+    },
+    "pair_latent_vs_pair_original": {
+      "improvement_yards": 0.00025869956791174653,
+      "ci95_low_yards": -0.0009374197899546466,
+      "ci95_high_yards": 0.001518207585764436,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 12
+    },
+    "pair_coordinate_vs_pair_original": {
+      "improvement_yards": -0.00013750437657283898,
+      "ci95_low_yards": -0.0011683429886008318,
+      "ci95_high_yards": 0.0009178865848053994,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 14
+    },
+    "pair_native_vs_pair_original": {
+      "improvement_yards": -0.00017500706902151553,
+      "ci95_low_yards": -0.0015639182083629756,
+      "ci95_high_yards": 0.001237436891438505,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0,
+      "wins": 14
+    }
+  }
+}
+{'study': 'latent_suffix_pretrain', 'result_sha256': '335dc149f2ccbb08cf95139d9efd60835d4a0861a8f49cdb864aada616cb5fe7', 'keys': 62758, 'plays': 1559, 'games': 32, 'paired_intervals': 40, 'max_score_difference_yards': 5.551115123125783e-16, 'max_game_sse_difference_yards2': 4.547473508864641e-13, 'independent_source_sha256': '6954fbc40e7ee1378c77e3b698b31bc4ceab6b3f2ccc73253702b1813986bcf7'}

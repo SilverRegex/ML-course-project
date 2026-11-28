@@ -1,0 +1,12 @@
+{
+  "fit": "cf3604c8bf3e1754bfefdac9a15008e84872f40666a90564578d31a5b49351b4",
+  "points": "880b379cadb6c5fc889ca69707f4d92849e66c56e289c655b329cae3a136bbd9",
+  "evaluator": "be25064cd870e55ca5e07a4474e41c4a79a0b58549a8a2bbbbfcca5e8e2aa316",
+  "denied": [
+    "data/raw/train/output_2023_w17.csv",
+    "data/raw/train/output_2023_w18.csv",
+    "runtime/objective_transport/forecasts.parquet",
+    "research/latent_suffix_pretrain/fixed/replay/points.parquet"
+  ],
+  "landlock_abi": 1
+}

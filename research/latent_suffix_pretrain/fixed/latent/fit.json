@@ -1,0 +1,32 @@
+{
+  "arm": "latent",
+  "protocol": "d758523f1c1149601860307015fa3f57c0fa3dd849d7a697fcdf38c619ef4e76",
+  "pretraining_sha256": "d201cf99439d47655e69fd7caa348fb6c0fed359567ce1a81ae72064b9f6449e",
+  "checkpoint_sha256": "2f82bec989d781320d1eb1125485d097e4846d287caf5643405db244e4106299",
+  "passes": [
+    {
+      "updates": 196,
+      "plays": 12544,
+      "supervised_player_frames": 626394,
+      "shifted_plays": 7868,
+      "data_sha256": "e1d6448425813ba94b4492ea1f1e618bbc9781eb2119add6a432f300a7abf497",
+      "objective": -1.1534112968432628,
+      "seconds": 17.60543053969741
+    },
+    {
+      "updates": 196,
+      "plays": 12544,
+      "supervised_player_frames": 625581,
+      "shifted_plays": 7837,
+      "data_sha256": "19956387e960a4d4170fafae67fbf62f079b1798bd2fa2b0a1d07d61ea41b948",
+      "objective": -1.1604954419112823,
+      "seconds": 17.438041858375072
+    }
+  ],
+  "initial_temporal": "d6ff9e859c2ae5a7e0837b1140f594f6960b494377d88ce2e4f4696faa3a9402",
+  "transferred_temporal": "c5d1638be6779bcf992f9d671e586538167c58dd3b2512da23f5af6ff9f2ad95",
+  "final_temporal": "b7e3b8d1cdf550e2766e0d7b0593fd1810d12de164825c9ad4ac88d700043c66",
+  "final_downstream": "e9bd4a6d72cb1beafb788e988f1d883dc220dae2c4246bc9fb10e39dc8f817be",
+  "end": 1795841682.921927,
+  "peak_gpu_mib": 4984.40234375
+}

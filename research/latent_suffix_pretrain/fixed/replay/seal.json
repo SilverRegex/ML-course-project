@@ -1,0 +1,243 @@
+{
+  "protocol": "d758523f1c1149601860307015fa3f57c0fa3dd849d7a697fcdf38c619ef4e76",
+  "source": "be25064cd870e55ca5e07a4474e41c4a79a0b58549a8a2bbbbfcca5e8e2aa316",
+  "dependencies": {
+    "research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1",
+    "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+    "research/role_energy_serving/predictor.py": "9d12ccdda00b7eba28a8bc604c6aa995aa489368006fa5cc974e95fdde6b2bb9",
+    "research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626",
+    "research/episodic_release_adapter/predict.py": "b7b0a5c7d6509f59ee640a353a7dcfaae6890c15f2ee0727ebac2b3e040840d5",
+    "research/flight_corridor/features.py": "274eeb13c8e563d7ac8d26fdfcfe0c75866395b1c932839067dc114afc03fe0c"
+  },
+  "trained": {
+    "latent": {
+      "fit_sha256": "fb69189499f13e58cef2b045a26e4e8a8befd8ccd2ae8edac7c4c7f8a6f23766",
+      "stem_sha256": "2f82bec989d781320d1eb1125485d097e4846d287caf5643405db244e4106299",
+      "pretraining": [
+        {
+          "epoch": 1,
+          "updates": 258,
+          "plays": 8252,
+          "players": 101454,
+          "supervised_player_frames": 1521810,
+          "schedule_sha256": "452c3558df63b109a84865c87c927b6483ca190d64317383b9a5aa98b8ab43e3",
+          "objective": 0.7194562716416577,
+          "seconds": 6.792036551982164
+        },
+        {
+          "epoch": 2,
+          "updates": 258,
+          "plays": 8252,
+          "players": 101454,
+          "supervised_player_frames": 1521810,
+          "schedule_sha256": "eccdcf14b4e318f3643e1f533b6ce239710e63aa4ee6c42dd8cf96b432a4a483",
+          "objective": 0.6877419385925169,
+          "seconds": 6.64277758449316
+        },
+        {
+          "epoch": 3,
+          "updates": 258,
+          "plays": 8252,
+          "players": 101454,
+          "supervised_player_frames": 1521810,
+          "schedule_sha256": "99ac4543ada39a43abf5f9f2b99c228e58753d807037ea7b0acb54264235efb1",
+          "objective": 0.6848917323617516,
+          "seconds": 6.6063617914915085
+        },
+        {
+          "epoch": 4,
+          "updates": 258,
+          "plays": 8252,
+          "players": 101454,
+          "supervised_player_frames": 1521810,
+          "schedule_sha256": "65f86afe816c8faaa3814632d8484e808dd6c970f9ada750738bbbfb3920e7cc",
+          "objective": 0.6813390287898097,
+          "seconds": 6.619988389313221
+        }
+      ],
+      "fine_tuning": [
+        {
+          "updates": 196,
+          "plays": 12544,
+          "supervised_player_frames": 626394,
+          "shifted_plays": 7868,
+          "data_sha256": "e1d6448425813ba94b4492ea1f1e618bbc9781eb2119add6a432f300a7abf497",
+          "objective": -1.1534112968432628,
+          "seconds": 17.60543053969741
+        },
+        {
+          "updates": 196,
+          "plays": 12544,
+          "supervised_player_frames": 625581,
+          "shifted_plays": 7837,
+          "data_sha256": "19956387e960a4d4170fafae67fbf62f079b1798bd2fa2b0a1d07d61ea41b948",
+          "objective": -1.1604954419112823,
+          "seconds": 17.438041858375072
+        }
+      ],
+      "pretrain_seconds": 26.661164317280054,
+      "fine_seconds": 35.04347239807248
+    },
+    "coordinate": {
+      "fit_sha256": "3dc7bd1afdf69653604d963f59e97a4f96297ed2badb8b87267f00169bdaef4b",
+      "stem_sha256": "00539f1eba80de565071b253caec98d8de9b7889c1209bfccc39603ff6ddf489",
+      "pretraining": [
+        {
+          "epoch": 1,
+          "updates": 258,
+          "plays": 8252,
+          "players": 101454,
+          "supervised_player_frames": 1521810,
+          "schedule_sha256": "452c3558df63b109a84865c87c927b6483ca190d64317383b9a5aa98b8ab43e3",
+          "objective": 0.11322562521874016,
+          "seconds": 6.372422717511654
+        },
+        {
+          "epoch": 2,
+          "updates": 258,
+          "plays": 8252,
+          "players": 101454,
+          "supervised_player_frames": 1521810,
+          "schedule_sha256": "eccdcf14b4e318f3643e1f533b6ce239710e63aa4ee6c42dd8cf96b432a4a483",
+          "objective": 0.046623785719249036,
+          "seconds": 6.050414904952049
+        },
+        {
+          "epoch": 3,
+          "updates": 258,
+          "plays": 8252,
+          "players": 101454,
+          "supervised_player_frames": 1521810,
+          "schedule_sha256": "99ac4543ada39a43abf5f9f2b99c228e58753d807037ea7b0acb54264235efb1",
+          "objective": 0.04567858494501986,
+          "seconds": 5.991024658083916
+        },
+        {
+          "epoch": 4,
+          "updates": 258,
+          "plays": 8252,
+          "players": 101454,
+          "supervised_player_frames": 1521810,
+          "schedule_sha256": "65f86afe816c8faaa3814632d8484e808dd6c970f9ada750738bbbfb3920e7cc",
+          "objective": 0.04527300648381847,
+          "seconds": 6.010437652468681
+        }
+      ],
+      "fine_tuning": [
+        {
+          "updates": 196,
+          "plays": 12544,
+          "supervised_player_frames": 626394,
+          "shifted_plays": 7868,
+          "data_sha256": "e1d6448425813ba94b4492ea1f1e618bbc9781eb2119add6a432f300a7abf497",
+          "objective": -1.1518693978627894,
+          "seconds": 17.605921171605587
+        },
+        {
+          "updates": 196,
+          "plays": 12544,
+          "supervised_player_frames": 625581,
+          "shifted_plays": 7837,
+          "data_sha256": "19956387e960a4d4170fafae67fbf62f079b1798bd2fa2b0a1d07d61ea41b948",
+          "objective": -1.1605936699160606,
+          "seconds": 17.426306534558535
+        }
+      ],
+      "pretrain_seconds": 24.4242999330163,
+      "fine_seconds": 35.03222770616412
+    },
+    "native": {
+      "fit_sha256": "61983db7ab84022457cfc6613311fc15815941bfa99937cc2e7a5ba27e84e77c",
+      "stem_sha256": "1679a76bc1e94b0a061d516bba470db22168b18feaf73dfb39c48337b90dd6b3",
+      "pretraining": [
+        {
+          "updates": 258,
+          "plays": 8252,
+          "supervised_player_frames": 367320,
+          "shifted_plays": 0,
+          "data_sha256": "98926c2d733eae2b834cf1e80d3dc61a8aeb0b9223bb4c18f5f62bda5ee7ba4f",
+          "objective": -1.3531276661054406,
+          "seconds": 14.611280243843794,
+          "schedule_sha256": "452c3558df63b109a84865c87c927b6483ca190d64317383b9a5aa98b8ab43e3",
+          "epoch": 1
+        },
+        {
+          "updates": 258,
+          "plays": 8252,
+          "supervised_player_frames": 367320,
+          "shifted_plays": 0,
+          "data_sha256": "601ce51dce9cca954631642172739d653de560028c26854e0da3f7b7d459441e",
+          "objective": -1.3573830403433793,
+          "seconds": 14.167531583458185,
+          "schedule_sha256": "eccdcf14b4e318f3643e1f533b6ce239710e63aa4ee6c42dd8cf96b432a4a483",
+          "epoch": 2
+        },
+        {
+          "updates": 258,
+          "plays": 8252,
+          "supervised_player_frames": 367320,
+          "shifted_plays": 0,
+          "data_sha256": "fc6cb613924ae70b115f13568b95a6ecd2af6e2ab82f78e0aeaf962be502723d",
+          "objective": -1.3597342728224895,
+          "seconds": 14.201513472944498,
+          "schedule_sha256": "99ac4543ada39a43abf5f9f2b99c228e58753d807037ea7b0acb54264235efb1",
+          "epoch": 3
+        },
+        {
+          "updates": 258,
+          "plays": 8252,
+          "supervised_player_frames": 367320,
+          "shifted_plays": 0,
+          "data_sha256": "70be18c97a10d6ab1e5aab2143214be25b1ef55b73bb49bc224963e738b9b387",
+          "objective": -1.3614861780507599,
+          "seconds": 14.065272461622953,
+          "schedule_sha256": "65f86afe816c8faaa3814632d8484e808dd6c970f9ada750738bbbfb3920e7cc",
+          "epoch": 4
+        }
+      ],
+      "fine_tuning": [
+        {
+          "updates": 196,
+          "plays": 12544,
+          "supervised_player_frames": 626394,
+          "shifted_plays": 7868,
+          "data_sha256": "e1d6448425813ba94b4492ea1f1e618bbc9781eb2119add6a432f300a7abf497",
+          "objective": -1.1649617474022047,
+          "seconds": 17.366304960101843
+        },
+        {
+          "updates": 196,
+          "plays": 12544,
+          "supervised_player_frames": 625581,
+          "shifted_plays": 7837,
+          "data_sha256": "19956387e960a4d4170fafae67fbf62f079b1798bd2fa2b0a1d07d61ea41b948",
+          "objective": -1.1661122242521051,
+          "seconds": 17.367660399526358
+        }
+      ],
+      "pretrain_seconds": 57.04559776186943,
+      "fine_seconds": 34.7339653596282
+    }
+  },
+  "parent": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+  "role": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+  "corridor": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+  "energy": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d",
+  "landlock_abi": 1,
+  "denied": [
+    "data/raw/train/output_2023_w17.csv",
+    "data/raw/train/output_2023_w18.csv",
+    "runtime/objective_transport/forecasts.parquet",
+    "research/role_corridor/forecasts.parquet",
+    "data/cache/leading_reference/data.pkl"
+  ],
+  "raw_sha256": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2"
+  },
+  "points_sha256": "707395b5da958cc0fd4727d3d9a1b0e8f942d3ee6ce52a6c782021b1d84bcb03",
+  "rows": 62758,
+  "plays": 1559,
+  "games": 32,
+  "seconds": 34.42724719271064
+}

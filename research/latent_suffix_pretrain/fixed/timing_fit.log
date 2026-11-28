@@ -1,0 +1,13 @@
+native loss updates 64/258; 4.9s
+native loss updates 128/258; 8.3s
+native loss updates 192/258; 11.8s
+native loss updates 256/258; 15.2s
+native loss updates 64/224; 3.6s
+native loss updates 128/224; 7.0s
+native loss updates 192/224; 10.5s
+native loss updates 64/196; 5.8s
+native loss updates 128/196; 11.4s
+native loss updates 192/196; 17.0s
+native loss updates 64/196; 5.8s
+native loss updates 128/196; 11.4s
+native loss updates 192/196; 16.9s

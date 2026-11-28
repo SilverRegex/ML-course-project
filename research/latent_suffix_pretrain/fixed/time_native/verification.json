@@ -1,0 +1,10 @@
+{
+  "result_sha256": "f61551d00be4d93391117d2a298605702a00bc678d4e53bbeec95da765165e31",
+  "games_sha256": "2ef6645a8496a17f26bd1d175352e507c5f86d110b531556b457009904848837",
+  "source_sha256": "9b3bba926f900b7203dbac18b0ca863afa813017d9e5b9feee8bf956cd3dc096",
+  "rows": 62758,
+  "games": 32,
+  "scores": 8,
+  "intervals": 6,
+  "max_error_yards": 2.2342696269495033e-16
+}

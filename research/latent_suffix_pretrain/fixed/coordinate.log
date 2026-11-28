@@ -1,0 +1,23 @@
+coordinate pretraining 1 update 64 /258
+coordinate pretraining 1 update 128 /258
+coordinate pretraining 1 update 192 /258
+coordinate pretraining 1 update 256 /258
+coordinate pretraining 2 update 64 /258
+coordinate pretraining 2 update 128 /258
+coordinate pretraining 2 update 192 /258
+coordinate pretraining 2 update 256 /258
+coordinate pretraining 3 update 64 /258
+coordinate pretraining 3 update 128 /258
+coordinate pretraining 3 update 192 /258
+coordinate pretraining 3 update 256 /258
+coordinate pretraining 4 update 64 /258
+coordinate pretraining 4 update 128 /258
+coordinate pretraining 4 update 192 /258
+coordinate pretraining 4 update 256 /258
+coordinate transferring temporal encoder; pretraining complete
+native loss updates 64/196; 6.1s
+native loss updates 128/196; 11.7s
+native loss updates 192/196; 17.2s
+native loss updates 64/196; 5.9s
+native loss updates 128/196; 11.4s
+native loss updates 192/196; 17.0s

@@ -1,0 +1,5 @@
+# We retain digests, source, final-fit receipts, and scoring tables for each arm.
+/fixed/pack/*.npz
+/fixed/**/*.pt
+/fixed/**/*.parquet
+/fixed/tmp/

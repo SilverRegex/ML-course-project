@@ -1,0 +1,179 @@
+{
+  "weeks": [
+    {
+      "week": 1,
+      "input_plays": 817,
+      "eligible": 547,
+      "tracks": 6760,
+      "packed_frames": 219556,
+      "raw": "data/raw/train/input_2023_w01.csv",
+      "raw_sha256": "68a13183084adf52eb8bba7980a4b57d4131b4178016fb0eb32d307cbd044dc5",
+      "sha256": "fd3f272aea486a0d437ecd6c6930ea7536b8600053d0bc88127bb99135f809a5"
+    },
+    {
+      "week": 2,
+      "input_plays": 850,
+      "eligible": 542,
+      "tracks": 6707,
+      "packed_frames": 213487,
+      "raw": "data/raw/train/input_2023_w02.csv",
+      "raw_sha256": "140eedd3bedc846918c92c934d47a02a49c5c3984bf325ddb9a607b7b4410d4e",
+      "sha256": "9e3586d86fcf17de19757fa9cfb02d8943dcf50d3d8501b62d63f80cd9e16a63"
+    },
+    {
+      "week": 3,
+      "input_plays": 904,
+      "eligible": 549,
+      "tracks": 6717,
+      "packed_frames": 213445,
+      "raw": "data/raw/train/input_2023_w03.csv",
+      "raw_sha256": "57c58758286b82f9a41d240d9bd09bce47417e9bc1a6f467b14d9c2c1ef04dc6",
+      "sha256": "e358ab46b845afffb4a95c6a45d2e5ae6f1202ae4098c6816f0feff5f60420ba"
+    },
+    {
+      "week": 4,
+      "input_plays": 779,
+      "eligible": 513,
+      "tracks": 6340,
+      "packed_frames": 207515,
+      "raw": "data/raw/train/input_2023_w04.csv",
+      "raw_sha256": "915ca6f1524316d8cac84a4a8914b14c1221badb81e0dd1731b4d27106d3cdb5",
+      "sha256": "92e02ce36f8a938e63afe3daaa8c4882529bbc50d3e8b0c6e17889971d802596"
+    },
+    {
+      "week": 5,
+      "input_plays": 742,
+      "eligible": 487,
+      "tracks": 5939,
+      "packed_frames": 192660,
+      "raw": "data/raw/train/input_2023_w05.csv",
+      "raw_sha256": "9c4c55b22caaa39657116c8029eba55096fe97b96263829d9e2caec6e9ee29a9",
+      "sha256": "dbdbfe124e6c35c9b3cf294172558000f606a96452f4dd1b023cb43102916e22"
+    },
+    {
+      "week": 6,
+      "input_plays": 793,
+      "eligible": 501,
+      "tracks": 6123,
+      "packed_frames": 198110,
+      "raw": "data/raw/train/input_2023_w06.csv",
+      "raw_sha256": "87dd1ec5c2def42a1994ba51ffd9292b8b342784d2e2323278d5fe6a0d904f84",
+      "sha256": "221902da66e455116f2b7246580901f40f00fa5dea0f3de3ec164376ad5bc908"
+    },
+    {
+      "week": 7,
+      "input_plays": 693,
+      "eligible": 436,
+      "tracks": 5353,
+      "packed_frames": 171512,
+      "raw": "data/raw/train/input_2023_w07.csv",
+      "raw_sha256": "e4e3f50735501114451c306744f7e0257f17b5b4ebe15b8405573084359ef38b",
+      "sha256": "e661de0ac353688ca66dff51d445935524f726467aecd293474bcfdbc82bf179"
+    },
+    {
+      "week": 8,
+      "input_plays": 827,
+      "eligible": 515,
+      "tracks": 6307,
+      "packed_frames": 204159,
+      "raw": "data/raw/train/input_2023_w08.csv",
+      "raw_sha256": "b672e029414ad956cbdf937c58f7d9a3780e451815fd0e34162fd6605118b685",
+      "sha256": "a30d372959cdfe2eb45b91e00ef8e7da95074438c7fa9dd12983fd15dec8b332"
+    },
+    {
+      "week": 9,
+      "input_plays": 711,
+      "eligible": 500,
+      "tracks": 6189,
+      "packed_frames": 200509,
+      "raw": "data/raw/train/input_2023_w09.csv",
+      "raw_sha256": "bdf9d37757c0dd916abf18c4846c5c8f0642dad6f878ef202efacd96b9ae0044",
+      "sha256": "32cdd211e458520c6ffbc1150a218348d633bcc28cc433e0afdb0aefee066a1d"
+    },
+    {
+      "week": 10,
+      "input_plays": 721,
+      "eligible": 501,
+      "tracks": 6205,
+      "packed_frames": 206218,
+      "raw": "data/raw/train/input_2023_w10.csv",
+      "raw_sha256": "f06e97b348815c7712d49d9a25d3b529096698a4127f0fa6797ef4f257b9f7d6",
+      "sha256": "f1d2ac03060b75e227c4c2000453cfaabf01237d7336c0ff8fe1ecd4aba5c82b"
+    },
+    {
+      "week": 11,
+      "input_plays": 707,
+      "eligible": 471,
+      "tracks": 5803,
+      "packed_frames": 186233,
+      "raw": "data/raw/train/input_2023_w11.csv",
+      "raw_sha256": "461f0f2cfb57eb58110f522a819c210db6441668a41476c430348d3fdfed8165",
+      "sha256": "a7f90230fb1be5a29ccd09118ffcab9e322b8e19dd6771bcc5d0d7a9fe5224c4"
+    },
+    {
+      "week": 12,
+      "input_plays": 853,
+      "eligible": 549,
+      "tracks": 6730,
+      "packed_frames": 220291,
+      "raw": "data/raw/train/input_2023_w12.csv",
+      "raw_sha256": "cc2a6bfc4874b257117cbb54b30fcefca230e74301010d09f639ed40df1f3774",
+      "sha256": "9aa5ca5d9814ac419202d06bd844120fe76a124462f66dd31e3a606c9c7f2b6a"
+    },
+    {
+      "week": 13,
+      "input_plays": 666,
+      "eligible": 459,
+      "tracks": 5604,
+      "packed_frames": 182539,
+      "raw": "data/raw/train/input_2023_w13.csv",
+      "raw_sha256": "494424cbb67da50cc126418fd8a76fc2db9c715f6ea1cd7f216eac02cc742b6a",
+      "sha256": "12f018e20553e75ec20b5e7f757482dd829832c229682347e4b9b3a99434fd60"
+    },
+    {
+      "week": 14,
+      "input_plays": 795,
+      "eligible": 534,
+      "tracks": 6592,
+      "packed_frames": 216476,
+      "raw": "data/raw/train/input_2023_w14.csv",
+      "raw_sha256": "00f0284711f8f3b8a83309ba36622af4b8fa52486f989c615098bd618820a744",
+      "sha256": "9b49df74b996fb8f0476bcc6c56bf757d34fdfbf17b09a65c05f3cc6da12cc3f"
+    },
+    {
+      "week": 15,
+      "input_plays": 791,
+      "eligible": 554,
+      "tracks": 6787,
+      "packed_frames": 223104,
+      "raw": "data/raw/train/input_2023_w15.csv",
+      "raw_sha256": "28b50a8b52341296b58203767e392da33b6f3954c208e6194202f46443477f0e",
+      "sha256": "f798a27c2ae878cedc9f2e80df6543a7bb23b8dfee13592b74b1d8aa7b6135c1"
+    },
+    {
+      "week": 16,
+      "input_plays": 895,
+      "eligible": 594,
+      "tracks": 7298,
+      "packed_frames": 242746,
+      "raw": "data/raw/train/input_2023_w16.csv",
+      "raw_sha256": "474ded452014b53cf0076c63787977ef1c08e62f065f2b9653e5cb37e3fee1ba",
+      "sha256": "1ec32db369891c796cf2f05eb7b1051f00fbed445ceceb0309bbef18f983a810"
+    }
+  ],
+  "columns": [
+    "game_id",
+    "play_id",
+    "nfl_id",
+    "frame_id",
+    "play_direction",
+    "x",
+    "y",
+    "s",
+    "dir",
+    "o"
+  ],
+  "source": "68e22c4feaeef3566e485d2c555d923932fed5d919a0c20f7f43536d178142fc",
+  "protocol": "d758523f1c1149601860307015fa3f57c0fa3dd849d7a697fcdf38c619ef4e76",
+  "split": "c0c979e0572556c80ade0f72bff93551b122d3b1900e326a132ab0989d6ea48a"
+}

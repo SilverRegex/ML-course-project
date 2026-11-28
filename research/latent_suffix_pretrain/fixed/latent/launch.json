@@ -1,0 +1,40 @@
+{
+  "card": "4",
+  "uuid": "GPU-c449c36c-b7b7-ad9a-7afa-086fc4e5ff58",
+  "cuda": "12.4",
+  "torch": "2.6.0+cu124",
+  "device": "NVIDIA A800-SXM4-80GB",
+  "pid": 846657,
+  "command": [
+    "research/latent_suffix_pretrain/train.py",
+    "latent",
+    "research/latent_suffix_pretrain/fixed"
+  ],
+  "start": 1795841611.8741333,
+  "arm": "latent",
+  "protocol": "d758523f1c1149601860307015fa3f57c0fa3dd849d7a697fcdf38c619ef4e76",
+  "parent": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+  "normalization": "cc08c0d2e8b077ce40793cb8ff8ad2ca22f1ce0c32e56142cb6e6ed7edf90aaf",
+  "pack_sha256": "85ef52b2641151dc8bba4ec405e8852b788807c73645fa471de201f40dc6ec08",
+  "sources": {
+    "research/latent_suffix_pretrain/pack.py": "68e22c4feaeef3566e485d2c555d923932fed5d919a0c20f7f43536d178142fc",
+    "research/latent_suffix_pretrain/motion.py": "1ff723065c4a432dcb5604e43cb54acee0f0794fb622d26fc5aecd31d76ac57f",
+    "research/latent_suffix_pretrain/train.py": "6dd23599aea5266632cb0e4eec5260f1244d6d6beafc52e3e42463ac1918c341",
+    "research/latent_suffix_pretrain/protocol.md": "d758523f1c1149601860307015fa3f57c0fa3dd849d7a697fcdf38c619ef4e76",
+    "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+    "src/nfl_leading_dataset.py": "48091f59d93f122db8189b39e7caa3e1bd290b54258b0b04b78c93fbba97cce2",
+    "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+    "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+    "research/context_suffix/run.py": "d545953729d0afd200faf3c420c84ed8980539041c285d7045cff8bef5fb7c0e",
+    "research/flight_regime_experts/fit.py": "f07827feeaafa62efdd7d1e5ca2ed9f14c927bd92e5a6e19517c7ac50cbb98b9",
+    "scripts/fit_leading_normalization.py": "228f3bb50940bb0a6f74829922a5ef7e6e8e5098451558ee0ab05b608f1f2cf9"
+  },
+  "teacher_sha256": "d6ff9e859c2ae5a7e0837b1140f594f6960b494377d88ce2e4f4696faa3a9402",
+  "head_initial": "b216cfaa99125dc38b5b370de934bbf6618a519151171d51acea41a446aa3f37",
+  "downstream": "e9bd4a6d72cb1beafb788e988f1d883dc220dae2c4246bc9fb10e39dc8f817be",
+  "temporal_parameters": 992640,
+  "discarded_head_parameters": 85918,
+  "cpu_gpu_stem_max": 2.6702880859375e-05,
+  "cpu_gpu_latent_max": 3.337860107421875e-06,
+  "teacher_forbidden_channel_error": 0.0
+}

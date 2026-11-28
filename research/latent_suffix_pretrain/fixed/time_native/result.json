@@ -1,0 +1,65 @@
+{
+  "primary_seal_sha256": "b854a11597757c1b903236fdd4ddf8fb473aeef06ede9277c72f026b4cc86885",
+  "timed_seal_sha256": "032392c7be9cbda5f7831f287445e5c879a524861d8d64e9c6695662ecd4910d",
+  "rows": 62758,
+  "rmse": {
+    "time_native": 0.4800376763558417,
+    "pair_time_native": 0.4710499897789972,
+    "latent": 0.4785446403093238,
+    "pair_latent": 0.47043160138847995,
+    "native": 0.4799334928390607,
+    "pair_native": 0.4708653080254132,
+    "original": 0.47987312766710605,
+    "pair_original": 0.4706903009563917
+  },
+  "paired": {
+    "latent_vs_time_native": {
+      "improvement_yards": 0.0014930360465179038,
+      "ci95_low_yards": -0.0003861330204022517,
+      "ci95_high_yards": 0.0036855272717352416,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    },
+    "time_native_vs_native": {
+      "improvement_yards": -0.00010418351678098681,
+      "ci95_low_yards": -0.0007705633157052652,
+      "ci95_high_yards": 0.0005206407427117013,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    },
+    "time_native_vs_original": {
+      "improvement_yards": -0.0001645486887356662,
+      "ci95_low_yards": -0.002644393772752676,
+      "ci95_high_yards": 0.002242204096087184,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    },
+    "pair_latent_vs_pair_time_native": {
+      "improvement_yards": 0.0006183883905172549,
+      "ci95_low_yards": -0.00013349701333699725,
+      "ci95_high_yards": 0.001540872249709976,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    },
+    "pair_time_native_vs_pair_native": {
+      "improvement_yards": -0.00018468175358399286,
+      "ci95_low_yards": -0.0005467655418574496,
+      "ci95_high_yards": 0.00014522329094154434,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    },
+    "pair_time_native_vs_pair_original": {
+      "improvement_yards": -0.0003596888226055084,
+      "ci95_low_yards": -0.00158663522153457,
+      "ci95_high_yards": 0.0008379586327238272,
+      "game_clusters": 32,
+      "resamples": 2000,
+      "seed": 0
+    }
+  }
+}

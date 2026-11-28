@@ -1,0 +1,48 @@
+{
+  "launch_sha256": "f667cce12f9a8b55ca61c344df41332a35e237efe917dd2d8db43c82559acaa2",
+  "checkpoint_sha256": "e8a2cd4480e15dbf1d3b95222d725f2437d83f5443cc6e071ace4e5e0246cd61",
+  "downstream": "e9bd4a6d72cb1beafb788e988f1d883dc220dae2c4246bc9fb10e39dc8f817be",
+  "final_temporal": "2f2e212d2aea5ac1fdabc88f494d11671d191f7f8828495f89d87f1065efe978",
+  "pre": [
+    {
+      "updates": 258,
+      "plays": 8252,
+      "supervised_player_frames": 367320,
+      "shifted_plays": 0,
+      "data_sha256": "98926c2d733eae2b834cf1e80d3dc61a8aeb0b9223bb4c18f5f62bda5ee7ba4f",
+      "objective": -1.3531276661054406,
+      "seconds": 15.392192304134369
+    },
+    {
+      "updates": 224,
+      "plays": 7168,
+      "supervised_player_frames": 318938,
+      "shifted_plays": 0,
+      "data_sha256": "59a14ca944ffb51716210938c5e217beb8cf650f71e051bf177857da62396efa",
+      "objective": -1.3561777964219681,
+      "seconds": 12.243713896721601
+    }
+  ],
+  "fine": [
+    {
+      "updates": 196,
+      "plays": 12544,
+      "supervised_player_frames": 626394,
+      "shifted_plays": 7868,
+      "data_sha256": "e1d6448425813ba94b4492ea1f1e618bbc9781eb2119add6a432f300a7abf497",
+      "objective": -1.1635945567200625,
+      "seconds": 17.351233541965485
+    },
+    {
+      "updates": 196,
+      "plays": 12544,
+      "supervised_player_frames": 625581,
+      "shifted_plays": 7837,
+      "data_sha256": "19956387e960a4d4170fafae67fbf62f079b1798bd2fa2b0a1d07d61ea41b948",
+      "objective": -1.1646242881929856,
+      "seconds": 17.343567620962858
+    }
+  ],
+  "actual_seconds": 27.63590620085597,
+  "end": 1795842009.7870402
+}

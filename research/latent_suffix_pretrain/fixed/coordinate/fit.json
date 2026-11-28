@@ -1,0 +1,32 @@
+{
+  "arm": "coordinate",
+  "protocol": "d758523f1c1149601860307015fa3f57c0fa3dd849d7a697fcdf38c619ef4e76",
+  "pretraining_sha256": "b0fac2b4700ec28604d24891b65a0948d325e0d1b75fd15f5ded1fb8cfd654c0",
+  "checkpoint_sha256": "00539f1eba80de565071b253caec98d8de9b7889c1209bfccc39603ff6ddf489",
+  "passes": [
+    {
+      "updates": 196,
+      "plays": 12544,
+      "supervised_player_frames": 626394,
+      "shifted_plays": 7868,
+      "data_sha256": "e1d6448425813ba94b4492ea1f1e618bbc9781eb2119add6a432f300a7abf497",
+      "objective": -1.1518693978627894,
+      "seconds": 17.605921171605587
+    },
+    {
+      "updates": 196,
+      "plays": 12544,
+      "supervised_player_frames": 625581,
+      "shifted_plays": 7837,
+      "data_sha256": "19956387e960a4d4170fafae67fbf62f079b1798bd2fa2b0a1d07d61ea41b948",
+      "objective": -1.1605936699160606,
+      "seconds": 17.426306534558535
+    }
+  ],
+  "initial_temporal": "d6ff9e859c2ae5a7e0837b1140f594f6960b494377d88ce2e4f4696faa3a9402",
+  "transferred_temporal": "b93c4fb5deb2b7fccb6b7f03781108366ba85b53c0bcf6f29e9198d17621d11c",
+  "final_temporal": "829e9e6d1ed8353f6e31d17aade0a853a4e84ca22c7d66cf631b8a6b73302586",
+  "final_downstream": "e9bd4a6d72cb1beafb788e988f1d883dc220dae2c4246bc9fb10e39dc8f817be",
+  "end": 1795841680.1684897,
+  "peak_gpu_mib": 4984.62109375
+}

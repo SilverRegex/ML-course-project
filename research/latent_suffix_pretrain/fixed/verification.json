@@ -1,0 +1,11 @@
+{
+  "study": "latent_suffix_pretrain",
+  "result_sha256": "335dc149f2ccbb08cf95139d9efd60835d4a0861a8f49cdb864aada616cb5fe7",
+  "keys": 62758,
+  "plays": 1559,
+  "games": 32,
+  "paired_intervals": 40,
+  "max_score_difference_yards": 5.551115123125783e-16,
+  "max_game_sse_difference_yards2": 4.547473508864641e-13,
+  "independent_source_sha256": "6954fbc40e7ee1378c77e3b698b31bc4ceab6b3f2ccc73253702b1813986bcf7"
+}

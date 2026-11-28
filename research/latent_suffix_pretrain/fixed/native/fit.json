@@ -1,0 +1,32 @@
+{
+  "arm": "native",
+  "protocol": "d758523f1c1149601860307015fa3f57c0fa3dd849d7a697fcdf38c619ef4e76",
+  "pretraining_sha256": "4fdb3392bec02a8781c8a33c8625f78658185b628fdbe7ca669b7aecccc3e18b",
+  "checkpoint_sha256": "1679a76bc1e94b0a061d516bba470db22168b18feaf73dfb39c48337b90dd6b3",
+  "passes": [
+    {
+      "updates": 196,
+      "plays": 12544,
+      "supervised_player_frames": 626394,
+      "shifted_plays": 7868,
+      "data_sha256": "e1d6448425813ba94b4492ea1f1e618bbc9781eb2119add6a432f300a7abf497",
+      "objective": -1.1649617474022047,
+      "seconds": 17.366304960101843
+    },
+    {
+      "updates": 196,
+      "plays": 12544,
+      "supervised_player_frames": 625581,
+      "shifted_plays": 7837,
+      "data_sha256": "19956387e960a4d4170fafae67fbf62f079b1798bd2fa2b0a1d07d61ea41b948",
+      "objective": -1.1661122242521051,
+      "seconds": 17.367660399526358
+    }
+  ],
+  "initial_temporal": "d6ff9e859c2ae5a7e0837b1140f594f6960b494377d88ce2e4f4696faa3a9402",
+  "transferred_temporal": "88c66aebb8d71c1cafc818d05755398ad14ccca078053ae708bffc3b889365f6",
+  "final_temporal": "a518dff8ee66b965c271cb577d43a8bdf7739d96ea3b269758c8c22bf18be566",
+  "final_downstream": "e9bd4a6d72cb1beafb788e988f1d883dc220dae2c4246bc9fb10e39dc8f817be",
+  "end": 1795841783.2997296,
+  "peak_gpu_mib": 4985.8515625
+}

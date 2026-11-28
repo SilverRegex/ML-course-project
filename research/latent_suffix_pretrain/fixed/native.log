@@ -1,0 +1,23 @@
+native loss updates 64/258; 4.1s
+native loss updates 128/258; 7.5s
+native loss updates 192/258; 11.0s
+native loss updates 256/258; 14.4s
+native loss updates 64/258; 3.6s
+native loss updates 128/258; 7.1s
+native loss updates 192/258; 10.5s
+native loss updates 256/258; 14.0s
+native loss updates 64/258; 3.7s
+native loss updates 128/258; 7.2s
+native loss updates 192/258; 10.6s
+native loss updates 256/258; 14.0s
+native loss updates 64/258; 3.6s
+native loss updates 128/258; 7.1s
+native loss updates 192/258; 10.5s
+native loss updates 256/258; 13.9s
+native transferring temporal encoder; pretraining complete
+native loss updates 64/196; 5.9s
+native loss updates 128/196; 11.4s
+native loss updates 192/196; 17.0s
+native loss updates 64/196; 5.9s
+native loss updates 128/196; 11.4s
+native loss updates 192/196; 17.0s

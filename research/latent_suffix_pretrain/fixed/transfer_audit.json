@@ -1,0 +1,88 @@
+{
+  "unique_play_cuts": 24388,
+  "unique_suffix_player_frames": 2077378,
+  "suffix_player_frame_exposures": 6087240,
+  "eligible_plays": 8252,
+  "all_players_per_pass": 101454,
+  "shared_schedules": [
+    "452c3558df63b109a84865c87c927b6483ca190d64317383b9a5aa98b8ab43e3",
+    "eccdcf14b4e318f3643e1f533b6ce239710e63aa4ee6c42dd8cf96b432a4a483",
+    "99ac4543ada39a43abf5f9f2b99c228e58753d807037ea7b0acb54264235efb1",
+    "65f86afe816c8faaa3814632d8484e808dd6c970f9ada750738bbbfb3920e7cc"
+  ],
+  "transfer": {
+    "latent": {
+      "fit_sha256": "fb69189499f13e58cef2b045a26e4e8a8befd8ccd2ae8edac7c4c7f8a6f23766",
+      "unchanged_downstream_sha256": "e9bd4a6d72cb1beafb788e988f1d883dc220dae2c4246bc9fb10e39dc8f817be",
+      "relative_kernel_changes": {
+        "pretraining": {
+          "stem.weight": 0.0031184742139774243,
+          "blocks.0.block.2.weight": 0.01955358966169898,
+          "blocks.0.block.5.weight": 0.022101184016280043,
+          "blocks.1.block.2.weight": 0.019833582886073023,
+          "blocks.1.block.5.weight": 0.020628704153060378,
+          "blocks.2.block.2.weight": 0.023258544365277543,
+          "blocks.2.block.5.weight": 0.022326128879043547
+        },
+        "fine_tuning": {
+          "stem.weight": 0.0015715366022932143,
+          "blocks.0.block.2.weight": 0.008750171724315338,
+          "blocks.0.block.5.weight": 0.012218629559834186,
+          "blocks.1.block.2.weight": 0.009057582419351229,
+          "blocks.1.block.5.weight": 0.013613143955086194,
+          "blocks.2.block.2.weight": 0.010023249050236709,
+          "blocks.2.block.5.weight": 0.01970779758208626
+        }
+      }
+    },
+    "coordinate": {
+      "fit_sha256": "3dc7bd1afdf69653604d963f59e97a4f96297ed2badb8b87267f00169bdaef4b",
+      "unchanged_downstream_sha256": "e9bd4a6d72cb1beafb788e988f1d883dc220dae2c4246bc9fb10e39dc8f817be",
+      "relative_kernel_changes": {
+        "pretraining": {
+          "stem.weight": 0.0019166550517781323,
+          "blocks.0.block.2.weight": 0.012085255779139424,
+          "blocks.0.block.5.weight": 0.015397059655905983,
+          "blocks.1.block.2.weight": 0.015558844080965261,
+          "blocks.1.block.5.weight": 0.01532197816613339,
+          "blocks.2.block.2.weight": 0.016615477526969423,
+          "blocks.2.block.5.weight": 0.016398974020944014
+        },
+        "fine_tuning": {
+          "stem.weight": 0.0019231428416938074,
+          "blocks.0.block.2.weight": 0.008938249096179534,
+          "blocks.0.block.5.weight": 0.012432040887003611,
+          "blocks.1.block.2.weight": 0.00858900870078123,
+          "blocks.1.block.5.weight": 0.013600285118004844,
+          "blocks.2.block.2.weight": 0.010225775011035686,
+          "blocks.2.block.5.weight": 0.02001955706989782
+        }
+      }
+    },
+    "native": {
+      "fit_sha256": "61983db7ab84022457cfc6613311fc15815941bfa99937cc2e7a5ba27e84e77c",
+      "unchanged_downstream_sha256": "e9bd4a6d72cb1beafb788e988f1d883dc220dae2c4246bc9fb10e39dc8f817be",
+      "relative_kernel_changes": {
+        "pretraining": {
+          "stem.weight": 0.004579451075686936,
+          "blocks.0.block.2.weight": 0.020972127555978916,
+          "blocks.0.block.5.weight": 0.031923561293542936,
+          "blocks.1.block.2.weight": 0.024753796425137205,
+          "blocks.1.block.5.weight": 0.038984374899713445,
+          "blocks.2.block.2.weight": 0.029304969836839626,
+          "blocks.2.block.5.weight": 0.05604012880354601
+        },
+        "fine_tuning": {
+          "stem.weight": 0.0006274509811297202,
+          "blocks.0.block.2.weight": 0.003219005965707911,
+          "blocks.0.block.5.weight": 0.005285864315137181,
+          "blocks.1.block.2.weight": 0.004031861215988839,
+          "blocks.1.block.5.weight": 0.0064256435259711425,
+          "blocks.2.block.2.weight": 0.005221481906648902,
+          "blocks.2.block.5.weight": 0.01009159493753082
+        }
+      }
+    }
+  },
+  "source": "e481c084c6bd180551a48668d411287f583a90548966c55efa6aaa97bc12a971"
+}

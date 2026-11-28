@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/latent_suffix_pretrain/time_control.py", line 57, in replay
+    with path.open('rb') as stream:stream.read(1)
+         ~~~~~~~~~^^^^^^
+  File "/DATA/disk0/zuocy/miniconda3/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'research/latent_suffix_pretrain/fixed/replay/points.parquet'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/latent_suffix_pretrain/time_control.py", line 90, in <module>
+    {'fit':fit,'replay':replay,'score':score}[args.action](args.root)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/latent_suffix_pretrain/time_control.py", line 58, in replay
+    except PermissionError:denied.append(str(path.relative_to(ROOT)))
+                                             ~~~~~~~~~~~~~~~~^^^^^^
+  File "/DATA/disk0/zuocy/miniconda3/lib/python3.13/pathlib/_local.py", line 385, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'research/latent_suffix_pretrain/fixed/replay/points.parquet' is not in the subpath of '/DATA/disk0/zuocy/workspace/ml/ML-course-project'
+Sealed week 17
+Sealed week 18
