@@ -1,0 +1,60 @@
+{
+  "commit": "b4a0504c7795de45ef55f1b3d978dfccc7694da6",
+  "notebook_sha256": "d81a853df66738426932ba2e4de59187b5f1108a7227cd4dd44b6849af1cf1b4",
+  "emitted_rmse": 0.4552,
+  "emitted_physics_rmse": 4.4568,
+  "sequences": 46021,
+  "fold_train_and_validation": [
+    [
+      1,
+      36774,
+      9247
+    ],
+    [
+      2,
+      36853,
+      9168
+    ],
+    [
+      3,
+      36749,
+      9272
+    ],
+    [
+      4,
+      36854,
+      9167
+    ],
+    [
+      5,
+      36854,
+      9167
+    ]
+  ],
+  "member_sequence_forecasts": 230105,
+  "member_sequence_forecasts_on_fitting_games": 184084,
+  "held_game_members_per_sequence": 1,
+  "fitting_game_members_per_sequence": 4,
+  "raw_velocity_check": {
+    "weeks_1_18_all_requests": {
+      "rows": 562936,
+      "physical_velocity_rmse": 1.70557014729899,
+      "notebook_index_formula_rmse": 4.456042222277082
+    },
+    "weeks_1_18_history_at_least_10": {
+      "rows": 562748,
+      "physical_velocity_rmse": 1.7058306981213707,
+      "notebook_index_formula_rmse": 4.456766426714492
+    },
+    "weeks_17_18_all_requests": {
+      "rows": 62758,
+      "physical_velocity_rmse": 1.6453457904331419,
+      "notebook_index_formula_rmse": 4.3883252540798985
+    },
+    "weeks_17_18_history_at_least_10": {
+      "rows": 62758,
+      "physical_velocity_rmse": 1.6453457904331419,
+      "notebook_index_formula_rmse": 4.3883252540798985
+    }
+  }
+}
