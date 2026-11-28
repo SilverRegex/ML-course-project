@@ -13,6 +13,20 @@ def publish(path, value):
     tmp = path.with_suffix('.tmp'); tmp.write_text(json.dumps(value, indent=2, allow_nan=False)+'\n'); os.replace(tmp,path)
 
 
+def mirror_stage(folder, status):
+    """Older monitors published remote completion before the local transfer finished."""
+    stage = status['stage']
+    if stage == 'failed':
+        raise RuntimeError(status.get('error', 'Campaign monitor failed'))
+    if stage == 'complete' and 'files' not in status:
+        if status.get('remote', {}).get('status', {}).get('stage') == 'complete':
+            return 'mirroring'
+        raise ValueError('Completion receipt missing the local hash inventory')
+    if stage == 'complete' and (not status['files'] or not (folder/'final/hashes.json').is_file()):
+        raise ValueError('Local completion receipt published without sealed final artifacts')
+    return stage
+
+
 def main():
     folder = ROOT/'runtime/trajectory_verification'; folder.mkdir(exist_ok=True)
     with (folder/'watch.lock').open('a') as lock:
@@ -22,8 +36,7 @@ def main():
             for study in sorted(pending):
                 mirror=ROOT/'runtime'/study/'monitor'; terminal=folder/(study+'.json')
                 try:
-                    status=read(mirror/'status.json'); stage=status['stage']; states[study]=stage
-                    if stage=='failed': raise RuntimeError(status.get('error','Campaign monitor failed'))
+                    status=read(mirror/'status.json'); stage=mirror_stage(mirror,status); states[study]=stage
                     if stage!='complete': continue
                     stamp=verify(study)
                     if terminal.exists() and read(terminal)!=stamp: raise ValueError('Conflicting verification result')

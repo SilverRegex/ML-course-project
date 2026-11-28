@@ -78,8 +78,11 @@ def main(campaign):
                     misses+=1;publish('connection_interrupted',attempt=misses,attention_required=True);time.sleep(30);continue
                 proc.check_returncode();misses=0;r=json.loads(proc.stdout);s=r['status']['stage']
                 if r['controller']!=START['pid'] or s=='failed':raise RuntimeError(r)
+                if s=='complete':
+                    publish('mirroring',remote=r,attention_required=bool(r['issues']))
+                    mirror(r['files'])
+                    publish('complete',files=r['files']);return
                 publish(s,remote=r,attention_required=bool(r['issues']))
-                if s=='complete':mirror(r['files']);publish('complete',files=r['files']);return
                 time.sleep(60)
         except Exception as exc:
             publish('failed',attention_required=True,error=repr(exc));raise
