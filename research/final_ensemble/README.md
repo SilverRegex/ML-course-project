@@ -36,6 +36,13 @@ explored games are not described as an untouched test.
   `continue_fit.py` preserve optimizer, EMA, loader and random-generator states;
   separate receipts disclose both physical devices and continuation source.
   This does not establish universal bitwise replay across devices.
+  A transport-only discrepancy in the original bridge serializes an equivalent
+  fitting receipt without its final newline. `reconcile_transport.py` temporarily
+  holds the dispatcher, waits for the existing migrations and verifies all five
+  final file hashes. It then restores the exact already-sealed local receipt
+  bytes remotely and resumes that same dispatcher. Semantic changes or changed
+  model weights fail rather than overwrite. Trainers and forecast consumers run
+  throughout; `receipt_transport_*` records this intervention.
 * Head/replay consumers: `after.py watch`, `post_start.json`, `post_status.json`,
   `logs/post_*.log`. Each new role backbone gets new head fits; held-game
   prediction runs through `isolation.py` with outcome/cache reads denied.
