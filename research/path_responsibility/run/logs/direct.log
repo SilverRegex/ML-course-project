@@ -1,0 +1,25 @@
+direct 0 {'epoch': 1, 'objective': 0.1742166060812798, 'online_pair_rmse_yards': 0.41739262820668}
+direct 0 {'epoch': 2, 'objective': 0.1737237159837252, 'online_pair_rmse_yards': 0.4168017706101129}
+direct 0 {'epoch': 3, 'objective': 0.17252521717541056, 'online_pair_rmse_yards': 0.4153615499482476}
+direct 0 {'epoch': 4, 'objective': 0.17147918567499906, 'online_pair_rmse_yards': 0.4141004536039523}
+direct 0 {'epoch': 5, 'objective': 0.17046494615638888, 'online_pair_rmse_yards': 0.4128740076056967}
+direct 0 {'epoch': 6, 'objective': 0.16968496939781533, 'online_pair_rmse_yards': 0.4119283546902487}
+direct 0 {'epoch': 7, 'objective': 0.1691166906461935, 'online_pair_rmse_yards': 0.41123799757098506}
+direct 0 {'epoch': 8, 'objective': 0.16848985587987592, 'online_pair_rmse_yards': 0.41047515866356143}
+direct 1 {'epoch': 1, 'objective': 0.1736977292720893, 'online_pair_rmse_yards': 0.41677059549839796}
+direct 1 {'epoch': 2, 'objective': 0.173205361995916, 'online_pair_rmse_yards': 0.4161794829108182}
+direct 1 {'epoch': 3, 'objective': 0.1721713322832398, 'online_pair_rmse_yards': 0.41493533506227187}
+direct 1 {'epoch': 4, 'objective': 0.17105673723187353, 'online_pair_rmse_yards': 0.4135900593968302}
+direct 1 {'epoch': 5, 'objective': 0.16989642607063174, 'online_pair_rmse_yards': 0.4121849415864579}
+direct 1 {'epoch': 6, 'objective': 0.16903021791173103, 'online_pair_rmse_yards': 0.4111328470357617}
+direct 1 {'epoch': 7, 'objective': 0.16840120227451574, 'online_pair_rmse_yards': 0.4103671554529136}
+direct 1 {'epoch': 8, 'objective': 0.16772872095993602, 'online_pair_rmse_yards': 0.40954697039526006}
+direct 2 {'epoch': 1, 'objective': 0.17447517134725052, 'online_pair_rmse_yards': 0.4177022520255912}
+direct 2 {'epoch': 2, 'objective': 0.1740761108181214, 'online_pair_rmse_yards': 0.4172242931782873}
+direct 2 {'epoch': 3, 'objective': 0.17302013210940737, 'online_pair_rmse_yards': 0.41595688732055797}
+direct 2 {'epoch': 4, 'objective': 0.17186099827699258, 'online_pair_rmse_yards': 0.41456121173717225}
+direct 2 {'epoch': 5, 'objective': 0.17071908517743345, 'online_pair_rmse_yards': 0.41318166123078776}
+direct 2 {'epoch': 6, 'objective': 0.1697845359663132, 'online_pair_rmse_yards': 0.41204919119725647}
+direct 2 {'epoch': 7, 'objective': 0.1690656539197093, 'online_pair_rmse_yards': 0.411175940346355}
+direct 2 {'epoch': 8, 'objective': 0.16844543945300036, 'online_pair_rmse_yards': 0.41042105142524105}
+direct three seeds sealed, seconds 14.725443881005049

@@ -1,0 +1,9 @@
+{
+  "rows": 62758,
+  "tracks": 5038,
+  "fit_sha256": "4b2ec90b13ede433ff550560c796c7e898ace1c6b8b3bf13855c1a47862f4917",
+  "forecasts_sha256": "f83bb0cc903250824b267dac40eaf89fd637023808cc128a2a1ae15e32c5b8b0",
+  "weights_sha256": "0c4e7581936d479723f8bbf60c57b8bf02389de8f9e006ff1093856dffd07470",
+  "mean_total_variation": 0.09904745582361688,
+  "utc": "2026-11-28T04:42:08.162010+00:00"
+}

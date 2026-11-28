@@ -1,0 +1,22 @@
+{
+  "arm": "direct",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "pid": 815552,
+  "device": "2",
+  "utc": "2026-11-28T04:41:54.306948+00:00",
+  "command": [
+    "research/path_responsibility/fit.py",
+    "direct",
+    "research/path_responsibility/run"
+  ],
+  "torch": "2.6.0+cu124",
+  "hardware": "NVIDIA A800-SXM4-80GB",
+  "protocol": "62e4f5d7df6715965af3d4d052dc087d72750cd48316d15f604c523f5fa7c564",
+  "fit_code": "94bbf6c83647040e8cc932fa4185ece9904040cd007d0f27fb7cbf71678fe497",
+  "prepare_code": "88799adfe2ddaa7b3c8ab96ef7c0cdf763710b72f65d4981136dc068f84e92db",
+  "manifest": "78270ed2f8e7dc4f94690fa5637293959126db433b9776338fcca07e7ed3f3ad"
+}

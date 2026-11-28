@@ -1,0 +1,17 @@
+1/16 chunks, 3994 rows
+2/16 chunks, 7706 rows
+3/16 chunks, 11309 rows
+4/16 chunks, 15082 rows
+5/16 chunks, 18336 rows
+6/16 chunks, 21923 rows
+7/16 chunks, 25974 rows
+8/16 chunks, 29804 rows
+9/16 chunks, 33690 rows
+10/16 chunks, 38032 rows
+11/16 chunks, 42261 rows
+12/16 chunks, 46190 rows
+13/16 chunks, 50000 rows
+14/16 chunks, 54729 rows
+15/16 chunks, 58830 rows
+16/16 chunks, 62758 rows
+{'source': '75ccc6894520297788c9e1e11e09559eaf3d86518a9562ab370a18711d4872d8', 'protocol': '62e4f5d7df6715965af3d4d052dc087d72750cd48316d15f604c523f5fa7c564', 'score_sha256': '41a1f7ef2d475c7b463d4b67c87784885ec07859eb41ca29218d38921700ae64', 'elapsed_s': 13.287129290401936, 'rows': 62758, 'plays': 1559, 'games': 32, 'forecast_columns': 25, 'max_coordinate_delta_yards': {'seed_0_direct': 1.0944689421421572e-06, 'seed_0_native': 4.948905854007535e-07, 'gaussian': 0.0, 'seed_0_distilled': 4.797388442057127e-07, 'seed_1_direct': 9.472128184029316e-07, 'seed_1_native': 4.3011814199189757e-07, 'seed_1_distilled': 4.6837030964752557e-07, 'seed_2_direct': 1.0091497202324717e-06, 'seed_2_native': 3.378669291009828e-07, 'seed_2_distilled': 4.131401425411241e-07, 'three_seed_mean_native': 2.8732517876051133e-07, 'seed_0_pair_native': 2.4744529270037674e-07, 'seed_1_pair_native': 2.150590674432351e-07, 'seed_2_pair_native': 1.6893346810320509e-07, 'three_seed_mean_pair_native': 1.4366258938025567e-07, 'three_seed_mean_direct': 4.3158308926649624e-07, 'seed_0_pair_direct': 5.472344710710786e-07, 'seed_1_pair_direct': 4.736064056487521e-07, 'seed_2_pair_direct': 5.045748636689495e-07, 'three_seed_mean_pair_direct': 2.1579154463324812e-07, 'three_seed_mean_distilled': 2.919538104606545e-07, 'seed_0_pair_distilled': 2.3986942210285633e-07, 'seed_1_pair_distilled': 2.341851512710491e-07, 'seed_2_pair_distilled': 2.065700783759894e-07, 'three_seed_mean_pair_distilled': 1.459768981248999e-07}, 'max_game_rmse_delta_yards': 7.926413114756059e-08, 'max_pooled_rmse_delta_yards': np.float64(6.631015514457772e-09), 'max_interval_delta_yards': 1.1848349152493443e-08, 'verified_intervals': 144}

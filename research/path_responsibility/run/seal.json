@@ -1,0 +1,123 @@
+{
+  "protocol": "62e4f5d7df6715965af3d4d052dc087d72750cd48316d15f604c523f5fa7c564",
+  "code": "1e359c6963bd503b45bee1fa58b6fd83792d9e280c93aacf7212515e4497b341",
+  "forecasts": "ffa2014b1b7ea89d1c73f611a477302f74c8ccb1add34adbb9e20cc691cca5ae",
+  "utc": "2026-11-28T04:42:59.600381+00:00",
+  "rows": 62758,
+  "parents": {
+    "seed_0": {
+      "upstream_receipt": "2a4bec5524182abdce5df4daab34dceba180d7ab060a134f1e77825932784198",
+      "role": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+      "corridor": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+      "energy": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d",
+      "geometry": "01b52bbf0bc7d91a3afa1e7aa12c7aed4194de736935649b8cd779f696419922",
+      "direct": {
+        "head": "6077f9e5b21c0883c3fc2b713ab5049691a858982709837cc3ff161e8e9a1c23",
+        "seal": "4f985ec6a62c933c2362d39b26daa0eb0b65eeca6bbb7ce92287d47f0eabbeb9"
+      },
+      "distilled": {
+        "head": "631ba912c029b0a9471f74df5ef4af3d4e002942e2f61021a097de052ba42adf",
+        "seal": "3f863a7c465c5bc2562b640c8e02abe33174690459cd4832c761033163f269a5"
+      }
+    },
+    "seed_1": {
+      "upstream_receipt": "52d1a17cd388328182160f325898bdad4a9e00a7c151e9b03dcefd0898fb384d",
+      "role": "c689301d0c5b6d8dce004582ca7247c8a0fe0dfc681898a712f9fcc102773f70",
+      "corridor": "7822e862dd828eba3dfad12c9777fd3dc3141f51c2ff15c5e1d503cb84e91d62",
+      "energy": "5eea5a076ca120f32788def4a47446e26d8df2dbe3951420a882909d80c3bba9",
+      "geometry": "7ffda63115a332054db032c79e301fc5060d3e5da682427e013c6f3c930b6cff",
+      "direct": {
+        "head": "b784dbb48dc9c05548dbe0a331d459bb0e92a1858c626fde28f7f701cb8b2580",
+        "seal": "5c53fe63a65566c8951e09bc9de8bd345309b01790792acab17b5f3e292684f7"
+      },
+      "distilled": {
+        "head": "d710041b1e676c196c21746dba3121af2ec03b04d4336d850dd8ffa613a5a596",
+        "seal": "8446973f0fa105b9bb1d4f67a2bf235932d35d72595b578c1e4a32e5e826061b"
+      }
+    },
+    "seed_2": {
+      "upstream_receipt": "0b386af70673001f957d4d7c44705efa68ed510498358248492fb58d7bcd95a6",
+      "role": "54176726b64461f1222f3984a3872d4ebf85ced5c7254d4c2fda0a2a0ea81998",
+      "corridor": "0ab1ec15bbe543dd389f9af6a50ec8fc5875f6f8cd9cfafcdfd9fe87cd328cb8",
+      "energy": "729fe8bf4a3219f2427513a6b4853b959cd5a7e38a62c36c6a7325e9150e8b2b",
+      "geometry": "0178a080f5360fc9465d1d860ee35e03d186c927db6bd5b4be21083b1904eac5",
+      "direct": {
+        "head": "f6cbac99c70cc52138bb8b56176d051d8ed2a5c9d567c5f5de25e6cf6083c28c",
+        "seal": "eba78980da94505dba8c336b572e880f87e8a92d5d4b30958712b070c03fed51"
+      },
+      "distilled": {
+        "head": "2ffe36850b0837b2c6207e33feffffa3a2921564f67d0a9f806d6e57bc0cd104",
+        "seal": "646a627108bb8f718299882f94fbd9887e56008e9538889491ec485bf69f729f"
+      }
+    }
+  },
+  "gaussian_release": "8702a217465b87b11c6af2e21cf60dd883b328b5e1b31cb30a2a016a1b61ce61",
+  "geometry_audit": {
+    "seed_0": {
+      "maximum_differences": {
+        "offset_yards": 1.7881393432617188e-07,
+        "native_logit_probability": 8.856565480996892e-09,
+        "corridor_yards": 9.63065971859578e-07,
+        "direct_reconstructed_yards": 9.729192527174746e-07,
+        "direct_untouched_yards": 9.721118487959757e-07,
+        "direct_gaussian_yards": 1.4210854715202004e-14,
+        "distilled_reconstructed_yards": 9.700069654172694e-07,
+        "distilled_untouched_yards": 9.721118487959757e-07,
+        "distilled_gaussian_yards": 1.4210854715202004e-14
+      },
+      "budget": {
+        "parameters": 9124,
+        "updates": 1288,
+        "initial_sha256": "968deab8a8fa1da222aafdc8b263afe284bb91192f7ed95086ceeea21dc14a1f",
+        "normalization_sha256": "6812f0655536edb92205c6389a2c9ec300992f9e72dea15cdc4d80ce297f3d5b",
+        "shuffle_sha256": "3797d157c94f70fc933a7096d5aa8804c9072c261ff9fbea16d7e99eb64ead0d",
+        "training_frames": 498849,
+        "training_tracks": 40981
+      }
+    },
+    "seed_1": {
+      "maximum_differences": {
+        "offset_yards": 2.384185791015625e-07,
+        "native_logit_probability": 8.960892861065162e-09,
+        "corridor_yards": 1.7729086687623408e-06,
+        "direct_reconstructed_yards": 1.7776178253825492e-06,
+        "direct_untouched_yards": 1.7843165975861552e-06,
+        "direct_gaussian_yards": 1.4210854715202004e-14,
+        "distilled_reconstructed_yards": 1.78145965357146e-06,
+        "distilled_untouched_yards": 1.7843165975861552e-06,
+        "distilled_gaussian_yards": 1.4210854715202004e-14
+      },
+      "budget": {
+        "parameters": 9124,
+        "updates": 1288,
+        "initial_sha256": "968deab8a8fa1da222aafdc8b263afe284bb91192f7ed95086ceeea21dc14a1f",
+        "normalization_sha256": "2a3b5913fba1249e709179c0ddc6f8118af99738f680f4a2d64317a769edb9c4",
+        "shuffle_sha256": "3797d157c94f70fc933a7096d5aa8804c9072c261ff9fbea16d7e99eb64ead0d",
+        "training_frames": 498849,
+        "training_tracks": 40981
+      }
+    },
+    "seed_2": {
+      "maximum_differences": {
+        "offset_yards": 1.7881393432617188e-07,
+        "native_logit_probability": 8.258743466882379e-09,
+        "corridor_yards": 1.7729086696505192e-06,
+        "direct_reconstructed_yards": 1.7362506010698553e-06,
+        "direct_untouched_yards": 1.7622747012779882e-06,
+        "direct_gaussian_yards": 1.4210854715202004e-14,
+        "distilled_reconstructed_yards": 1.7554780757933486e-06,
+        "distilled_untouched_yards": 1.7622747012779882e-06,
+        "distilled_gaussian_yards": 1.4210854715202004e-14
+      },
+      "budget": {
+        "parameters": 9124,
+        "updates": 1288,
+        "initial_sha256": "968deab8a8fa1da222aafdc8b263afe284bb91192f7ed95086ceeea21dc14a1f",
+        "normalization_sha256": "ce89ff2b0dd2c75369763e4da94b5658e3bfa74fd892f91ca80b2e544ee508ad",
+        "shuffle_sha256": "3797d157c94f70fc933a7096d5aa8804c9072c261ff9fbea16d7e99eb64ead0d",
+        "training_frames": 498849,
+        "training_tracks": 40981
+      }
+    }
+  }
+}

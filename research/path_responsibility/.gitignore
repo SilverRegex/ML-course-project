@@ -1,0 +1,4 @@
+# Raw inputs and trained head weights suffice to reproduce all keyed predictions.
+/run/packed/*.npz
+/run/**/*.parquet
+/run/*.parquet
