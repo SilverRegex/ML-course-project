@@ -1,0 +1,19 @@
+{
+  "archived_raw_serving_rmse": 0.4703180383599708,
+  "code_sha256": "19d3b2f1e12a1e0eec25c27346941edd1d092ac71d7597e61faa74318e4a6900",
+  "max_coordinate_difference_yards": 0.0,
+  "pooled_rmse_yards": 0.4703180383599708,
+  "rows": 62758,
+  "weeks": {
+    "17": {
+      "forecast_sha256": "b24887d80fb5e5b69321952df854e97240b57a7b2fd8ed9e49fe9db278832d30",
+      "max_abs_difference_yards": 0.0,
+      "rows": 33076
+    },
+    "18": {
+      "forecast_sha256": "f23289d4e35c3d0ca1dd59425f8dd703ff9bccbd844e1b8bde34ec85f58ef13c",
+      "max_abs_difference_yards": 0.0,
+      "rows": 29682
+    }
+  }
+}

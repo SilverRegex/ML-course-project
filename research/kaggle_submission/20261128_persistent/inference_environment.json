@@ -1,0 +1,11 @@
+{
+  "device": "cpu",
+  "manifest": "37d2937738a4ea11e94b052400ee7e02137c70ea55f40ef4d2f826695b6e8614",
+  "versions": {
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "polars": "1.35.2",
+    "pyarrow": "23.0.1"
+  }
+}

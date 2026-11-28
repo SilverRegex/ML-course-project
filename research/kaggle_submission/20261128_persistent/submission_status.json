@@ -1,0 +1,11 @@
+{
+  "reference": 59034975,
+  "kernel": "gladiabotz/nfl-persistent-motion-0470318-inference/1",
+  "dataset": "gladiabotz/nfl-persistent-motion-0470318/1",
+  "status": "COMPLETE",
+  "description": "Frozen 0.470318 development candidate; weeks 1-16, seed 0, persistent motion + Gaussian; manifest 37d2937738a4",
+  "private_score": "0.47515",
+  "public_score": "0.00000",
+  "error": "",
+  "utc": "2026-11-28T04:54:46.330649+00:00"
+}

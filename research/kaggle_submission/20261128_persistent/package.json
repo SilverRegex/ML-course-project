@@ -1,0 +1,60 @@
+{
+  "archive_bytes": 37503260,
+  "archive_sha256": "edf2dd4156effcc81eb25d095ff30c5d773ff6e0e467b87f0c101ec4c084e3a3",
+  "code_sha256": "19d3b2f1e12a1e0eec25c27346941edd1d092ac71d7597e61faa74318e4a6900",
+  "manifest": {
+    "competition": "nfl-big-data-bowl-2026-prediction",
+    "credit": "Champion-based architecture: ohkawa3 / chack3, NFL2026 1st Place Train v13",
+    "development_rmse": 0.4703180383599708,
+    "development_rows": 62758,
+    "files": {
+      "research/flight_corridor/features.py": "274eeb13c8e563d7ac8d26fdfcfe0c75866395b1c932839067dc114afc03fe0c",
+      "research/joint_energy_decoder/scene.py": "b63bd965f8decb47d51ca36cf11a30b32dfccbf05152d00964c9dac8b2b83626",
+      "research/objective_transport/gateway.py": "3247b063e7ce365225f5b94c221f243d4aba74a1c096134ad6c93ad73d70f2fd",
+      "research/persistent_motion_modes/fixed_final/persistent.pt": "0080f820ce51fa3c09b40ef65a0758f07ca4bc8b126da5e3d80f7a754fca6f4c",
+      "research/persistent_motion_modes/serve.py": "50a5e5748165b15fd162b5a862e623471ea5faa088902727442b29f13cd06fac",
+      "research/role_corridor/moving.pt": "c15820398fcc01cb79fe0ba920abcd2b55c06daf826ca39333f9106c6d3684cc",
+      "research/role_corridor_energy/release_data.py": "ab759d1aed4ee4533a2af983032c34e7fb84346fc043fa65e79152a8945ff8d1",
+      "research/role_corridor_serving/predictor.py": "645c1fca0e13cb9851623432c76f6fad38e940e1fd44b3874ddddc81740203c5",
+      "research/role_energy_serving/gateway.py": "78e5f6e484403bd8942c103927beb67d66e0329994b5ad0f6dba427d65b36998",
+      "research/role_energy_serving/predictor.py": "9d12ccdda00b7eba28a8bc604c6aa995aa489368006fa5cc974e95fdde6b2bb9",
+      "runtime/role_corridor/role_final.pt": "b364c74f975118bf26547029b4cd13ab23103979cff90a9b0edc5be861609287",
+      "runtime/role_corridor_energy/fit/player_energy.pt": "6a7ec161ab2b55374875ebe44707b0c444b5bcd50324da29b3f5e4c9be79527d",
+      "runtime/weight_interpolation/champion_gaussian_final.pt": "47b38b40dd9e846b0511098536053cfa253751ab9ae4a45d6b17b679cc30d84c",
+      "src/nfl_champion.py": "62c5fee68b6abd4b61edf9d11a232b988e3d05f70508707998fa1ad02104aab7",
+      "src/nfl_champion_context.py": "ceea2a1e3033420c96378705d69c7547ada88256babb3c89c282eda105060b23",
+      "src/nfl_exploration_common.py": "26a7758d958b520090d866d926eb7b62b1ef192f008714ea563e997f1e9af950",
+      "src/nfl_leading_objectives.py": "df1e466bfb14226e4835f084e14d0abadf8bdf451e9860fab8c83f72ae167b7a",
+      "src/nfl_losses.py": "da0e38462df0953341b7287171458304bfbd54f64260ecd42f3c43f72d8f057d",
+      "src/nfl_primary_path_scores.py": "6f6ab46094c9b805d71ac1cc51234bd336224ccca5abd46bc909f485ac92cea4",
+      "src/nfl_robust_losses.py": "a20db8502591bf96274b46394402292e16b9e124215cf67e744391b5f2160a1f",
+      "src/nfl_role_decomposition.py": "a5dfc0111829673e4b499900e99c1b394ec0f408f72c44ea3570a1c6d8de3c4e"
+    },
+    "models": "Persistent role/corridor/energy and Gaussian; equal physical-coordinate mean, original weights",
+    "raw_replay_sha256": "6004c324ecea5d1f254406e10f46e2b587b276e2e789dc43e8167bf35a0f74a3",
+    "selection": "fixed pass-120 seed-0 backbone EMAs; fixed trained heads",
+    "training_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "validation_weeks": [
+      17,
+      18
+    ]
+  },
+  "manifest_sha256": "37d2937738a4ea11e94b052400ee7e02137c70ea55f40ef4d2f826695b6e8614"
+}

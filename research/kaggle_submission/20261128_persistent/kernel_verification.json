@@ -1,0 +1,11 @@
+{
+  "verified_at_utc": "2026-11-28T04:47:23.452458+00:00",
+  "kernel": "gladiabotz/nfl-persistent-motion-0470318-inference/1",
+  "rows": 5837,
+  "request_ids_exact_set": true,
+  "finite": true,
+  "max_coordinate_difference_yards": 4.6833122553380235e-06,
+  "absolute_tolerance_yards": 0.001,
+  "submission_sha256": "d08c9009fc7be6f9c8ace1858b5f41dbf47e730fcdc189d6f6cc86a0a1715f3d",
+  "purpose": "Kaggle runtime public mock inference; not hidden-data scoring"
+}
