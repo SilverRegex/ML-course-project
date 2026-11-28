@@ -1,0 +1,20 @@
+{
+  "teachers": {
+    "late_rows": 334925,
+    "games": 240,
+    "independent_svd_regressions": 72,
+    "late_rmse": {
+      "release": 0.6105847453523592,
+      "prefix": 0.46920978227053484
+    }
+  },
+  "students": {
+    "rows": 62758,
+    "games": 32,
+    "plays": 1559,
+    "max_score_delta_yards": 1.6653345369377348e-16,
+    "max_game_delta_yd2": 3.865352482534945e-12,
+    "paired_intervals": 30,
+    "result_sha256": "4416b6fc2e756147dc51dd8c803738bd11434127d46b2452c425582c9a146a24"
+  }
+}
