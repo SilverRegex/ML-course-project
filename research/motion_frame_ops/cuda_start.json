@@ -1,0 +1,137 @@
+{
+  "utc": "2026-11-28T04:32:48.078668+00:00",
+  "pid": 6144,
+  "commit": "8a345eac9ccc65964e62140d58e680d2f300bc63",
+  "stage": "full_running",
+  "cpu_replays": 4,
+  "status": {
+    "stage": "full_running",
+    "state": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/motion-frame-8a345eac9ccc/out/neural/motion_frame_ops/full/state.json",
+    "utc": "2026-11-28T04:32:03.057376+00:00"
+  },
+  "cpu": {
+    "rows": {
+      "preflight_motion_motion_seed0": [
+        1205,
+        4,
+        4.440892098500626e-16
+      ],
+      "preflight_motion_field_seed0": [
+        1205,
+        4,
+        0.0
+      ],
+      "preflight_motion_motion_seed1": [
+        1205,
+        4,
+        0.0
+      ],
+      "preflight_motion_field_seed1": [
+        1205,
+        4,
+        4.440892098500626e-16
+      ]
+    },
+    "sha256": "a90998eaf0f7646ca49bd77e1b2d255c0391706f1ffbe03bb7e350d5384eb0dc"
+  },
+  "cuda": {
+    "rows": {
+      "preflight_motion_motion_seed0": {
+        "peak_bytes": 5296028160,
+        "delta_yards": 1.290890638827591e-08,
+        "gpu": 5,
+        "uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07"
+      },
+      "preflight_motion_field_seed0": {
+        "peak_bytes": 5296028160,
+        "delta_yards": 1.8991308525784234e-08,
+        "gpu": 5,
+        "uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07"
+      },
+      "preflight_motion_motion_seed1": {
+        "peak_bytes": 5296028160,
+        "delta_yards": 3.369639856032336e-08,
+        "gpu": 5,
+        "uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07"
+      },
+      "preflight_motion_field_seed1": {
+        "peak_bytes": 5296028160,
+        "delta_yards": 7.998804729680842e-09,
+        "gpu": 5,
+        "uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07"
+      }
+    },
+    "sha256": "0d413f75dafc3de4aeebb91b19916df7c5d73e2233dfcd78915637ba8c00877a"
+  },
+  "preflight": {
+    "jobs": {
+      "preflight_motion_field_seed0": {
+        "state": "complete",
+        "gpu": 5,
+        "uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07"
+      },
+      "preflight_motion_field_seed1": {
+        "state": "complete",
+        "gpu": 5,
+        "uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07"
+      },
+      "preflight_motion_motion_seed0": {
+        "state": "complete",
+        "gpu": 5,
+        "uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07"
+      },
+      "preflight_motion_motion_seed1": {
+        "state": "complete",
+        "gpu": 5,
+        "uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07"
+      }
+    },
+    "gpu_error": null,
+    "plan_sha256": "a570df6aa3cd2ec8fff2c66285a23ec7f87a769e375aef42373f69c59ce18933",
+    "command_sha256": "9b3f74638e7418f6c7383712753726fa02d525192c48a206bcf6ef1202945ebf"
+  },
+  "full": {
+    "jobs": {
+      "motion_field_seed0": {
+        "state": "pending"
+      },
+      "motion_field_seed1": {
+        "state": "pending"
+      },
+      "motion_motion_seed0": {
+        "state": "running",
+        "gpu": 5,
+        "uuid": "GPU-723a0fb6-9c27-cc93-06f1-cf6fee51bc07",
+        "pid": 12034,
+        "batch_progress": {
+          "event": "training_progress",
+          "pass": 1,
+          "batch": 63,
+          "total_batches": 196,
+          "loss": 0.6679044862588247,
+          "skipped_optimizer_steps": 0
+        }
+      },
+      "motion_motion_seed1": {
+        "state": "pending"
+      }
+    },
+    "gpu_error": null,
+    "plan_sha256": "b053badce208ba7092f4aa9cee4ba55ad55ecc852668acef7b65c32609e3fb9a",
+    "command_sha256": "0b6a91ba1a5ae7ae9bca5255c18e053b4af5f5673c441a0c0c6d946b07f95de4",
+    "min_free_mib": 8192
+  },
+  "hashes": {
+    "full/plan.json": "b053badce208ba7092f4aa9cee4ba55ad55ecc852668acef7b65c32609e3fb9a",
+    "full_plan.json": "c1bb191f12d2f5b585fdcb2f2ca2941346ecd31d6b523ade99c4204ed5c151c0",
+    "full_command.json": "0b6a91ba1a5ae7ae9bca5255c18e053b4af5f5673c441a0c0c6d946b07f95de4",
+    "preflight_acceptance.json": "0d413f75dafc3de4aeebb91b19916df7c5d73e2233dfcd78915637ba8c00877a",
+    "cpu_receipt.json": "a90998eaf0f7646ca49bd77e1b2d255c0391706f1ffbe03bb7e350d5384eb0dc"
+  },
+  "local_monitor": {
+    "pid": 778384,
+    "created": 1795839994.59,
+    "heartbeat": "2026-11-28T04:32:36Z",
+    "attention_required": false
+  }
+}

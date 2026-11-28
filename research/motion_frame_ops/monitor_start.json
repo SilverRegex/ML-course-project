@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+    "-Bu",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/research/motion_frame_ops/monitor.py"
+  ],
+  "pid": 778384,
+  "created": 1795839994.59,
+  "commit": "8a345eac9ccc65964e62140d58e680d2f300bc63",
+  "remote": 6144
+}

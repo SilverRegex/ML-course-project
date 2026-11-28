@@ -1,0 +1,297 @@
+{
+  "scores": {
+    "all": {
+      "rows": 62758,
+      "rmse": {
+        "incumbent": 0.4706903013433474,
+        "landmark_continuous_seed0": 0.4798731279591866,
+        "landmark_continuous_seed1": 0.47788561875512825,
+        "continuous_pair": 0.4762192614002914,
+        "continuous_with_integrated": 0.4693532648673025,
+        "landmark_intermittent_seed0": 0.4852262502109884,
+        "landmark_intermittent_seed1": 0.4825331821037529,
+        "intermittent_pair": 0.48131118719061156,
+        "intermittent_with_integrated": 0.4717673345056782
+      },
+      "pairs": {
+        "intermittent_pair_vs_continuous_pair": {
+          "improvement_yards": -0.00509192579032014,
+          "ci95_low_yards": -0.00923013981542079,
+          "ci95_high_yards": -0.0008167706381197631,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 9
+        },
+        "intermittent_with_integrated_vs_continuous_with_integrated": {
+          "improvement_yards": -0.0024140696383757043,
+          "ci95_low_yards": -0.004403944549511193,
+          "ci95_high_yards": -0.0003038208086205408,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 9
+        },
+        "intermittent_with_integrated_vs_incumbent": {
+          "improvement_yards": -0.0010770331623308205,
+          "ci95_low_yards": -0.004267407473979405,
+          "ci95_high_yards": 0.0019660345933942484,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 13
+        },
+        "intermittent_pair_vs_incumbent": {
+          "improvement_yards": -0.010620885847264172,
+          "ci95_low_yards": -0.022777982576400246,
+          "ci95_high_yards": -0.0011617495208964305,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 11
+        },
+        "landmark_intermittent_seed0_vs_landmark_continuous_seed0": {
+          "improvement_yards": -0.005353122251801845,
+          "ci95_low_yards": -0.011782832839522264,
+          "ci95_high_yards": 0.0018541627898532621,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 8
+        },
+        "landmark_intermittent_seed1_vs_landmark_continuous_seed1": {
+          "improvement_yards": -0.00464756334862465,
+          "ci95_low_yards": -0.011700163959726938,
+          "ci95_high_yards": 0.0024304437551352707,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 13
+        }
+      }
+    },
+    "week17": {
+      "rows": 33076,
+      "rmse": {
+        "incumbent": 0.4646027557154937,
+        "landmark_continuous_seed0": 0.4804936742580647,
+        "landmark_continuous_seed1": 0.4807692351654575,
+        "continuous_pair": 0.47801022787819614,
+        "continuous_with_integrated": 0.4637299967995738,
+        "landmark_intermittent_seed0": 0.48803271694865963,
+        "landmark_intermittent_seed1": 0.4828769664792968,
+        "intermittent_pair": 0.48263948359201186,
+        "intermittent_with_integrated": 0.4660253848630301
+      },
+      "pairs": {
+        "intermittent_pair_vs_continuous_pair": {
+          "improvement_yards": -0.0046292557138157275,
+          "ci95_low_yards": -0.00989107111739853,
+          "ci95_high_yards": 0.0009477834784296335,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 5
+        },
+        "intermittent_with_integrated_vs_continuous_with_integrated": {
+          "improvement_yards": -0.002295388063456305,
+          "ci95_low_yards": -0.004861297976226649,
+          "ci95_high_yards": 0.0005416716343275219,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 5
+        },
+        "intermittent_with_integrated_vs_incumbent": {
+          "improvement_yards": -0.0014226291475363806,
+          "ci95_low_yards": -0.004356065072021709,
+          "ci95_high_yards": 0.0011517979313582457,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 6
+        },
+        "intermittent_pair_vs_incumbent": {
+          "improvement_yards": -0.018036727876518166,
+          "ci95_low_yards": -0.036531785587736426,
+          "ci95_high_yards": -0.004363493309850916,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 4
+        },
+        "landmark_intermittent_seed0_vs_landmark_continuous_seed0": {
+          "improvement_yards": -0.00753904269059491,
+          "ci95_low_yards": -0.015274604125035163,
+          "ci95_high_yards": 0.0004702560863821302,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 4
+        },
+        "landmark_intermittent_seed1_vs_landmark_continuous_seed1": {
+          "improvement_yards": -0.0021077313138392895,
+          "ci95_low_yards": -0.01103968914494648,
+          "ci95_high_yards": 0.007852316133172796,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 6
+        }
+      }
+    },
+    "week18": {
+      "rows": 29682,
+      "rmse": {
+        "incumbent": 0.47738248852985676,
+        "landmark_continuous_seed0": 0.47918067834450967,
+        "landmark_continuous_seed1": 0.47465163662543997,
+        "continuous_pair": 0.4742155379351852,
+        "continuous_with_integrated": 0.47554119931081507,
+        "landmark_intermittent_seed0": 0.4820796301458129,
+        "landmark_intermittent_seed1": 0.48214979879560743,
+        "intermittent_pair": 0.4798266744031035,
+        "intermittent_with_integrated": 0.4780846147069461
+      },
+      "pairs": {
+        "intermittent_pair_vs_continuous_pair": {
+          "improvement_yards": -0.005611136467918276,
+          "ci95_low_yards": -0.011883053229322212,
+          "ci95_high_yards": 0.00019794000505747778,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 4
+        },
+        "intermittent_with_integrated_vs_continuous_with_integrated": {
+          "improvement_yards": -0.00254341539613101,
+          "ci95_low_yards": -0.005690539064829592,
+          "ci95_high_yards": 0.0003897112170372904,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 4
+        },
+        "intermittent_with_integrated_vs_incumbent": {
+          "improvement_yards": -0.0007021261770893128,
+          "ci95_low_yards": -0.007223828413739833,
+          "ci95_high_yards": 0.004425548108512348,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 7
+        },
+        "intermittent_pair_vs_incumbent": {
+          "improvement_yards": -0.0024441858732467403,
+          "ci95_low_yards": -0.012945623408509504,
+          "ci95_high_yards": 0.006396942235931415,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 7
+        },
+        "landmark_intermittent_seed0_vs_landmark_continuous_seed0": {
+          "improvement_yards": -0.002898951801303229,
+          "ci95_low_yards": -0.0145925661835133,
+          "ci95_high_yards": 0.00817481529903781,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 4
+        },
+        "landmark_intermittent_seed1_vs_landmark_continuous_seed1": {
+          "improvement_yards": -0.007498162170167466,
+          "ci95_low_yards": -0.01875420648397376,
+          "ci95_high_yards": 0.002590406504737875,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 7
+        }
+      }
+    },
+    "late_defenders": {
+      "rows": 12532,
+      "rmse": {
+        "incumbent": 0.947055544429926,
+        "landmark_continuous_seed0": 0.963944536186135,
+        "landmark_continuous_seed1": 0.954699274704764,
+        "continuous_pair": 0.9541110982667022,
+        "continuous_with_integrated": 0.9432489492972352,
+        "landmark_intermittent_seed0": 0.9793716903035503,
+        "landmark_intermittent_seed1": 0.9697651501253273,
+        "intermittent_pair": 0.9694322092653462,
+        "intermittent_with_integrated": 0.9500869728876304
+      },
+      "pairs": {
+        "intermittent_pair_vs_continuous_pair": {
+          "improvement_yards": -0.015321110998644083,
+          "ci95_low_yards": -0.0285660220865618,
+          "ci95_high_yards": -0.0033315118968033353,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 8
+        },
+        "intermittent_with_integrated_vs_continuous_with_integrated": {
+          "improvement_yards": -0.006838023590395204,
+          "ci95_low_yards": -0.013588649207643128,
+          "ci95_high_yards": -0.0009189170474901764,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 8
+        },
+        "intermittent_with_integrated_vs_incumbent": {
+          "improvement_yards": -0.0030314284577044326,
+          "ci95_low_yards": -0.011029497066233015,
+          "ci95_high_yards": 0.004405854004749893,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 12
+        },
+        "intermittent_pair_vs_incumbent": {
+          "improvement_yards": -0.022376664835420224,
+          "ci95_low_yards": -0.049486495548002524,
+          "ci95_high_yards": -0.00027445181900129006,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 10
+        },
+        "landmark_intermittent_seed0_vs_landmark_continuous_seed0": {
+          "improvement_yards": -0.015427154117415354,
+          "ci95_low_yards": -0.03612858293830452,
+          "ci95_high_yards": 0.003471609474360413,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 8
+        },
+        "landmark_intermittent_seed1_vs_landmark_continuous_seed1": {
+          "improvement_yards": -0.015065875420563257,
+          "ci95_low_yards": -0.03039331940600628,
+          "ci95_high_yards": -0.0005957930547730125,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 10
+        }
+      }
+    }
+  },
+  "paired_seeds": [
+    0,
+    1
+  ],
+  "target": 0.45,
+  "primary_meets_target": false,
+  "secondary_meets_target": false,
+  "raw": {
+    "17": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "18": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "seal": "dd9cddb0629c38ce9beefdae57106cec68bf3b610d7234bc0e26e5cff030fe93",
+  "games": "2747928cffb1b9b6c81238eb67ab8ef8bbbc815d3a5c622a8e857557c9b7d54b"
+}

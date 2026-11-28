@@ -1,0 +1,31 @@
+{
+  "start": {
+    "pid": 6144,
+    "created": 1795839980.31,
+    "host": "nb-1501429561391958784-bwprxfytpdz4",
+    "command": [
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/motion-frame-8a345eac9ccc/.venv-neural/bin/python",
+      "-u",
+      "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/motion-frame-8a345eac9ccc/research/motion_frame_ops/campaign.py",
+      "--remote",
+      "8a345eac9ccc65964e62140d58e680d2f300bc63"
+    ],
+    "commit": "8a345eac9ccc65964e62140d58e680d2f300bc63",
+    "ops": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/motion-frame-8a345eac9ccc/out/neural/motion_frame_ops",
+    "delivery": {
+      "commit": "8a345eac9ccc65964e62140d58e680d2f300bc63",
+      "parent": "c013e54edaeb6a099611e514f3c8ba7dfc8b9251",
+      "files": {
+        "release.pack": "19663d6f8a3d4be070c6f31caa56a075c8a7863edb4206412cd42b0dd91356e6",
+        "stage.py": "c5a35ecbbb0607b351ce1708c7901a10ce85edccd98bc12ec664af115c678666"
+      }
+    },
+    "staged_utc": "2026-11-28T04:26:20.658425+00:00"
+  },
+  "status": {
+    "log": "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/motion-frame-8a345eac9ccc/out/neural/motion_frame_ops/controller.log",
+    "stage": "cpu_running",
+    "utc": "2026-11-28T04:26:24.105363+00:00"
+  },
+  "detached": true
+}
