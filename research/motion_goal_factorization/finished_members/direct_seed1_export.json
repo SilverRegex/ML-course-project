@@ -1,0 +1,20 @@
+{
+  "export": {
+    "output": "/AIRvePFS/dair/zcy-data/nfl-trajectory/reviews/motion_goal_goal_direct_seed1_779979301a98/final.pt",
+    "sha256": "8630e5f8bf89dca05f739cde7d14193dfc50529b90056c67d14de9a6563ab8be",
+    "source_training_state_sha256": "391b324166b6a89e891bab697cae23cb3728c0fdd87e87515e5c5c85c81860a5",
+    "epoch": 120,
+    "model_kind": "ema",
+    "rmse_yards": 0.48928293027530334
+  },
+  "command": [
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/motion-goal-779979301a98/.venv-neural/bin/python",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/motion-goal-779979301a98/scripts/export_discovery_final.py",
+    "--run",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/releases/motion-goal-779979301a98/out/neural/motion_goal_factorization/full/runs/goal_direct_seed1",
+    "--expected-passes",
+    "120",
+    "--output",
+    "/AIRvePFS/dair/zcy-data/nfl-trajectory/reviews/motion_goal_goal_direct_seed1_779979301a98/final.pt"
+  ]
+}
