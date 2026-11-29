@@ -1,0 +1,11 @@
+{
+  "accepted": true,
+  "all_weeks_refit": true,
+  "checked_at_unix": 1795925475.3339207,
+  "description": "All18 final: 3 seeds per family, game-held nested averaging; manifest 05b46890e80ac4f1",
+  "kernel": "gladiabotz/nfl-final-all18-ensemble-inference/1",
+  "official_result_sha256": "c7c3d2fc5b6759118894fc840b6b3593751db8cd35487bda4281a00395b89be5",
+  "private_score": "0.47005",
+  "status": "COMPLETE",
+  "submission": 59065910
+}

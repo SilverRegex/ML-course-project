@@ -1,0 +1,7 @@
+{
+  "at_unix": 1795891832.4589882,
+  "current_version_number": 1,
+  "original_create_sha256": "d5b768bac0e4951b0a9c8fbcac860eed1041258ee19596936fb020f296e4c236",
+  "reason": "Initial dataset status query returned HTTP 403 immediately after successful creation; later read-only query is ready",
+  "status": "ready"
+}

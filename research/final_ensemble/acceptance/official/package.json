@@ -1,0 +1,7 @@
+{
+  "archive_sha256": "35c0cc36d0396093f937a35a49d3fbccfe8178cfce4c3a15b5ec313ea6f289bc",
+  "code_sha256": "e14ffc0efe4079e70542fef9c8e2c74a80e0b35d5dc2c1cd552a4ae824816189",
+  "dataset": "gladiabotz/nfl-final-all18-ensemble-20261129",
+  "kernel": "gladiabotz/nfl-final-all18-ensemble-inference",
+  "manifest_sha256": "05b46890e80ac4f1ef190b77935a985ce9e0c4e1fe296dd19322396026bf5c7b"
+}

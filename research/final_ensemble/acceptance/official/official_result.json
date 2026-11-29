@@ -1,0 +1,14 @@
+{
+  "reference": 59065910,
+  "kernel": "gladiabotz/nfl-final-all18-ensemble-inference/1",
+  "dataset": "gladiabotz/nfl-final-all18-ensemble-20261129/1",
+  "status": "COMPLETE",
+  "private_score": "0.47005",
+  "public_score": "0.00000",
+  "error": "",
+  "description": "All18 final: 3 seeds per family, game-held nested averaging; manifest 05b46890e80ac4f1",
+  "utc": "2026-11-28T19:28:26.472578+00:00",
+  "all_weeks_refit": true,
+  "training_rows": 561607,
+  "manifest_sha256": "05b46890e80ac4f1ef190b77935a985ce9e0c4e1fe296dd19322396026bf5c7b"
+}
