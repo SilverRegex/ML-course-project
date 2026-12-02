@@ -1,0 +1,27 @@
+{
+  "freeze": "ac4845e6447aacf89c26467185124eb7487ebb26747ecf0f45753a35da71ebba",
+  "result_sha256": "d62110aaf798fe0462a9cabf2a3dbfce4864e298df912be1950c63c0e7347430",
+  "scored_rows_sha256": "7c323348c2248c07f6b45e0bb781d05413bae5ca943a3b4676d8598e8af26ba1",
+  "games": 32,
+  "plays": 1559,
+  "rows": 62758,
+  "checked_slices": 8,
+  "parameters": 5079372,
+  "training": {
+    "innovation": {
+      "training_seconds": 2093.967474989593,
+      "checkpoint_sha256": "1ae0a9bb7f89d89fe61565e818113e852488e4dc9146781cc26916f5405a8924",
+      "peak_cuda_allocated_bytes": 5299616768
+    },
+    "slow_proxy": {
+      "training_seconds": 2106.64987135306,
+      "checkpoint_sha256": "7c25cb945e757892bf17fd05699e76d4e8cbee8cd00d80d2f8342ac7ead486a5",
+      "peak_cuda_allocated_bytes": 5299616768
+    }
+  },
+  "matched_passes": 120,
+  "order_sha256": "64ed3005f40eeb99952aeda0ab7b0516a1f238c16ef3b04dec4ce93b250e90d4",
+  "first_batch_each_pass_sha256": "b66213285480b47011ada473b7ed0e1ed830eee95a53b46441d798f68f44cb15",
+  "training_play_visits": 1505280,
+  "earlier_origin_visits": 941909
+}

@@ -2,6 +2,31 @@
 
 This is a matched, single-seed experiment, not an update to the serving model. Read [the frozen protocol](protocol.md) for the exact clocks, architecture, objective, fixed blend, comparisons and decision rule. A “landmark” here means one of the four coordinates locating the ball destination and targeted receiver relative to a player. Both networks keep the same six native position, facing and velocity channels. The question is whether to expose measured recent errors of the coarse landmark path to the encoder, not whether those positions exist anywhere in the input. The comparison does not isolate a Fourier frequency band or establish that tracking noise causes forecast error.
 
+## Fixed-final finding: do not adopt the measured-detail branch
+
+Both independently trained networks completed all 120 passes, 23,520 optimizer steps and 17,640 moving-average updates each. All 120 play orders, earlier-origin counts and first-batch augmentation fingerprints match. Of 1,505,280 play visits per arm, 941,909 used an earlier forecast origin. The raw-key replay and independent audit finished on 2026-11-28 at 13:49 CST. Evaluation uses weeks 17–18, 32 games, 1,559 plays and **all 62,758** requested player-frames, with no development selection.
+
+| Gaussian trajectory member | Member alone (yards RMSE) | 50:50 with fixed role/corridor player-energy member |
+|---|---:|---:|
+| Measured recent interpolation errors | 0.483014 | 0.471996 |
+| Coarse-only curvature control, same capacity | 0.477602 | 0.469955 |
+| Archived synchronized long clock, seed 0 | 0.473800 | 0.467990 |
+| Archived native-clock Gaussian | 0.479873 | 0.470690 |
+
+The common role/corridor player-energy member alone scores 0.472960. The measured-detail blend has **0.002042 yards more error than the matched control** (95% paired whole-game percentile interval **+0.000203 to +0.004030**), and **0.004006 more than the archived synchronized blend** (**+0.001063 to +0.007589**). Relative to the native Gaussian blend, measured detail has +0.001306 more error (−0.001279 to +0.003805). Intervals use 2,000 resamples, seed 0; intervals here are for **excess error**, while the JSON reports its negative, improvement. The measured-detail blend misses both the frozen comparative decision rule and the 0.450000-yard target. This is evidence against this implementation on this split at this seed, not against every two-rate model. The intervals reflect game sampling, not retraining variability.
+
+| Evaluation requests | Rows | Measured-detail blend | Coarse-only control blend | Archived synchronized blend |
+|---|---:|---:|---:|---:|
+| Week 17 | 33,076 | 0.464723 | 0.463643 | 0.461072 |
+| Week 18 | 29,682 | 0.479972 | 0.476889 | 0.475581 |
+| Targeted receivers | 17,966 | 0.320580 | 0.315514 | 0.314081 |
+| Defenders | 44,792 | 0.520496 | 0.519147 | 0.517005 |
+| Defenders after frame 10 | 12,532 | 0.948077 | 0.945887 | 0.941491 |
+| Observed history ≤20 frames | 8,022 | 0.250651 | 0.247777 | 0.248220 |
+| Observed history >20 frames | 54,736 | 0.496209 | 0.494194 | 0.492020 |
+
+These are descriptive slices of the same fixed 50:50 models. Even on histories long enough to have nonzero detail, measured detail does not outperform the coarse-only control. The input audit below shows that this difference in encoding is unusually small in physical units; it does not prove why the final fits differ.
+
 ## What to open
 
 - `freeze.json`: pre-fit identities for 123 files including source, plan and model; checksums of the split and archived comparator forecasts. `run/release/` is the immutable execution copy. `run/failed-before-fit/` preserves an earlier launcher argument collision; it produced no optimizer steps. Only the logging function's argument name changed before the fresh freeze.

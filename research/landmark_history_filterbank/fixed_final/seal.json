@@ -1,0 +1,9 @@
+{
+  "freeze": "ac4845e6447aacf89c26467185124eb7487ebb26747ecf0f45753a35da71ebba",
+  "forecasts": "7b46dbb4538fb00c77cd9048dd8c9805db307de6f08ac100676caf78c7a02946",
+  "rows": 62758,
+  "receipts": {
+    "innovation": "8b23f520ed2e77b4aa5e0c163aaf95fb048a8d94aac915a8a58a4717b475e2a5",
+    "slow_proxy": "4ec7834baa6c79ced1d4074eddb0940d372502ba3d818245a43de3e1c743fba8"
+  }
+}
