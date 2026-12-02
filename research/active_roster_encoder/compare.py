@@ -12,6 +12,7 @@ import torch
 from campaign import HERE, OPS, RELEASE, ROOT, SHA, launcher, read, require, write
 sys.path.insert(0, str(RELEASE / 'src'))
 import evaluate_discovery_final as raw_eval
+from train_neural import set_seed
 from analyze_leading import equal_blend, paired_game_bootstrap, pooled_rmse, squared_errors
 from nfl_active_roster import ActiveRosterChampion
 from cpu_gate import KEYS, raw_inputs, raw_replay, release_data
@@ -27,11 +28,12 @@ def observed_metadata(scenes, validation):
 
 
 def independently_predict(checkpoint, scenes, inputs):
-    payload=torch.load(checkpoint,map_location='cpu',weights_only=False)
+    payload=torch.load(checkpoint,map_location='cpu',weights_only=True)
     conditions=payload['conditions']
     require(conditions['git_commit']==SHA and payload['model_kind']=='ema' and payload['epoch']==120,'Wrong final forecast source')
     for path in ('src/nfl_active_roster.py','src/nfl_champion.py'):
         require(conditions['source_sha256'][path]==launcher.digest(RELEASE/path),'Model bytes changed')
+    set_seed(conditions['arguments']['seed'])
     model=ActiveRosterChampion(hidden_dim=payload['hidden_dim'],**payload['controls']).eval()
     model.load_state_dict(payload['state_dict'],strict=True)
     norm=conditions['normalization']

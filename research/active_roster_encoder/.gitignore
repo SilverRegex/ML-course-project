@@ -1,4 +1,8 @@
 /local/
+*.parquet
+# Completion receipts replace the append-only recovery diagnostics.
+/first_final_raw_check.log
+/recovery_*.log
 # Live append-only monitor and launch logs stay in the workspace; fixed receipts are tracked.
 /full.log
 /monitor.log

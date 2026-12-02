@@ -1,0 +1,30 @@
+{
+  "forecasts_sha256": "fdf69d6d96685a18ba2530b79eeec21899a78d962253a2ba975a8ad7d3464262",
+  "acceptance_sha256": "f5dc8d1b97bdc502f0a782aac07242a736e45f446b8b7479e0eae5c8a036d4ed",
+  "members": {
+    "padded_seed0": {
+      "max_abs_raw_input_coordinate_difference_yards": 1.4210854715202004e-14,
+      "checkpoint_sha256": "070d5b2b7d25a774346bc38af21656532319aabc67dbf3472a662da73e118b48",
+      "replay_sha256": "b9552ab9085392fd348b3f9b0cb01662903f6eb76353096420718bb83830223a",
+      "raw_input_coordinates_sha256": "6f857c892ca1e2364fe5cc903ad735919d886b5c823f0f7668bbc0526f8d779d"
+    },
+    "padded_seed1": {
+      "max_abs_raw_input_coordinate_difference_yards": 1.4210854715202004e-14,
+      "checkpoint_sha256": "d42e473220f519981a7ffc51770a8fbcbf38bce175077d83c787270403036728",
+      "replay_sha256": "1f722c57b28b88203ec0e28130eecf9b887284209bc01864bf60c2eb9eb1420e",
+      "raw_input_coordinates_sha256": "488ab12108eb7bbc00b2567b30e520f525bf6bfdc1e6140bb8e1c43b5d582ff2"
+    },
+    "packed_seed0": {
+      "max_abs_raw_input_coordinate_difference_yards": 1.4210854715202004e-14,
+      "checkpoint_sha256": "0562d1c89e8b575916c8c686ee99d8c7e18f73ea872ad9f1e36536616b30cbfc",
+      "replay_sha256": "ec510049f347ecf53c2f8f4e1c298fc1250951a4574954c20873e003bd50f8b7",
+      "raw_input_coordinates_sha256": "a08011b22770404dda6fc4d7fac05c075c17e2f667fb428418152ad98d2378ca"
+    },
+    "packed_seed1": {
+      "max_abs_raw_input_coordinate_difference_yards": 1.4210854715202004e-14,
+      "checkpoint_sha256": "eb5a2ae26276e6bc14ca49bf1e3b042377ed3b2bb6b7ab40e7cc9cfebb66b20e",
+      "replay_sha256": "a3e24092ee4410ab6a8c75f3a5add038e33c9f56355eedb4d757a29cd9a0df14",
+      "raw_input_coordinates_sha256": "7458cce356a4bc0f0340335b1bc30401a49ae058aa36d85620708f2c69af94e7"
+    }
+  }
+}

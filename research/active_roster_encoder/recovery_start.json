@@ -1,0 +1,42 @@
+{
+  "at_unix": 1795866092.2482967,
+  "release": "46fc1aa11bff583e58a848904a4d05aa568043d6",
+  "resumes_from_pass": 85,
+  "gpu_uuid": "GPU-563e13d9-298c-c8e3-2eb1-9583de6ca819",
+  "verified_optimizer_steps": 16660,
+  "verified_ema_updates": 10780,
+  "interruption_cause": "unknown; no live original owner or trainer observed",
+  "processes": {
+    "update_audit": {
+      "pid": 1590952,
+      "argv": [
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+        "-u",
+        "-B",
+        "research/active_roster_encoder/audit_final_state.py"
+      ],
+      "log": "research/active_roster_encoder/recovery_update_audit.log"
+    },
+    "monitor": {
+      "pid": 1590953,
+      "argv": [
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+        "-u",
+        "-B",
+        "research/active_roster_encoder/monitor.py"
+      ],
+      "log": "research/active_roster_encoder/recovery_monitor.log"
+    },
+    "campaign_then_compare": {
+      "pid": 1590954,
+      "argv": [
+        "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+        "-u",
+        "-B",
+        "-c",
+        "import subprocess,sys; result=subprocess.run([sys.executable,'-u','-B','research/active_roster_encoder/campaign.py','--phase','full']); sys.exit(result.returncode) if result.returncode else None; subprocess.run([sys.executable,'-u','-B','research/active_roster_encoder/compare.py'],check=True)"
+      ],
+      "log": "research/active_roster_encoder/recovery_campaign_then_compare.log"
+    }
+  }
+}
