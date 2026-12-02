@@ -1,6 +1,16 @@
 # Predicting NFL Player Trajectories with Temporal and Interaction Modeling
 
-The research target is **0.450000 yards** in pooled coordinate RMSE. A role-specific model with a moving ball estimate and four possible future paths scored **0.472960** on the 32-game development split. It serves the probability-weighted mean. The fixed-pass Huber champion scored **0.479033**; the paired 95% game interval for the 0.006073-yard gain spans zero. The candidate has no official score. [Current evidence](docs/trajectory_research_status.md) · [Model, weights and predictions](research/role_corridor_energy/README.md) · [Portable inference package and verified public mock](research/energy_delivery/README.md) · [Comparison and remaining error](research/energy_error_budget/README.md) · [Earlier official result for a different model](research/kaggle_submission/20261125_final_seed0/official_result.json).
+Start with the [project handoff](docs/project_handoff.md) for the final model,
+experiment decisions, reproduction commands and artifacts kept outside Git.
+The final nine-model ensemble returned **0.47005 yards private RMSE** in Kaggle
+submission **59065910** on November 29, 2026. It uses all retained weeks 1–18,
+three seeds per model family and equal original/reflected inference. The
+research target of **0.450000 yards** was not reached. The best repeatedly
+examined weeks-17–18 development score, **0.468095**, belongs to an earlier
+three-backbone system trained on weeks 1–16; its official private score was
+**0.47452**. [Current evidence](docs/trajectory_research_status.md) ·
+[Final campaign and serving](research/final_ensemble/README.md) ·
+[Verified official result](research/final_ensemble/acceptance/official/official_result.json).
 
 Public solution sources are archived with versioned hashes in
 `research/public_solutions/manifest.json`. The ongoing neural comparison uses

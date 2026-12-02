@@ -1,5 +1,22 @@
 # Workspace checkpoint
 
+## December 2 project handoff
+
+The delivery entry point is [docs/project_handoff.md](docs/project_handoff.md).
+The final all-week nine-model ensemble is complete: saved official submission
+59065910 scored 0.47005 yards private RMSE. The held-game Gaussian history
+experiment also completed and failed its promotion rule; compact receipts are
+under `research/held_game_landmarks/acceptance/`. The dated process permissions,
+GPU assignments and running-job descriptions below are historical records;
+new execution requires current resource checks and authorization.
+
+Handoff commits are on `codex/project-handoff`, based on
+`codex/leading-methods-study` at `90f788f`. No remote push is part of this
+handoff. The earlier GitHub credential dependency below has not been rechecked.
+Code, protocols, small scientific results and verification receipts belong in
+Git; runtime models, raw data and generated row-level forecasts remain local.
+See the handoff for the exact final archive hash and separate transfer needs.
+
 As of November 28, 2026, the user authorizes all eight local GPUs and available GPUs on the separate `t_a800` host. Their physical device identities differ. Check current job ownership and available memory before assigning work. The current goal is a release-only forecast with pooled coordinate RMSE of at most 0.45 yards on all 62,758 weeks 17–18 requests. See the [research index](docs/trajectory_research_status.md) for verified results and their limits. GitHub synchronization is waiting for the user's credential notification; development commits and the offline delivery bundle remain local.
 
 The dated execution history below records earlier permissions and running processes. Use the current campaign receipts and monitors to determine what is running today.
