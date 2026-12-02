@@ -85,6 +85,8 @@ def compare(native,long,truth,mask):
 
 
 def main():
+    from lock_readouts import check
+    readout_binding=check()
     keys,members,gzero,gone=controls();long,receipts=treatments(keys);native=mix(members,gzero,gone);long=mix(long,gzero,gone)
     truth,raw=routing.read_truth(read(ROOT/routing.SNAPSHOT,routing.SNAPSHOT_HASH));assert truth[KEYS+['week']].equals(keys)
     target=truth[['x','y']].to_numpy();errors=lambda predictions:{name:squared_errors(value-target) for name,value in predictions.items()}
@@ -98,7 +100,7 @@ def main():
                same_direction_both_seeds=all(pooled[f'energy{seed}_with_gaussian_pair']['improvement_yards']>0 for seed in (0,1)))
     result=dict(primary=PRIMARY,gates=gates,practical_success=all(gates.values()),absolute_goal_met=primary['long_clock']<=.45,full=report,
                 counts={name:int(mask.sum()) for name,mask in masks.items()},fixed_gaussian_rmse={name:pooled_rmse(squared_errors(points-target)) for name,points in [('seed0',gzero),('seed1',gone),('pair',.5*(gzero+gone))]},
-                seals=receipts,raw_csv_sha256=raw,protocol_sha256=digest(HERE/'release/protocol.md'),score_sha256=digest(Path(__file__)))
+                seals=receipts,raw_csv_sha256=raw,protocol_sha256=digest(HERE/'release/protocol.md'),readout_binding=readout_binding,score_sha256=digest(Path(__file__)))
     folder=HERE/'scored';folder.mkdir(exist_ok=False);groups.to_csv(folder/'game_errors.csv',index=False)
     (folder/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');print(json.dumps(dict(primary=primary,gates=gates),indent=2),flush=True)
 

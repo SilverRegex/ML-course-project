@@ -1,0 +1,28 @@
+{
+  "abi": 1,
+  "blocked": [
+    "data/cache/leading_reference/data.pkl",
+    "research/role_corridor/forecasts.parquet",
+    "data/raw/train/output_2023_w17.csv",
+    "data/raw/train/output_2023_w18.csv",
+    "data/raw/train/input_2023_w17.csv"
+  ],
+  "weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ]
+}

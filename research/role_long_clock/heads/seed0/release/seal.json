@@ -1,0 +1,24 @@
+{
+  "role": "5fa6ff5dc8b6e764b91d443db74f5a6f1d9ed03c776fa6019230dbfa4b58f9e0",
+  "moving": "a1b6c975ed4b18b473054fb18cb92040ef80e45f8063470a010f46dfab6162cb",
+  "energy": "195d00a415cfa4b5afa6f8d1494951545bc0927f0d429209195f3aac37234dcf",
+  "points": "3e59fb639d063d15e7ad558589228a082996f7fa575b88d997df8fb7a9035f04",
+  "plays": 1559,
+  "rows": 62758,
+  "restriction": {
+    "abi": 1,
+    "blocked": [
+      "data/cache/leading_reference/data.pkl",
+      "research/role_corridor/forecasts.parquet",
+      "data/raw/train/output_2023_w17.csv",
+      "data/raw/train/output_2023_w18.csv"
+    ],
+    "weeks": [
+      17,
+      18
+    ]
+  },
+  "implementation": "c0db079de5e19efcb82fd1a5c31fbb195b2b274194d1a77a8b6a496a44cbe388",
+  "release": "0a2bfdb3f62d5b05c488c750b6d6235a565e676899e2d7b7e5772e0f1ccb7861",
+  "seed": 0
+}

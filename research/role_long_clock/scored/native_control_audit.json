@@ -1,0 +1,14 @@
+{
+  "0": {
+    "rows": 62758,
+    "max_coordinate_difference": 1.0061562800700585e-06,
+    "release_sha256": "5e135214a582b50ed2b5cbd776303efed2c97323966915b45fc37610ef770a8b",
+    "means_sha256": "30f8507cfcdc3ac2294c6a6881787efab5704d298e99d43146237f9f7adfe41b"
+  },
+  "1": {
+    "rows": 62758,
+    "max_coordinate_difference": 1.8102390484386888e-06,
+    "release_sha256": "46cc0a66a685144bc03b7ed7adec391ae923a4f960d8d24deb38fc0da9f0a82c",
+    "means_sha256": "1015a9961b84197b1d8e009eef6a0584ae3fa13bbcc8283eb5cb9935e628e59d"
+  }
+}

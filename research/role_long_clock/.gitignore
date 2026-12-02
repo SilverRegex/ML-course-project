@@ -9,3 +9,4 @@
 *.pt
 *.parquet
 __pycache__/
+/failed_key_join/logs/

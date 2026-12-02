@@ -160,6 +160,9 @@ def forecast(ctx):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('stage',choices=('corridor','energy','predict'));parser.add_argument('seed',type=int,choices=(0,1));parser.add_argument('--native-fixture',action='store_true');cli=parser.parse_args()
+    if not cli.native_fixture:
+        from lock_readouts import check
+        check()
     cpus=sorted(os.sched_getaffinity(0));offset=4*cli.seed;os.sched_setaffinity(0,cpus[offset:offset+4]);assert os.getenv('CUDA_VISIBLE_DEVICES')==''
     torch.use_deterministic_algorithms(True)
     if cli.stage!='energy':torch.set_num_threads(2 if cli.stage=='corridor' else 1);torch.set_num_interop_threads(1)

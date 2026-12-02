@@ -1,0 +1,56 @@
+{
+  "fit": {
+    "feature_seconds": 0.3693891279399395,
+    "fit_seconds": 3.4881534315645695,
+    "parameters": 1026,
+    "inputs": 29,
+    "updates": 1932,
+    "state_sha256": "a1b6c975ed4b18b473054fb18cb92040ef80e45f8063470a010f46dfab6162cb",
+    "permutation_sha256": "8c319343af594986e185e0262a99f2b90c2d9a09e14345bbaa59ce47d8da992f",
+    "training_coordinate_mse_by_epoch": [
+      0.18809466764036545,
+      0.187778047051921,
+      0.18756551233887359,
+      0.18759805976389177,
+      0.18754574566213103,
+      0.1874574969432812,
+      0.18747656480047792,
+      0.1874160555770544,
+      0.18738822847182493,
+      0.1874076737502707,
+      0.18729502384057628,
+      0.18742566900084856
+    ]
+  },
+  "train_proposals": "e685f4ed109c2836d2e5f0a8f39ddbaddefa18344c4455072a51b1f19a33b6cb",
+  "role": "5fa6ff5dc8b6e764b91d443db74f5a6f1d9ed03c776fa6019230dbfa4b58f9e0",
+  "restriction": {
+    "abi": 1,
+    "blocked": [
+      "data/cache/leading_reference/data.pkl",
+      "research/role_corridor/forecasts.parquet",
+      "data/raw/train/output_2023_w17.csv",
+      "data/raw/train/output_2023_w18.csv",
+      "data/raw/train/input_2023_w17.csv"
+    ],
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "seed": 0
+}

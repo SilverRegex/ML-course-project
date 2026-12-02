@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-28T13:23:53.142049+08:00",
+  "files": {
+    "heads.py": "c0db079de5e19efcb82fd1a5c31fbb195b2b274194d1a77a8b6a496a44cbe388",
+    "score.py": "6bb832bf067602bb73d63e9cb8f91b2c0d43ab55fe91586cf26912e8fd6db60b",
+    "supervise.py": "f9081cf40be2681f2f52022bfdfe210dbc93d8c7b01c0b4c514d764799f0cc86",
+    "check_fixture.py": "d3d88457292e0be52c957b09ec1748bf096422797e6bb45ad12b159b856a89e2",
+    "lock_readouts.py": "77de61864f74f288005455066ef22dc97644ba83e9a2b4c14b07c9faba6d9876",
+    "release/seal.json": "0a2bfdb3f62d5b05c488c750b6d6235a565e676899e2d7b7e5772e0f1ccb7861",
+    "release/protocol.md": "a75fc3d1ceaf1d6dce7a54c86fe4a6f19f1f81fc9b6c0285d3960fece944a3be",
+    "native_fixture/parity.json": "0ee366d966f2cd2895fac7b23160947edf28053847991e6c1a0b98902070d103"
+  }
+}
