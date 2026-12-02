@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-28T05:46:13.080280+00:00",
+  "elapsed_s": 2645.7161126062274,
+  "bytes": 255146217,
+  "free_bytes": 2465685504,
+  "gpu": [
+    "2, 0 %, 0 MiB",
+    "3, 0 %, 0 MiB"
+  ],
+  "jobs": {
+    "synchronous": {
+      "pid": 870100,
+      "exit": 0,
+      "committed": 120,
+      "status": "complete",
+      "eta_s": 0.0
+    },
+    "delayed": {
+      "pid": 870101,
+      "exit": 0,
+      "committed": 120,
+      "status": "complete",
+      "eta_s": 0.0
+    }
+  },
+  "alerts": []
+}

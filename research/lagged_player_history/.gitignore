@@ -2,3 +2,5 @@ run/release/
 run/replay/*.pt
 run/replay/*.parquet
 __pycache__/
+run/logs/*.log
+run/monitor.jsonl

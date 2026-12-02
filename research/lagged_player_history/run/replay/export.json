@@ -1,0 +1,36 @@
+{
+  "synchronous": {
+    "final": "a2635b5b751db55e6f810e95e0963051de7afc9bc08b6e36c002edf09c0e7030",
+    "latest": "447c55431fec2d19244c3f65df70dae4ace23affea329d639a8d1cac642ff93f",
+    "selected": "a38eeaf7921c7f71e6069d2016b05efd726ab4a9efaae329b024d2a680f2f5af",
+    "best_audit_only": 120,
+    "parameters": 5006039,
+    "updates": 23520,
+    "ema_updates": 17640,
+    "elapsed_s": 2617.5144893042743,
+    "median_pass_s": 21.642243791371584,
+    "peak_gpu_memory_bytes": 5313798144,
+    "cuda_rmse": 0.4806949853588501,
+    "device": "NVIDIA A800-SXM4-80GB",
+    "controls": {
+      "clock": "synchronous"
+    }
+  },
+  "delayed": {
+    "final": "f7c151db5ff375b6a416d32174c15e1366fafa4c1f7e303d5df0b0ed89133256",
+    "latest": "71892e357448dfbdb7fbf111554bda8f5c31a5a932c65dce5d502ac2adac13ff",
+    "selected": "59a86d375c044f797935a4c7c6d8b2909e018dbc79164aba65d7a4dd47087d42",
+    "best_audit_only": 111,
+    "parameters": 5006039,
+    "updates": 23520,
+    "ema_updates": 17640,
+    "elapsed_s": 2588.7185541056097,
+    "median_pass_s": 21.29956921003759,
+    "peak_gpu_memory_bytes": 5313798144,
+    "cuda_rmse": 0.4845478679088014,
+    "device": "NVIDIA A800-SXM4-80GB",
+    "controls": {
+      "clock": "delayed"
+    }
+  }
+}

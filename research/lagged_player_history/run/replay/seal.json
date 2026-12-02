@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-28T05:46:34.498743+00:00",
+  "protocol": "270321a1a3e66893e70cfa623ae09be5c520f463c02e96ffffd747274f44cd0e",
+  "evaluator": "348f57a80b51cfeb71db32d2b0fe2302c6964c9e8432d5b94ceccd8ac74747fd",
+  "raw_audit": "c302a826a6db8c980dabf85f54bfe55a5003452156fa1dc5238f54a4d9a97ecb",
+  "exported": "6ab7b8b2ee90394cb5e09e6d7f14919393c10d831bab635c550749bcbfaf0371",
+  "role_receipt": "2a4bec5524182abdce5df4daab34dceba180d7ab060a134f1e77825932784198",
+  "archive": "a295a3b87514472cefb42855a58a21281d817b34a15865930f0cc1bf23731f60",
+  "rows": 62758,
+  "points": "f3f296eedeaa213e4831de0edef6819348f753f8d7cb4bafb83835d712a196d8",
+  "max_coordinate_delta_yards": {
+    "synchronous": 8.82729044349162e-06,
+    "delayed": 7.503196876257334e-06,
+    "native": 1.4210854715202004e-14,
+    "role_energy": 1.0061562800700585e-06,
+    "pair_native": 5.030781400350293e-07
+  }
+}
