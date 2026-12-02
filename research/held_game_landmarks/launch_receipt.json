@@ -1,0 +1,122 @@
+{
+  "at_unix": 1795867032.4830718,
+  "stage": "full_training",
+  "source_seal_sha256": "9d568589f762a1467ff0bd8c797fa726636775b0559a17ff1a8f8e8e9ab0f5a1",
+  "source_files": 37,
+  "cuda_gate": {
+    "fit": "70a642d2574da4ef0a1112d42b030f2760cba97889450096e10a17b99af2c7f4",
+    "fold": 1,
+    "keys": "dbd9b8f24a872dabc82daab7120b62cfc40239436ba0dfe579a4cc3d7d295b3c",
+    "plays": 4,
+    "points": "160942e24f0c9efdcacd1020be28cd41cf8c898bca47f0266f81616a3df955cf",
+    "rows": 101,
+    "smoke": true
+  },
+  "cuda_input_parity": {
+    "max_abs": [
+      0.0,
+      0.0
+    ],
+    "plays": 4
+  },
+  "cpu_tests": "5 passed in 2.00s",
+  "folds": {
+    "1": {
+      "launch": {
+        "pid": 1622685,
+        "argv": [
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+          "-B",
+          "-u",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/held_game_landmarks/source/research/held_game_landmarks/experiment.py",
+          "fit",
+          "1",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/held_game_landmarks/fold_1",
+          "--threads",
+          "3",
+          "--device",
+          "cuda"
+        ],
+        "start_unix": 1795866961.1432467
+      },
+      "training_games": 160,
+      "held_games": 80,
+      "steps_per_pass": 130,
+      "identity_sha256": "7eeddfeaca0cbf9433a289da8d42bccca300e15fb2be273124a5f8840d711bb7",
+      "first_progress": {
+        "epoch": 2,
+        "updates": 260,
+        "elapsed": 45.29923379048705,
+        "loss": {
+          "native": -0.30601357685831876,
+          "long": -0.30389637171935574
+        }
+      }
+    },
+    "2": {
+      "launch": {
+        "pid": 1622687,
+        "argv": [
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+          "-B",
+          "-u",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/held_game_landmarks/source/research/held_game_landmarks/experiment.py",
+          "fit",
+          "2",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/held_game_landmarks/fold_2",
+          "--threads",
+          "3",
+          "--device",
+          "cuda"
+        ],
+        "start_unix": 1795866961.1788018
+      },
+      "training_games": 160,
+      "held_games": 80,
+      "steps_per_pass": 131,
+      "identity_sha256": "3b2b46de885627a864f1119627c98a0e0d9a9a06f4a4d5aa4c7f15941438cdcf",
+      "first_progress": {
+        "epoch": 2,
+        "updates": 262,
+        "elapsed": 45.77278483659029,
+        "loss": {
+          "native": -0.3320914842135038,
+          "long": -0.3301844475257658
+        }
+      }
+    },
+    "3": {
+      "launch": {
+        "pid": 1622689,
+        "argv": [
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/.venv-neural/bin/python",
+          "-B",
+          "-u",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/held_game_landmarks/source/research/held_game_landmarks/experiment.py",
+          "fit",
+          "3",
+          "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/held_game_landmarks/fold_3",
+          "--threads",
+          "3",
+          "--device",
+          "cuda"
+        ],
+        "start_unix": 1795866961.215742
+      },
+      "training_games": 160,
+      "held_games": 80,
+      "steps_per_pass": 129,
+      "identity_sha256": "f4715a36079256672fc925c2bf9ef6c7d4101416469e5cd48a4d6f9bcca4a21f",
+      "first_progress": {
+        "epoch": 2,
+        "updates": 258,
+        "elapsed": 46.001998376101255,
+        "loss": {
+          "native": -0.3164309463066648,
+          "long": -0.3141458307125772
+        }
+      }
+    }
+  },
+  "selection": "Fixed final pass120 EMA; no temporal development evaluation"
+}

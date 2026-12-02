@@ -1,0 +1,108 @@
+{
+  "archive_source_sha256": "5cd7b19ef4def35d47352037a22511f2396951afa220f0f0cbb51f7cb04a7ecc",
+  "files": [
+    {
+      "bytes": 15772,
+      "mtime_ns": 1795869683605082553,
+      "path": "epochs.jsonl",
+      "prune": false,
+      "sha256": "c751112a7b96759f9f18daf378b698a4f629464f3a363022e01b73043de49a13"
+    },
+    {
+      "bytes": 309,
+      "mtime_ns": 1795869684017085105,
+      "path": "fit.json",
+      "prune": false,
+      "sha256": "786d69d28686fba3425a683edc3fed8d03e9034512d16ef7b306ed138802a39e"
+    },
+    {
+      "bytes": 5102,
+      "mtime_ns": 1795866969187669334,
+      "path": "identity.json",
+      "prune": false,
+      "sha256": "3b2b46de885627a864f1119627c98a0e0d9a9a06f4a4d5aa4c7f15941438cdcf"
+    },
+    {
+      "bytes": 20110594,
+      "mtime_ns": 1795869683993084956,
+      "path": "long/final.pt",
+      "prune": false,
+      "sha256": "48b566185e67882d18568cc4f6fc13c17d89bb6b9e1228ba52f0ca5b942c58bf"
+    },
+    {
+      "bytes": 159,
+      "mtime_ns": 1795869683593082479,
+      "path": "long/state/latest.json",
+      "prune": false,
+      "sha256": "c050c0dc27cc34084ffff16206fd9892352c602bfe3563c4dd1239c3a6e310bb"
+    },
+    {
+      "bytes": 80399128,
+      "mtime_ns": 1795869683509081958,
+      "path": "long/state/pass_000120.pt",
+      "prune": true,
+      "sha256": "51be13f1f9236b7cc415630b9678ca26f9ddf9853314c45ec65237c0e05de7fa"
+    },
+    {
+      "bytes": 20110594,
+      "mtime_ns": 1795869683801083767,
+      "path": "native/final.pt",
+      "prune": false,
+      "sha256": "44c4b7e293fac6ed96f7f501bf068b8aa7607a7a15a3299fe543c36c68364eec"
+    },
+    {
+      "bytes": 159,
+      "mtime_ns": 1795869683369081092,
+      "path": "native/state/latest.json",
+      "prune": false,
+      "sha256": "2234e68a5a2718b90ad2af47d8dd383ad3f96a525f3ac2088ee9734e1b9faa2c"
+    },
+    {
+      "bytes": 80399128,
+      "mtime_ns": 1795869683285080571,
+      "path": "native/state/pass_000120.pt",
+      "prune": true,
+      "sha256": "0db7cb4656f1d4bba60e0f6e4df2386d11dfe07858baa72713a7cd067f8e606a"
+    },
+    {
+      "bytes": 4989,
+      "mtime_ns": 1795866966295650925,
+      "path": "normalization.json",
+      "prune": false,
+      "sha256": "bdba1a8e5e0d7d2cf76f1100bc2e639911ddd062ef3af712b945800debcad91c"
+    },
+    {
+      "bytes": 6554032,
+      "mtime_ns": 1795869835346037741,
+      "path": "predictions.parquet",
+      "prune": false,
+      "sha256": "4fedee102a79e38156f0313025772f39acef3301c62a48862d13f942395c2bfb"
+    },
+    {
+      "bytes": 304,
+      "mtime_ns": 1795869835374037919,
+      "path": "seal.json",
+      "prune": false,
+      "sha256": "65154d5bec8251436bbfb14ba4479edf6f9338747786f292b36988ffd6e0ff8f"
+    }
+  ],
+  "free_bytes_after": 1285652480,
+  "free_bytes_before": 950022144,
+  "host": "t_a800",
+  "kind": "previous_completed_fold",
+  "phase": "complete",
+  "recovered_bytes": 160798256,
+  "remote_directory": "/AIRvePFS/dair/zcy-data/nfl-trajectory/final_ensemble_20261128/storage_archive/previous_completed_fold_9e5d9f8d296ccc01c0552bd6",
+  "remote_manifest": "/AIRvePFS/dair/zcy-data/nfl-trajectory/final_ensemble_20261128/storage_archive/previous_completed_fold_9e5d9f8d296ccc01c0552bd6/archive_manifest.json",
+  "remote_verification": {
+    "bytes": 207600270,
+    "files": 12
+  },
+  "removed": [
+    "long/state/pass_000120.pt",
+    "native/state/pass_000120.pt"
+  ],
+  "schema": "completed-training-storage-archive-v1",
+  "source_directory": "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/held_game_landmarks/fold_2",
+  "started_utc": "2026-11-28T17:30:28.838904+00:00"
+}

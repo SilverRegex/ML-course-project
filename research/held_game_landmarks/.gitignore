@@ -1,0 +1,4 @@
+# Compact acceptance receipts are retained under acceptance/.
+*.log
+*.pt
+*.parquet

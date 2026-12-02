@@ -1,0 +1,388 @@
+{
+  "absolute_goal_met": false,
+  "absolute_goal_yards": 0.45,
+  "advance": false,
+  "game_sums_sha256": "d8c53be4fa653edbaaf4f0d681d05dee775b43919583aae17b3520e845fd5f32",
+  "gates": {
+    "positive_lower": false,
+    "positive_two_folds": true,
+    "practical_gain": false
+  },
+  "protocol_sha256": "a0bb76c244f7daac14ea1832a1cf83cd17c34276f462f62b6c8634d750999f83",
+  "score_sha256": "98e41ca753229a56209a973c2940f141b749b1620093dc32b204e5aee3cbde9b",
+  "scores": {
+    "all": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.0015278503522858373,
+      "ci95_low_yards": -0.0026499612030491324,
+      "games": 240,
+      "games_won": 110,
+      "improvement_yards": -0.0006537607750536911,
+      "plays": 12544,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.4848298648968334,
+        "native": 0.4841761041217797
+      },
+      "rows": 498849,
+      "seed": 0
+    },
+    "defenders": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.000728130318283264,
+      "ci95_low_yards": -0.003471808421181219,
+      "games": 240,
+      "games_won": 111,
+      "improvement_yards": -0.0014163832740144988,
+      "plays": 11539,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.5279064824598625,
+        "native": 0.526490099185848
+      },
+      "rows": 356646,
+      "seed": 0
+    },
+    "fold_1": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.007739460369364127,
+      "ci95_low_yards": -0.002293025361575157,
+      "games": 80,
+      "games_won": 41,
+      "improvement_yards": 0.0021069630278787166,
+      "plays": 4171,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.5030794336830731,
+        "native": 0.5051863967109518
+      },
+      "rows": 165642,
+      "seed": 0
+    },
+    "fold_2": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.0025618951903841904,
+      "ci95_low_yards": -0.002115201196306808,
+      "games": 80,
+      "games_won": 42,
+      "improvement_yards": 0.00018846273491202048,
+      "plays": 4141,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.4670988812349883,
+        "native": 0.4672873439699003
+      },
+      "rows": 166226,
+      "seed": 0
+    },
+    "fold_3": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": -0.0015859477925639993,
+      "ci95_low_yards": -0.006914149223729257,
+      "games": 80,
+      "games_won": 27,
+      "improvement_yards": -0.0043352061491647165,
+      "plays": 4232,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.483712691209611,
+        "native": 0.4793774850604463
+      },
+      "rows": 166981,
+      "seed": 0
+    },
+    "late_defenders": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.001566640741405307,
+      "ci95_low_yards": -0.006867701363419476,
+      "games": 240,
+      "games_won": 114,
+      "improvement_yards": -0.002759555810429637,
+      "plays": 5237,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.9890836591745851,
+        "native": 0.9863241033641554
+      },
+      "rows": 93563,
+      "seed": 0
+    },
+    "receivers": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.007869235629573252,
+      "ci95_low_yards": -0.002326137391686024,
+      "games": 240,
+      "games_won": 118,
+      "improvement_yards": 0.002142121158755006,
+      "plays": 12544,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.3544680328132145,
+        "native": 0.3566101539719695
+      },
+      "rows": 142203,
+      "seed": 0
+    },
+    "week_1": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.02536707910314203,
+      "ci95_low_yards": -0.0123106006975856,
+      "games": 16,
+      "games_won": 5,
+      "improvement_yards": 0.0027899291221593625,
+      "plays": 817,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.5178945571433647,
+        "native": 0.5206844862655241
+      },
+      "rows": 31258,
+      "seed": 0
+    },
+    "week_10": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.0025186140370816296,
+      "ci95_low_yards": -0.005108748570433083,
+      "games": 14,
+      "games_won": 7,
+      "improvement_yards": -0.0010586263254077077,
+      "plays": 721,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.4709157457913846,
+        "native": 0.4698571194659769
+      },
+      "rows": 29008,
+      "seed": 0
+    },
+    "week_11": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.007479299015184873,
+      "ci95_low_yards": -0.002408673993413751,
+      "games": 14,
+      "games_won": 8,
+      "improvement_yards": 0.002182984120852882,
+      "plays": 707,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.4498558425423986,
+        "native": 0.45203882666325146
+      },
+      "rows": 27623,
+      "seed": 0
+    },
+    "week_12": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.011787090421124429,
+      "ci95_low_yards": -0.001398903623815985,
+      "games": 16,
+      "games_won": 7,
+      "improvement_yards": 0.0048354789029937395,
+      "plays": 853,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.501371649646798,
+        "native": 0.5062071285497918
+      },
+      "rows": 32142,
+      "seed": 0
+    },
+    "week_13": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.0024926347859634376,
+      "ci95_low_yards": -0.010246566576570217,
+      "games": 13,
+      "games_won": 7,
+      "improvement_yards": -0.004448905925706015,
+      "plays": 666,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.5360949559188112,
+        "native": 0.5316460499931052
+      },
+      "rows": 29568,
+      "seed": 0
+    },
+    "week_14": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.018147867005545704,
+      "ci95_low_yards": -0.004511361759108696,
+      "games": 15,
+      "games_won": 8,
+      "improvement_yards": 0.00532909073227672,
+      "plays": 795,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.4667579717147708,
+        "native": 0.4720870624470475
+      },
+      "rows": 32828,
+      "seed": 0
+    },
+    "week_15": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.00032625854557148654,
+      "ci95_low_yards": -0.012888809415859672,
+      "games": 16,
+      "games_won": 7,
+      "improvement_yards": -0.005878625421401995,
+      "plays": 791,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.46928296348936116,
+        "native": 0.46340433806795917
+      },
+      "rows": 32715,
+      "seed": 0
+    },
+    "week_16": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.006675046832188433,
+      "ci95_low_yards": -0.0049642727221526324,
+      "games": 16,
+      "games_won": 7,
+      "improvement_yards": 0.00021983353537818884,
+      "plays": 895,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.4781949760877773,
+        "native": 0.47841480962315547
+      },
+      "rows": 36068,
+      "seed": 0
+    },
+    "week_2": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.004260842399502972,
+      "ci95_low_yards": -0.00781612150514584,
+      "games": 16,
+      "games_won": 5,
+      "improvement_yards": -0.002244757508798101,
+      "plays": 850,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.4956394377594401,
+        "native": 0.493394680250642
+      },
+      "rows": 32180,
+      "seed": 0
+    },
+    "week_3": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.0011779098626177615,
+      "ci95_low_yards": -0.0032813875848693554,
+      "games": 16,
+      "games_won": 6,
+      "improvement_yards": -0.0009136726428771724,
+      "plays": 904,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.4663693707557841,
+        "native": 0.46545569811290693
+      },
+      "rows": 36080,
+      "seed": 0
+    },
+    "week_4": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.0013753905324184845,
+      "ci95_low_yards": -0.010725282437257046,
+      "games": 16,
+      "games_won": 7,
+      "improvement_yards": -0.004410314925101189,
+      "plays": 779,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.4772321482574497,
+        "native": 0.4728218333323485
+      },
+      "rows": 30147,
+      "seed": 0
+    },
+    "week_5": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.004189634365864375,
+      "ci95_low_yards": -0.0008373497812370636,
+      "games": 14,
+      "games_won": 9,
+      "improvement_yards": 0.0016205413976336236,
+      "plays": 742,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.44553849057165607,
+        "native": 0.4471590319692897
+      },
+      "rows": 29319,
+      "seed": 0
+    },
+    "week_6": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.0027203267204200096,
+      "ci95_low_yards": -0.006156565715074634,
+      "games": 15,
+      "games_won": 7,
+      "improvement_yards": -0.0016751961120794467,
+      "plays": 793,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.497290356461673,
+        "native": 0.4956151603495936
+      },
+      "rows": 31162,
+      "seed": 0
+    },
+    "week_7": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.0048690686916002405,
+      "ci95_low_yards": -0.006334005276761014,
+      "games": 13,
+      "games_won": 6,
+      "improvement_yards": -0.0006146841111405177,
+      "plays": 693,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.4544685793792413,
+        "native": 0.45385389526810077
+      },
+      "rows": 27443,
+      "seed": 0
+    },
+    "week_8": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.002054379285566813,
+      "ci95_low_yards": -0.0071964775373256264,
+      "games": 16,
+      "games_won": 8,
+      "improvement_yards": -0.002573435035351568,
+      "plays": 827,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.5029023454904146,
+        "native": 0.500328910455063
+      },
+      "rows": 33017,
+      "seed": 0
+    },
+    "week_9": {
+      "bootstrap": "Whole games sampled independently within each held fold",
+      "ci95_high_yards": 0.0010080538181029327,
+      "ci95_low_yards": -0.007845930608371401,
+      "games": 14,
+      "games_won": 6,
+      "improvement_yards": -0.0035192228697507044,
+      "plays": 711,
+      "resamples": 2000,
+      "rmse_yards": {
+        "long": 0.515134535363263,
+        "native": 0.5116153124935123
+      },
+      "rows": 28291,
+      "seed": 0
+    }
+  },
+  "seals": {
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/held_game_landmarks/fold_1": "34ec9225bee5ec93dfe68f7d43ca0b3f387ee17bf125393991f6efde319d524c",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/held_game_landmarks/fold_2": "65154d5bec8251436bbfb14ba4479edf6f9338747786f292b36988ffd6e0ff8f",
+    "/DATA/disk0/zuocy/workspace/ml/ML-course-project/runtime/held_game_landmarks/fold_3": "6e2d8d8c7cde96782be9eff88dbd1294f64dab2378eeb1ca026f3a1eeda6f53f"
+  }
+}
