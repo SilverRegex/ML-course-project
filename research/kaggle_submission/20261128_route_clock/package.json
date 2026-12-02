@@ -1,0 +1,67 @@
+{
+  "archive_bytes": 55985643,
+  "archive_sha256": "de2ac682013c1e45fad3c8b4fdd04a5937804e3e07b1bec05485a9c1a95aea8a",
+  "code_sha256": "0fe8526fdb790b79f9faecfd02c819a755d22f8c2829bcc1704e05c13672f890",
+  "manifest": {
+    "all_weeks_refit": false,
+    "archive_sha256": "de2ac682013c1e45fad3c8b4fdd04a5937804e3e07b1bec05485a9c1a95aea8a",
+    "backbone_seeds": {
+      "gaussian": [
+        0,
+        1
+      ],
+      "role": [
+        0
+      ]
+    },
+    "credit": "Champion backbone: ohkawa3 / chack3, NFL2026 1st Place Train v13",
+    "development_rmse": 0.4680945762116238,
+    "files": {
+      "adapter.py": "6b7509f9f1bc9addb3f0b9fe9428b75d18826a36668ed27195b99a312f4a27bd",
+      "corridor.npz": "c2189997c7c6c548b0c597521cb91f7c689c1846079d93c033ffe790fe747197",
+      "energy.npz": "d7eb1d4ad3c1e61537cdf30dd5d59ffce4ea868c47fd0bb123f37ddd56f36a2b",
+      "geometry.py": "692ed41dccabb5bc078913f7e3600623b555002efa3149a4e8ff0500013d29e4",
+      "manifest.json": "387c518a56813d3274f204bd9fcea4c22ade9d96f7a3ea007722a26a7364c918",
+      "networks.py": "4132c7f061d2439f9a221b1828f4a70eb5a8a1bf6b0a66fccdcca9308e75da24",
+      "normalization.json": "79af3e5cf6d8a485f920955328c1bcb53d5a7fbc83d4a49ace1978d66ec60b86",
+      "release.py": "b8f83657d5dd61443916c8123ebf5ad7e04d68ee37e8ace13251f10ad1686af2",
+      "role.npz": "b79a59b4af8f8a008e749132e1225d928e90ce86e1c1dad10d1dc62373f5c60f",
+      "time0.npz": "ca11cf550b47481dbcf8b51a16295e0445695532f236f2573709de2de586391b",
+      "time1.npz": "2c473db1937f7494435307bc542de3d1956d0d1ae8633e9487b30939054dbcb0"
+    },
+    "fixed_final_pass": 120,
+    "model_weights": [
+      0.25,
+      0.25,
+      0.5
+    ],
+    "protocol_sha256": "dcf057ca771c775c7864b7c513cb44f679608d780bff7a8164da05d3048bc1b8",
+    "sample_bias": "Development games repeatedly examined; private leaderboard is external evaluation",
+    "selection": "Fixed accepted three-backbone mean; no development-fitted regression coefficients",
+    "test_time_augmentation": false,
+    "training_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "tta_result_sha256": "61b7924bacf890d431630e052c9ffe16516d0a404fcc2c7483ce79fd24a23ee5",
+    "validation_weeks": [
+      17,
+      18
+    ]
+  },
+  "manifest_sha256": "5be3187a8f7cc90b49fcec8099e1a5e9efcf69b0b3979313478f7e7f6409e4f8"
+}

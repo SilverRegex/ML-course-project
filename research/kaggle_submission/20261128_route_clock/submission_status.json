@@ -1,0 +1,11 @@
+{
+  "reference": 59051877,
+  "kernel": "gladiabotz/nfl-route-clock-0468095-inference/2",
+  "dataset": "gladiabotz/nfl-route-clock-0468095/1",
+  "status": "COMPLETE",
+  "description": "Fixed route-clock ensemble: role .50, time Gaussian seeds0/1 .25 each; no dev-fitted weights; manifest 5be3187a8f7c",
+  "private_score": "0.47452",
+  "public_score": "0.00000",
+  "error": "",
+  "utc": "2026-11-28T12:23:52.265620+00:00"
+}

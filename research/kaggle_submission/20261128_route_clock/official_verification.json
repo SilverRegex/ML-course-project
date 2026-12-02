@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "reference": 59051877,
+  "status": "COMPLETE",
+  "private_score": "0.47452",
+  "kernel": "gladiabotz/nfl-route-clock-0468095-inference/2",
+  "dataset": "gladiabotz/nfl-route-clock-0468095/1",
+  "official_result_sha256": "f906214d91c470f67e56839ddfd1613e4039176748c87763bde65b63045c739f",
+  "gain_vs_previous_private_yards": "0.00063",
+  "gain_vs_first_private_yards": "0.00402",
+  "gap_to_target_yards": "0.02452"
+}

@@ -1,0 +1,29 @@
+{
+  "files_sha256": {
+    "protocol.md": "dcf057ca771c775c7864b7c513cb44f679608d780bff7a8164da05d3048bc1b8",
+    "build.py": "eed4a04f319f559420063946044f8ae45b003efce207e3429f85264bce58fe7d",
+    "inference.py": "e1c097cbdaf75d86f592891c750d8f49ece250777876df9978ce8a060cd3dbc9",
+    "official.py": "f63c3a1992699b03b05bd08df73d653d5c8d93f12ed667ba9265e40e3184b8ce",
+    "score_tta.py": "53fb0d254b1c3e231ca90b437d8f2abf753f1eb64f281a37ad516909a1806d7f",
+    "tta_worker.py": "f08522b56f4a2d8345071d50f3932989f62523799cd9b6d20e891075b2463272",
+    "verify_tta.py": "301b041402c3fa324fac7c3d96257e1de9f7baaa661523a778c48e3ec0925038",
+    "package.json": "91631a8962833d15127005f8861d7aed1da1a62f0787ef5a9f83054b4dc026e4",
+    "local_mock.json": "94a321ec791deb3f8858bd1ee096b5914eea3c10733b2bc91d659f9deb394e89",
+    "extracted_mock.json": "f7137cbf59ada40e3aad3cc3aaa249111d127e11e7809e4cf1b67a4ea5aaf8ea",
+    "tta_result.json": "61b7924bacf890d431630e052c9ffe16516d0a404fcc2c7483ce79fd24a23ee5",
+    "tta_verification.json": "d922332b0b52748c8903f983c2e785542b8e3170106852750828a239739739e2",
+    "kernel_push.json": "879695b595953da6efbd7c3bb0960a1a888b77326a4129d85f9f1e6b57bd507e",
+    "kernel_verification.json": "33cf6fd330c9d2fa7dcc9d67666f666728303d70cf99b175c450d99326d13842",
+    "remote_metadata.json": "ec7a55b7692e6df12ba4f63fe025b87e9389127c43910552e69afe09a799d40c",
+    "submission_create.json": "9d9a3d7305d724639806cb29c92b72f6289735a7eb57138695566092f64045ca",
+    "official_result.json": "f906214d91c470f67e56839ddfd1613e4039176748c87763bde65b63045c739f",
+    "official_verification.json": "51c7ebc4b07d78d0fcb81439dfc6d32f418ee6b5d3b6578e8ca9e4037b239b76"
+  },
+  "submission_reference": 59051877,
+  "private_notebook_version": 2,
+  "private_dataset_version": 1,
+  "development_weight_regression": false,
+  "submitted_once": true,
+  "official_private_score": "0.47452",
+  "status": "COMPLETE"
+}

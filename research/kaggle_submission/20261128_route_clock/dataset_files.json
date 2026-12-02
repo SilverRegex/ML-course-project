@@ -1,0 +1,64 @@
+{
+  "datasetFiles": [
+    {
+      "name": "route-clock/adapter.py",
+      "creationDate": "2026-11-28T12:10:00.388Z",
+      "totalBytes": 2389
+    },
+    {
+      "name": "route-clock/corridor.npz",
+      "creationDate": "2026-11-28T12:10:00.407Z",
+      "totalBytes": 5066
+    },
+    {
+      "name": "route-clock/energy.npz",
+      "creationDate": "2026-11-28T12:10:00.388Z",
+      "totalBytes": 80206
+    },
+    {
+      "name": "route-clock/geometry.py",
+      "creationDate": "2026-11-28T12:10:00.374Z",
+      "totalBytes": 12058
+    },
+    {
+      "name": "route-clock/manifest.json",
+      "creationDate": "2026-11-28T12:10:00.380Z",
+      "totalBytes": 3302
+    },
+    {
+      "name": "route-clock/networks.py",
+      "creationDate": "2026-11-28T12:10:00.388Z",
+      "totalBytes": 15622
+    },
+    {
+      "name": "route-clock/normalization.json",
+      "creationDate": "2026-11-28T12:10:00.388Z",
+      "totalBytes": 1773
+    },
+    {
+      "name": "route-clock/release.py",
+      "creationDate": "2026-11-28T12:10:00.388Z",
+      "totalBytes": 4933
+    },
+    {
+      "name": "route-clock/role.npz",
+      "creationDate": "2026-11-28T12:10:01.141Z",
+      "totalBytes": 20160612
+    },
+    {
+      "name": "route-clock/time0.npz",
+      "creationDate": "2026-11-28T12:10:01.424Z",
+      "totalBytes": 20109792
+    },
+    {
+      "name": "route-clock/time1.npz",
+      "creationDate": "2026-11-28T12:10:01.817Z",
+      "totalBytes": 20109792
+    },
+    {
+      "name": "route_clock_manifest.json",
+      "creationDate": "2026-11-28T12:09:59.710Z",
+      "totalBytes": 1999
+    }
+  ]
+}

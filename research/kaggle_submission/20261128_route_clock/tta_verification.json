@@ -1,0 +1,37 @@
+{
+  "verified": true,
+  "source": "Independent recomputation from per-game coordinate-mean squared errors",
+  "checks": {
+    "all": {
+      "max_difference_yards": 1.0820337681405334e-16,
+      "native_rmse": 0.4680945762116238,
+      "averaged_rmse": 0.4711753957040713,
+      "gain": -0.003080819492447484,
+      "ci95": [
+        -0.00823014916572513,
+        0.0005759913723302224
+      ]
+    },
+    "week17": {
+      "max_difference_yards": 1.6783449630075609e-16,
+      "native_rmse": 0.4608598650898632,
+      "averaged_rmse": 0.4665868379074786,
+      "gain": -0.005726972817615417,
+      "ci95": [
+        -0.014782253323112667,
+        0.0007013683800703653
+      ]
+    },
+    "week18": {
+      "max_difference_yards": 2.194425197110661e-16,
+      "native_rmse": 0.47602702900868427,
+      "averaged_rmse": 0.47623655386521335,
+      "gain": -0.00020952485652908637,
+      "ci95": [
+        -0.0033124462707790916,
+        0.0020924047394528943
+      ]
+    }
+  },
+  "result_sha256": "61b7924bacf890d431630e052c9ffe16516d0a404fcc2c7483ce79fd24a23ee5"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "ref": 59034975,
+    "description": "Frozen 0.470318 development candidate; weeks 1-16, seed 0, persistent motion + Gaussian; manifest 37d2937738a4",
+    "status": "COMPLETE",
+    "private_score": "0.47515"
+  },
+  {
+    "ref": 58873688,
+    "description": "Full labeled-data fit; seed 0, 97 fixed passes selected by temporal validation",
+    "status": "COMPLETE",
+    "private_score": "0.47854"
+  }
+]

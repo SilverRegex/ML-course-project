@@ -1,0 +1,25 @@
+{
+  "rows": 5837,
+  "plays": 143,
+  "games": 3,
+  "request_order_exact": true,
+  "coordinate_bitwise_equal": true,
+  "sha256": "0143d69d84d1802e30068aadcae3c987b5660755ddfdecc58242726bb4a59a05",
+  "environment": {
+    "device": "cpu",
+    "manifest": "5be3187a8f7cc90b49fcec8099e1a5e9efcf69b0b3979313478f7e7f6409e4f8",
+    "archive": "de2ac682013c1e45fad3c8b4fdd04a5937804e3e07b1bec05485a9c1a95aea8a",
+    "model_weights": [
+      0.25,
+      0.25,
+      0.5
+    ],
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "polars": "1.36.1",
+      "pyarrow": "22.0.0"
+    }
+  }
+}

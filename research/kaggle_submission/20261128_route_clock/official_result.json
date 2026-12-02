@@ -1,0 +1,37 @@
+{
+  "reference": 59051877,
+  "kernel": "gladiabotz/nfl-route-clock-0468095-inference/2",
+  "dataset": "gladiabotz/nfl-route-clock-0468095/1",
+  "status": "COMPLETE",
+  "description": "Fixed route-clock ensemble: role .50, time Gaussian seeds0/1 .25 each; no dev-fitted weights; manifest 5be3187a8f7c",
+  "private_score": "0.47452",
+  "public_score": "0.00000",
+  "error": "",
+  "utc": "2026-11-28T12:23:52.265620+00:00",
+  "development_rmse": 0.4680945762116238,
+  "training_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "manifest_sha256": "5be3187a8f7cc90b49fcec8099e1a5e9efcf69b0b3979313478f7e7f6409e4f8",
+  "model_weights": [
+    0.25,
+    0.25,
+    0.5
+  ],
+  "augmented_inference": false
+}

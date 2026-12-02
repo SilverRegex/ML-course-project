@@ -1,0 +1,15 @@
+{
+  "points_sha256": "96b09daddc8901cbc90d8bca63e24e0c185a3a20540ef0f470c98168b5af6e7d",
+  "shards": {
+    "runtime/kaggle/route_clock0468095/tta/week17_part0": "3bb5a16a51192e91be51b1436d873748b5fc9154ab38683d0088acd23b8182f6",
+    "runtime/kaggle/route_clock0468095/tta/week17_part1": "0feb79b196530644e8cc1dec34398b23a35b3b5f162b32d0e9c8dd8bdec7c269",
+    "runtime/kaggle/route_clock0468095/tta/week17_part2": "6e9bd86d5b17ecf695c50a9b5236ee0087e8f0f284f008587d3212ab2350d3bc",
+    "runtime/kaggle/route_clock0468095/tta/week17_part3": "668bf305173c571bbf981e5b31fde359d0b546f8612082c462a8f9310c37fae5",
+    "runtime/kaggle/route_clock0468095/tta/week18_part0": "6cf8d051a1e2e528489d49e3a2c15a227cd2f4887cbcf37bee1097ad20da69c9",
+    "runtime/kaggle/route_clock0468095/tta/week18_part1": "8c834155b88482c202c40159ec59dc78dba241667eeb50144da44e39b553df0b",
+    "runtime/kaggle/route_clock0468095/tta/week18_part2": "eb8e1f24710d3a436d2793488bf69ba59482e7a0106e0b1718281a26f6b74f50",
+    "runtime/kaggle/route_clock0468095/tta/week18_part3": "e7dc681c381850fd8e4faf71854f81300311e84878c3bdc3d3fc943a154d5d90"
+  },
+  "rows": 62758,
+  "protocol_sha256": "dcf057ca771c775c7864b7c513cb44f679608d780bff7a8164da05d3048bc1b8"
+}
