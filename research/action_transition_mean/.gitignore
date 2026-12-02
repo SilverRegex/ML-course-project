@@ -1,0 +1,5 @@
+# Regenerate point forecasts and fitted heads from the recorded protocol.
+*.pt
+*.parquet
+*.log
+/reproduction/

@@ -1,0 +1,486 @@
+{
+  "protocol_sha256": "3d0bdf987ddc50afb1d882d161a13491980b152982df85ff53dd0d3dbc46cb00",
+  "scores": {
+    "all": {
+      "rows": 62758,
+      "yards": {
+        "parent": 0.4729602025336786,
+        "rank_one": 0.475537914672394,
+        "state_dependent": 0.4782084655864428,
+        "parent_pair": 0.4706903013433474,
+        "rank_one_pair": 0.47159444600489414,
+        "state_dependent_pair": 0.4724866370744362
+      },
+      "paired": {
+        "state_dependent_vs_parent": {
+          "improvement_yards": -0.005248263052764213,
+          "ci95_low_yards": -0.009995544793465679,
+          "ci95_high_yards": -0.0009493582192930928,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 11
+        },
+        "state_dependent_vs_rank_one": {
+          "improvement_yards": -0.0026705509140488304,
+          "ci95_low_yards": -0.005056832204202176,
+          "ci95_high_yards": -0.00022668053661593942,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 11
+        },
+        "rank_one_vs_parent": {
+          "improvement_yards": -0.0025777121387153823,
+          "ci95_low_yards": -0.0060546698488023794,
+          "ci95_high_yards": 0.00046389758635350796,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 11
+        },
+        "state_dependent_pair_vs_parent_pair": {
+          "improvement_yards": -0.0017963357310888384,
+          "ci95_low_yards": -0.004218452235476106,
+          "ci95_high_yards": 0.00025955553444775983,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 12
+        },
+        "state_dependent_pair_vs_rank_one_pair": {
+          "improvement_yards": -0.0008921910695420809,
+          "ci95_low_yards": -0.002065812664134377,
+          "ci95_high_yards": 0.0003183400492597434,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 14
+        },
+        "rank_one_pair_vs_parent_pair": {
+          "improvement_yards": -0.0009041446615467574,
+          "ci95_low_yards": -0.0027667833453350345,
+          "ci95_high_yards": 0.00066626060645452,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 13
+        }
+      }
+    },
+    "week17": {
+      "rows": 33076,
+      "yards": {
+        "parent": 0.46113095564081114,
+        "rank_one": 0.4619137875014831,
+        "state_dependent": 0.4627904157508698,
+        "parent_pair": 0.4646027557154937,
+        "rank_one_pair": 0.4649180856077929,
+        "state_dependent_pair": 0.4648152227955956
+      },
+      "paired": {
+        "state_dependent_vs_parent": {
+          "improvement_yards": -0.0016594601100586859,
+          "ci95_low_yards": -0.007380159292309915,
+          "ci95_high_yards": 0.004065811967192388,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 8
+        },
+        "state_dependent_vs_rank_one": {
+          "improvement_yards": -0.0008766282493867239,
+          "ci95_low_yards": -0.005295285890863297,
+          "ci95_high_yards": 0.003368973781556361,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 9
+        },
+        "rank_one_vs_parent": {
+          "improvement_yards": -0.000782831860671962,
+          "ci95_low_yards": -0.004411441088312188,
+          "ci95_high_yards": 0.002618838645712015,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 8
+        },
+        "state_dependent_pair_vs_parent_pair": {
+          "improvement_yards": -0.00021246708010191906,
+          "ci95_low_yards": -0.002776319341736923,
+          "ci95_high_yards": 0.002306571068317784,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 8
+        },
+        "state_dependent_pair_vs_rank_one_pair": {
+          "improvement_yards": 0.00010286281219729076,
+          "ci95_low_yards": -0.0020850227048706594,
+          "ci95_high_yards": 0.00212034726505573,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 10
+        },
+        "rank_one_pair_vs_parent_pair": {
+          "improvement_yards": -0.0003153298922992098,
+          "ci95_low_yards": -0.0020338353826758098,
+          "ci95_high_yards": 0.0012466146699403357,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 8
+        }
+      }
+    },
+    "week18": {
+      "rows": 29682,
+      "yards": {
+        "parent": 0.48580285960742225,
+        "rank_one": 0.49027409113772324,
+        "state_dependent": 0.49482387697913516,
+        "parent_pair": 0.47738248852985676,
+        "rank_one_pair": 0.47892458770445334,
+        "state_dependent_pair": 0.4808910955091852
+      },
+      "paired": {
+        "state_dependent_vs_parent": {
+          "improvement_yards": -0.009021017371712903,
+          "ci95_low_yards": -0.016694229582793995,
+          "ci95_high_yards": -0.003178029537880615,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 3
+        },
+        "state_dependent_vs_rank_one": {
+          "improvement_yards": -0.004549785841411913,
+          "ci95_low_yards": -0.0063057192056206355,
+          "ci95_high_yards": -0.0029982709583378573,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 2
+        },
+        "rank_one_vs_parent": {
+          "improvement_yards": -0.00447123153030099,
+          "ci95_low_yards": -0.011017119790064794,
+          "ci95_high_yards": 0.00042146415548210395,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 3
+        },
+        "state_dependent_pair_vs_parent_pair": {
+          "improvement_yards": -0.0035086069793284214,
+          "ci95_low_yards": -0.007844330258366972,
+          "ci95_high_yards": -0.00034118500913980944,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 4
+        },
+        "state_dependent_pair_vs_rank_one_pair": {
+          "improvement_yards": -0.001966507804731843,
+          "ci95_low_yards": -0.002788853309325706,
+          "ci95_high_yards": -0.001229272203824053,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 4
+        },
+        "rank_one_pair_vs_parent_pair": {
+          "improvement_yards": -0.0015420991745965784,
+          "ci95_low_yards": -0.005296520333894164,
+          "ci95_high_yards": 0.0011509702259960477,
+          "game_clusters": 16,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 5
+        }
+      }
+    },
+    "receivers": {
+      "rows": 17966,
+      "yards": {
+        "parent": 0.3168774629844907,
+        "rank_one": 0.32044524273091124,
+        "state_dependent": 0.3231364283640901,
+        "parent_pair": 0.3163784607453874,
+        "rank_one_pair": 0.31829389691712984,
+        "state_dependent_pair": 0.31890873160907673
+      },
+      "paired": {
+        "state_dependent_vs_parent": {
+          "improvement_yards": -0.006258965379599413,
+          "ci95_low_yards": -0.011696370765542845,
+          "ci95_high_yards": -0.0016003425033284616,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 12
+        },
+        "state_dependent_vs_rank_one": {
+          "improvement_yards": -0.002691185633178883,
+          "ci95_low_yards": -0.004635247740606316,
+          "ci95_high_yards": -0.0008390454235409941,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 10
+        },
+        "rank_one_vs_parent": {
+          "improvement_yards": -0.0035677797464205296,
+          "ci95_low_yards": -0.007417025731575068,
+          "ci95_high_yards": -8.100831329801232e-05,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 12
+        },
+        "state_dependent_pair_vs_parent_pair": {
+          "improvement_yards": -0.0025302708636893434,
+          "ci95_low_yards": -0.005588239812726647,
+          "ci95_high_yards": 1.7571817131587686e-05,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 13
+        },
+        "state_dependent_pair_vs_rank_one_pair": {
+          "improvement_yards": -0.0006148346919468972,
+          "ci95_low_yards": -0.0015554800727042976,
+          "ci95_high_yards": 0.00035626039397800263,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 12
+        },
+        "rank_one_pair_vs_parent_pair": {
+          "improvement_yards": -0.0019154361717424462,
+          "ci95_low_yards": -0.004292174563490949,
+          "ci95_high_yards": 2.427792397179526e-05,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 15
+        }
+      }
+    },
+    "defenders": {
+      "rows": 44792,
+      "yards": {
+        "parent": 0.5226268036573524,
+        "rank_one": 0.5250260662174608,
+        "state_dependent": 0.5277559150986321,
+        "parent_pair": 0.519869577772523,
+        "rank_one_pair": 0.520548225474572,
+        "state_dependent_pair": 0.521529923581259
+      },
+      "paired": {
+        "state_dependent_vs_parent": {
+          "improvement_yards": -0.005129111441279699,
+          "ci95_low_yards": -0.01098254117242348,
+          "ci95_high_yards": 0.00045823805304719687,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 11
+        },
+        "state_dependent_vs_rank_one": {
+          "improvement_yards": -0.0027298488811712263,
+          "ci95_low_yards": -0.005767346257294512,
+          "ci95_high_yards": 0.0004437604133149048,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 11
+        },
+        "rank_one_vs_parent": {
+          "improvement_yards": -0.0023992625601084727,
+          "ci95_low_yards": -0.006738741069327342,
+          "ci95_high_yards": 0.0012899567123382423,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 12
+        },
+        "state_dependent_pair_vs_parent_pair": {
+          "improvement_yards": -0.0016603458087360856,
+          "ci95_low_yards": -0.004643410635568712,
+          "ci95_high_yards": 0.0010670410009020579,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 11
+        },
+        "state_dependent_pair_vs_rank_one_pair": {
+          "improvement_yards": -0.0009816981066870234,
+          "ci95_low_yards": -0.0024858909992556744,
+          "ci95_high_yards": 0.0006046591079154126,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 13
+        },
+        "rank_one_pair_vs_parent_pair": {
+          "improvement_yards": -0.0006786477020490622,
+          "ci95_low_yards": -0.002928763698513906,
+          "ci95_high_yards": 0.001261745439013212,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 14
+        }
+      }
+    },
+    "defenders_after_frame_10": {
+      "rows": 12532,
+      "yards": {
+        "parent": 0.9509045128363149,
+        "rank_one": 0.9553826590121622,
+        "state_dependent": 0.9605381698920789,
+        "parent_pair": 0.947055544429926,
+        "rank_one_pair": 0.948360841337699,
+        "state_dependent_pair": 0.9502007327874299
+      },
+      "paired": {
+        "state_dependent_vs_parent": {
+          "improvement_yards": -0.009633657055763911,
+          "ci95_low_yards": -0.020975610540793325,
+          "ci95_high_yards": 0.0013206216042835857,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 11
+        },
+        "state_dependent_vs_rank_one": {
+          "improvement_yards": -0.005155510879916614,
+          "ci95_low_yards": -0.01090673896694869,
+          "ci95_high_yards": 0.0010341317900780245,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 11
+        },
+        "rank_one_vs_parent": {
+          "improvement_yards": -0.004478146175847297,
+          "ci95_low_yards": -0.013008036466381209,
+          "ci95_high_yards": 0.0027758147737562554,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 12
+        },
+        "state_dependent_pair_vs_parent_pair": {
+          "improvement_yards": -0.003145188357503881,
+          "ci95_low_yards": -0.009081638343082458,
+          "ci95_high_yards": 0.002264307148892958,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 11
+        },
+        "state_dependent_pair_vs_rank_one_pair": {
+          "improvement_yards": -0.001839891449730846,
+          "ci95_low_yards": -0.004735213409964262,
+          "ci95_high_yards": 0.0012628579805069563,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 13
+        },
+        "rank_one_pair_vs_parent_pair": {
+          "improvement_yards": -0.0013052969077730348,
+          "ci95_low_yards": -0.005716657400663139,
+          "ci95_high_yards": 0.0024369170179395876,
+          "game_clusters": 32,
+          "resamples": 2000,
+          "seed": 0,
+          "games_won": 13
+        }
+      }
+    }
+  },
+  "development_action_likelihood": {
+    "blocks": 22637,
+    "tracks": 5038,
+    "nats_per_block": {
+      "rank_one": 0.9096694416911788,
+      "state_dependent": 0.864884941057363
+    },
+    "independent_max_coordinate_error_yards": {
+      "rank_one": 4.8146145559258e-07,
+      "state_dependent": 4.347791104919452e-07
+    }
+  },
+  "training_action_audit": {
+    "rows": 498849,
+    "raw_sha256": {
+      "data/raw/train/output_2023_w01.csv": "b900eaf750f3189ea78b7785f317529fdb8e020ded614b8fc35d3b1d85de2136",
+      "data/raw/train/output_2023_w02.csv": "2e8700a0f301cc640882a2df46e814575bb2cdc7df8972a91e4205e4b6e5dbf9",
+      "data/raw/train/output_2023_w03.csv": "28f059362c11ff7ea91de7dd9961e7d2e1b573a0ab8f50609c08e2083daa17d3",
+      "data/raw/train/output_2023_w04.csv": "0c2936db9933c99268b0b68a1aaec07b848652c831436b4f39e278eb1852b6b9",
+      "data/raw/train/output_2023_w05.csv": "0db0024b360b1d104a95cef5ab18f4f9d10b8f7a9a1db11617a64751428bcdca",
+      "data/raw/train/output_2023_w06.csv": "4d3cf3f8be1585dd7a45d4c4e746ae65da7eaf826c408ee746bc61548402fd9f",
+      "data/raw/train/output_2023_w07.csv": "16cd64258b6c31066ce98fa306232352e17cfd9cc523fc2ba0201f56a6c8c9ff",
+      "data/raw/train/output_2023_w08.csv": "81c67b0313a96e15a5e23d56e220c1fc2024c4f1d1188ef7eb4c3d06fe1ed73b",
+      "data/raw/train/output_2023_w09.csv": "a68b926f052251c66375f30bdc9893f8ed06664bea5197dc5d355d58793c10e7",
+      "data/raw/train/output_2023_w10.csv": "f682dac38f090e68c2b0a42f00e7f9235d54ce7743f4c1f6e8b3e4156055f7fc",
+      "data/raw/train/output_2023_w11.csv": "4191bc1b041500bce6b49ff142f36592df157275990e216d305cf601fb6121a8",
+      "data/raw/train/output_2023_w12.csv": "cf1a84fe1dc273fd694c37dc2bbfaa1e466736a2ab9fa3c75eeb64ccfabeddc7",
+      "data/raw/train/output_2023_w13.csv": "df96f6c895a685c667a8ace0009d8a415b95b312b2534219e8c7eba93c0b69a7",
+      "data/raw/train/output_2023_w14.csv": "460942e93c90ece6e91f2d1ee65e5ae05c6a127df8fcf43be0e3027b1b8dc2e3",
+      "data/raw/train/output_2023_w15.csv": "69fa778947a9502d595dc67b5570c514a28ddeee9bd2d4572c4918a762ca72e1",
+      "data/raw/train/output_2023_w16.csv": "f121c33addf6b45a5bd39e7c95968200eddebf05a0a818caa3724cff4a149c64"
+    },
+    "retained_split_sha256": "c0c979e0572556c80ade0f72bff93551b122d3b1900e326a132ab0989d6ea48a",
+    "raw_weekly_rows": 500178,
+    "excluded_rows": 1329,
+    "excluded_plays": [
+      {
+        "game_id": 2023091001,
+        "play_id": 3216
+      },
+      {
+        "game_id": 2023091100,
+        "play_id": 3167
+      },
+      {
+        "game_id": 2023112606,
+        "play_id": 4180
+      },
+      {
+        "game_id": 2023121009,
+        "play_id": 3594
+      },
+      {
+        "game_id": 2023122100,
+        "play_id": 1450
+      }
+    ],
+    "max_local_coordinate_difference_yards": 4.947613323480482e-07,
+    "changed_nearest_centers": 0
+  },
+  "fit_sha256": "7add8a8cc642f253736363905173f5b6412cd4147f5aa92e74f26611576a9fc4",
+  "seal_sha256": "380bc29fb08bb727710e13aff7f0c701cf150b7e4b86e3cadf6a3733313ab70f",
+  "raw_development_sha256": {
+    "data/raw/train/input_2023_w17.csv": "c44be941c5072c786cdbdd9f7b1bd66fe3ee64f840ee6f355bc3691dc2def1da",
+    "data/raw/train/output_2023_w17.csv": "7c9e00893a65633f31ea889433da1f0049505ec0aaf1b82d1e3f2351e37fa983",
+    "data/raw/train/input_2023_w18.csv": "ead5883c9d27d4c7e7c2f9162649d23a06f83a0b7b27a70ad117d4dcc99541f2",
+    "data/raw/train/output_2023_w18.csv": "f41227db6b7499044619acbc49d4018f81f2fdd3bb26d2f5216f226f84c3825d"
+  },
+  "games": 32,
+  "plays": 1559,
+  "parent_bitwise_equal_coordinates": 125516,
+  "promotion": false,
+  "target_reached": false,
+  "games_sha256": "b4db23339502ee57c5b9e3f7d83fff426d9decba63e224cfb261928698aab26c",
+  "scoring_source_sha256": {
+    "research/action_transition_mean/score.py": "8e60bd9ed208e9ebd7148a9dac9ce1baa18d3bbdc4470c9ad996874e935cc02a",
+    "scripts/analyze_leading.py": "a29b8b3486cfec61b9607869a66b9f4527f9176790bb1806a020b5fc5fbe8b9a",
+    "research/role_priority/diagnostics_routing.py": "cb7c671ce874d952082b7d6ff9f43e77ff526dc310bf656371d9b8144aeb53d8"
+  }
+}
